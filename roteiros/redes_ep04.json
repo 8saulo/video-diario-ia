@@ -1,0 +1,331 @@
+{
+  "tema": "Conector APC x UPC: polimento, reflexão e por que não misturar",
+  "slug": "redes04_apc_upc",
+  "formato": "curto",
+  "cena3d": "video:redes04",
+  "render_cedo": true,
+  "aprovado": true,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 4,
+    "total": 29,
+    "titulo": "Conector APC x UPC"
+  },
+  "chapters": [
+    {
+      "title": "APC x UPC",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "par",
+            "eyebrow": "Verde ou azul?",
+            "text": "Você sabe a diferença?",
+            "highlight": [
+              "diferença?"
+            ]
+          },
+          "text": "Você sabe qual a diferença do verde pro azul? Não? Fique até o final que eu te explico."
+        },
+        {
+          "id": "ferrolho",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "ferrolho",
+            "eyebrow": "Ferrolho",
+            "text": "A diferença está na ponta",
+            "highlight": [
+              "ponta"
+            ]
+          },
+          "text": "A diferença não está na cor. Está na ponta do ferrolho, a peça de cerâmica que segura a fibra bem no centro."
+        },
+        {
+          "id": "polimento",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "ferrolho",
+            "tipo": "polimento",
+            "title": "Reta ou em ângulo"
+          },
+          "text": "No UPC, a ponta é polida reta, com uma leve curvatura. No APC, ela é polida em ângulo, com oito graus de inclinação."
+        },
+        {
+          "id": "reflexo",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "reflexo",
+            "eyebrow": "Reflexão",
+            "text": "Um pouco da luz sempre volta",
+            "highlight": [
+              "volta"
+            ]
+          },
+          "text": "Em toda conexão, uma pequena parte da luz bate no encontro das pontas e volta. É a reflexão."
+        },
+        {
+          "id": "caminho",
+          "template": "diagrama",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "reflexo",
+            "tipo": "reflexao",
+            "title": "Para onde vai o reflexo"
+          },
+          "text": "No UPC, esse reflexo volta reto pelo núcleo, direto para o laser. No APC, o ângulo desvia o reflexo para a casca, e ele se perde."
+        },
+        {
+          "id": "numeros",
+          "template": "kpis",
+          "emocao": "enfático no número",
+          "params": {
+            "peca": "reflexo",
+            "title": "Perda de retorno",
+            "items": [
+              {
+                "value": 50,
+                "prefix": "≥",
+                "suffix": " dB",
+                "label": "UPC (azul)"
+              },
+              {
+                "value": 60,
+                "prefix": "≥",
+                "suffix": " dB",
+                "label": "APC (verde)"
+              }
+            ]
+          },
+          "text": "Isso se mede como perda de retorno. O UPC fica por volta de cinquenta dB, e o APC passa de sessenta. Quanto maior o número, menos luz volta."
+        },
+        {
+          "id": "gpon",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "par",
+            "eyebrow": "Na rede GPON",
+            "text": "O padrão é o APC",
+            "highlight": [
+              "APC"
+            ]
+          },
+          "text": "Por isso, na rede GPON, o padrão é o APC. O reflexo atrapalha os lasers da OLT e da ONU, e o vídeo em mil quinhentos e cinquenta nanômetros é ainda mais sensível."
+        },
+        {
+          "id": "cores",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "par",
+            "eyebrow": "Código de cores",
+            "text": "Verde é APC, azul é UPC",
+            "highlight": [
+              "Verde",
+              "azul"
+            ],
+            "fotos": [
+              {
+                "src": "../roteiros/midia/redes04/apc_cordao.jpg",
+                "rotulo": "SC/APC",
+                "legenda": "CORPO VERDE",
+                "credito": "NVRB · CC BY-SA 4.0 · Wikimedia Commons",
+                "em": 1.6
+              },
+              {
+                "src": "../roteiros/midia/redes04/upc_cordao.jpg",
+                "rotulo": "SC/UPC",
+                "legenda": "CORPO AZUL",
+                "credito": "Grahame Bowland · CC BY-SA 3.0 · Wikimedia Commons",
+                "em": 3.4
+              }
+            ]
+          },
+          "text": "Para não confundir no campo, existe a cor: corpo verde é APC, corpo azul é UPC. E o adaptador segue a mesma cor."
+        },
+        {
+          "id": "insercao",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "par",
+            "eyebrow": "Perda de inserção",
+            "text": "Nisso, os dois empatam",
+            "highlight": [
+              "empatam"
+            ]
+          },
+          "text": "Na perda de inserção, os dois são parecidos: no projeto, conta-se até meio dB por conexão."
+        },
+        {
+          "id": "mistura",
+          "template": "headline",
+          "emocao": "surpresa contida",
+          "params": {
+            "peca": "mistura",
+            "eyebrow": "Nunca misture",
+            "text": "APC no UPC deixa um vão de ar",
+            "highlight": [
+              "vão",
+              "de",
+              "ar"
+            ]
+          },
+          "text": "E nunca encaixe um APC num UPC. As pontas não se encostam: fica um vão de ar em ângulo, bem em cima do núcleo."
+        },
+        {
+          "id": "mistura_efeito",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "mistura",
+            "tipo": "mistura",
+            "title": "O que o cordão trocado faz"
+          },
+          "text": "A perda pode passar de três dB, o reflexo aumenta e as pontas ainda podem ficar marcadas. Um cordão trocado vira cliente sem sinal."
+        },
+        {
+          "id": "limpeza",
+          "template": "headline",
+          "emocao": "reflexivo",
+          "params": {
+            "peca": "limpeza",
+            "eyebrow": "Antes de conectar",
+            "text": "Limpe e inspecione a ponta",
+            "highlight": [
+              "Limpe",
+              "inspecione"
+            ],
+            "fotos": [
+              {
+                "src": "../roteiros/midia/redes04/limpeza.jpg",
+                "rotulo": "LIMPEZA",
+                "legenda": "CASSETE DE LIMPEZA",
+                "credito": "Christophe.Finot · CC BY-SA 3.0 · Wikimedia Commons",
+                "em": 3.0
+              }
+            ]
+          },
+          "text": "E, seja APC ou UPC, limpe e inspecione a ponta antes de conectar. Um grão de poeira no núcleo já aumenta a perda e o reflexo."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "geral",
+            "tipo": "apc_upc",
+            "title": "APC ou UPC?"
+          },
+          "text": "Resumindo: verde, ponta em ângulo, na rede GPON. Azul, ponta reta, em equipamentos e redes que pedem UPC."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "par",
+            "eyebrow": "Próximo · EP 05",
+            "text": "O que a curvatura faz com a fibra?",
+            "highlight": [
+              "curvatura"
+            ]
+          },
+          "text": "No próximo vídeo, vamos ver o que a curvatura faz com a fibra."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "APC OU"
+      },
+      {
+        "text": "UPC?",
+        "hl": true
+      }
+    ],
+    "icon": "fiber",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 4,
+      "total": 29
+    }
+  },
+  "creditos_fotos": [
+    {
+      "cena": "apc_cordao",
+      "titulo": "Connectique fibre optique SC!APC (Switching Connector ! Angled Physical Contact).jpg",
+      "credito": "NVRB · CC BY-SA 4.0 · Wikimedia Commons",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Connectique_fibre_optique_SC!APC_(Switching_Connector_!_Angled_Physical_Contact).jpg"
+    },
+    {
+      "cena": "upc_cordao",
+      "titulo": "OFC SC.JPG",
+      "credito": "Grahame Bowland · CC BY-SA 3.0 · Wikimedia Commons",
+      "pagina": "https://commons.wikimedia.org/wiki/File:OFC_SC.JPG"
+    },
+    {
+      "cena": "limpeza",
+      "titulo": "Cassette de nettoyage.JPG",
+      "credito": "Christophe.Finot · CC BY-SA 3.0 · Wikimedia Commons",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Cassette_de_nettoyage.JPG"
+    }
+  ],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #04 | Conector APC x UPC",
+      "abertura": "Verde ou azul? A diferença entre os conectores APC e UPC está no polimento do ferrolho: ponta reta ou em ângulo de 8°, para onde vai o reflexo, perda de retorno, por que a rede GPON usa APC e o que acontece quando você mistura os dois.",
+      "topicos": [
+        "🔍 A ponta do ferrolho",
+        "📐 Polimento reto x 8°",
+        "↩️ Para onde vai o reflexo",
+        "📏 Perda de retorno: ≥50 dB x ≥60 dB",
+        "🟢 Por que o GPON usa APC",
+        "⛔ APC no UPC: vão de ar",
+        "🧽 Limpar e inspecionar"
+      ],
+      "cta": "Você já pegou cordão azul ligado em porta verde? Comenta aí!",
+      "hashtags": [
+        "#gpon",
+        "#ftth",
+        "#fibraoptica"
+      ],
+      "tags": [
+        "conector apc",
+        "conector upc",
+        "apc x upc",
+        "sc apc",
+        "sc upc",
+        "perda de retorno",
+        "return loss",
+        "ferrolho",
+        "polimento",
+        "gpon",
+        "ftth",
+        "fibra óptica",
+        "limpeza de conector",
+        "técnico de fibra",
+        "redes"
+      ],
+      "comentario_fixado": "Você já pegou cordão azul ligado em porta verde?"
+    },
+    "tiktok": {
+      "legenda": "APC ou UPC: a diferença está na ponta. Comente!",
+      "hashtags": [
+        "#gpon",
+        "#ftth",
+        "#fibraoptica",
+        "#redes"
+      ],
+      "capa": "#04 APC x UPC"
+    }
+  }
+}

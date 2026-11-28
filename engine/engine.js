@@ -882,6 +882,49 @@
         add('rect', 0, { x: 40, y: y - 55, width: 920, height: 110, rx: 16, fill: 'rgba(255,255,255,.04)', stroke: 'none' }, t, 'pop');
         Tx(a, 70, y + 10, t, { tam: 30, al: 'start', cor: BR }); Tx(b, 600, y + 10, t + 0.1, { tam: 30, peso: 900 }); Tx(d, 860, y + 10, t + 0.2, { tam: 30, peso: 900 }); });
       Tx('rede GPON com 1:8 e 1:16 → PLC', 500, 960, 2.9, { tam: 30, cor: ACC2c });
+    } else if (tipo === 'polimento') {
+      // perfil das pontas: UPC (reta com leve domo) x APC (plano a 8°)
+      const VERDE = '#2fae5b', AZUL = '#3d8bff';
+      [[250, 'UPC', AZUL, 'M120 760 L120 330 Q250 300 380 330 L380 760', 'reta + leve domo', 0.2], [750, 'APC', VERDE, 'M620 760 L620 360 L880 323 L880 760', 'ângulo de 8°', 1.4]].forEach(([cx, nome, cor, d, sub, t]) => {
+        Tx(nome, cx, 120, t, { tam: 54, peso: 900, cor });
+        Pth(d, BR, 7, t + 0.2); add('path', 0, { d: d + ' Z', fill: 'rgba(241,239,232,.10)', stroke: 'none' }, t + 0.3, 'pop');
+        L(cx, 780, cx, 300, ACC2c, 5, t + 0.5); Tx('núcleo', cx, 830, t + 0.6, { tam: 24, cor: ACC2c });
+        Tag(sub, cx, 230, cor, t + 0.8);
+      });
+      Pth('M880 323 L960 323', DIM, 3, 2.0); Pth('M940 323 A 60 60 0 0 1 938 315', '#ffb020', 4, 2.1); Tx('8°', 960, 300, 2.2, { tam: 34, peso: 900, cor: '#ffb020', al: 'start' });
+      Tx('ferrolho de cerâmica · fibra no centro', 500, 940, 2.6, { tam: 28, cor: BR });
+    } else if (tipo === 'reflexao') {
+      // corte das duas conexões: UPC (reflexo volta pelo núcleo) x APC (reflexo vai para a casca)
+      const VERDE = '#2fae5b', AZUL = '#3d8bff', RET = '#ff5a3c';
+      [[260, 'UPC', AZUL, 0, 0.2], [700, 'APC', VERDE, 1, 1.6]].forEach(([y, nome, cor, ang, t]) => {
+        Tx(nome, 60, y - 110, t, { tam: 40, peso: 900, cor, al: 'start' });
+        add('rect', 0, { x: 60, y: y - 70, width: 880, height: 140, rx: 20, fill: 'rgba(159,214,255,.08)', stroke: '#9fd6ff', 'stroke-width': 3 }, t, 'pop');
+        L(60, y, 940, y, ACC2c, 10, t + 0.1);
+        if (ang) L(484, y + 70, 516, y - 70, BR, 5, t + 0.3); else L(500, y + 70, 500, y - 70, BR, 5, t + 0.3);
+        if (ang) { Pth(`M500 ${y} L250 ${y - 66} L150 ${y - 140}`, RET, 6, t + 0.8); Tag('reflexo sai pela casca', 520, y + 130, RET, t + 1.0); }
+        else { Pth(`M500 ${y + 18} L80 ${y + 18}`, RET, 6, t + 0.8); Tag('reflexo volta ao laser', 520, y + 130, RET, t + 1.0); }
+      });
+      Luz([[60, 260], [500, 260]], 0.4, ACC2c, 13); Luz([[500, 278], [80, 278]], 1.0, RET, 11);
+      Luz([[60, 700], [500, 700]], 1.8, ACC2c, 13); Luz([[500, 700], [250, 634], [150, 560]], 2.4, RET, 11);
+      Tx('o ângulo de 8° desvia o reflexo do núcleo', 500, 960, 3.0, { tam: 28, cor: BR });
+    } else if (tipo === 'mistura') {
+      // APC encaixado num UPC: vão de ar em cunha e as consequências
+      const VERDE = '#2fae5b', AZUL = '#3d8bff';
+      Rr(60, 160, 380, 220, VERDE, 0.2, 'rgba(47,174,91,.15)'); Tx('APC', 250, 285, 0.3, { tam: 40, peso: 900 });
+      Rr(560, 160, 380, 220, AZUL, 0.5, 'rgba(61,139,255,.15)'); Tx('UPC', 750, 285, 0.6, { tam: 40, peso: 900 });
+      Pth('M440 160 L470 380', BR, 6, 0.8); add('path', 0, { d: 'M470 160 L560 160 L560 380 L470 380 Z', fill: 'rgba(255,77,77,.25)', stroke: 'none' }, 1.0, 'pop');
+      Tag('vão de ar', 510, 110, RUIM, 1.2);
+      L(60, 270, 940, 270, ACC2c, 8, 0.9);
+      [['perda > 3 dB', 1.8], ['mais reflexo', 2.3], ['ponta marcada', 2.8]].forEach(([s, t], i) => { Tag(s, 500, 520 + i * 120, i ? '#ffb020' : RUIM, t); });
+      Tx('cordão trocado = cliente sem sinal', 500, 940, 3.3, { tam: 32, peso: 900, cor: RUIM });
+      Luz([[60, 270], [460, 270]], 1.2, ACC2c, 13);
+    } else if (tipo === 'apc_upc') {
+      const linhas = [['cor do corpo', 'verde', 'azul'], ['polimento', '8° (ângulo)', 'reto'], ['perda de retorno', '≥ 60 dB', '≥ 50 dB'], ['perda de inserção', '≤ 0,5 dB', '≤ 0,5 dB'], ['onde usar', 'GPON / FTTH', 'equipamentos UPC']];
+      Tx('APC', 600, 110, 0.2, { tam: 44, peso: 900, cor: '#2fae5b' }); Tx('UPC', 860, 110, 0.4, { tam: 44, peso: 900, cor: '#3d8bff' });
+      linhas.forEach(([a, b, d], k) => { const y = 230 + k * 140, t = 0.7 + k * 0.4;
+        add('rect', 0, { x: 40, y: y - 55, width: 920, height: 110, rx: 16, fill: 'rgba(255,255,255,.04)', stroke: 'none' }, t, 'pop');
+        Tx(a, 70, y + 10, t, { tam: 30, al: 'start', cor: BR }); Tx(b, 600, y + 10, t + 0.1, { tam: 30, peso: 900 }); Tx(d, 860, y + 10, t + 0.2, { tam: 30, peso: 900 }); });
+      Tx('nunca encaixe verde no azul', 500, 960, 2.9, { tam: 30, cor: RUIM });
     }
     // abertura do painel e desenho das linhas
     c.tl.fromTo(painel, { scaleY: 0.02, autoAlpha: 0 }, { scaleY: 1, autoAlpha: 1, duration: 0.5, ease: 'power3.out' }, 0);
