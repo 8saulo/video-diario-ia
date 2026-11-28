@@ -7,6 +7,7 @@
       buscas_fatos: [...]               # buscas web garantidas na checagem de fatos
       angulo: "..."                     # ângulo do vídeo (vai para o roteiro)
       financas: true                    # roteiro inclui "não é recomendação de investimento"
+      formato: longo                    # pauta só deste formato; o outro formato do dia segue automático
       config: {...}                     # qualquer trecho do config.yml só para esse dia (voz, paleta, estilo do roteiro...)
 
 Vale quando a execução não traz tema próprio (agendada, disparada pelo PC ou manual sem tema).
@@ -29,14 +30,19 @@ def _merge(a: dict, b: dict) -> dict:
     return out
 
 
-def do_dia(cfg: dict, data: dt.date) -> dict | None:
+def do_dia(cfg: dict, data: dt.date, formato: str | None = None) -> dict | None:
+    """Pauta da data. Com 'formato' na pauta, ela só vale para esse formato (o outro segue automático)."""
     p = (cfg.get("pautas") or {}).get(data.isoformat())
-    return p if isinstance(p, dict) and str(p.get("tema") or "").strip() else None
+    if not (isinstance(p, dict) and str(p.get("tema") or "").strip()):
+        return None
+    if formato is not None and p.get("formato") and p["formato"] != formato:
+        return None
+    return p
 
 
 def aplicar(cfg: dict, data: dt.date) -> dict | None:
     """Põe a pauta da data em cfg (tema fixo, buscas, ângulo e os ajustes do dia). Devolve a pauta ou None."""
-    p = do_dia(cfg, data)
+    p = do_dia(cfg, data, cfg.get("formato") or "curto")
     if not p:
         return None
     novo = _merge(cfg, p.get("config") or {})
@@ -71,10 +77,12 @@ def formatos(cfg: dict, data: dt.date, evento: str = "schedule", formato_in: str
     if evento != "schedule" and formato_in:  # disparo manual escolhendo o formato: só ele (ex.: refazer o longo que falhou)
         return padrao
     p = do_dia(cfg, data)
-    if not p:
+    if not p or p.get("formato"):  # sem pauta, ou pauta de um formato só: o dia segue a rotina automática
         base = [cfg.get("formato") or "curto"] if evento == "schedule" else padrao
         if not formato_in and dia_do_longo(cfg, data) and "longo" not in base:
             base.append("longo")  # um longo por semana, além do curto de todo dia
+        if p and evento == "schedule" and p["formato"] in ("curto", "longo") and p["formato"] not in base:
+            base.append(p["formato"])
         return base
     fs = [f for f in (p.get("formatos") or []) if f in ("curto", "longo")]
     return list(dict.fromkeys(fs)) or padrao

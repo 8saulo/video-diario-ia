@@ -67,6 +67,8 @@ def main(argv=None):
     from pathlib import Path
     cfg = carregar_config(Path(a.config) if a.config else None)
     p = None
+    if a.formato:  # antes da pauta: pauta de um formato só (pautas.<data>.formato) vale só para o job desse formato
+        cfg["formato"] = a.formato
     if a.modo == "completo" and not a.tema.strip() and not a.refazer.strip():
         from . import pauta
         p = pauta.aplicar(cfg, pauta.hoje_brasilia())  # tema marcado para hoje em config.yml → pautas

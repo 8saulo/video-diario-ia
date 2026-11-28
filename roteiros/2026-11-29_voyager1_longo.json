@@ -1,0 +1,1085 @@
+{
+  "tema": "Voyager 1 a um dia‑luz da Terra",
+  "chapters": [
+    {
+      "title": "Um dia‑luz distante",
+      "scenes": [
+        {
+          "id": "gancho_distancia",
+          "text": "Vinte e cinco vírgula nove bilhões de quilômetros. É a distância entre a Voyager 1 e a Terra agora.",
+          "template": "bignumber",
+          "params": {
+            "label": "Distância da Voyager 1",
+            "value": 25.9,
+            "suffix": " bi km",
+            "sub": "marco atingido em 18 de novembro de 2026",
+            "icon": "rocket"
+          },
+          "objetos3d": [
+            "satelite",
+            "globo"
+          ],
+          "emocao": "enfático no número",
+          "fact_ids": [
+            16
+          ],
+          "source": "science.nasa.gov, 18/11/2026"
+        },
+        {
+          "id": "tempo_luz",
+          "text": "Isso é um dia-luz: a luz, a coisa mais rápida do universo, leva vinte e quatro horas para ir daqui até lá.",
+          "template": "headline",
+          "params": {
+            "text": "Isso marca um dia-luz",
+            "eyebrow": "Foguetes e espaço"
+          },
+          "objetos3d": [
+            "raio",
+            "satelite"
+          ],
+          "emocao": "didático, acolhedor",
+          "fact_ids": [
+            1,
+            29
+          ],
+          "source": "svs.gsfc.nasa.gov, 18/11/2026; spacecuriosity.com, 18/11/2026"
+        },
+        {
+          "id": "silencio_comunicacao",
+          "text": "Se você mandar um comando hoje, ele chega amanhã, e a resposta só volta depois de amanhã. Dois dias para uma conversa.",
+          "template": "compare",
+          "params": {
+            "title": "Tempo de Sinal",
+            "left": {
+              "label": "Ida",
+              "value": 24,
+              "suffix": " h",
+              "note": "Terra -> Sonda",
+              "tone": "neutral"
+            },
+            "right": {
+              "label": "Volta",
+              "value": 24,
+              "suffix": " h",
+              "note": "Sonda -> Terra",
+              "tone": "neutral"
+            }
+          },
+          "objetos3d": [
+            "fibra",
+            "satelite"
+          ],
+          "emocao": "firme, analítico",
+          "fact_ids": [
+            3,
+            12
+          ],
+          "source": "svs.gsfc.nasa.gov; en.wikipedia.org, 2026"
+        },
+        {
+          "id": "promessa_video",
+          "text": "Aqui você entende o que significa esse marco, como chegamos lá e o que isso revela sobre nosso futuro espacial.",
+          "template": "list",
+          "params": {
+            "title": "O que você vai descobrir",
+            "items": [
+              "O significado do dia-luz",
+              "A jornada de 50 anos",
+              "O futuro da exploração"
+            ],
+            "numbered": false
+          },
+          "objetos3d": [
+            "lupa",
+            "globo"
+          ],
+          "emocao": "curioso, intrigante",
+          "fact_ids": [],
+          "source": ""
+        },
+        {
+          "id": "gancho_proximo",
+          "text": "Mas o que realmente mudou na sonda ao cruzar esse limiar?",
+          "template": "question",
+          "params": {
+            "text": "O que mudou na sonda?",
+            "highlight": [
+              "mudou"
+            ],
+            "options": [
+              "Nada visível",
+              "Mudança interna"
+            ]
+          },
+          "objetos3d": [
+            "chip",
+            "satelite"
+          ],
+          "emocao": "surpresa contida",
+          "fact_ids": [],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "title": "Quatro décadas voando",
+      "scenes": [
+        {
+          "id": "janela_rara",
+          "text": "E se a chance de deixar o sistema solar surgisse apenas uma vez a cada centenas de anos? Foi em mil novecentos e sessenta e quatro que a missão Voyager foi concebida. O alvo? Um alinhamento planetário que ocorre a cada cento e setenta e cinco anos.",
+          "template": "timeline",
+          "params": {
+            "title": "A Janela Rara",
+            "events": [
+              {
+                "date": "1964",
+                "label": "Missão Concebida"
+              },
+              {
+                "date": "175 anos",
+                "label": "Ciclo do Alinhamento"
+              }
+            ]
+          },
+          "objetos3d": [
+            "planeta",
+            "globo"
+          ],
+          "emocao": "curioso, intrigante",
+          "fact_ids": [
+            15
+          ],
+          "source": "en.wikipedia.org"
+        },
+        {
+          "id": "decolagem",
+          "text": "A paciência valeu a pena. Em cinco de setembro de mil novecentos e setenta e sete, a Voyager um finalmente decolou. Ela partiu rumo ao desconhecido, carregando a esperança de toda uma geração.",
+          "template": "headline",
+          "params": {
+            "eyebrow": "Início da Jornada",
+            "text": "Voyager 1 Decola",
+            "highlight": [
+              "Voyager 1",
+              "Decola"
+            ],
+            "icon": "rocket",
+            "sub": "5 de setembro de 1977"
+          },
+          "objetos3d": [
+            "foguete",
+            "satelite"
+          ],
+          "emocao": "otimista, caloroso",
+          "fact_ids": [
+            19
+          ],
+          "source": "svs.gsfc.nasa.gov, 31/08/2017"
+        },
+        {
+          "id": "meio_seculo",
+          "text": "Você consegue imaginar quantos anos se passaram desde então? Quase meio século de voo contínuo. A sonda nunca parou, nunca dormiu. Ela apenas seguiu em frente, silenciosa e solitária.",
+          "template": "question",
+          "params": {
+            "text": "Quase 50 anos de voo contínuo",
+            "highlight": [
+              "50 anos"
+            ],
+            "options": [
+              "Sim, é incrível",
+              "Nunca imaginei"
+            ]
+          },
+          "objetos3d": [
+            "relogio",
+            "satelite"
+          ],
+          "emocao": "reflexivo",
+          "fact_ids": [
+            5
+          ],
+          "source": "science.nasa.gov"
+        },
+        {
+          "id": "quarenta_anos",
+          "text": "Em dois mil e dezessete, a missão completou quarenta anos de história. Cada ano a mais era uma prova de que a engenharia humana pode superar as adversidades do espaço profundo.",
+          "template": "bignumber",
+          "params": {
+            "label": "Anos de História",
+            "value": 40,
+            "suffix": " anos",
+            "sub": "Marco atingido em 2017",
+            "icon": "calendar"
+          },
+          "objetos3d": [
+            "satelite",
+            "globo"
+          ],
+          "emocao": "interessado, explicativo",
+          "fact_ids": [
+            21
+          ],
+          "source": "svs.gsfc.nasa.gov, 31/08/2017"
+        },
+        {
+          "id": "heliopausa",
+          "text": "Só que o caminho não foi linear. Em vinte e cinco de agosto de dois mil e doze, a Voyager um cruzou a heliopausa. Ela entrou oficialmente no espaço interestelar, deixando para trás a influência direta do nosso Sol.",
+          "template": "timeline",
+          "params": {
+            "title": "Entrada no Espaço Interestelar",
+            "events": [
+              {
+                "date": "2012",
+                "label": "Cruzou a Heliopausa"
+              }
+            ]
+          },
+          "objetos3d": [
+            "sol",
+            "satelite"
+          ],
+          "emocao": "surpresa contida",
+          "fact_ids": [
+            18
+          ],
+          "source": "en.wikipedia.org, 25/08/2012"
+        },
+        {
+          "id": "marco_atual",
+          "text": "E agora, em dois mil e vinte e seis, a jornada alcançou um novo patamar: quase cinquenta anos de viagem até a marca de um dia-luz.",
+          "template": "headline",
+          "params": {
+            "eyebrow": "Marco Atual",
+            "text": "Quase 50 Anos de Voo",
+            "highlight": [
+              "50 Anos"
+            ],
+            "icon": "trendup",
+            "sub": "Distância relativa ao lançamento"
+          },
+          "objetos3d": [
+            "satelite",
+            "raio"
+          ],
+          "emocao": "firme, analítico",
+          "fact_ids": [
+            5
+          ],
+          "source": "science.nasa.gov"
+        },
+        {
+          "id": "escala_tempo",
+          "text": "Pense nisso: a luz leva um dia inteiro para chegar até a sonda. A Voyager levou quase meio século para fazer o mesmo caminho. É uma escala que desafia a intuição.",
+          "template": "list",
+          "params": {
+            "title": "Escala do Tempo",
+            "items": [
+              "Luz: um dia de viagem",
+              "Voyager: quase 50 anos de voo",
+              "Alinhamento: a cada 175 anos"
+            ],
+            "numbered": false
+          },
+          "objetos3d": [
+            "raio",
+            "satelite"
+          ],
+          "emocao": "didático, acolhedor",
+          "fact_ids": [
+            5,
+            15
+          ],
+          "source": "science.nasa.gov; en.wikipedia.org"
+        },
+        {
+          "id": "gancho_energia",
+          "text": "Mas toda essa longevidade tem um custo. A sonda está cada vez mais isolada e dependente de recursos finitos. E se a energia que alimenta a Voyager está se esgotando, como ela ainda consegue falar conosco?",
+          "template": "headline",
+          "params": {
+            "text": "O Custo da Longevidade",
+            "highlight": [
+              "Custo"
+            ],
+            "icon": "warning",
+            "sub": "Energia em declínio"
+          },
+          "objetos3d": [
+            "bateria",
+            "satelite"
+          ],
+          "emocao": "grave, cauteloso",
+          "fact_ids": [],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "title": "Energia ao limite",
+      "scenes": [
+        {
+          "id": "scene1",
+          "text": "Você já imaginou uma usina que perde força todo ano e ainda precisa falar com a Terra? A Voyager 1 perde cerca de quatro watts por ano.",
+          "template": "headline",
+          "params": {
+            "eyebrow": "Perda de energia",
+            "text": "Quatro watts por ano",
+            "highlight": [
+              "quatro",
+              "watts"
+            ],
+            "icon": "battery",
+            "sub": "Energia decrescente"
+          },
+          "objetos3d": [
+            "bateria"
+          ],
+          "emocao": "grave, cauteloso",
+          "fact_ids": [
+            10,
+            24
+          ],
+          "source": "science.nasa.gov; slsc.org"
+        },
+        {
+          "id": "scene2",
+          "text": "A energia vem de três geradores termoelétricos a plutônio. Eles podem manter os dados de engenharia até dois mil e trinta e seis.",
+          "template": "kpis",
+          "params": {
+            "title": "Energia restante",
+            "items": [
+              {
+                "value": 2036,
+                "prefix": "",
+                "suffix": "",
+                "decimals": 0,
+                "label": "Ano de operação",
+                "icon": "rocket"
+              }
+            ]
+          },
+          "objetos3d": [
+            "foguete"
+          ],
+          "emocao": "didático, acolhedor",
+          "fact_ids": [
+            13
+          ],
+          "source": "en.wikipedia.org"
+        },
+        {
+          "id": "scene3",
+          "text": "Para economizar, a equipe vem desligando o que dá. Em setembro de dois mil e vinte e seis, um procedimento delicado, apelidado de Big Bang, desligou três dispositivos de bordo.",
+          "template": "headline",
+          "params": {
+            "text": "Para economizar",
+            "eyebrow": "Foguetes e espaço"
+          },
+          "objetos3d": [
+            "robo"
+          ],
+          "emocao": "surpresa contida",
+          "fact_ids": [
+            25
+          ],
+          "source": "slsc.org"
+        },
+        {
+          "id": "scene4",
+          "text": "Antes disso, em dezessete de abril de dois mil e vinte e seis, foi a vez do instrumento de partículas carregadas de baixa energia, o LECP.",
+          "template": "compare",
+          "params": {
+            "title": "LECP",
+            "left": {
+              "label": "Status",
+              "value": "Desligado",
+              "note": "17/04/2026",
+              "tone": "bad"
+            },
+            "right": {
+              "label": "Status",
+              "value": "Ativo",
+              "note": "Antes",
+              "tone": "good"
+            },
+            "winner": "right"
+          },
+          "objetos3d": [
+            "satellite"
+          ],
+          "emocao": "curioso, intrigante",
+          "fact_ids": [
+            6
+          ],
+          "source": "science.nasa.gov, 17/04/2026"
+        },
+        {
+          "id": "scene5",
+          "text": "O comando levou cerca de vinte e três horas para chegar até a sonda, e o desligamento em si durou três horas e quinze minutos.",
+          "template": "headline",
+          "params": {
+            "text": "23 horas só para o comando chegar",
+            "eyebrow": "Desligamento do LECP"
+          },
+          "objetos3d": [
+            "clock"
+          ],
+          "emocao": "firme, analítico",
+          "fact_ids": [
+            9
+          ],
+          "source": "science.nasa.gov"
+        },
+        {
+          "id": "scene6",
+          "text": "A mais de vinte e cinco bilhões de quilômetros, cada watt economizado é o que mantém o rádio, os sensores e a transmissão de dados funcionando.",
+          "template": "list",
+          "params": {
+            "title": "Por que cada watt importa?",
+            "items": [
+              "Manter o rádio",
+              "Calibrar sensores",
+              "Transmitir dados"
+            ],
+            "numbered": false
+          },
+          "objetos3d": [
+            "globo"
+          ],
+          "emocao": "interessado, explicativo",
+          "fact_ids": [
+            11
+          ],
+          "source": "en.wikipedia.org, 28/11/2026"
+        },
+        {
+          "id": "scene7",
+          "text": "Então, quanto tempo ainda vamos ouvir a voz da Voyager? Se tudo correr bem, até a próxima década.",
+          "template": "question",
+          "params": {
+            "text": "Quanto tempo ainda?",
+            "highlight": [
+              "tempo"
+            ],
+            "options": [
+              "Até 2036",
+              "Menos que isso"
+            ]
+          },
+          "objetos3d": [
+            "planet"
+          ],
+          "emocao": "curioso, intrigante",
+          "fact_ids": [
+            13
+          ],
+          "source": "en.wikipedia.org"
+        },
+        {
+          "id": "scene8",
+          "text": "Se gostou de descobrir como a energia da Voyager está em risco, não esqueça de se inscrever. Assim você não perde nenhuma revelação sobre nosso futuro no espaço.",
+          "template": "cta",
+          "params": {
+            "text": "Inscreva-se",
+            "highlight": [
+              "Inscreva-se"
+            ],
+            "options": [
+              "Sim",
+              "Não"
+            ],
+            "kind": "subscribe"
+          },
+          "objetos3d": [
+            "rede_neural"
+          ],
+          "emocao": "cordial e direto",
+          "fact_ids": [],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "title": "Comunicação a 24h",
+      "scenes": [
+        {
+          "id": "c1",
+          "text": "Você já imaginou mandar um comando para a Voyager 1 e esperar dois dias pela resposta? Vinte e quatro horas para ir, e vinte e quatro para voltar.",
+          "template": "headline",
+          "params": {
+            "eyebrow": "Você já imaginou?",
+            "text": "Um dia para ir, outro para voltar",
+            "highlight": [
+              "dia",
+              "inteiro"
+            ],
+            "icon": "rocket",
+            "sub": "atraso de ida e volta: dois dias"
+          },
+          "objetos3d": [
+            "satellite"
+          ],
+          "emocao": "curioso, intrigante",
+          "fact_ids": [
+            3
+          ],
+          "source": "svs.gsfc.nasa.gov"
+        },
+        {
+          "id": "c2",
+          "text": "E o silêncio às vezes assusta. Em outubro de dois mil e vinte e seis, uma pausa nas comunicações deixou a equipe quarenta e oito horas sem sinal.",
+          "template": "headline",
+          "params": {
+            "text": "48 horas sem sinal",
+            "eyebrow": "Outubro de 2026"
+          },
+          "objetos3d": [
+            "chip"
+          ],
+          "emocao": "firme, analítico",
+          "fact_ids": [
+            26
+          ],
+          "source": "slsc.org"
+        },
+        {
+          "id": "c3",
+          "text": "Quarenta e oito horas sem saber se a sonda ainda estava lá. Até que o sinal voltou.",
+          "template": "question",
+          "params": {
+            "text": "E se o sinal não voltasse?",
+            "highlight": [
+              "não",
+              "voltasse?"
+            ],
+            "options": [
+              "Voltou",
+              "Ainda não"
+            ]
+          },
+          "objetos3d": [
+            "datacenter"
+          ],
+          "emocao": "surpresa contida",
+          "fact_ids": [
+            26
+          ],
+          "source": "slsc.org"
+        },
+        {
+          "id": "c4",
+          "text": "Com o atraso de um dia, nada é feito ao vivo: cada sequência de comandos é planejada e testada antes de sair da Terra.",
+          "template": "headline",
+          "params": {
+            "text": "Nada é feito ao vivo",
+            "eyebrow": "Controle a um dia-luz"
+          },
+          "objetos3d": [
+            "robo"
+          ],
+          "emocao": "interessado, explicativo",
+          "fact_ids": [
+            8,
+            9
+          ],
+          "source": "science.nasa.gov"
+        },
+        {
+          "id": "c5",
+          "text": "A Voyager 1 está a cento e setenta e três unidades astronômicas da Terra: cento e setenta e três vezes a distância entre a Terra e o Sol.",
+          "template": "bignumber",
+          "params": {
+            "label": "Distância",
+            "value": 173,
+            "suffix": " UA",
+            "sub": "≈ 25,9 bilhões de km"
+          },
+          "objetos3d": [
+            "planeta"
+          ],
+          "emocao": "enfático no número",
+          "fact_ids": [
+            11
+          ],
+          "source": "en.wikipedia.org, 28/11/2026"
+        },
+        {
+          "id": "c6",
+          "text": "E ela não para: viaja a cerca de sessenta e um mil quilômetros por hora, uns dezessete quilômetros por segundo.",
+          "template": "bignumber",
+          "params": {
+            "label": "Velocidade da Voyager 1",
+            "value": 61000,
+            "suffix": " km/h",
+            "sub": "≈ 17 km/s",
+            "icon": "rocket"
+          },
+          "objetos3d": [
+            "rocket"
+          ],
+          "emocao": "didático, acolhedor",
+          "fact_ids": [
+            14,
+            3
+          ],
+          "source": "en.wikipedia.org, 2026; svs.gsfc.nasa.gov"
+        },
+        {
+          "id": "c7",
+          "text": "Mesmo assim, a luz é tão rápida que, em um único dia, percorre o que a sonda levou quase cinquenta anos para atravessar.",
+          "template": "question",
+          "params": {
+            "text": "Um dia de luz, cinquenta anos de sonda",
+            "highlight": [
+              "dia",
+              "cinquenta"
+            ],
+            "options": [
+              "Incrível",
+              "Assustador"
+            ]
+          },
+          "objetos3d": [
+            "server"
+          ],
+          "emocao": "curioso, intrigante",
+          "fact_ids": [
+            3,
+            11
+          ],
+          "source": "svs.gsfc.nasa.gov; en.wikipedia.org, 28/11/2026"
+        },
+        {
+          "id": "c8",
+          "text": "E se o sinal chegar ao fim, o que deixamos para trás no espaço? Ele contém mensagens, dados científicos e a nossa curiosidade, mas o que permanece quando a sonda se afasta para além do nosso alcance?",
+          "template": "question",
+          "params": {
+            "text": "E se o sinal chegar ao fim, o que deixamos para trás no espaço?",
+            "highlight": [
+              "mensagens",
+              "dados científicos"
+            ],
+            "options": [
+              "Mensagens",
+              "Dados"
+            ]
+          },
+          "objetos3d": [
+            "globo"
+          ],
+          "emocao": "reflexivo",
+          "fact_ids": [],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "title": "Legado interestelar",
+      "scenes": [
+        {
+          "id": "legado_1",
+          "text": "Qual será a mensagem que levamos por bilhões de quilômetros? A Voyager 1 carrega um disco dourado, nosso cartão-postal ao cosmos.",
+          "template": "headline",
+          "params": {
+            "eyebrow": "Legado interestelar",
+            "text": "Disco dourado a bordo",
+            "highlight": [
+              "Disco",
+              "dourado"
+            ],
+            "icon": "satellite",
+            "sub": "55 idiomas a bordo"
+          },
+          "objetos3d": [
+            "satellite"
+          ],
+          "emocao": "curioso, intrigante",
+          "fact_ids": [
+            27
+          ],
+          "source": "slsc.org"
+        },
+        {
+          "id": "legado_2",
+          "text": "O disco traz saudações em cinquenta e cinco línguas, do mandarim ao swahili, como se a humanidade falasse para o universo inteiro.",
+          "template": "list",
+          "params": {
+            "title": "Idiomas presentes",
+            "items": [
+              "Inglês – Olá",
+              "Mandarim – Ni hao",
+              "Espanhol – Hola",
+              "Árabe – Marhaban",
+              "Swahili – Jambo"
+            ],
+            "numbered": false
+          },
+          "objetos3d": [
+            "chip"
+          ],
+          "emocao": "didático, acolhedor",
+          "fact_ids": [
+            27
+          ],
+          "source": "slsc.org"
+        },
+        {
+          "id": "legado_3",
+          "text": "Você acha que uma civilização alienígena entenderia nossa música e nossos diagramas, decifrando sons e símbolos no espaço profundo?",
+          "template": "question",
+          "params": {
+            "text": "Você acha que eles entenderiam?",
+            "highlight": [
+              "entenderiam"
+            ],
+            "options": [
+              "Sim",
+              "Não"
+            ]
+          },
+          "objetos3d": [
+            "robo"
+          ],
+          "emocao": "curioso, intrigante",
+          "fact_ids": [],
+          "source": ""
+        },
+        {
+          "id": "legado_4",
+          "text": "O disco é revestido de ouro sobre cobre, feito para resistir ao tempo interestelar por bilhões de anos.",
+          "template": "headline",
+          "params": {
+            "eyebrow": "Material do disco",
+            "text": "Ouro sobre cobre",
+            "highlight": [
+              "Ouro",
+              "cobre"
+            ],
+            "icon": "satellite",
+            "sub": "Feito para durar bilhões de anos"
+          },
+          "objetos3d": [
+            "satellite"
+          ],
+          "emocao": "firme, analítico",
+          "fact_ids": [
+            27
+          ],
+          "source": "slsc.org"
+        },
+        {
+          "id": "legado_5",
+          "text": "Em cerca de quarenta mil anos, a Voyager 1 vai passar a um vírgula sete anos-luz da estrela Gliese quatrocentos e quarenta e cinco.",
+          "template": "headline",
+          "params": {
+            "text": "1,7 ano-luz de Gliese 445",
+            "eyebrow": "Daqui a 40 mil anos"
+          },
+          "objetos3d": [
+            "planeta"
+          ],
+          "emocao": "surpresa contida",
+          "fact_ids": [
+            28
+          ],
+          "source": "slsc.org"
+        },
+        {
+          "id": "legado_6",
+          "text": "Um infográfico da NASA marca até o ano quarenta mil duzentos e setenta e dois para esse encontro.",
+          "template": "bignumber",
+          "params": {
+            "label": "Ano da próxima estrela",
+            "value": 40272,
+            "suffix": "",
+            "sub": "Um futuro distante, mas já calculado",
+            "icon": "clock"
+          },
+          "objetos3d": [
+            "relogio"
+          ],
+          "emocao": "enfático no número",
+          "fact_ids": [
+            17
+          ],
+          "source": "science.nasa.gov"
+        },
+        {
+          "id": "legado_7",
+          "text": "Desde vinte e cinco de agosto de dois mil e doze, ela está no espaço interestelar. E nunca mais vai voltar.",
+          "template": "quote",
+          "params": {
+            "text": "“A humanidade enviou seu primeiro bilhete ao cosmos.”",
+            "author": "NASA",
+            "role": "Instituição",
+            "paraphrase": true
+          },
+          "objetos3d": [
+            "satellite"
+          ],
+          "emocao": "reflexivo",
+          "fact_ids": [
+            18
+          ],
+          "source": "en.wikipedia.org, 25/08/2012"
+        },
+        {
+          "id": "legado_8",
+          "text": "Mas será que algum dia outra civilização encontrará nossa cápsula? Deixe sua teoria nos comentários e inscreva-se para saber mais.",
+          "template": "cta",
+          "params": {
+            "text": "Deixe sua teoria nos comentários!",
+            "highlight": [
+              "outra civilização"
+            ],
+            "options": [
+              "Comente",
+              "Inscreva‑se"
+            ],
+            "kind": "comment"
+          },
+          "objetos3d": [
+            "robo"
+          ],
+          "emocao": "cordial e direto",
+          "fact_ids": [],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "title": "O que vem depois?",
+      "scenes": [
+        {
+          "id": "reflexao_futuro",
+          "text": "Agora que a Voyager um está a um dia-luz da Terra, que tipo de missão poderia realmente atravessar a distância das estrelas?",
+          "template": "question",
+          "params": {
+            "text": "Qual tecnologia você acha que nos levará além?",
+            "highlight": [
+              "tecnologia"
+            ],
+            "options": [
+              "Propulsão nuclear",
+              "Velas laser"
+            ]
+          },
+          "objetos3d": [
+            "foguete"
+          ],
+          "emocao": "curioso, intrigante",
+          "fact_ids": [
+            1
+          ],
+          "source": "svs.gsfc.nasa.gov, 18/11/2026"
+        },
+        {
+          "id": "energia_limite",
+          "text": "Até lá, o relógio é a energia: menos quatro watts por ano, com dados de engenharia possíveis até dois mil e trinta e seis.",
+          "template": "compare",
+          "params": {
+            "title": "Energia restante",
+            "left": {
+              "label": "Perda anual",
+              "value": 4,
+              "suffix": " W/ano",
+              "tone": "bad"
+            },
+            "right": {
+              "label": "Operação até",
+              "value": 2036,
+              "suffix": "",
+              "tone": "good"
+            },
+            "winner": "right"
+          },
+          "objetos3d": [
+            "bateria"
+          ],
+          "emocao": "firme, analítico",
+          "fact_ids": [
+            10,
+            13
+          ],
+          "source": "science.nasa.gov; en.wikipedia.org"
+        },
+        {
+          "id": "comunicacao_24h",
+          "text": "E cada conversa leva dois dias: vinte e quatro horas para ir, vinte e quatro para voltar.",
+          "template": "headline",
+          "params": {
+            "eyebrow": "Comunicação",
+            "text": "Vinte e quatro horas para cada lado",
+            "highlight": [
+              "Vinte",
+              "e",
+              "quatro",
+              "horas"
+            ],
+            "icon": "signal",
+            "sub": "tempo de luz entre a Terra e a Voyager"
+          },
+          "objetos3d": [
+            "satellite"
+          ],
+          "emocao": "interessado, explicativo",
+          "fact_ids": [
+            3,
+            12
+          ],
+          "source": "svs.gsfc.nasa.gov; en.wikipedia.org, 2026"
+        },
+        {
+          "id": "procedimento_bigbang",
+          "text": "A equipe segue desligando o que pode, como no Big Bang de setembro, para manter a sonda falando o máximo possível.",
+          "template": "timeline",
+          "params": {
+            "title": "Procedimento “Big Bang”",
+            "events": [
+              {
+                "date": "Setembro de 2026",
+                "label": "Desligamento de três instrumentos"
+              }
+            ]
+          },
+          "objetos3d": [
+            "chip"
+          ],
+          "emocao": "surpresa contida",
+          "fact_ids": [
+            25
+          ],
+          "source": "slsc.org"
+        },
+        {
+          "id": "proxima_estrela",
+          "text": "E, mesmo depois de calar, ela segue viajando: só por volta do ano quarenta mil, chega perto de outra estrela.",
+          "template": "bignumber",
+          "params": {
+            "label": "Ano do próximo encontro estelar",
+            "value": 40272,
+            "suffix": "",
+            "decimals": 0,
+            "sub": "próxima estrela – Gliese 445",
+            "icon": "globe"
+          },
+          "objetos3d": [
+            "globo"
+          ],
+          "emocao": "reflexivo",
+          "fact_ids": [
+            17
+          ],
+          "source": "science.nasa.gov"
+        },
+        {
+          "id": "cta_futuro",
+          "text": "Qual missão você acha que deve seguir os passos da Voyager? Comente abaixo, curta e inscreva-se para não perder a próxima jornada.",
+          "template": "cta",
+          "params": {
+            "text": "Vamos imaginar o futuro da exploração interstelar",
+            "highlight": [
+              "futuro da exploração interstelar"
+            ],
+            "options": [
+              "Comentar",
+              "Inscrever"
+            ],
+            "kind": "comment"
+          },
+          "objetos3d": [
+            "people"
+          ],
+          "emocao": "cordial e direto",
+          "fact_ids": [],
+          "source": ""
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "INTERSTELAR",
+        "hl": true
+      },
+      {
+        "text": "MISTÉRIO"
+      }
+    ],
+    "number": "1",
+    "numberLabel": "Dia‑luz",
+    "icon": "ia"
+  },
+  "thumb_foto": "Voyager 1 spacecraft",
+  "promessa": "Entenda o que significa a Voyager 1 estar a um dia‑luz da Terra, como chegamos lá, o que isso revela sobre a nossa missão espacial e quais são as implicações para o futuro da exploração interstelar.",
+  "publicacao": {
+    "youtube": {
+      "abertura": "🚀 Voyager 1 acaba de alcançar 1 dia‑luz da Terra! O que isso realmente significa?\n🌌 Descubra o impacto desse marco histórico.",
+      "topicos": [
+        "🛰️ 16,094 bi milhas: a distância de um dia‑luz",
+        "⏳ 50 anos de viagem desde 1977",
+        "⚡ Energia: 4 W perdidos por ano",
+        "📡 Sinais que levam 24 h ida e volta",
+        "🪐 Rumo a Gliese 445 em 40 mil anos"
+      ],
+      "cta": "Qual o maior desafio de manter contato com a Voyager? Comente abaixo!",
+      "hashtags": [
+        "#Voyager1",
+        "#Espaço",
+        "#ExploraçãoInterstelar",
+        "#Ciência",
+        "#Astronomia"
+      ],
+      "tags": [
+        "Voyager 1",
+        "dia luz",
+        "espaco interestelar",
+        "missão Voyager",
+        "NASA",
+        "RTG energia",
+        "comunicação espacial",
+        "sonda interstelar",
+        "Gliese 445",
+        "história da exploração espacial",
+        "50 anos de Voyager",
+        "energia solar",
+        "sinais de rádio",
+        "tempo de viagem luz",
+        "exploração cósmica",
+        "space news",
+        "NASA Voyager",
+        "interstellar probe",
+        "deep space mission"
+      ],
+      "comentario_fixado": "{\"resposta\":\"Não\",\"motivo\":\"animação e voz sintética claramente não realistas\"}",
+      "categoria": "Ciência & Tecnologia",
+      "horario": "Quinta-feira 19:00 (horário de Brasília)",
+      "titulo": "Voyager 1 a 1 dia‑luz: o que isso revela sobre o futuro espacial",
+      "alternativos": [
+        "16 bilhões de milhas: o número chocante da Voyager 1",
+        "Como sobreviver a 24 h de espera por um comando da Voyager 1?",
+        "O que a Voyager 1 nos ensina para a próxima missão interestelar?"
+      ]
+    },
+    "tiktok": {
+      "legenda": "Voyager 1 a 1 dia‑luz da Terra! 🌌 16 bi milhas e 24 h de silêncio. #Voyager1 #Space #Science",
+      "hashtags": [
+        "#Voyager1",
+        "#Space",
+        "#Science",
+        "#NASA",
+        "#Interstellar"
+      ],
+      "capa": "16 BILHOES DE DISTÂNCIA",
+      "primeira_frase": "A Voyager 1 acabou de cruzar 1 dia‑luz da Terra!",
+      "rotulo_ia": {
+        "resposta": "Sim",
+        "motivo": "narração com voz sintética"
+      },
+      "som": "trilha épica instrumental",
+      "horario": "Segunda-feira 12:00 (horário de Brasília)"
+    }
+  },
+  "formato": "longo",
+  "slug": "voyager1_a_um_dialuz_da_terra",
+  "modelo_roteiro": "groq/openai/gpt-oss-120b"
+}

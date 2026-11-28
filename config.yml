@@ -439,6 +439,10 @@ serie:
 # Vale para a rotina daquele dia (agendada ou disparada pelo PC) quando ela não traz tema próprio.
 # formatos: [curto, longo] gera os dois (um job do GitHub para cada). "config" sobrepõe o resto deste arquivo só nesse dia.
 pautas:
+  "2026-11-29":                     # longo de domingo com roteiro revisado pelo usuário; o curto do dia segue automático
+    tema: "Voyager 1 a um dia-luz da Terra"
+    formato: longo
+    roteiro_fixo: roteiros/2026-11-29_voyager1_longo.json
   "2026-11-24":                     # vídeo avulso pedido pelo usuário: o caminho da internet (modelo do resto da série)
     tema: "O caminho da internet até a casa do cliente"
     formatos: [curto]
