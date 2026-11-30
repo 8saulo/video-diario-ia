@@ -116,7 +116,7 @@
               "APC"
             ]
           },
-          "text": "Por isso, na rede GPON, o padrão é o APC. O reflexo atrapalha os lasers da OLT e da ONU, e o vídeo em mil quinhentos e cinquenta nanômetros é ainda mais sensível."
+          "text": "Por isso, na rede GPON, o padrão é o APC. O reflexo atrapalha os lasers da OLT e da ONU, e a luz em mil quinhentos e cinquenta nanômetros é ainda mais sensível."
         },
         {
           "id": "cores",
@@ -144,6 +144,13 @@
                 "legenda": "CORPO AZUL",
                 "credito": "Grahame Bowland · CC BY-SA 3.0 · Wikimedia Commons",
                 "em": 3.4
+              },
+              {
+                "src": "../roteiros/midia/redes04/apc_adaptador.jpg",
+                "rotulo": "ADAPTADOR",
+                "legenda": "SC/APC VERDE",
+                "credito": "Попов Андрей Владимирович · CC BY-SA 4.0 · Wikimedia Commons",
+                "em": 6.3
               }
             ]
           },
@@ -277,6 +284,12 @@
       "titulo": "Cassette de nettoyage.JPG",
       "credito": "Christophe.Finot · CC BY-SA 3.0 · Wikimedia Commons",
       "pagina": "https://commons.wikimedia.org/wiki/File:Cassette_de_nettoyage.JPG"
+    },
+    {
+      "cena": "apc_adaptador",
+      "titulo": "Fo-connector sc.jpg",
+      "credito": "Попов Андрей Владимирович · CC BY-SA 4.0 · Wikimedia Commons",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Fo-connector_sc.jpg"
     }
   ],
   "publicacao": {

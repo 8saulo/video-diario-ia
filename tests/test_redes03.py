@@ -87,3 +87,9 @@ def test_pc_dispara_as_00h_so_em_episodio_pesado_aprovado():
     assert rd.index("git pull --ff-only") < rd.index("-m videobot.pauta --cedo"), "atualiza o código antes de ler a aprovação"
     ag = (RAIZ / "agendar_local.ps1").read_text(encoding="utf-8")
     assert '-Daily -At "00:00"' in ag and '-Cedo"' in ag and "video-diario-ia-00h" in ag
+
+
+def test_tarefas_do_pc_acordam_da_suspensao():
+    """30/11: o PC estava suspenso às 00:00 e às 02:00; o #04 só foi disparado às 08h. As tarefas acordam o PC."""
+    ag = (RAIZ / "agendar_local.ps1").read_text(encoding="utf-8")
+    assert "-WakeToRun" in ag

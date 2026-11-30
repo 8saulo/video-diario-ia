@@ -65,3 +65,20 @@ def test_04_so_renderiza_cedo_depois_da_aprovacao():
     """Prints e roteiro vão para o usuário antes; o render das 00h só roda com aprovado=true."""
     assert ROT["render_cedo"] is True
     assert isinstance(ROT["aprovado"], bool)
+
+
+def test_conectores_do_04_nao_se_sobrepoem_no_giro():
+    """30/11: no vídeo publicado os ferrolhos verde e azul se tocavam e o conector atravessava o adaptador de trás."""
+    import math
+    giro = float(re.search(r"const GIRO = ([\d.]+)", JS).group(1))
+    x = float(re.search(r"apc\.g\.position\.set\(-([\d.]+), ", JS).group(1))
+    amp = float(re.search(r"const gira = ativo === 'par' \? ([\d.]+) \*", JS).group(1))
+    ponta = x - 1.6 * math.sin(giro + amp)  # ponta do ferrolho no maior giro (o ferrolho termina a ~1,6 do centro)
+    assert ponta > 0.4, "folga entre as duas pontas no centro"
+    assert "x, 0.78, -2.1" not in JS, "sem adaptadores 3D atrás dos conectores"
+
+
+def test_04_fala_gpon_e_a_luz_em_1550():
+    """30/11: GPON se fala "gê pon"; o canal não usa "vídeo" para falar da luz de 1550 nm."""
+    assert CFG["narracao"]["pronuncia"]["GPON"] == "Gê-Pon"
+    assert "a luz em mil quinhentos e cinquenta nanômetros" in TXT and "o vídeo em" not in TXT

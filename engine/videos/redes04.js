@@ -10,7 +10,7 @@
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   let R, S, C, W, H, ST, PORT, GLOW, ACC, ACC2;
   const ANIM = [], P = {};
-  const VERDE = 0x2fae5b, AZUL = 0x1f6fe0, AMARELO = 0xf2c230, CERAMICA = 0xf1efe8, ANG = 8 * Math.PI / 180;
+  const GIRO = 0.42, VERDE = 0x2fae5b, AZUL = 0x1f6fe0, AMARELO = 0xf2c230, CERAMICA = 0xf1efe8, ANG = 8 * Math.PI / 180;
   function ease(u) { u = Math.max(0, Math.min(1, u)); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; }
   const std = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.45, metalness: 0.1 }, o || {}));
   const bas = (c, o) => new THREE.MeshBasicMaterial(Object.assign({ color: c }, o || {}));
@@ -61,16 +61,16 @@
   }
   function par() {
     const apc = conectorHeroi(VERDE, 'apc', S), upc = conectorHeroi(AZUL, 'upc', S);
-    apc.g.position.set(-1.25, 1.35, 0); upc.g.position.set(1.25, 1.35, 0);
-    // adaptadores na mesma cor (aparecem atrás)
-    [[-1.25, VERDE], [1.25, AZUL]].forEach(([x, c]) => { const a = m(RB(0.95, 0.95, 1.0, 0.06), std(c, { roughness: 0.3 }), x, 0.78, -2.1); m(RB(1.5, 0.12, 0.08, 0.03), std(c), x, 0.78, -2.1).position.z = -2.1; });
+    // afastados o bastante para os ferrolhos nunca se tocarem no giro; sem adaptadores atrás (o cordão os atravessava):
+    // o adaptador aparece na foto real da cena "cores"
+    apc.g.position.set(-1.7, 1.35, 0); upc.g.position.set(1.7, 1.35, 0);
     ANIM.push((t, ativo) => {
-      const gira = ativo === 'par' ? 0.35 * Math.sin(t * 0.5) : 0.25;
-      apc.g.rotation.y = 0.55 + gira; upc.g.rotation.y = -0.55 - gira;
+      const gira = ativo === 'par' ? 0.18 * Math.sin(t * 0.5) : 0.1;
+      apc.g.rotation.y = GIRO + gira; upc.g.rotation.y = -GIRO - gira;
       apc.g.position.y = upc.g.position.y = 1.35 + 0.05 * Math.sin(t * 1.3);
       apc.nucleo.material.opacity = upc.nucleo.material.opacity = 0.6 + 0.4 * Math.sin(t * 3);
     });
-    P.par = { alvo: V(0, 1.1, -0.4), cam: V(0, 2.8, 10.5) };
+    P.par = { alvo: V(0, 1.1, -0.4), cam: V(0, 2.9, 11.5) };
   }
 
   // ---------------------------------------------------------------- os dois ferrolhos em macro

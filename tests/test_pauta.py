@@ -237,7 +237,7 @@ def test_voz_fala_anthropic_ipo_e_claude_do_jeito_certo(cfg):
     txt = tts.falado("A Anthropic, dona do Claude, prepara o IPO. Os IPOs de anthropic e ipo grandes.", pron)
     assert txt == "A Antrópic, dona do Clód, prepara o aipiou. Os aipious de Antrópic e aipiou grandes."
     assert tts.falado("Tipos de chipotle e IPOD", pron) == "Tipos de chipotle e IPOD"  # só a palavra inteira
-    assert tts.falado("GPON e ONU", pron) == "Gêpon e Ó-Ene-U"
+    assert tts.falado("GPON e ONU", pron) == "Gê-Pon e Ó-Ene-U"  # 30/11: "gê pon" separado
 
 
 def test_disparo_manual_com_formato_gera_so_esse_formato():

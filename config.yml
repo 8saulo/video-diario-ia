@@ -191,7 +191,7 @@ narracao:
   edge_voz: pt-BR-AntonioNeural     # alternativa: pt-BR-FranciscaNeural
   edge_velocidade: "+0%"            # mesmo ritmo do Gemini (voz padrão)
   pronuncia:                        # só muda o que a voz fala; a legenda mantém o termo original
-    GPON: Gêpon
+    GPON: Gê-Pon                    # "gê pon" (com "Gêpon" a voz errava; pedido de 30/11)
     ONU: Ó-Ene-U                    # letra por letra
     IPO: aipiou                     # sigla em inglês, como se fala no mercado
     Anthropic: Antrópic             # an-THRÓ-pic

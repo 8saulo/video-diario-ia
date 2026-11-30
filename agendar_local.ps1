@@ -17,7 +17,8 @@ $gatilhos = @(
     (New-ScheduledTaskTrigger -Daily -At $hora),
     (New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME")
 )
-$ajustes = New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable `
+# -WakeToRun: em 30/11 o PC estava em suspensao as 00:00 e as 02:00 e o #04 so saiu as 08h, quando o PC acordou
+$ajustes = New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable -WakeToRun `
     -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 5) `
     -MultipleInstances IgnoreNew
 Register-ScheduledTask -TaskName $nome -Action $acao -Trigger $gatilhos -Settings $ajustes `
