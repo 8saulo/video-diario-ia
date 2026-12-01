@@ -82,3 +82,9 @@ def test_04_fala_gpon_e_a_luz_em_1550():
     """30/11: GPON se fala "gê pon"; o canal não usa "vídeo" para falar da luz de 1550 nm."""
     assert CFG["narracao"]["pronuncia"]["GPON"] == "Gê-Pon"
     assert "a luz em mil quinhentos e cinquenta nanômetros" in TXT and "o vídeo em" not in TXT
+
+
+def test_legenda_de_episodio_abre_com_serie_e_numero():
+    """30/11: a legenda do #04 saiu sem "Redes na Prática #04"; o pacote de publicação agora abre com a série."""
+    src = (RAIZ / "videobot" / "publish.py").read_text(encoding="utf-8")
+    assert "{se['nome']} #{int(se['n']):02d} | {se['titulo']}" in src

@@ -20,9 +20,14 @@ if ((Test-Path $marca) -and ((Get-Content $marca -Raw).Trim() -eq $hoje)) { exit
 
 # trava contra duas execucoes ao mesmo tempo (ex.: horario + logon)
 $trava = Join-Path $saida "_agendado.lock"
-if (Test-Path $trava) {
-    if (((Get-Date) - (Get-Item $trava).LastWriteTime).TotalHours -lt 5) { exit 0 }
+# 01/12: ao acordar, as tarefas das 00:00 e das 02:00 rodam juntas; a das 02:00 saia calada por causa da trava.
+# Agora o horario normal espera ate 30 min a outra terminar (e loga), em vez de desistir.
+$espera = 0
+while ((Test-Path $trava) -and (((Get-Date) - (Get-Item $trava).LastWriteTime).TotalHours -lt 5)) {
+    if ($Cedo -or $espera -ge 30) { Log ("trava ocupada por outra execucao; saio" + $(if ($Cedo) { " (00h)" } else { "" })); exit 0 }
+    Start-Sleep -Seconds 60; $espera++
 }
+if ((Test-Path $marca) -and ((Get-Content $marca -Raw).Trim() -eq $hoje)) { exit 0 }
 Set-Content $trava $PID
 
 try {
@@ -41,8 +46,11 @@ try {
     if ($Cedo) {
         $py = Join-Path $raiz ".venv\Scripts\python.exe"
         $cedo = (& $py -m videobot.pauta --cedo 2>$null | Out-String).Trim()
-        if ($cedo -ne "1") { Log "00h: hoje nao e episodio pesado aprovado; fica para o horario normal"; exit 0 }
-        Log "00h: episodio pesado e aprovado; disparando agora"
+        if ($cedo -ne "1") {
+            # PC acordou depois das 02:00 (as duas tarefas atrasadas rodam juntas): segue como o horario normal
+            if ((Get-Date).Hour -lt 2) { Log "00h: hoje nao e episodio pesado aprovado; fica para o horario normal"; exit 0 }
+            Log "00h: nao e episodio pesado, mas ja passou das 02:00; sigo como o horario normal"
+        } else { Log "00h: episodio pesado e aprovado; disparando agora" }
     }
 
     # o agendamento do GitHub atrasa horas: o PC dispara a rotina de la na hora certa,

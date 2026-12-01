@@ -93,3 +93,12 @@ def test_tarefas_do_pc_acordam_da_suspensao():
     """30/11: o PC estava suspenso às 00:00 e às 02:00; o #04 só foi disparado às 08h. As tarefas acordam o PC."""
     ag = (RAIZ / "agendar_local.ps1").read_text(encoding="utf-8")
     assert "-WakeToRun" in ag
+
+
+
+def test_tarefas_atrasadas_juntas_nao_perdem_o_video_do_dia():
+    """01/12: o PC acordou às 08h, as tarefas das 00:00 e 02:00 rodaram juntas e a das 02:00 saiu calada pela trava."""
+    rd = (RAIZ / "rodar_diario.ps1").read_text(encoding="utf-8")
+    assert "Start-Sleep -Seconds 60; $espera++" in rd, "o horário normal espera a outra execução terminar"
+    assert "trava ocupada por outra execucao" in rd, "saída pela trava fica no log"
+    assert "(Get-Date).Hour -lt 2" in rd, "a das 00:00 atrasada segue como o horário normal depois das 02:00"

@@ -196,7 +196,10 @@ def escrever(roteiro, data, pesquisa, fatos, voz, conf, medidas, issues, pasta: 
           "## TIKTOK", ""]
     if corte:
         L += ["### Corte sugerido (60–90 s)", f"**{corte['ini']} → {corte['fim']}**: capítulo \"{corte['titulo']}\". Comece direto na fala: \"{corte['frase']}\"", ""]
-    L += ["### Legenda", "```", (tk.get("legenda", "").strip() + " " + " ".join(tk.get("hashtags", [])[:5])).strip(), "```", "",
+    se = roteiro.get("serie") or {}
+    # 30/11: episódio da série abre a legenda com "Redes na Prática #NN | título" (continuidade no Instagram/TikTok)
+    cab = f"{se['nome']} #{int(se['n']):02d} | {se['titulo']}\n" if se.get("nome") and se.get("n") and se.get("titulo") else ""
+    L += ["### Legenda", "```", cab + (tk.get("legenda", "").strip() + " " + " ".join(tk.get("hashtags", [])[:5])).strip(), "```", "",
           "### Texto da capa", "```", tk.get("capa", ""), "```", "", "### Primeira frase (prende em até 2 s)", f"\"{(corte or {}).get('frase') or tk.get('primeira_frase', '')}\"", "",
           "### Rótulo \"Conteúdo gerado por IA\"", f"**{tk['rotulo_ia']['resposta']}.** {tk['rotulo_ia']['motivo']}", "",
           "### Som", tk.get("som", ""), "", "### Horário sugerido", tk.get("horario", ""), "",
