@@ -391,5 +391,20 @@
     "referencia": "https://www.youtube.com/watch?v=LS-hGvJhg1U",
     "youtube": "n6scJtd4I8U",
     "titulo": "FSD v15: Por que o visual parece cinema? 🚗 #shorts"
+  },
+  {
+    "data": "2026-12-01",
+    "tema": "Curvatura na fibra óptica: macro e microcurvatura, raio mínimo e por que a perda é maior em 1550 nm",
+    "tema_pesquisa": "",
+    "slug": "redes05_curvatura",
+    "paleta": "redes",
+    "formato": "curto",
+    "categoria": "",
+    "serie": "redes",
+    "episodio": 5,
+    "gancho": "Fibra sem emenda nova, conector limpo, e o cliente com sinal baixo? Antes de trocar tudo, procure a curva.",
+    "referencia": "",
+    "youtube": "VF4p9l0Ik5Q",
+    "titulo": "Redes na Prática #05 | Curvatura: o inimigo da fibra #shorts"
   }
 ]
