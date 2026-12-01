@@ -355,7 +355,7 @@ serie:
   roteiro_fixo: "roteiros/redes_ep{n:02d}.json"   # episódio só sai com roteiro e cena próprios (engine/videos/); senão, curto normal
   nome: "Redes na Prática"
   inicio: "2026-11-24"
-  intervalo_dias: 2                 # um dia sim, outro não
+  intervalo_dias: 1                 # 01/12: um episódio por dia (antes: um dia sim, outro não)
   publico: "técnicos de telecom internos (NOC, suporte) e externos (instalação e manutenção em campo)"
   config:                           # vale só nos episódios
     visual:
@@ -368,8 +368,8 @@ serie:
       locais_rota: true             # toda cena diz params.local (onde a câmera está no cenário)
       max_numero_repetido: 2        # o mesmo número na tela em no máximo 2 cenas (ep. 1: 0 e -10 dBm o tempo todo)
   referencias: >-                   # valores de referência corretos (entram nas instruções de todo episódio)
-    GPON (ITU-T G.984, classe B+): OLT transmite de +1,5 a +5 dBm em 1490 nm (descida); ONU transmite de +0,5 a +5 dBm em
-    1310 nm (subida); 1550 nm é vídeo/RF. Potência recebida na ONU: bom entre -8 e -25 dBm (o ideal na prática fica entre
+    GPON (ITU-T G.984, classe B+): OLT transmite de +1,5 a +5 dBm em 1490 nm (download); ONU transmite de +0,5 a +5 dBm em
+    1310 nm (upload); 1550 nm é vídeo/RF. Potência recebida na ONU: bom entre -8 e -25 dBm (o ideal na prática fica entre
     -15 e -24), atenção entre -25 e -27, crítico abaixo de -27 (sensibilidade -28); acima de -8 satura. -30 dBm na ONU é
     péssimo (quase sem sinal). 0 dBm = 1 mW; -10 dBm = 0,1 mW; -20 dBm = 0,01 mW; cada -3 dB = metade da potência.
     Perdas típicas: splitter 1:2 3,5 dB; 1:4 7,2; 1:8 10,5; 1:16 13,8; 1:32 17,1; 1:64 20,5. Fibra 0,35 dB/km em 1310 e
@@ -393,7 +393,7 @@ serie:
     - {titulo: "ONU: LED PON e LOS", capa: ["LED LOS", "ACESO?"], icone: onu, proximo: "como a OLT organiza a rede PON",
        tema: "LEDs da ONU: PON piscando, PON aceso e LOS vermelho, o que cada estado indica e o primeiro teste", buscas: ["ONU LOS light red meaning", "GPON ONU PON LED blinking"]}
     - {titulo: "OLT e a árvore PON", capa: ["OLT E", "PON"], icone: olt, proximo: "a separar o tráfego com VLAN",
-       tema: "OLT, porta PON, splitters e ONUs: a árvore da rede GPON, 1490 nm na descida e 1310 nm na subida", buscas: ["GPON architecture OLT ONU splitter", "GPON 1490 nm downstream 1310 nm upstream"]}
+       tema: "OLT, porta PON, splitters e ONUs: a árvore da rede GPON, 1490 nm no download e 1310 nm no upload", buscas: ["GPON architecture OLT ONU splitter", "GPON 1490 nm downstream 1310 nm upstream"]}
     - {titulo: "VLAN na prática", capa: ["VLAN", "NA PRÁTICA"], icone: switch, proximo: "por que o cabo de rede só dá 100 mega",
        tema: "VLAN: porta access e trunk, tag 802.1Q e para que o provedor usa VLAN por serviço", buscas: ["802.1Q VLAN tagging explained", "access port vs trunk port"]}
     - {titulo: "Cabo de rede: 100 ou 1 giga?", capa: ["100 OU", "1 GIGA?"], icone: cable, proximo: "a ler o status da porta do switch",

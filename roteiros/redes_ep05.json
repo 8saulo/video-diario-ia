@@ -1,0 +1,331 @@
+{
+  "tema": "Curvatura na fibra óptica: macro e microcurvatura, raio mínimo e por que a perda é maior em 1550 nm",
+  "slug": "redes05_curvatura",
+  "formato": "curto",
+  "cena3d": "video:redes05",
+  "render_cedo": true,
+  "aprovado": true,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 5,
+    "total": 29,
+    "titulo": "Curvatura: o inimigo da fibra"
+  },
+  "chapters": [
+    {
+      "title": "Curvatura",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "heroi",
+            "eyebrow": "Sinal baixo?",
+            "text": "Antes de trocar tudo, procure a curva",
+            "highlight": [
+              "curva"
+            ]
+          },
+          "text": "Fibra sem emenda nova, conector limpo, e o cliente com sinal baixo? Antes de trocar tudo, procure a curva."
+        },
+        {
+          "id": "guia",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "nucleo",
+            "eyebrow": "Como a luz anda",
+            "text": "Presa dentro do núcleo",
+            "highlight": [
+              "núcleo"
+            ]
+          },
+          "text": "A luz anda presa no núcleo da fibra. Ela bate na casca e volta para dentro, como num espelho."
+        },
+        {
+          "id": "reflexao_total",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "nucleo",
+            "tipo": "reflexao_total",
+            "title": "Reflexão interna total"
+          },
+          "text": "Isso é a reflexão interna total, e só funciona enquanto a luz bate na casca de raspão. Passou do ângulo limite, ela escapa."
+        },
+        {
+          "id": "curva",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "curva",
+            "eyebrow": "Curva fechada",
+            "text": "A luz escapa pela curva",
+            "highlight": [
+              "escapa"
+            ],
+            "fotos": [
+              {
+                "src": "../roteiros/midia/redes05/curva_luz.jpg",
+                "rotulo": "CURVA",
+                "legenda": "A LUZ VAZA NA CURVA",
+                "credito": "Christophe.Finot · CC BY-SA 3.0 · Wikimedia Commons",
+                "em": 2.2
+              }
+            ]
+          },
+          "text": "Numa curva fechada, é isso que acontece: a luz chega de frente na casca, escapa para fora e o sinal cai."
+        },
+        {
+          "id": "tipos",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "micro",
+            "tipo": "macro_micro",
+            "title": "Macro e microcurvatura"
+          },
+          "text": "Existem dois tipos. A macrocurvatura é a curva visível: cordão dobrado, drop puxado na quina. A microcurvatura é pequena e escondida: abraçadeira apertada, grampo, cabo esmagado."
+        },
+        {
+          "id": "onda",
+          "template": "headline",
+          "emocao": "surpresa contida",
+          "params": {
+            "peca": "curva",
+            "eyebrow": "Comprimento de onda",
+            "text": "Quanto maior a onda, mais ela sofre",
+            "highlight": [
+              "mais",
+              "sofre"
+            ]
+          },
+          "text": "E um detalhe que engana muito técnico: a curva castiga mais os comprimentos de onda maiores."
+        },
+        {
+          "id": "perda_onda",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "curva",
+            "tipo": "perda_onda",
+            "title": "Quem sofre mais na mesma curva"
+          },
+          "text": "A luz em mil quinhentos e cinquenta nanômetros perde bem mais na curva do que a de mil trezentos e dez. E o download do GPON, em mil quatrocentos e noventa, fica no meio do caminho."
+        },
+        {
+          "id": "sintoma",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "curva",
+            "eyebrow": "Sintoma clássico",
+            "text": "Download fraco, upload normal",
+            "highlight": [
+              "Download",
+              "fraco"
+            ]
+          },
+          "text": "Daí um sintoma clássico: a ONU recebe pouco sinal, mas a OLT enxerga a ONU quase normal. O upload, em mil trezentos e dez, aguenta mais."
+        },
+        {
+          "id": "teste",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "curva",
+            "tipo": "dois_lambdas",
+            "title": "O teste que denuncia a curva"
+          },
+          "text": "No teste, meça em mil trezentos e dez e em mil quinhentos e cinquenta. Perda bem maior em mil quinhentos e cinquenta? Desconfie de curva."
+        },
+        {
+          "id": "quanto",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "raio",
+            "eyebrow": "Raio mínimo",
+            "text": "Quanto dá para dobrar?",
+            "highlight": [
+              "dobrar?"
+            ]
+          },
+          "text": "E quanto dá para dobrar a fibra sem perder sinal?"
+        },
+        {
+          "id": "raio_minimo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "raio",
+            "tipo": "raio_minimo",
+            "title": "Raio mínimo de curvatura"
+          },
+          "text": "Na fibra comum, respeite um raio de uns trinta milímetros. A fibra do drop, feita para resistir a curvas, aguenta dez milímetros, e algumas, menos."
+        },
+        {
+          "id": "imune",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "raio",
+            "eyebrow": "Mas não abuse",
+            "text": "Resistente não é imune",
+            "highlight": [
+              "imune"
+            ]
+          },
+          "text": "Mas resistente não é imune: curva fechada ainda soma perda, e fibra dobrada demais pode trincar com o tempo."
+        },
+        {
+          "id": "reserva",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "reserva",
+            "eyebrow": "Na prática",
+            "text": "Voltas largas, do tamanho de uma lata",
+            "highlight": [
+              "Voltas",
+              "largas"
+            ],
+            "fotos": [
+              {
+                "src": "../roteiros/midia/redes05/voltas.jpg",
+                "rotulo": "RESERVA",
+                "legenda": "VOLTAS LARGAS",
+                "credito": "Christophe.Finot · CC BY-SA 3.0 · Wikimedia Commons",
+                "em": 3.4
+              }
+            ]
+          },
+          "text": "Na prática: na reserva da caixa, enrole em voltas largas, do tamanho de uma lata de refrigerante. Nada de dobra na quina nem abraçadeira esganando o cabo."
+        },
+        {
+          "id": "caneta",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "vfl",
+            "eyebrow": "Caneta de luz vermelha",
+            "text": "Onde dobra, a curva acende",
+            "highlight": [
+              "acende"
+            ]
+          },
+          "text": "Para achar a curva no cordão, use a caneta de luz vermelha. Onde a fibra estiver dobrada, a luz vaza e a curva acende."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "geral",
+            "tipo": "curvatura_resumo",
+            "title": "Curvatura: resumo"
+          },
+          "text": "Resumindo: curva fechada joga a luz para fora, pesa mais em mil quatrocentos e noventa e mil quinhentos e cinquenta, e se resolve com voltas largas."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "heroi",
+            "eyebrow": "Próximo · EP 06",
+            "text": "Medindo com o power meter",
+            "highlight": [
+              "power",
+              "meter"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender a medir com o power meter."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "CURVATURA"
+      },
+      {
+        "text": "DA FIBRA",
+        "hl": true
+      }
+    ],
+    "icon": "fiber",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 5,
+      "total": 29
+    }
+  },
+  "creditos_fotos": [
+    {
+      "cena": "curva_luz",
+      "titulo": "Optical fiber with bend losses.jpg (recorte)",
+      "credito": "Christophe.Finot · CC BY-SA 3.0 · Wikimedia Commons",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Optical_fiber_with_bend_losses.jpg"
+    },
+    {
+      "cena": "voltas",
+      "titulo": "Fibre POF lumiere 2.JPG (recorte)",
+      "credito": "Christophe.Finot · CC BY-SA 3.0 · Wikimedia Commons",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Fibre_POF_lumiere_2.JPG"
+    }
+  ],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #05 | Curvatura: o inimigo da fibra",
+      "abertura": "Sinal baixo sem emenda nova nem conector sujo? Procure a curva. Como a luz fica presa no núcleo (reflexão interna total), por que ela escapa numa curva fechada, macro e microcurvatura, por que 1490 e 1550 nm sofrem mais que 1310 nm, o raio mínimo e como achar a curva com a caneta de luz vermelha.",
+      "topicos": [
+        "💡 Reflexão interna total",
+        "↪️ Por que a luz escapa na curva",
+        "🔍 Macro x microcurvatura",
+        "🌈 1550 nm sofre mais que 1310 nm",
+        "📶 Download fraco, upload normal",
+        "📏 Raio mínimo: ~30 mm (comum) e 10 mm (drop)",
+        "🥫 Voltas largas na reserva",
+        "🔴 Caneta de luz vermelha"
+      ],
+      "cta": "Qual foi a curva mais escondida que você já achou em campo? Comenta aí!",
+      "hashtags": [
+        "#gpon",
+        "#ftth",
+        "#fibraoptica"
+      ],
+      "tags": [
+        "curvatura fibra óptica",
+        "macrocurvatura",
+        "microcurvatura",
+        "raio mínimo de curvatura",
+        "bend radius",
+        "G.657",
+        "G.652",
+        "perda em 1550 nm",
+        "caneta de luz vermelha",
+        "VFL",
+        "gpon",
+        "ftth",
+        "fibra óptica",
+        "técnico de fibra",
+        "redes"
+      ],
+      "comentario_fixado": "Qual foi a curva mais escondida que você já achou em campo?"
+    },
+    "tiktok": {
+      "legenda": "Sinal baixo sem motivo? Procure a curva. Comente!",
+      "hashtags": [
+        "#gpon",
+        "#ftth",
+        "#fibraoptica",
+        "#redes"
+      ],
+      "capa": "#05 Curvatura"
+    }
+  }
+}

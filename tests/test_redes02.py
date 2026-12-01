@@ -80,7 +80,9 @@ def test_workflow_gera_previa_sem_publicar():
     """26/11: o render no PC levou horas; a prévia sai do GitHub com publicar=nao (sem Release, YouTube nem histórico)."""
     wf = yaml.safe_load((RAIZ / ".github" / "workflows" / "video-diario.yml").read_text(encoding="utf-8"))
     ent = (wf.get(True) or wf.get("on"))["workflow_dispatch"]["inputs"]
-    assert ent["publicar"]["default"] == "sim" and set(ent["publicar"]["options"]) == {"sim", "nao"}
+    # 01/12: entrou "auto" (padrão): publica, menos o episódio da série, que fica para prévia (teste em test_redes05.py)
+    assert ent["publicar"]["default"] == "auto" and set(ent["publicar"]["options"]) == {"auto", "sim", "nao"}
     passos = {st.get("name"): st.get("if", "") for st in wf["jobs"]["video"]["steps"] if st.get("name")}
-    for nome in ("Publicar Release", "Publicar no YouTube", "Salvar histórico de temas"):
-        assert "inputs.publicar != 'nao'" in passos[nome], nome
+    for nome in ("Publicar Release", "Publicar no YouTube"):
+        assert "env.PUBLICAR == '1'" in passos[nome], nome
+    assert "env.PUBLICAR == '1'" in passos["Salvar histórico de temas"]

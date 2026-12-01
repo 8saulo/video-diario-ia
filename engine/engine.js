@@ -925,6 +925,64 @@
         add('rect', 0, { x: 40, y: y - 55, width: 920, height: 110, rx: 16, fill: 'rgba(255,255,255,.04)', stroke: 'none' }, t, 'pop');
         Tx(a, 70, y + 10, t, { tam: 30, al: 'start', cor: BR }); Tx(b, 600, y + 10, t + 0.1, { tam: 30, peso: 900 }); Tx(d, 860, y + 10, t + 0.2, { tam: 30, peso: 900 }); });
       Tx('nunca encaixe verde no azul', 500, 960, 2.9, { tam: 30, cor: RUIM });
+    } else if (tipo === 'reflexao_total') {
+      // #05: de raspão a luz reflete na fronteira núcleo/casca; de frente (passou do ângulo limite) ela atravessa
+      const CAS = '#9fd6ff';
+      [[150, 'de raspão: volta', OK, 0.2], [600, 'de frente: escapa', RUIM, 1.7]].forEach(([y0, tag, cor, t]) => {
+        add('rect', 0, { x: 40, y: y0, width: 920, height: 260, rx: 24, fill: 'rgba(159,214,255,.07)', stroke: CAS, 'stroke-width': 3 }, t, 'pop');
+        add('rect', 0, { x: 40, y: y0 + 85, width: 920, height: 90, fill: 'rgba(61,255,154,.10)', stroke: 'none' }, t + 0.1, 'pop');
+        L(40, y0 + 85, 960, y0 + 85, DIM, 3, t + 0.2); L(40, y0 + 175, 960, y0 + 175, DIM, 3, t + 0.2);
+        Tx('casca', 900, y0 + 50, t + 0.3, { tam: 22, cor: CAS, al: 'end' }); Tx('núcleo', 900, y0 + 140, t + 0.3, { tam: 22, cor: ACC2c, al: 'end' });
+        Tag(tag, 500, y0 + 330, cor, t + 1.0);
+      });
+      const zig = [[40, 230], [210, 238], [370, 322], [530, 238], [690, 322], [840, 250]];
+      Pth('M' + zig.map(p => p.join(' ')).join(' L'), ACC2c, 6, 0.6); Luz(zig, 0.6, ACC2c, 13);
+      const sai = [[40, 700], [190, 760], [270, 640], [300, 578]];
+      Pth('M' + sai.slice(0, 2).map(p => p.join(' ')).join(' L'), ACC2c, 6, 2.1); Pth('M190 760 L270 640 L300 578', RUIM, 6, 2.4); Luz(sai, 2.1, RUIM, 13);
+      Pth('M190 760 L190 680', DIM, 3, 2.6); Tx('ângulo limite', 210, 670, 2.7, { tam: 24, cor: '#ffb020', al: 'start' });
+    } else if (tipo === 'macro_micro') {
+      // #05: macro (curva visível) em cima, micro (pressão, ondinhas escondidas) embaixo
+      Tx('MACRO', 70, 140, 0.2, { tam: 46, peso: 900, cor: ACC2c, al: 'start' }); Tx('curva visível', 930, 140, 0.3, { tam: 26, cor: BR, al: 'end' });
+      Pth('M70 230 L520 230 A 95 95 0 0 1 520 420 L70 420', '#f2c230', 14, 0.4);
+      [[-0.9, 0], [-0.45, 1], [0, 2], [0.45, 3], [0.9, 4]].forEach(([a, i]) => { const x0 = 520 + 105 * Math.cos(a), y0 = 325 + 105 * Math.sin(a); L(x0, y0, x0 + 70 * Math.cos(a), y0 + 70 * Math.sin(a), RUIM, 5, 0.9 + i * 0.08); });
+      Tag('cordão dobrado', 820, 260, '#ffb020', 1.2); Tag('drop na quina', 820, 390, '#ffb020', 1.4);
+      Tx('MICRO', 70, 560, 1.8, { tam: 46, peso: 900, cor: ACC2c, al: 'start' }); Tx('pequena e escondida', 930, 560, 1.9, { tam: 26, cor: BR, al: 'end' });
+      add('rect', 0, { x: 70, y: 640, width: 860, height: 100, rx: 50, fill: 'rgba(20,24,30,.8)', stroke: DIM, 'stroke-width': 3 }, 2.0, 'pop');
+      let d = 'M90 690'; for (let x = 90; x <= 910; x += 10) { const w = Math.exp(-Math.pow((x - 330) / 70, 2)) + Math.exp(-Math.pow((x - 690) / 60, 2)); d += ` L${x} ${(690 + 16 * w * Math.sin(x / 6)).toFixed(1)}`; }
+      Pth(d, ACC2c, 5, 2.2);
+      Rr(305, 615, 50, 150, '#f2f2ee', 2.5, 'rgba(242,242,238,.25)'); Pth('M640 760 L640 625 L740 625 L740 760', '#d9dde2', 7, 2.6);
+      Tag('abraçadeira', 330, 840, RUIM, 2.8); Tag('grampo', 690, 840, RUIM, 3.0); Tx('cabo esmagado também', 500, 960, 3.2, { tam: 28, cor: BR });
+    } else if (tipo === 'perda_onda') {
+      // #05: na MESMA curva a perda cresce com o comprimento de onda (barras qualitativas, sem dB inventado)
+      const linhas = [['1310 nm', 'upload', 0.18, OK], ['1490 nm', 'download', 0.55, '#ffb020'], ['1550 nm', '', 1.0, RUIM]];
+      linhas.forEach(([nm, papel, f, cor], k) => { const y = 230 + k * 210, t = 0.3 + k * 0.6;
+        Tx(nm, 60, y, t, { tam: 40, peso: 900, al: 'start' }); if (papel) Tx(papel, 60, y + 52, t + 0.1, { tam: 24, cor: BR, al: 'start' });
+        add('rect', 0, { x: 330, y: y - 45, width: 610, height: 70, rx: 14, fill: 'rgba(255,255,255,.05)', stroke: 'none' }, t, 'pop');
+        add('rect', 0, { x: 330, y: y - 45, width: Math.round(610 * f), height: 70, rx: 14, fill: cor, stroke: 'none' }, t + 0.3, 'pop'); });
+      Tx('perda na mesma curva →', 635, 890, 2.3, { tam: 26, cor: BR }); Tx('onda maior = luz menos presa ao núcleo', 500, 960, 2.6, { tam: 28, cor: ACC2c });
+    } else if (tipo === 'dois_lambdas') {
+      // #05: medir nas duas janelas; perda bem maior em 1550 nm denuncia a curva (valores de exemplo)
+      [[160, '1310 nm', '0,3 dB', OK, 0.3], [420, '1550 nm', '1,8 dB', RUIM, 1.0]].forEach(([y, nm, v, cor, t]) => {
+        Rr(60, y, 880, 200, cor, t, 'rgba(255,255,255,.04)');
+        Tx(nm, 110, y + 120, t + 0.1, { tam: 44, peso: 900, al: 'start' }); Tx('perda', 600, y + 85, t + 0.2, { tam: 24, cor: BR }); Tx(v, 600, y + 150, t + 0.3, { tam: 56, peso: 900, cor, mono: true });
+      });
+      Tag('1550 ≫ 1310 = curva', 500, 740, '#ffb020', 2.0);
+      Tx('emenda e conector perdem quase igual nas duas', 500, 860, 2.5, { tam: 25, cor: BR }); Tx('valores de exemplo', 500, 950, 2.7, { tam: 22, cor: DIM });
+    } else if (tipo === 'raio_minimo') {
+      // #05: círculos em escala (30 mm, 10 mm, 7,5 mm de raio) e a lata de referência
+      const cx = 330, cy = 520, esc = 8.2;
+      [[30, 'fibra comum · G.652', '≈ 30 mm', BR, 0.3], [10, 'drop · G.657.A1', '10 mm', ACC2c, 1.3], [7.5, 'drop · G.657.A2', '7,5 mm', OK, 2.0]].forEach(([r, nome, v, cor, t], k) => {
+        add('circle', 0, { cx, cy, r: r * esc, fill: 'none', stroke: cor, 'stroke-width': 5, 'stroke-dasharray': k ? '0' : '14 10' }, t);
+        L(cx, cy, cx + r * esc * 0.71, cy - r * esc * 0.71, cor, 3, t + 0.2);
+        Tx(v, 760, 300 + k * 200, t + 0.2, { tam: 44, peso: 900, cor }); Tx(nome, 760, 350 + k * 200, t + 0.3, { tam: 22, cor: BR });
+      });
+      Tx('lata ≈ 33 mm de raio', 330, 840, 2.6, { tam: 26, cor: '#ffb020' }); Tx('raio = do centro até a fibra', 500, 950, 2.8, { tam: 26, cor: DIM });
+    } else if (tipo === 'curvatura_resumo') {
+      const linhas = [['curva fechada', 'a luz escapa', RUIM], ['1490 e 1550 nm', 'sofrem mais', '#ffb020'], ['teste', '1550 ≫ 1310 = curva', ACC2c], ['raio mínimo', '≈ 30 mm · drop 10 mm', BR], ['na reserva', 'voltas largas', OK]];
+      linhas.forEach(([a, b, cor], k) => { const y = 200 + k * 150, t = 0.4 + k * 0.4;
+        add('rect', 0, { x: 40, y: y - 58, width: 920, height: 116, rx: 16, fill: 'rgba(255,255,255,.04)', stroke: 'none' }, t, 'pop');
+        add('rect', 0, { x: 40, y: y - 58, width: 12, height: 116, rx: 6, fill: cor, stroke: 'none' }, t, 'pop');
+        Tx(a, 80, y + 12, t, { tam: 32, al: 'start', cor: BR }); Tx(b, 930, y + 12, t + 0.1, { tam: 32, peso: 900, al: 'end', cor }); });
     }
     // abertura do painel e desenho das linhas
     c.tl.fromTo(painel, { scaleY: 0.02, autoAlpha: 0 }, { scaleY: 1, autoAlpha: 1, duration: 0.5, ease: 'power3.out' }, 0);

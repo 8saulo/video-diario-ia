@@ -88,27 +88,40 @@ def formatos(cfg: dict, data: dt.date, evento: str = "schedule", formato_in: str
     return list(dict.fromkeys(fs)) or padrao
 
 
-def render_cedo(cfg: dict, data: dt.date, raiz: Path | None = None) -> bool:
-    """Episódio da série com cena pesada (render longo) e já aprovado: roda às 00h de Brasília em vez do horário normal.
-    Só PyYAML aqui (o job "checar" usa antes de instalar o projeto): repete a conta do número do episódio de serie.py."""
+def roteiro_do_episodio(cfg: dict, data: dt.date, raiz: Path | None = None) -> dict | None:
+    """Roteiro próprio (roteiros/redes_epNN.json) do episódio que sai em `data`, ou None se não é dia da série ou o
+    episódio ainda não tem roteiro. Só PyYAML aqui (o job "checar" usa antes de instalar o projeto): repete a conta
+    do número do episódio de serie.py."""
     s = cfg.get("serie") or {}
     if not s.get("ativo") or not s.get("roteiro_fixo"):
-        return False
+        return None
     try:
         ini = dt.date.fromisoformat(str(s.get("inicio")))
     except ValueError:
-        return False
+        return None
     if data < ini or (data - ini).days % max(1, int(s.get("intervalo_dias", 2))):
-        return False
+        return None
     raiz = raiz or Path(__file__).resolve().parents[1]
     hist = json.loads((raiz / "historico" / "temas.json").read_text(encoding="utf-8")) if (raiz / "historico" / "temas.json").exists() else []
+    de_hoje = [int(h["episodio"]) for h in hist if h.get("serie") == s.get("id") and h.get("episodio") and h.get("data") == data.isoformat()]
     feitos = [int(h["episodio"]) for h in hist if h.get("serie") == s.get("id") and h.get("episodio") and h.get("data", "") < data.isoformat()]
-    n = (max(feitos) if feitos else 0) + 1
+    n = de_hoje[-1] if de_hoje else (max(feitos) if feitos else 0) + 1
     arq = raiz / str(s["roteiro_fixo"]).format(n=n)
     if not arq.exists():
-        return False
-    r = json.loads(arq.read_text(encoding="utf-8"))
-    return bool(r.get("render_cedo") and r.get("aprovado"))
+        return None
+    return json.loads(arq.read_text(encoding="utf-8"))
+
+
+def render_cedo(cfg: dict, data: dt.date, raiz: Path | None = None) -> bool:
+    """Episódio da série com cena pesada (render longo) e já aprovado: roda às 00h de Brasília em vez do horário normal."""
+    r = roteiro_do_episodio(cfg, data, raiz)
+    return bool(r and r.get("render_cedo") and r.get("aprovado"))
+
+
+def segura_para_previa(cfg: dict, data: dt.date, formato: str, raiz: Path | None = None) -> bool:
+    """01/12: episódio da série não vai direto ao YouTube. O vídeo fica pronto (artefato da execução, histórico
+    gravado para a numeração seguir) e só é publicado depois que o usuário vê a prévia e dá o OK."""
+    return formato == "curto" and roteiro_do_episodio(cfg, data, raiz) is not None
 
 
 def mesclar_temas(remoto: list, nosso: list, limite: int = 200) -> list:
@@ -145,6 +158,7 @@ def main(argv=None):
     ap.add_argument("--tema", default="")
     ap.add_argument("--refazer", default="")
     ap.add_argument("--cedo", action="store_true", help="imprime 1 se hoje é episódio pesado e aprovado (render às 00h)")
+    ap.add_argument("--previa", action="store_true", help="imprime 1 se o vídeo deste formato hoje é episódio da série (segura para prévia)")
     ap.add_argument("--mesclar", nargs="+", metavar="ARQ", help="temas.json [desempenho.json] deste job, para juntar ao histórico atual")
     a = ap.parse_args(argv)
     if a.mesclar:
@@ -155,6 +169,9 @@ def main(argv=None):
     data = dt.date.fromisoformat(a.data) if a.data else hoje_brasilia()
     if a.cedo:
         print("1" if render_cedo(cfg, data, Path(a.config).resolve().parent) else "0")
+        return
+    if a.previa:
+        print("1" if segura_para_previa(cfg, data, a.formato or "curto", Path(a.config).resolve().parent) else "0")
         return
     print(json.dumps(formatos(cfg, data, a.evento, a.formato, a.tema, a.refazer)))
 

@@ -5,7 +5,7 @@
     id: redes
     nome: "Redes na Prática"         # vai no título ("Redes na Prática #03 | ...") e na capa
     inicio: "2026-11-24"             # 1º dia da série; episódio nos dias inicio, inicio+N, inicio+2N...
-    intervalo_dias: 2                # 2 = um dia sim, outro não
+    intervalo_dias: 1                # 1 = todo dia; 2 = um dia sim, outro não
     publico: "técnicos de telecom..."
     config: {...}                    # trecho do config.yml só para os episódios (paleta, estilo, nº de cenas...)
     episodios:
@@ -114,6 +114,7 @@ def aplicar(cfg: dict, data: dt.date, hist: list) -> dict | None:
               "Este é o último episódio da série: feche agradecendo quem acompanhou a série.")
     extra = f"""SÉRIE "{nome}", episódio {n} de {len(eps)}: {ep['titulo']}.
 Público: {s.get('publico', 'técnicos de redes')}. Tom de instrutor experiente explicando para o colega de equipe: didático, prático, sem enrolação.
+- Sentido do tráfego/transmissão: diga DOWNLOAD e UPLOAD (nunca "descida" e "subida").
 - Comece direto no problema ou na pergunta do técnico (cena 1). Ensine UMA coisa bem ensinada, com o passo a passo que ele aplica em campo.
 - UMA CENA SÓ: o vídeo inteiro acontece no cenário 3D do caminho da internet; a câmera voa de um lugar para o outro. Toda cena diz
   params.local (o lugar do cenário de que a frase fala) e, por cima, o desenho técnico 2D daquela frase.

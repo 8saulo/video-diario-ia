@@ -31,7 +31,7 @@ def test_render_as_00h_so_com_episodio_pesado_e_aprovado(tmp_path):
     dia = dt.date(2026, 11, 28)
     assert not pauta.render_cedo(CFG, dia, _raiz(tmp_path / "a", {"render_cedo": True, "aprovado": False}, hist)), "sem aprovação não roda"
     assert pauta.render_cedo(CFG, dia, _raiz(tmp_path / "b", {"render_cedo": True, "aprovado": True}, hist))
-    assert not pauta.render_cedo(CFG, dt.date(2026, 11, 27), _raiz(tmp_path / "c", {"render_cedo": True, "aprovado": True}, hist)), "27/11 não é dia da série"
+    assert not pauta.render_cedo(CFG, dt.date(2026, 11, 23), _raiz(tmp_path / "c", {"render_cedo": True, "aprovado": True}, hist)), "23/11 é antes da série"
     assert not pauta.render_cedo(CFG, dia, _raiz(tmp_path / "d", {"render_cedo": False, "aprovado": True}, hist)), "episódio leve fica no horário normal"
 
 

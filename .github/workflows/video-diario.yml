@@ -49,10 +49,10 @@ on:
         type: string
         default: ""
       publicar:
-        description: "sim = publica no YouTube | nao = só gera o vídeo (prévia no artefato da execução, sem Release, YouTube nem histórico)"
+        description: "auto = publica, menos episódio da série (fica para prévia) | sim = publica sempre | nao = só gera o vídeo (prévia no artefato, sem Release, YouTube nem histórico)"
         type: choice
-        options: [sim, nao]
-        default: sim
+        options: [auto, sim, nao]
+        default: auto
 
 permissions:
   contents: write
@@ -156,6 +156,19 @@ jobs:
           test -n "$(ls -A refazer 2>/dev/null)" || { echo "execução #$N sem artefato de vídeo"; exit 1; }
           ls refazer
 
+      # 01/12: episódio da série nunca vai direto ao YouTube: fica pronto no artefato e o histórico é gravado (a
+      # numeração segue); a publicação é feita depois que o usuário vê a prévia e aprova
+      - name: Decidir publicação
+        env:
+          IN_PUBLICAR: ${{ inputs.publicar || 'auto' }}
+          IN_FORMATO: ${{ matrix.formato }}
+        run: |
+          previa=0
+          if [ "$IN_PUBLICAR" = "auto" ] && [ -z "${{ inputs.refazer }}" ]; then previa=$(python -m videobot.pauta --previa --formato "$IN_FORMATO"); fi
+          if [ "$IN_PUBLICAR" = "nao" ] || [ "$previa" = "1" ]; then publicar=0; else publicar=1; fi
+          echo "PUBLICAR=$publicar" >> "$GITHUB_ENV"; echo "PREVIA=$previa" >> "$GITHUB_ENV"
+          echo "publicar=$publicar (entrada: $IN_PUBLICAR; episódio segurado para prévia: $previa)"
+
       - name: Testes de regressão
         run: |
           pip install pytest==8.3.5
@@ -198,7 +211,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Publicar Release
-        if: success() && inputs.publicar != 'nao'
+        if: success() && env.PUBLICAR == '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -225,7 +238,7 @@ jobs:
           PY
 
       - name: Publicar no YouTube
-        if: success() && env.TEM_YOUTUBE == 'true' && inputs.publicar != 'nao'
+        if: success() && env.TEM_YOUTUBE == 'true' && env.PUBLICAR == '1'
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -242,7 +255,7 @@ jobs:
         run: python -m videobot desempenho
 
       - name: Salvar histórico de temas
-        if: success() && inputs.publicar != 'nao'
+        if: success() && (env.PUBLICAR == '1' || env.PREVIA == '1')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -29,9 +29,12 @@ def _ep(n, data):
 
 
 # ---------------------------------------------------------------- calendário
-def test_serie_e_um_dia_sim_outro_nao():
+def test_serie_sai_todo_dia():
+    """01/12: a série virou prioridade e sai um episódio por dia (antes: um dia sim, outro não)."""
     dias = [serie.dia_da_serie(CFG, INICIO + dt.timedelta(days=i)) for i in range(6)]
-    assert dias == [True, False, True, False, True, False]
+    assert dias == [True] * 6
+    c = copy.deepcopy(CFG); c["serie"]["intervalo_dias"] = 2
+    assert [serie.dia_da_serie(c, INICIO + dt.timedelta(days=i)) for i in range(4)] == [True, False, True, False], "o intervalo continua configurável"
     assert not serie.dia_da_serie(CFG, INICIO - dt.timedelta(days=2)), "antes do início não tem série"
 
 
@@ -76,7 +79,7 @@ def test_aplicar_poe_tema_cores_estilo_e_gancho():
 
 
 def test_fora_do_dia_ou_episodios_esgotados_sai_o_curto_normal():
-    assert serie.aplicar(_cfg(), INICIO + dt.timedelta(days=1), []) is None
+    assert serie.aplicar(_cfg(), INICIO - dt.timedelta(days=1), []) is None, "antes do início (01/12: a série virou diária)"
     todos = [_ep(i + 1, INICIO - dt.timedelta(days=100 - i)) for i in range(len(CFG["serie"]["episodios"]))]
     c = _cfg()
     assert serie.aplicar(c, INICIO, todos) is None
