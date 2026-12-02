@@ -419,5 +419,20 @@
     "referencia": "https://www.youtube.com/watch?v=p5NQRUQvarY",
     "youtube": "QqS5zu9gvi0",
     "titulo": "Quanto custa lançar ao espaço? 135 bi 🚀 #shorts"
+  },
+  {
+    "data": "2026-12-02",
+    "tema": "Como medir potência óptica com power meter: comprimento de onda certo, conector limpo e valores de RX na ONU",
+    "tema_pesquisa": "",
+    "slug": "redes06_power_meter",
+    "paleta": "redes",
+    "formato": "curto",
+    "categoria": "",
+    "serie": "redes",
+    "episodio": 6,
+    "gancho": "Cliente reclamando de internet lenta? Antes de mexer no roteador, meça a luz. Bora usar o power meter do jeito certo.",
+    "referencia": "",
+    "youtube": "_k-FiBJ3810",
+    "titulo": "Redes na Prática #06 | Medindo com power meter #shorts"
   }
 ]
