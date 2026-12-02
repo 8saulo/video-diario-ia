@@ -1,0 +1,360 @@
+{
+  "tema": "Como medir potência óptica com power meter: comprimento de onda certo, conector limpo e valores de RX na ONU",
+  "slug": "redes06_power_meter",
+  "formato": "curto",
+  "cena3d": "video:redes06",
+  "render_cedo": true,
+  "aprovado": true,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 6,
+    "total": 29,
+    "titulo": "Medindo com power meter"
+  },
+  "chapters": [
+    {
+      "title": "Power meter",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "medidor",
+            "eyebrow": "Internet lenta?",
+            "text": "Antes do roteador, meça a luz",
+            "highlight": [
+              "meça",
+              "a",
+              "luz"
+            ],
+            "leitura": "-18.4",
+            "lambda": "1490"
+          },
+          "text": "Cliente reclamando de internet lenta? Antes de mexer no roteador, meça a luz. Bora usar o power meter do jeito certo."
+        },
+        {
+          "id": "o_que",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "medidor",
+            "eyebrow": "Power meter",
+            "text": "Mede a luz que chega, em dBm",
+            "highlight": [
+              "dBm"
+            ],
+            "leitura": "-18.4",
+            "lambda": "1490",
+            "fotos": [
+              {
+                "src": "../roteiros/midia/redes06/power_meter.jpg",
+                "rotulo": "POWER METER",
+                "legenda": "MEDIDOR DE CAMPO",
+                "credito": "Shyamal · CC BY-SA 4.0 · Wikimedia Commons",
+                "em": 2.4
+              }
+            ]
+          },
+          "text": "O power meter mede a potência da luz que chega, em dBm. Quanto mais perto de zero, mais forte."
+        },
+        {
+          "id": "lambda",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "lambda",
+            "eyebrow": "Passo um",
+            "text": "Escolha o comprimento de onda",
+            "highlight": [
+              "comprimento",
+              "de",
+              "onda"
+            ],
+            "leitura": "-18.4",
+            "lambda": "1490",
+            "lambda_antes": "1310"
+          },
+          "text": "Primeiro passo: escolha o comprimento de onda. No download do GPON, a ONU recebe em mil quatrocentos e noventa nanômetros."
+        },
+        {
+          "id": "lambda_certo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "lambda",
+            "tipo": "lambda_certo",
+            "title": "Cada luz, uma calibração",
+            "leitura": "-18.4",
+            "lambda": "1490"
+          },
+          "text": "O medidor é calibrado para cada comprimento de onda. Medir a luz de mil quatrocentos e noventa com ele em mil trezentos e dez dá leitura errada."
+        },
+        {
+          "id": "limpeza",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "inspecao",
+            "eyebrow": "Passo dois",
+            "text": "Limpe e inspecione o conector",
+            "highlight": [
+              "Limpe",
+              "inspecione"
+            ],
+            "fotos": [
+              {
+                "src": "../roteiros/midia/redes06/ponta_suja.jpg",
+                "rotulo": "PONTA SUJA",
+                "legenda": "VISTA NO MICROSCÓPIO",
+                "em": 1.2
+              },
+              {
+                "src": "../roteiros/midia/redes06/ponta_limpa.jpg",
+                "rotulo": "PONTA LIMPA",
+                "legenda": "DEPOIS DA LIMPEZA",
+                "em": 3.1
+              }
+            ]
+          },
+          "text": "Segundo: limpe e inspecione o conector. Poeira na ponta derruba a leitura, e você acaba culpando a rede."
+        },
+        {
+          "id": "encaixe",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "encaixe",
+            "eyebrow": "Passo três",
+            "text": "Drop da ONU direto no medidor",
+            "highlight": [
+              "medidor"
+            ],
+            "leitura": "-18.4",
+            "lambda": "1490"
+          },
+          "text": "Terceiro: tire o drop da ONU e encaixe no power meter, com o adaptador certo. Conector verde, adaptador verde."
+        },
+        {
+          "id": "faixas",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "leitura",
+            "tipo": "regua_dbm",
+            "title": "Quanto deve chegar na ONU",
+            "leitura": "-18.4",
+            "lambda": "1490"
+          },
+          "text": "Agora, leia o número. A faixa aceita depende de cada ONU ou ONT: o mínimo e o máximo estão na ficha técnica. Como referência, entre menos oito e menos vinte e cinco dBm, está bom, e o ideal fica entre menos quinze e menos vinte e quatro."
+        },
+        {
+          "id": "atencao",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "leitura",
+            "eyebrow": "Atenção",
+            "text": "Abaixo de −27 dBm, crítico",
+            "highlight": [
+              "crítico"
+            ],
+            "leitura": "-26.1",
+            "lambda": "1490",
+            "alerta": "atencao"
+          },
+          "text": "Entre menos vinte e cinco e menos vinte e sete, atenção: ainda funciona, mas no limite. Abaixo de menos vinte e sete, na maioria das ONUs, é crítico, e ela pode cair."
+        },
+        {
+          "id": "satura",
+          "template": "headline",
+          "emocao": "surpresa contida",
+          "params": {
+            "peca": "leitura",
+            "eyebrow": "Forte demais",
+            "text": "Acima de −8 dBm, satura",
+            "highlight": [
+              "satura"
+            ],
+            "leitura": "-6.2",
+            "lambda": "1490",
+            "alerta": "satura"
+          },
+          "text": "E forte demais também é problema: acima de menos oito, o receptor da maioria das ONUs satura."
+        },
+        {
+          "id": "unidade",
+          "template": "diagrama",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "leitura",
+            "tipo": "dbm_db",
+            "title": "dBm não é dB",
+            "leitura": "-18.4",
+            "lambda": "1490"
+          },
+          "text": "Cuidado com a unidade: dBm é a potência que chega. dB é perda, a diferença entre dois pontos."
+        },
+        {
+          "id": "cacar",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "caminho",
+            "eyebrow": "Caçando o problema",
+            "text": "Meça na casa e na CTO",
+            "highlight": [
+              "casa",
+              "CTO"
+            ],
+            "fotos": [
+              {
+                "src": "../roteiros/midia/redes06/cto_fechada_poste.jpg",
+                "rotulo": "CTO",
+                "legenda": "NO POSTE",
+                "em": 0.5
+              },
+              {
+                "src": "../roteiros/midia/redes02/cto_aberta.jpg",
+                "rotulo": "CTO ABERTA",
+                "legenda": "PORTAS DOS CLIENTES",
+                "em": 2.2
+              },
+              {
+                "src": "../roteiros/midia/redes06/medicao_cto.jpg",
+                "legenda": "MEDIDO NA PORTA DA CTO",
+                "em": 3.9
+              }
+            ]
+          },
+          "text": "Leitura ruim na casa? Meça também na porta da CTO. Se lá está bom, o problema está no drop: curva, conector ou emenda."
+        },
+        {
+          "id": "upload",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "pon",
+            "eyebrow": "E o upload?",
+            "text": "Power meter PON, no meio do caminho",
+            "highlight": [
+              "PON"
+            ],
+            "fotos": [
+              {
+                "src": "../roteiros/midia/redes06/pon_meter.jpg",
+                "legenda": "POWER METER PON",
+                "inteira": true,
+                "em": 2.6
+              }
+            ]
+          },
+          "text": "E o upload da ONU? Ele sai em rajadas, e o power meter comum não lê direito. Para isso existe o power meter PON, ligado no meio do caminho."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "geral",
+            "tipo": "power_meter_resumo",
+            "title": "Power meter: resumo"
+          },
+          "text": "Resumindo: comprimento de onda certo, conector limpo, e a faixa da ficha técnica da sua ONU. Como referência, o ideal é entre menos quinze e menos vinte e quatro dBm."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "medidor",
+            "eyebrow": "Próximo · EP 07",
+            "text": "Lendo o gráfico do OTDR",
+            "highlight": [
+              "OTDR"
+            ],
+            "leitura": "-18.4",
+            "lambda": "1490"
+          },
+          "text": "No próximo vídeo, vamos aprender a ler o gráfico do OTDR."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "POWER"
+      },
+      {
+        "text": "METER",
+        "hl": true
+      }
+    ],
+    "icon": "signal",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 6,
+      "total": 29
+    }
+  },
+  "creditos_fotos": [
+    {
+      "cena": "power_meter",
+      "titulo": "Optical power meter.jpg (recorte, modelo desfocado)",
+      "credito": "Shyamal · CC BY-SA 4.0 · Wikimedia Commons",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Optical_power_meter.jpg"
+    }
+  ],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #06 | Medindo com power meter",
+      "abertura": "Como medir a potência óptica na casa do cliente com o power meter: comprimento de onda certo (1490 nm no download do GPON), conector limpo, quanto deve chegar na ONU (bom de -8 a -25 dBm, ideal de -15 a -24), quando é crítico, quando satura, dBm x dB, como caçar o problema entre a CTO e a casa e por que o upload pede um power meter PON.",
+      "topicos": [
+        "🎯 1490 nm no download",
+        "🧽 Conector limpo antes de medir",
+        "✅ Bom: −8 a −25 dBm (ideal −15 a −24)",
+        "⚠️ Atenção: −25 a −27 · crítico abaixo de −27",
+        "🔆 Acima de −8 satura",
+        "📏 dBm x dB",
+        "🔍 Casa x CTO",
+        "📶 Upload: power meter PON"
+      ],
+      "cta": "Quanto estava chegando na última ONU que você mediu? Comenta aí!",
+      "hashtags": [
+        "#gpon",
+        "#ftth",
+        "#fibraoptica"
+      ],
+      "tags": [
+        "power meter",
+        "medidor de potência óptica",
+        "potência óptica",
+        "dBm",
+        "ONU",
+        "sinal da ONU",
+        "1490 nm",
+        "power meter PON",
+        "dBm x dB",
+        "gpon",
+        "ftth",
+        "fibra óptica",
+        "técnico de fibra",
+        "redes",
+        "como medir fibra"
+      ],
+      "comentario_fixado": "Quanto estava chegando na última ONU que você mediu?"
+    },
+    "tiktok": {
+      "legenda": "Internet lenta? Meça a luz antes de trocar o roteador. Comente!",
+      "hashtags": [
+        "#gpon",
+        "#ftth",
+        "#fibraoptica",
+        "#redes"
+      ],
+      "capa": "#06 Power meter"
+    }
+  }
+}

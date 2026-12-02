@@ -727,14 +727,17 @@
   /* Diagrama técnico 2D que "se abre" por cima do 3D (painel de vidro escuro; o cenário continua ao fundo, desfocado).
      p.tipo: dio | ceo | splitter | cto. Linhas se desenham, rótulos aparecem na ordem e a luz percorre o caminho. */
   /* Fotos reais do item, rápidas (polaroide quadrada com carimbo do nome): entram, ficam ~1,6 s e saem.
-     p.fotos = [{src, rotulo, credito?, em?}] — em segundos dentro da cena (padrão: uma depois da outra). */
+     p.fotos = [{src, rotulo, credito?, em?, inteira?}] — em segundos dentro da cena (padrão: uma depois da outra).
+     inteira: moldura em pé (3:4) e foto sem corte (contain sobre o fundo da foto), para objeto alto como um medidor. */
   function fotosFlash(c, fotos) {
     (fotos || []).slice(0, 3).forEach((f, i) => {
       const lado = c.port ? 380 : 340, at = f.em != null ? f.em : 0.35 + i * 1.75, fica = f.dur || 1.6;
       const card = el('div', 'flash-card', c.root);
       const dir = i % 2 ? -1 : 1;
-      css(card, { width: lado + 28 + 'px', left: (c.port ? ST.w - lado - 80 : ST.w - lado - 160) + 'px', top: (c.port ? 770 : 200) + 'px' });  // entre o título e a legenda, sem cobrir o texto
-      const jan = el('div', 'flash-janela', card); css(jan, { width: lado + 'px', height: lado + 'px' });
+      const jw = f.inteira ? Math.round(lado * 0.82) : lado, jh = f.inteira ? Math.round(lado * 1.15) : lado;
+      css(card, { width: jw + 28 + 'px', left: (c.port ? ST.w - jw - 80 : ST.w - jw - 160) + 'px', top: (c.port ? 770 - (f.inteira ? 30 : 0) : 200) + 'px' });  // entre o título e a legenda, sem cobrir o texto
+      const jan = el('div', 'flash-janela' + (f.inteira ? ' inteira' : ''), card); css(jan, { width: jw + 'px', height: jh + 'px' });
+      if (f.inteira) css(jan, { background: f.fundo || '#ffffff' });
       const im = el('img', '', jan); im.src = f.src; im.alt = '';
       if (f.rotulo) { const cb = el('div', 'flash-carimbo', jan); cb.textContent = f.rotulo; }
       const leg = el('div', 'flash-legenda', card); leg.textContent = f.legenda || 'FOTO REAL';
@@ -977,6 +980,42 @@
         Tx(v, 760, 300 + k * 200, t + 0.2, { tam: 44, peso: 900, cor }); Tx(nome, 760, 350 + k * 200, t + 0.3, { tam: 22, cor: BR });
       });
       Tx('lata ≈ 33 mm de raio', 330, 840, 2.6, { tam: 26, cor: '#ffb020' }); Tx('raio = do centro até a fibra', 500, 950, 2.8, { tam: 26, cor: DIM });
+    } else if (tipo === 'lambda_certo') {
+      // #06: o medidor é calibrado por comprimento de onda; a luz de 1490 lida com o medidor em 1310 sai errada
+      [[150, 'medidor em 1490 nm', '-18,4 dBm', 'leitura certa', OK, 0.3], [520, 'medidor em 1310 nm', '-19,3 dBm', 'leitura errada', RUIM, 1.4]].forEach(([y, ttl2, v, tag, cor, t]) => {
+        Rr(60, y, 880, 280, cor, t, 'rgba(255,255,255,.04)');
+        Tx('luz de 1490 nm chegando', 100, y + 60, t + 0.1, { tam: 24, cor: BR, al: 'start' }); Tx(ttl2, 100, y + 120, t + 0.15, { tam: 34, peso: 900, al: 'start' });
+        Tx(v, 900, y + 190, t + 0.3, { tam: 56, peso: 900, cor, mono: true, al: 'end' }); Tag(tag, 260, y + 220, cor, t + 0.5);
+      });
+      Luz([[60, 290], [940, 290]], 0.4, ACC2c, 12);
+      Tx('ajuste o λ antes de medir', 500, 930, 2.4, { tam: 30, cor: '#ffb020' }); Tx('valores de exemplo', 500, 990, 2.6, { tam: 20, cor: DIM });
+    } else if (tipo === 'regua_dbm') {
+      // #06: faixas de potência recebida na ONU (GPON): satura > -8, bom -8 a -25 (ideal -15 a -24), atenção -25 a -27, crítico < -27
+      const X0 = 80, X1 = 920, v2x = v => X0 + (X1 - X0) * (-v - 4) / 28;   // escala de -4 a -32 dBm
+      const faixas = [[-4, -8, RUIM, 'satura'], [-8, -25, OK, 'bom'], [-25, -27, '#ffb020', 'atenção'], [-27, -32, RUIM, 'crítico']];
+      faixas.forEach(([a, b, cor, n], k) => { const t = 0.3 + k * 0.35;
+        add('rect', 0, { x: v2x(a), y: 360, width: v2x(b) - v2x(a), height: 110, fill: cor, opacity: n === 'bom' ? 0.55 : 0.85, stroke: 'none' }, t, 'pop');
+        Tx(n, (v2x(a) + v2x(b)) / 2, k % 2 ? 560 : 330, t + 0.1, { tam: 26, peso: 900, cor }); });
+      add('rect', 0, { x: v2x(-15), y: 345, width: v2x(-24) - v2x(-15), height: 140, rx: 10, fill: 'none', stroke: '#ffffff', 'stroke-width': 5 }, 1.8, 'pop');
+      Tag('ideal: −15 a −24', (v2x(-15) + v2x(-24)) / 2, 250, '#e8ecf2', 2.0);
+      [-8, -15, -24, -27].forEach((v, i) => { L(v2x(v), 480, v2x(v), 510, BR, 3, 0.6 + i * 0.1); Tx(String(v), v2x(v), 640 + (i % 2) * 50, 0.7 + i * 0.1, { tam: 26, cor: BR, mono: true }); });
+      Tx('dBm recebidos na ONU (1490 nm)', 500, 820, 2.4, { tam: 28, cor: BR }); Tx('← mais forte        mais fraco →', 500, 900, 2.6, { tam: 24, cor: DIM });
+      Luz([[v2x(-18.4), 300], [v2x(-18.4), 360]], 2.2, ACC2c, 14);
+      Tx('referência · o mínimo e o máximo estão na ficha da ONU/ONT', 500, 960, 2.8, { tam: 22, cor: '#ffb020' });
+    } else if (tipo === 'dbm_db') {
+      // #06: dBm = potência num ponto; dB = perda entre dois pontos (ex.: -21,5 na CTO e -27,8 na casa = 6,3 dB no drop)
+      Rr(60, 170, 380, 190, ACC2c, 0.3, 'rgba(61,255,154,.06)'); Tx('CTO', 250, 230, 0.35, { tam: 28, cor: BR }); Tx('−21,5 dBm', 250, 310, 0.45, { tam: 44, peso: 900, cor: ACC2c, mono: true });
+      Rr(560, 170, 380, 190, RUIM, 0.9, 'rgba(255,77,77,.06)'); Tx('casa', 750, 230, 0.95, { tam: 28, cor: BR }); Tx('−27,8 dBm', 750, 310, 1.05, { tam: 44, peso: 900, cor: RUIM, mono: true });
+      L(440, 265, 560, 265, BR, 6, 1.3); Luz([[440, 265], [560, 265]], 1.3, ACC2c, 11);
+      Tag('perda no drop: 6,3 dB', 500, 470, '#ffb020', 1.7);
+      Tx('dBm = potência num ponto', 500, 640, 2.2, { tam: 34, peso: 900, cor: ACC2c }); Tx('dB = perda entre dois pontos', 500, 730, 2.5, { tam: 34, peso: 900, cor: '#ffb020' });
+      Tx('valores de exemplo', 500, 940, 2.8, { tam: 22, cor: DIM });
+    } else if (tipo === 'power_meter_resumo') {
+      const linhas = [['comprimento de onda', '1490 nm', ACC2c], ['conector', 'limpo e inspecionado', BR], ['faixa aceita', 'ficha da ONU/ONT', '#ffb020'], ['ideal (referência)', '−15 a −24 dBm', OK], ['crítico (típico)', 'abaixo de −27', RUIM], ['satura (típico)', 'acima de −8', RUIM]];
+      linhas.forEach(([a, b, cor], k) => { const y = 170 + k * 135, t = 0.4 + k * 0.35;
+        add('rect', 0, { x: 40, y: y - 54, width: 920, height: 108, rx: 16, fill: 'rgba(255,255,255,.04)', stroke: 'none' }, t, 'pop');
+        add('rect', 0, { x: 40, y: y - 54, width: 12, height: 108, rx: 6, fill: cor, stroke: 'none' }, t, 'pop');
+        Tx(a, 80, y + 12, t, { tam: 30, al: 'start', cor: BR }); Tx(b, 930, y + 12, t + 0.1, { tam: 30, peso: 900, al: 'end', cor }); });
     } else if (tipo === 'curvatura_resumo') {
       const linhas = [['curva fechada', 'a luz escapa', RUIM], ['1490 e 1550 nm', 'sofrem mais', '#ffb020'], ['teste', '1550 ≫ 1310 = curva', ACC2c], ['raio mínimo', '≈ 30 mm · drop 10 mm', BR], ['na reserva', 'voltas largas', OK]];
       linhas.forEach(([a, b, cor], k) => { const y = 200 + k * 150, t = 0.4 + k * 0.4;
