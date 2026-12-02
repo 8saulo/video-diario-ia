@@ -202,3 +202,31 @@ def test_capa_do_curto_so_vai_depois_do_processamento(monkeypatch, tmp_path, cfg
     assert youtube.publicar(cfg) == "abc123"
     assert eventos and eventos[0] == ("capa", 3), "a capa só é enviada depois que o vídeo termina de processar"
     assert len(eventos) == 2, "sem a versão vertical dos Shorts, a capa é reenviada uma vez"
+
+
+def test_canal_do_token_mostra_para_qual_canal_os_envios_vao():
+    """02/12: o usuário trocou de canal (@sauloconectatibr). O youtube-auth e o envio mostram o canal que o token
+    autoriza, para conferir que não vai para o canal antigo; falha da API vira "" sem derrubar o envio."""
+    from videobot import youtube
+
+    class R:
+        def __init__(self, code, js):
+            self.status_code, self._js = code, js
+
+        def json(self):
+            return self._js
+    pedidos = []
+
+    def get(url, params=None, headers=None, timeout=None):
+        pedidos.append((url, params, headers))
+        return R(200, {"items": [{"snippet": {"title": "Saulo ConectaTI", "customUrl": "@sauloconectatibr"}}]})
+    assert youtube.canal_do_token("tk", get=get) == "Saulo ConectaTI (@sauloconectatibr)"
+    assert pedidos[0][1]["mine"] == "true" and pedidos[0][2]["Authorization"] == "Bearer tk"
+    assert youtube.canal_do_token("tk", get=lambda *a, **k: R(401, {})) == ""
+
+    def quebra(*a, **k):
+        raise OSError("rede")
+    assert youtube.canal_do_token("tk", get=quebra) == ""
+    from pathlib import Path
+    src = Path(youtube.__file__).read_text(encoding="utf-8")
+    assert "enviando para o canal" in src and "Canal autorizado:" in src

@@ -39,6 +39,22 @@ def _token() -> str:
     return r.json()["access_token"]
 
 
+def canal_do_token(token: str, get=None) -> str:
+    """Nome e @ do canal que o token autoriza (channels?mine=true). Mostra para onde os envios vão; "" se não der."""
+    get = get or requests.get
+    try:
+        r = get("https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet", "mine": "true"},
+                headers={"Authorization": f"Bearer {token}"}, timeout=30)
+        it = (r.json().get("items") or []) if r.status_code == 200 else []
+    except Exception:
+        return ""
+    if not it:
+        return ""
+    sn = it[0].get("snippet") or {}
+    arroba = sn.get("customUrl", "")
+    return (sn.get("title", "") + (f" ({arroba})" if arroba else "")).strip()
+
+
 def metadados(pub_md: Path | None, ultimo: dict, cfg: dict, agora: dt.datetime | None = None) -> dict:
     """Título, descrição e tags a partir do pacote de publicação do vídeo (publicacao.md)."""
     ycfg = (cfg.get("entrega") or {}).get("youtube") or {}
@@ -135,6 +151,7 @@ def publicar(cfg: dict) -> str | None:
         raise RuntimeError("não achei o vídeo de saida/ultimo.json")
     meta = metadados(Path(ultimo.get("publicacao", "")), ultimo, cfg)
     tk = _token()
+    log(f"YouTube: enviando para o canal {canal_do_token(tk) or '(nome não lido)'}")
     h = {"Authorization": f"Bearer {tk}"}
     r = requests.post("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
                       headers={**h, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4",
@@ -294,6 +311,8 @@ def autorizar(cliente_json: str = "", destino: str = "github") -> None:
     rt = r.json().get("refresh_token")
     if not rt:
         raise SystemExit("O Google não devolveu o refresh token; tente de novo (o login precisa mostrar a tela de permissões).")
+    canal = canal_do_token(r.json().get("access_token", ""))
+    print(f"Canal autorizado: {canal or '(não consegui ler o nome)'} — é para ele que os vídeos vão.")
     valores = {"YT_CLIENT_ID": c["client_id"], "YT_CLIENT_SECRET": c["client_secret"], "YT_REFRESH_TOKEN": rt}
     ok = bool(destino)
     if destino in ("pc", "ambos"):
