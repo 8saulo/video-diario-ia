@@ -111,6 +111,47 @@ def gemini_trecho(key: str, model: str, texto: str, voz: str, out_wav: Path) -> 
     raise PularModelo("muitas tentativas")
 
 
+# ---------------------------------------------------------------- voz aprovada (travada)
+RAIZ = Path(__file__).resolve().parents[1]
+
+
+def _hash_pedido(pedido: str, voz: str) -> str:
+    import hashlib
+    return hashlib.sha1((voz + "|" + pedido).encode("utf-8")).hexdigest()
+
+
+def pasta_voz(roteiro: dict, raiz: Path | None = None) -> Path:
+    return (raiz or RAIZ) / "roteiros" / "voz" / str(roteiro.get("slug") or "sem_slug")
+
+
+def voz_aprovada(roteiro: dict, pedidos: list[str], voz: str, aud: Path, raiz: Path | None = None) -> dict | None:
+    """02/12: o Gemini muda o timbre de uma geração para outra, mesmo com a mesma voz e direção. O áudio que o usuário
+    ouviu e aprovou fica em roteiros/voz/<slug>/ (trecho_N.flac + voz.json com o hash de cada pedido) e o render
+    reusa exatamente ele. Se o texto, a direção ou a voz mudaram, o hash não bate e a voz é gerada de novo."""
+    d = pasta_voz(roteiro, raiz)
+    meta = d / "voz.json"
+    if not meta.exists():
+        return None
+    m = json.loads(meta.read_text(encoding="utf-8"))
+    if m.get("voz") != voz or m.get("hashes") != [_hash_pedido(p, voz) for p in pedidos]:
+        nota("Narração: a voz aprovada não corresponde mais ao roteiro (texto ou direção mudaram); gerei de novo.")
+        return None
+    for i in range(len(pedidos)):
+        run(["ffmpeg", "-v", "error", "-y", "-i", str(d / f"trecho_{i}.flac"), "-ac", "1", str(aud / f"raw_{i}.wav")])
+    log(f"Narração: usando a voz aprovada de {d.name} ({len(pedidos)} trecho(s)), sem gerar de novo")
+    return {"provedor": "gemini", "modelo": m.get("modelo", ""), "voz": voz, "aprovada": True}
+
+
+def salvar_voz(roteiro: dict, pedidos: list[str], voz: str, modelo: str, aud: Path, raiz: Path | None = None) -> Path:
+    d = pasta_voz(roteiro, raiz)
+    d.mkdir(parents=True, exist_ok=True)
+    for i in range(len(pedidos)):
+        run(["ffmpeg", "-v", "error", "-y", "-i", str(aud / f"raw_{i}.wav"), "-c:a", "flac", str(d / f"trecho_{i}.flac")])
+    (d / "voz.json").write_text(json.dumps({"voz": voz, "modelo": modelo, "hashes": [_hash_pedido(p, voz) for p in pedidos]},
+                                           ensure_ascii=False, indent=1), encoding="utf-8")
+    return d
+
+
 # ---------------------------------------------------------------- edge-tts
 def edge_trecho(texto: str, voz: str, rate: str, out_mp3: Path):
     import edge_tts
@@ -295,7 +336,9 @@ def narrar(roteiro: dict, cfg: dict, pasta: Path) -> dict:
     usado = None
     key = chave("GEMINI_API_KEY")
 
-    if provedor in ("auto", "gemini"):
+    if provedor in ("auto", "gemini") and not por_cena:
+        usado = voz_aprovada(roteiro, pedidos, ncfg["gemini_voz"], aud)
+    if provedor in ("auto", "gemini") and not usado:
         if not key:
             nota("Narração: GEMINI_API_KEY não configurada; usei edge-tts.")
         else:
@@ -315,6 +358,8 @@ def narrar(roteiro: dict, cfg: dict, pasta: Path) -> dict:
                         if not 1.6 <= wps <= 4.6:
                             raise PularModelo(f"ritmo suspeito ({wps:.2f} palavras/s): pode ter lido instrução ou cortado texto")
                     usado = {"provedor": "gemini", "modelo": m.split("/")[-1], "voz": ncfg["gemini_voz"]}
+                    if ncfg.get("_salvar_voz"):  # prévia local: guarda o áudio para o usuário aprovar e o render reusar
+                        salvar_voz(roteiro, pedidos, ncfg["gemini_voz"], usado["modelo"], aud)
                     break
                 except PularModelo as e:
                     nota(f"Narração: {m.split('/')[-1]} não serviu ({e}).")

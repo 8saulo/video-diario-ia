@@ -22,7 +22,7 @@ def test_episodio_06_tem_cena_propria_sem_reaproveitar_os_anteriores():
     assert ROT["cena3d"] == "video:redes06" and "window.VIDEO3D.redes06 = M3" in JS
     for ant in ("redes02", "redes03", "redes04", "redes05"):
         js = (RAIZ / "engine" / "videos" / f"{ant}.js").read_text(encoding="utf-8")
-        for f in ("casa", "powerMeter", "onuEMedidor", "inspecao", "caminho", "pon"):
+        for f in ("tecnico", "powerMeter", "escada", "casaCliente", "bairro", "postes", "inspetor", "powerMeterPon"):
             r = rf"function {f}\("
             assert re.search(r, JS) and not re.search(r, js), (f, ant)
     pecas = set(re.findall(r"'([a-z_]+)'", re.search(r"M3\.PECAS = \[([^\]]+)\]", JS).group(1)))
@@ -116,3 +116,19 @@ def test_06_espera_aprovacao_e_fala_download_upload():
     assert ROT["render_cedo"] is True and isinstance(ROT["aprovado"], bool)
     assert "download" in TXT and "upload" in TXT
     assert not re.search(r"\b(descida|subida)\b", TXT.lower())
+
+
+def test_06_refeito_um_so_power_meter_e_camera_sempre_em_movimento():
+    """02/12: o #06 ficou estático e com um medidor por cena. Refeito: bairro inteiro, técnico articulado que anda e sobe
+    a escada, UM power meter que viaja da mão para o rack, para a cintura e para a porta da CTO, e cada cena tem um
+    plano de câmera próprio que muda com o tempo da cena (nada de câmera parada)."""
+    assert JS.count("MED = powerMeter()") == 1 and JS.count("powerMeter()") == 2, "um único power meter no vídeo (definição + uma chamada)"
+    for f in ("function andar(", "function subir(", "function pose(", "CatmullRomCurve3", "casaGen(", "arvore(", "van()"):
+        assert f in JS
+    for cena in CENAS:
+        assert f"case '{cena['id']}'" in JS, f"cena {cena['id']} sem plano de câmera próprio"
+    planos = JS[JS.index("function plano("):JS.index("// ---------------------------------------------------------------- render")]
+    for bloco in re.split(r"\n      case ", planos)[1:]:
+        assert re.search(r"\b(s|u|k|lt)\b", bloco), "todo plano depende do tempo da cena"
+    cacar = next(sc for sc in CENAS if sc["id"] == "cacar")["params"]
+    assert cacar["peca"] == "rua" and cacar["leitura_antes"] == "-27.8" and cacar["leitura"] == "-21.5"

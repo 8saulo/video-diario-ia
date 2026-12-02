@@ -21,7 +21,7 @@
           "template": "headline",
           "emocao": "curioso, intrigante",
           "params": {
-            "peca": "medidor",
+            "peca": "chegada",
             "eyebrow": "Internet lenta?",
             "text": "Antes do roteador, meça a luz",
             "highlight": [
@@ -39,7 +39,7 @@
           "template": "headline",
           "emocao": "didático, acolhedor",
           "params": {
-            "peca": "medidor",
+            "peca": "sala",
             "eyebrow": "Power meter",
             "text": "Mede a luz que chega, em dBm",
             "highlight": [
@@ -96,7 +96,7 @@
           "template": "headline",
           "emocao": "didático, acolhedor",
           "params": {
-            "peca": "inspecao",
+            "peca": "limpeza",
             "eyebrow": "Passo dois",
             "text": "Limpe e inspecione o conector",
             "highlight": [
@@ -201,13 +201,15 @@
           "template": "headline",
           "emocao": "interessado, explicativo",
           "params": {
-            "peca": "caminho",
+            "peca": "rua",
             "eyebrow": "Caçando o problema",
             "text": "Meça na casa e na CTO",
             "highlight": [
               "casa",
               "CTO"
             ],
+            "leitura": "-21.5",
+            "leitura_antes": "-27.8",
             "fotos": [
               {
                 "src": "../roteiros/midia/redes06/cto_fechada_poste.jpg",
@@ -257,7 +259,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "geral",
+            "peca": "bairro",
             "tipo": "power_meter_resumo",
             "title": "Power meter: resumo"
           },
@@ -268,7 +270,7 @@
           "template": "headline",
           "emocao": "curioso, intrigante",
           "params": {
-            "peca": "medidor",
+            "peca": "final",
             "eyebrow": "Próximo · EP 07",
             "text": "Lendo o gráfico do OTDR",
             "highlight": [
