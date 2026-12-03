@@ -64,9 +64,9 @@ def test_08_conector_limpo_na_palavra_limpe():
     assert next(sc for sc in CENAS if sc["id"] == "dica")["params"]["peca"] == "conector"
 
 
-def test_08_aprovado_e_los_falado_letra_por_letra():
+def test_08_aprovado_e_los_falado_como_los():
     import yaml
     from videobot.tts import falado
     cfg = yaml.safe_load((RAIZ / "config.yml").read_text(encoding="utf-8"))
     assert ROT["aprovado"] is True and ARQ.parent.name == "roteiros", "aprovado: sai do rascunho para o render das 00h"
-    assert falado("LOS vermelho na ONU", cfg["narracao"]["pronuncia"]) == "Éle-Ó-Ésse vermelho na Ó-Ene-U"
+    assert falado("LOS vermelho na ONU", cfg["narracao"]["pronuncia"]) == "lós vermelho na Ó-Ene-U", "03/12: LOS se fala lós (a soletração saía LOSS)"

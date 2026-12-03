@@ -203,7 +203,7 @@ narracao:
     dBm: dê-bê-ême
     dB: dê-bê                       # perda (dBm continua dê-bê-ême)
     OTDR: Ó-Tê-Dê-Érre              # soletrado
-    LOS: Éle-Ó-Ésse
+    LOS: lós
 
 # ---------------- VISUAL ----------------
 visual:
