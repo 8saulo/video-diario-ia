@@ -183,7 +183,11 @@ narracao:
     (curiosidade nas perguntas, peso nos números, leve sorriso nas viradas positivas, gravidade nos riscos); ritmo que
     varia com a ideia, com pausas curtas para o espectador absorver. Expressivo, mas sem exagero: nada teatral,
     eufórico ou de locutor de propaganda; nunca robótico nem monótono.
+  # 03/12: voz aprovada pelo usuário como padrão (#08 da série, 'ficou perfeita'): gemini-2.5-flash-preview-tts + Charon
+  # + a direção acima + a emoção de cada cena, o roteiro inteiro num pedido só. O nome exato vem primeiro para um modelo
+  # novo com nome parecido (ex.: outra versão 'flash-preview-tts') não tomar o lugar sem ninguém aprovar.
   gemini_modelos_preferidos:        # ordem de tentativa; o script também descobre os modelos TTS da sua chave
+    - gemini-2.5-flash-preview-tts
     - flash-preview-tts
     - flash-tts
     - pro-preview-tts
