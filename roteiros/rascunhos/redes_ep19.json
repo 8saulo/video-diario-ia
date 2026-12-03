@@ -1,0 +1,242 @@
+{
+  "tema": "Wi-Fi 2,4 GHz x 5 GHz: alcance, velocidade, paredes e interferência",
+  "slug": "redes19_wifi_bandas",
+  "formato": "curto",
+  "cena3d": "video:redes19",
+  "render_cedo": true,
+  "aprovado": false,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 19,
+    "total": 30,
+    "titulo": "Wi-Fi 2,4 GHz ou 5 GHz?"
+  },
+  "chapters": [
+    {
+      "title": "Wi-Fi 2,4 GHz ou 5 GHz?",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "casa",
+            "eyebrow": "Duas redes no roteador",
+            "text": "Qual conectar?",
+            "highlight": [
+              "Qual"
+            ]
+          },
+          "text": "O roteador mostra duas redes, uma de dois vírgula quatro e outra de cinco gigahertz. Qual o cliente deve usar? Depende de onde ele está."
+        },
+        {
+          "id": "alcance",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "casa",
+            "tipo": "wifi_alcance",
+            "title": "2,4 GHz: mais alcance"
+          },
+          "text": "O dois vírgula quatro vai mais longe e atravessa melhor as paredes. Em compensação, é mais lento."
+        },
+        {
+          "id": "velocidade",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "casa",
+            "tipo": "wifi_velocidade",
+            "title": "5 GHz: mais velocidade"
+          },
+          "text": "O cinco gigahertz é bem mais rápido, mas perde força rápido com a distância, e cada parede pesa mais."
+        },
+        {
+          "id": "paredes",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "parede",
+            "tipo": "wifi_paredes",
+            "title": "A parede pesa"
+          },
+          "text": "Na prática: no mesmo cômodo do roteador, o cinco ganha fácil. Duas ou três paredes depois, o dois vírgula quatro pode chegar melhor."
+        },
+        {
+          "id": "lotado",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "casa",
+            "eyebrow": "2,4 GHz",
+            "text": "A faixa mais lotada",
+            "highlight": [
+              "lotada"
+            ]
+          },
+          "text": "Outro problema do dois vírgula quatro é a lotação: o vizinho, o Bluetooth e até o micro-ondas usam a mesma faixa."
+        },
+        {
+          "id": "canais",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "casa",
+            "tipo": "wifi_canais_bandas",
+            "title": "Mais canais no 5 GHz"
+          },
+          "text": "E o dois vírgula quatro tem só três canais que não se sobrepõem. O cinco tem muito mais espaço, então sofre bem menos interferência."
+        },
+        {
+          "id": "regra",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "casa",
+            "eyebrow": "Regra prática",
+            "text": "Perto: 5. Longe: 2,4",
+            "highlight": [
+              "Perto:",
+              "Longe:"
+            ]
+          },
+          "text": "A regra prática é simples: perto do roteador, cinco gigahertz; longe, ou atrás de muita parede, dois vírgula quatro."
+        },
+        {
+          "id": "aparelhos",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "casa",
+            "tipo": "wifi_so_24",
+            "title": "Aparelhos que só falam 2,4"
+          },
+          "text": "E tem aparelho que só funciona no dois vírgula quatro, como muita lâmpada e tomada inteligente e câmera barata. Por isso o dois vírgula quatro continua ligado."
+        },
+        {
+          "id": "mesmo_nome",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "tipo": "wifi_band_steering",
+            "title": "Mesmo nome nas duas"
+          },
+          "text": "Alguns roteadores usam o mesmo nome nas duas faixas e escolhem sozinhos a melhor para cada aparelho. Quando funciona bem, o cliente nem precisa escolher."
+        },
+        {
+          "id": "dica",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "casa",
+            "eyebrow": "Dica de campo",
+            "text": "Meça nos cômodos",
+            "highlight": [
+              "cômodos"
+            ]
+          },
+          "text": "Na visita, meça o sinal das duas faixas nos cômodos que o cliente mais usa. É isso que diz se precisa reposicionar o roteador ou colocar outro ponto de acesso."
+        },
+        {
+          "id": "teste",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "pc",
+            "tipo": "wifi_teste_bandas",
+            "title": "Compare as duas"
+          },
+          "text": "E faça o teste de velocidade nas duas faixas, no mesmo lugar. Assim o cliente vê com os próprios olhos onde cada uma rende mais."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "casa",
+            "tipo": "wifi_bandas_resumo",
+            "title": "2,4 ou 5 GHz: resumo"
+          },
+          "text": "Resumindo: dois vírgula quatro tem alcance e atravessa parede, cinco tem velocidade e menos interferência. Perto, cinco; longe, dois vírgula quatro."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Próximo · EP 20",
+            "text": "Canal de Wi-Fi congestionado",
+            "highlight": [
+              "congestionado"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender como escolher o canal do Wi-Fi."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "2,4 OU"
+      },
+      {
+        "text": "5 GHz?",
+        "hl": true
+      }
+    ],
+    "icon": "wifi",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 19,
+      "total": 30
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #19 | Wi-Fi 2,4 GHz ou 5 GHz?",
+      "abertura": "Wi-Fi 2,4 GHz ou 5 GHz: qual o cliente deve usar. O 2,4 tem mais alcance e atravessa melhor as paredes, mas é mais lento e lotado (vizinhos, Bluetooth, micro-ondas e só 3 canais sem sobreposição); o 5 GHz é mais rápido e tem menos interferência, mas alcança menos. A regra prática, os aparelhos que só falam 2,4 e como medir na visita.",
+      "topicos": [
+        "📡 2,4 GHz: alcance e parede",
+        "⚡ 5 GHz: velocidade",
+        "🧱 Cada parede pesa mais no 5",
+        "📻 2,4 lotado: só 3 canais livres",
+        "📍 Perto: 5 · Longe: 2,4",
+        "💡 Casa inteligente só fala 2,4"
+      ],
+      "cta": "Seus clientes usam mais o 2,4 ou o 5? Comenta aí!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom"
+      ],
+      "tags": [
+        "wi-fi",
+        "2,4 ghz",
+        "5 ghz",
+        "2.4 vs 5 ghz",
+        "alcance wi-fi",
+        "interferência wi-fi",
+        "band steering",
+        "roteador",
+        "redes",
+        "provedor de internet"
+      ],
+      "comentario_fixado": "Seus clientes usam mais o 2,4 ou o 5?"
+    },
+    "tiktok": {
+      "legenda": "2,4 ou 5 GHz? Depende de onde o cliente está. Comente!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom",
+        "#tecnico"
+      ],
+      "capa": "#19 2,4 ou 5 GHz"
+    }
+  }
+}

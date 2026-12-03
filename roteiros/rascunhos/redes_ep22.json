@@ -1,0 +1,238 @@
+{
+  "tema": "NAT e CGNAT: IP público e privado, faixa 100.64.0.0/10 e por que o cliente não consegue abrir porta",
+  "slug": "redes22_nat_cgnat",
+  "formato": "curto",
+  "cena3d": "video:redes22",
+  "render_cedo": true,
+  "aprovado": false,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 22,
+    "total": 30,
+    "titulo": "NAT e CGNAT"
+  },
+  "chapters": [
+    {
+      "title": "NAT e CGNAT",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "casa",
+            "eyebrow": "Câmera, servidor de jogo...",
+            "text": "Por que a porta não abre?",
+            "highlight": [
+              "porta"
+            ]
+          },
+          "text": "O cliente quer acessar a câmera de fora, abriu a porta no roteador, e nada. Quase sempre o motivo tem nome: CGNAT."
+        },
+        {
+          "id": "privado",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "casa",
+            "tipo": "nat_privado",
+            "title": "IP privado"
+          },
+          "text": "Dentro de casa, os aparelhos usam IP privado, como os que começam com cento e noventa e dois, cento e sessenta e oito, ou com dez. Esses endereços não existem na internet."
+        },
+        {
+          "id": "nat",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "tipo": "nat_traducao",
+            "title": "NAT"
+          },
+          "text": "Para sair, o roteador faz NAT: troca o IP privado de cada aparelho pelo IP público dele. Vários aparelhos saem pela internet com um endereço só."
+        },
+        {
+          "id": "porta",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "tipo": "nat_porta",
+            "title": "Abrir porta"
+          },
+          "text": "Para alguém de fora entrar, o roteador precisa saber para qual aparelho mandar. É isso que o abrir porta faz: avisa que tal porta vai para tal IP interno."
+        },
+        {
+          "id": "falta",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "globo",
+            "eyebrow": "IPv4 acabou",
+            "text": "Não tem IP público para todos",
+            "highlight": [
+              "todos"
+            ]
+          },
+          "text": "Só que os endereços públicos da versão quatro acabaram. Não tem um para cada cliente."
+        },
+        {
+          "id": "cgnat",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "provedor",
+            "tipo": "nat_cgnat",
+            "title": "CGNAT"
+          },
+          "text": "Aí entra o CGNAT: o provedor faz um segundo NAT, e vários clientes passam a dividir o mesmo IP público."
+        },
+        {
+          "id": "faixa",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "tipo": "nat_faixa_100",
+            "title": "A faixa 100.64"
+          },
+          "text": "Entre o roteador do cliente e o provedor fica uma faixa especial, de cem ponto sessenta e quatro até cem ponto cento e vinte e sete. Ela é reservada justamente para isso."
+        },
+        {
+          "id": "como_ver",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "eyebrow": "Dica de campo",
+            "text": "Olhe o IP da WAN",
+            "highlight": [
+              "WAN"
+            ]
+          },
+          "text": "O teste é simples: veja o IP da WAN no roteador. Começa com cem ponto sessenta e quatro a cento e vinte e sete? É CGNAT."
+        },
+        {
+          "id": "comparar",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "pc",
+            "tipo": "nat_comparar",
+            "title": "Outra forma"
+          },
+          "text": "Outra forma: compare o IP da WAN com o que um site de meu IP mostra. Se forem diferentes, tem outro NAT no caminho."
+        },
+        {
+          "id": "porque_falha",
+          "template": "diagrama",
+          "emocao": "surpresa contida",
+          "params": {
+            "peca": "provedor",
+            "tipo": "nat_porta_falha",
+            "title": "Por que a porta não abre"
+          },
+          "text": "Com CGNAT, abrir porta no roteador do cliente não adianta: o pedido de fora para no NAT do provedor, que não sabe para qual cliente mandar."
+        },
+        {
+          "id": "saidas",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "provedor",
+            "tipo": "nat_solucoes",
+            "title": "As saídas"
+          },
+          "text": "As saídas são: pedir um IP público ao provedor, usar IPv seis, onde não tem esse problema, ou usar um serviço de acesso remoto que conecta de dentro para fora."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "tipo": "nat_resumo",
+            "title": "NAT e CGNAT: resumo"
+          },
+          "text": "Resumindo: NAT põe a casa toda num IP público, CGNAT divide esse IP entre clientes, e WAN em cem ponto sessenta e quatro quer dizer porta que não abre."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Próximo · EP 23",
+            "text": "IPv6 sem medo",
+            "highlight": [
+              "IPv6"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender IPv seis na rede do cliente."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "NAT E"
+      },
+      {
+        "text": "CGNAT",
+        "hl": true
+      }
+    ],
+    "icon": "router",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 22,
+      "total": 30
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #22 | NAT e CGNAT",
+      "abertura": "NAT e CGNAT: IP privado e público, como o roteador faz NAT e o que é abrir porta, por que o IPv4 público acabou e o provedor usa CGNAT (clientes dividindo o mesmo IP público), a faixa 100.64.0.0/10 na WAN e por que, com CGNAT, abrir porta no roteador não funciona. Com as saídas: IP público, IPv6 ou acesso remoto de dentro para fora.",
+      "topicos": [
+        "🏠 IP privado só existe em casa",
+        "🔄 NAT: vários aparelhos, um IP",
+        "🚪 Abrir porta = encaminhar",
+        "🌍 IPv4 público acabou",
+        "🏢 CGNAT: clientes dividem o IP",
+        "🔎 WAN 100.64 = CGNAT"
+      ],
+      "cta": "Quantos clientes já te pediram para abrir porta com CGNAT? Comenta aí!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom"
+      ],
+      "tags": [
+        "nat",
+        "cgnat",
+        "100.64.0.0/10",
+        "ip público",
+        "ip privado",
+        "abrir porta",
+        "redirecionamento de porta",
+        "ip da wan",
+        "redes",
+        "provedor de internet"
+      ],
+      "comentario_fixado": "Quantos clientes já te pediram para abrir porta com CGNAT?"
+    },
+    "tiktok": {
+      "legenda": "Abriu a porta e nada? Pode ser CGNAT. Comente!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom",
+        "#tecnico"
+      ],
+      "capa": "#22 NAT e CGNAT"
+    }
+  }
+}

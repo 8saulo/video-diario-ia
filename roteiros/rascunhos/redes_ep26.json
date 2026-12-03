@@ -1,0 +1,245 @@
+{
+  "tema": "Roteamento estático e dinâmico: tabela de rotas, rota padrão 0.0.0.0/0 e quando usar cada um",
+  "slug": "redes26_rotas",
+  "formato": "curto",
+  "cena3d": "video:redes26",
+  "render_cedo": true,
+  "aprovado": false,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 26,
+    "total": 30,
+    "titulo": "Rota estática ou dinâmica?"
+  },
+  "chapters": [
+    {
+      "title": "Rota estática ou dinâmica?",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "roteador",
+            "eyebrow": "O pacote chegou no roteador",
+            "text": "Para onde ele vai?",
+            "highlight": [
+              "Para",
+              "onde"
+            ]
+          },
+          "text": "Um pacote chega no roteador. Como ele decide para onde mandar? Olhando a tabela de rotas."
+        },
+        {
+          "id": "tabela",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "rota_tabela",
+            "title": "A tabela de rotas"
+          },
+          "text": "Cada linha da tabela diz: para esta rede, mande por este próximo salto, ou por esta interface."
+        },
+        {
+          "id": "especifica",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "rota_mais_especifica",
+            "title": "A rota mais específica"
+          },
+          "text": "Se duas linhas servem, ganha a mais específica, a de prefixo maior. Uma rota barra vinte e quatro vence uma barra dezesseis para o mesmo destino."
+        },
+        {
+          "id": "padrao",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "tipo": "rota_padrao",
+            "title": "A rota padrão"
+          },
+          "text": "E quando nenhuma serve, vale a rota padrão, zero ponto zero ponto zero ponto zero barra zero: tudo o que não está na tabela vai por ela."
+        },
+        {
+          "id": "estatica",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "roteador",
+            "eyebrow": "Rota estática",
+            "text": "Escrita à mão",
+            "highlight": [
+              "à",
+              "mão"
+            ]
+          },
+          "text": "A rota estática é escrita à mão pelo técnico: simples, previsível, e não gasta nada do roteador."
+        },
+        {
+          "id": "estatica_limite",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "rota",
+            "tipo": "rota_estatica_falha",
+            "title": "O limite da estática"
+          },
+          "text": "O problema é que ela não percebe falha. Se o enlace cai, a rota continua lá, apontando para um caminho morto, até alguém mudar."
+        },
+        {
+          "id": "dinamica",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "rota",
+            "eyebrow": "Rota dinâmica",
+            "text": "Os roteadores conversam",
+            "highlight": [
+              "conversam"
+            ]
+          },
+          "text": "Na rota dinâmica, os roteadores conversam entre si, com protocolos como OSPF e BGP, e aprendem as rotas sozinhos."
+        },
+        {
+          "id": "dinamica_falha",
+          "template": "diagrama",
+          "emocao": "surpresa contida",
+          "params": {
+            "peca": "rota",
+            "tipo": "rota_dinamica_desvio",
+            "title": "Quando um enlace cai"
+          },
+          "text": "Se um enlace cai, eles avisam uns aos outros e recalculam: o tráfego desvia pelo caminho reserva sem ninguém mexer."
+        },
+        {
+          "id": "quando",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "rota",
+            "tipo": "rota_quando",
+            "title": "Quando usar cada uma"
+          },
+          "text": "Rede pequena, com uma saída só, como o roteador do cliente: estática basta, com a rota padrão para o provedor. Rede com vários caminhos e redundância: dinâmica."
+        },
+        {
+          "id": "misto",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "provedor",
+            "tipo": "rota_misto",
+            "title": "No provedor, as duas"
+          },
+          "text": "No provedor, as duas convivem: estática na ponta, dinâmica no núcleo, onde os enlaces se protegem."
+        },
+        {
+          "id": "dica",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "eyebrow": "Dica de campo",
+            "text": "show ip route",
+            "highlight": [
+              "show",
+              "ip",
+              "route"
+            ]
+          },
+          "text": "Para ver a tabela, o comando clássico é show ip route. Cada linha mostra se a rota é estática, conectada, ou aprendida por qual protocolo."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "tipo": "rota_resumo",
+            "title": "Rotas: resumo"
+          },
+          "text": "Resumindo: a tabela decide, a rota mais específica vence, a rota padrão pega o resto, estática é simples mas não vê falha, e dinâmica desvia sozinha."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Próximo · EP 27",
+            "text": "OSPF e o custo do enlace",
+            "highlight": [
+              "OSPF"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender como o OSPF escolhe o caminho."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "ROTA"
+      },
+      {
+        "text": "ESTÁTICA?",
+        "hl": true
+      }
+    ],
+    "icon": "router",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 26,
+      "total": 30
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #26 | Rota estática ou dinâmica?",
+      "abertura": "Roteamento estático e dinâmico: como o roteador usa a tabela de rotas, por que a rota mais específica vence, a rota padrão 0.0.0.0/0, a rota estática (simples, mas não percebe falha) e a dinâmica (OSPF, BGP: os roteadores recalculam e desviam sozinhos). Quando usar cada uma e o show ip route.",
+      "topicos": [
+        "🗺️ Tabela de rotas decide",
+        "🎯 Rota mais específica vence",
+        "0️⃣ Rota padrão 0.0.0.0/0",
+        "✍️ Estática: simples, não vê falha",
+        "🔄 Dinâmica: desvia sozinha",
+        "💻 show ip route"
+      ],
+      "cta": "No seu provedor, o núcleo roda OSPF? Comenta aí!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom"
+      ],
+      "tags": [
+        "rota estática",
+        "rota dinâmica",
+        "tabela de rotas",
+        "rota padrão",
+        "0.0.0.0/0",
+        "show ip route",
+        "roteamento",
+        "ospf",
+        "redes",
+        "provedor de internet"
+      ],
+      "comentario_fixado": "No seu provedor, o núcleo roda OSPF?"
+    },
+    "tiktok": {
+      "legenda": "Rota estática ou dinâmica? Cada uma tem a sua hora. Comente!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom",
+        "#tecnico"
+      ],
+      "capa": "#26 Rotas"
+    }
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "tema": "IPv6: tamanho do endereço, prefixo /64 para a casa do cliente e por que o IPv4 acabou",
+  "slug": "redes23_ipv6",
+  "formato": "curto",
+  "cena3d": "video:redes23",
+  "render_cedo": true,
+  "aprovado": false,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 23,
+    "total": 30,
+    "titulo": "IPv6 sem medo"
+  },
+  "chapters": [
+    {
+      "title": "IPv6 sem medo",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "globo",
+            "eyebrow": "Endereços IPv4",
+            "text": "Acabaram",
+            "highlight": [
+              "Acabaram"
+            ]
+          },
+          "text": "Os endereços da versão quatro acabaram. A saída já está rodando em muito cliente, e todo técnico vai precisar entender: IPv seis."
+        },
+        {
+          "id": "tamanho",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "globo",
+            "tipo": "v6_tamanho",
+            "title": "32 x 128 bits"
+          },
+          "text": "O endereço da versão quatro tem trinta e dois bits, uns quatro bilhões de combinações. O da versão seis tem cento e vinte e oito bits."
+        },
+        {
+          "id": "quanto",
+          "template": "diagrama",
+          "emocao": "surpresa contida",
+          "params": {
+            "peca": "globo",
+            "tipo": "v6_quantidade",
+            "title": "Quanto é isso"
+          },
+          "text": "Cada bit a mais dobra a conta. Cento e vinte e oito bits dão um número com trinta e nove dígitos: na prática, endereço que não acaba."
+        },
+        {
+          "id": "escrita",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "pc",
+            "tipo": "v6_escrita",
+            "title": "Como se escreve"
+          },
+          "text": "Ele é escrito em oito blocos de números hexadecimais, separados por dois-pontos. E uma sequência de blocos de zeros pode virar dois-pontos duplo, para encurtar."
+        },
+        {
+          "id": "prefixo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "tipo": "v6_prefixo",
+            "title": "O prefixo"
+          },
+          "text": "O começo do endereço é o prefixo, que diz a rede. A parte final identifica o aparelho."
+        },
+        {
+          "id": "barra64",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "casa",
+            "eyebrow": "Casa do cliente",
+            "text": "Uma rede /64",
+            "highlight": [
+              "/64"
+            ]
+          },
+          "text": "Na casa do cliente, a rede local usa um prefixo barra sessenta e quatro: sobram sessenta e quatro bits só para os aparelhos."
+        },
+        {
+          "id": "delegacao",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "provedor",
+            "tipo": "v6_delegacao",
+            "title": "O provedor delega"
+          },
+          "text": "O provedor entrega um bloco ao roteador do cliente, e o roteador distribui esse prefixo na rede de casa. Cada aparelho monta o próprio endereço a partir dele."
+        },
+        {
+          "id": "sem_nat",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "tipo": "v6_sem_nat",
+            "title": "Sem NAT"
+          },
+          "text": "Com tanto endereço, não precisa de NAT: cada aparelho tem um endereço público. Isso resolve o problema do CGNAT para quem precisa de acesso de fora."
+        },
+        {
+          "id": "firewall",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "eyebrow": "Atenção",
+            "text": "Público não quer dizer aberto",
+            "highlight": [
+              "aberto"
+            ]
+          },
+          "text": "Mas endereço público não quer dizer aberto: o firewall do roteador continua bloqueando o que vem de fora sem pedido."
+        },
+        {
+          "id": "junto",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "rota",
+            "tipo": "v6_pilha_dupla",
+            "title": "Os dois juntos"
+          },
+          "text": "Na prática, os dois rodam juntos: o aparelho usa a versão seis quando o site tem, e a versão quatro quando não tem."
+        },
+        {
+          "id": "dica",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "eyebrow": "Dica de campo",
+            "text": "Confira a WAN e a LAN",
+            "highlight": [
+              "WAN",
+              "LAN"
+            ]
+          },
+          "text": "Na visita, veja no roteador se a WAN recebeu endereço da versão seis e se a LAN tem prefixo. Depois confirme num site de teste de IPv seis."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "globo",
+            "tipo": "v6_resumo",
+            "title": "IPv6: resumo"
+          },
+          "text": "Resumindo: cento e vinte e oito bits, escrita em hexadecimal, barra sessenta e quatro na casa do cliente, sem NAT, mas com firewall, e os dois protocolos lado a lado."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Próximo · EP 24",
+            "text": "MTU: o pacote que não passa",
+            "highlight": [
+              "MTU"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender o pacote que não passa por causa do MTU."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "IPv6"
+      },
+      {
+        "text": "SEM MEDO",
+        "hl": true
+      }
+    ],
+    "icon": "globe",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 23,
+      "total": 30
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #23 | IPv6 sem medo",
+      "abertura": "IPv6 sem medo: por que o IPv4 acabou, o endereço de 128 bits contra 32, como se escreve (8 blocos em hexadecimal e o ::), prefixo /64 na casa do cliente, a delegação de prefixo pelo provedor, por que não precisa de NAT (mas o firewall continua) e a pilha dupla IPv4 + IPv6. Com o que conferir no roteador na visita.",
+      "topicos": [
+        "🌍 IPv4 acabou",
+        "🔢 32 × 128 bits",
+        "✍️ Hexadecimal e ::",
+        "🏠 /64 na casa do cliente",
+        "🚫 Sem NAT",
+        "🛡️ Firewall continua"
+      ],
+      "cta": "Os clientes do seu provedor já recebem IPv6? Comenta aí!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom"
+      ],
+      "tags": [
+        "ipv6",
+        "ipv6 /64",
+        "prefix delegation",
+        "ipv4 acabou",
+        "endereço ipv6",
+        "ipv6 sem nat",
+        "pilha dupla",
+        "roteador",
+        "redes",
+        "provedor de internet"
+      ],
+      "comentario_fixado": "Os clientes do seu provedor já recebem IPv6?"
+    },
+    "tiktok": {
+      "legenda": "128 bits e endereço que não acaba: IPv6 sem medo. Comente!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom",
+        "#tecnico"
+      ],
+      "capa": "#23 IPv6"
+    }
+  }
+}

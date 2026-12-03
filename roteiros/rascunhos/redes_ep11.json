@@ -1,0 +1,251 @@
+{
+  "tema": "VLAN: porta access e trunk, tag 802.1Q e para que o provedor usa VLAN por serviço",
+  "slug": "redes11_vlan",
+  "formato": "curto",
+  "cena3d": "video:redes11",
+  "render_cedo": true,
+  "aprovado": false,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 11,
+    "total": 30,
+    "titulo": "VLAN na prática"
+  },
+  "chapters": [
+    {
+      "title": "VLAN na prática",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "fibra",
+            "eyebrow": "Mesma fibra, três serviços",
+            "text": "Como não se mistura?",
+            "highlight": [
+              "mistura?"
+            ]
+          },
+          "text": "Internet, telefone e TV chegam pela mesma fibra na casa do cliente. Como um não se mistura com o outro? VLAN."
+        },
+        {
+          "id": "o_que",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "switch",
+            "eyebrow": "VLAN",
+            "text": "Redes separadas no mesmo cabo",
+            "highlight": [
+              "separadas"
+            ]
+          },
+          "text": "VLAN é uma rede virtual: você divide um switch, ou um enlace, em várias redes separadas, que não se enxergam."
+        },
+        {
+          "id": "tag",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "quadro",
+            "tipo": "vlan_tag",
+            "title": "A etiqueta 802.1Q"
+          },
+          "text": "Para isso, cada quadro ganha uma etiqueta, a tag oito zero dois ponto um quê: quatro bytes com o número da VLAN dentro."
+        },
+        {
+          "id": "ids",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "quadro",
+            "tipo": "vlan_ids",
+            "title": "De 1 a 4094"
+          },
+          "text": "Esse número vai de um a quatro mil e noventa e quatro, e cada serviço ganha o seu. Por exemplo: cem para internet, duzentos para telefone, trezentos para TV."
+        },
+        {
+          "id": "access",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "porta",
+            "eyebrow": "Porta access",
+            "text": "Uma VLAN, sem etiqueta",
+            "highlight": [
+              "sem",
+              "etiqueta"
+            ]
+          },
+          "text": "Porta access é a do equipamento final: pertence a uma VLAN só, e o quadro sai sem etiqueta. O computador nem fica sabendo."
+        },
+        {
+          "id": "trunk",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "porta",
+            "eyebrow": "Porta trunk",
+            "text": "Várias VLANs, com etiqueta",
+            "highlight": [
+              "com",
+              "etiqueta"
+            ]
+          },
+          "text": "Porta trunk liga switch com switch, ou com a OLT e o roteador: carrega várias VLANs ao mesmo tempo, cada quadro com a sua etiqueta."
+        },
+        {
+          "id": "nativa",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "porta",
+            "tipo": "vlan_nativa",
+            "title": "VLAN nativa"
+          },
+          "text": "No trunk existe uma exceção, a VLAN nativa, a única que passa sem etiqueta. Se ela for diferente nas duas pontas, o tráfego cai na VLAN errada."
+        },
+        {
+          "id": "provedor",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "olt",
+            "tipo": "vlan_servicos",
+            "title": "Uma VLAN por serviço"
+          },
+          "text": "No provedor, cada serviço vai numa VLAN: a internet para o concentrador, o telefone para a central de voz, e a gerência para o NOC. Problema numa não derruba a outra."
+        },
+        {
+          "id": "erro",
+          "template": "headline",
+          "emocao": "surpresa contida",
+          "params": {
+            "peca": "onu",
+            "eyebrow": "Erro clássico",
+            "text": "VLAN errada, cliente sem IP",
+            "highlight": [
+              "sem",
+              "IP"
+            ]
+          },
+          "text": "E aqui mora o erro clássico de campo: ONU ou roteador com a VLAN errada. A fibra perfeita, o PON aceso, e o cliente não pega IP nem autentica."
+        },
+        {
+          "id": "conferir",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "eyebrow": "Dica de campo",
+            "text": "Confira a VLAN do serviço",
+            "highlight": [
+              "VLAN"
+            ]
+          },
+          "text": "Então, sinal bom e cliente sem navegar: antes de trocar o roteador, confira se a VLAN configurada é a mesma que o provedor usa para aquele serviço."
+        },
+        {
+          "id": "broadcast",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "switch",
+            "tipo": "vlan_broadcast",
+            "title": "Menos broadcast"
+          },
+          "text": "De bônus, cada VLAN segura o próprio broadcast: um aparelho fazendo barulho numa rede não inunda as outras."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "switch",
+            "tipo": "vlan_resumo",
+            "title": "VLAN: resumo"
+          },
+          "text": "Resumindo: VLAN separa redes no mesmo cabo, a tag carrega o número, access é uma VLAN sem etiqueta, e trunk leva várias, etiquetadas."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Próximo · EP 12",
+            "text": "Cabo de rede: 100 ou 1 giga?",
+            "highlight": [
+              "100",
+              "1 giga?"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender por que o cabo de rede só dá cem mega."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "VLAN"
+      },
+      {
+        "text": "NA PRÁTICA",
+        "hl": true
+      }
+    ],
+    "icon": "switch",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 11,
+      "total": 30
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #11 | VLAN na prática",
+      "abertura": "VLAN na prática para técnico de provedor: a tag 802.1Q (4 bytes, VLAN de 1 a 4094), porta access (uma VLAN, sem etiqueta) e trunk (várias VLANs etiquetadas), a VLAN nativa, uma VLAN por serviço (internet, voz, TV, gerência) e o erro clássico de campo: ONU ou roteador na VLAN errada, PON aceso e cliente sem IP.",
+      "topicos": [
+        "🏷️ Tag 802.1Q: 4 bytes",
+        "🔢 VLAN de 1 a 4094",
+        "🖥️ Access: uma VLAN, sem tag",
+        "🔗 Trunk: várias VLANs, com tag",
+        "⚠️ VLAN nativa igual nas duas pontas",
+        "🛠️ VLAN errada = cliente sem IP"
+      ],
+      "cta": "Quantas VLANs tem no seu provedor? Comenta aí!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom"
+      ],
+      "tags": [
+        "vlan",
+        "802.1q",
+        "porta access",
+        "porta trunk",
+        "vlan nativa",
+        "vlan por serviço",
+        "switch",
+        "provedor de internet",
+        "redes",
+        "técnico de redes"
+      ],
+      "comentario_fixado": "Quantas VLANs tem no seu provedor?"
+    },
+    "tiktok": {
+      "legenda": "PON aceso e cliente sem IP? Pode ser a VLAN. Comente!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom",
+        "#tecnico"
+      ],
+      "capa": "#11 VLAN"
+    }
+  }
+}

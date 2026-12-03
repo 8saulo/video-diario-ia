@@ -1081,6 +1081,63 @@
         add('rect', 0, { x: 40, y: y - 54, width: 920, height: 108, rx: 16, fill: 'rgba(255,255,255,.04)', stroke: 'none' }, t, 'pop');
         add('rect', 0, { x: 40, y: y - 54, width: 12, height: 108, rx: 6, fill: cor, stroke: 'none' }, t, 'pop');
         Tx(a, 80, y + 14, t, { tam: 35, al: 'start', cor: BR }); Tx(b, 930, y + 14, t + 0.1, { tam: 35, peso: 900, al: 'end', cor }); });
+    } else if (tipo === 'onu_los') {
+      // #08: LOS = perda de sinal óptico: sem luz (fibra cortada) ou luz fraca demais (abaixo da sensibilidade)
+      const onu = (y, t) => { Rr(700, y - 70, 250, 140, BR, t, 'rgba(255,255,255,.05)'); Tx('ONU', 825, y - 10, t + 0.05, { tam: 30 });
+        add('circle', 0, { cx: 805, cy: y + 35, r: 16, fill: RUIM, stroke: 'none' }, t + 0.1, 'pop'); Tx('LOS', 832, y + 47, t + 0.1, { tam: 22, cor: RUIM, al: 'start' }); };
+      Tx('sem luz', 60, 200, 0.2, { tam: 34, peso: 900, al: 'start', cor: RUIM });
+      L(60, 290, 380, 290, '#f2c230', 9, 0.3); L(460, 290, 700, 290, '#f2c230', 9, 0.3);
+      Luz([[60, 290], [380, 290]], 0.5, ACC2c, 13);
+      Pth('M390 255 L450 325 M450 255 L390 325', RUIM, 9, 0.8); Tx('fibra rompida', 420, 380, 0.9, { tam: 24, cor: RUIM });
+      onu(290, 0.4);
+      Tx('luz fraca demais', 60, 520, 1.4, { tam: 34, peso: 900, al: 'start', cor: '#ffb020' });
+      L(60, 610, 700, 610, '#f2c230', 9, 1.5); Luz([[60, 610], [700, 610]], 1.7, 'rgba(160,230,255,.45)', 6);
+      onu(610, 1.6);
+      Tag('−30 dBm', 380, 700, '#ffb020', 2.0); Tx('a ONU enxerga até uns −28', 380, 775, 2.2, { tam: 26, cor: BR });
+      add('rect', 0, { x: 120, y: 840, width: 760, height: 110, rx: 20, fill: 'rgba(255,77,77,.10)', stroke: RUIM, 'stroke-width': 5 }, 2.6, 'pop');
+      Tx('reiniciar não resolve', 500, 912, 2.7, { tam: 44, peso: 900, cor: RUIM });
+    } else if (tipo === 'onu_los_causas') {
+      // #08: onde procurar quando o LOS acende: drop, conector, curva e porta da CTO (no caminho CTO → casa)
+      Rr(40, 160, 150, 120, BR, 0.1); Tx('CTO', 115, 232, 0.15, { tam: 28 });
+      Pth('M190 220 C 330 300, 520 300, 640 220 L 640 380 Q 640 430, 690 430 L 820 430', '#5c6370', 10, 0.2);
+      Rr(820, 380, 140, 100, BR, 0.3); Tx('ONU', 890, 445, 0.35, { tam: 26 });
+      const ponto = (n, x, y, t) => { add('circle', 0, { cx: x, cy: y, r: 30, fill: '#ffb020', stroke: '#0b0d12', 'stroke-width': 4 }, t, 'pop'); Tx(String(n), x, y + 12, t, { tam: 26, peso: 900, cor: '#0b0d12' }); };
+      ponto(1, 415, 280, 0.6); ponto(2, 800, 430, 0.9); ponto(3, 640, 410, 1.2); ponto(4, 190, 220, 1.5);
+      const cards = [['1', 'drop rompido', 'árvore, poste, carro'], ['2', 'conector sujo', 'ou mal encaixado'], ['3', 'curva fechada', 'no canto, no grampo'], ['4', 'porta da CTO', 'com defeito ou trocada']];
+      cards.forEach(([n, a, b], k) => { const x = k % 2 ? 520 : 50, y = 560 + Math.floor(k / 2) * 200, t = 0.7 + k * 0.3;
+        add('rect', 0, { x, y, width: 430, height: 170, rx: 18, fill: 'rgba(255,255,255,.04)', stroke: 'rgba(255,176,32,.6)', 'stroke-width': 3 }, t, 'pop');
+        Tx(n, x + 45, y + 72, t, { tam: 40, peso: 900, cor: '#ffb020' }); Tx(a, x + 90, y + 72, t + 0.05, { tam: 30, peso: 900, al: 'start' }); Tx(b, x + 90, y + 128, t + 0.1, { tam: 24, al: 'start', cor: BR }); });
+    } else if (tipo === 'onu_faixa_rx') {
+      // #08: termômetro vertical da potência recebida na ONU (1490 nm): bom −8 a −25, atenção até −27, crítico abaixo
+      const Y0 = 150, Y1 = 900, v2y = v => Y0 + (Y1 - Y0) * (-v - 5) / 27;   // de −5 (topo) a −32 (base)
+      const zonas = [[-5, -8, RUIM, 'satura'], [-8, -25, OK, 'bom'], [-25, -27, '#ffb020', 'atenção'], [-27, -32, RUIM, 'crítico']];
+      zonas.forEach(([a, b, cor, n], k) => { const t = 0.3 + k * 0.35;
+        add('rect', 0, { x: 300, y: v2y(a), width: 120, height: v2y(b) - v2y(a), fill: cor, opacity: n === 'bom' ? 0.6 : 0.85, stroke: 'none' }, t, 'pop');
+        Tx(n, 470, (v2y(a) + v2y(b)) / 2 + 12, t + 0.1, { tam: n === 'bom' ? 44 : 30, peso: 900, cor, al: 'start' }); });
+      [-8, -25, -27].forEach((v, i) => { L(270, v2y(v), 300, v2y(v), BR, 4, 0.7 + i * 0.1); Tx(String(v).replace('-', '−'), 255, v2y(v) + 12, 0.75 + i * 0.1, { tam: 30, cor: BR, mono: true, al: 'end' }); });
+      Pth(`M300 ${v2y(-28)} L420 ${v2y(-28)}`, '#ffffff', 4, 1.6); Tx('sensibilidade ≈ −28', 640, v2y(-28) + 10, 1.7, { tam: 24, cor: BR, al: 'start' });
+      add('path', 0, { d: `M430 ${v2y(-30.6)} L470 ${v2y(-30.6) - 22} L470 ${v2y(-30.6) + 22} Z`, fill: '#ffffff', stroke: 'none' }, 2.1, 'pop');
+      Tag('−30,6: a do cliente', 700, v2y(-30.6) + 12, RUIM, 2.2);
+      Tx('dBm na ONU · 1490 nm', 360, 990, 2.5, { tam: 26, cor: BR });
+    } else if (tipo === 'onu_registro') {
+      // #08: a luz chega, mas a OLT não libera: número de série não cadastrado ou senha de autenticação errada
+      Rr(40, 170, 260, 170, BR, 0.1); Tx('ONU', 170, 240, 0.15, { tam: 32 }); Tx('SN 4E4F5531A7C2', 170, 300, 0.2, { tam: 20, cor: BR, mono: true });
+      Rr(700, 170, 260, 170, ACCc, 0.3); Tx('OLT', 830, 240, 0.35, { tam: 32 }); Tx('cadastro', 830, 300, 0.4, { tam: 24, cor: BR });
+      L(300, 230, 700, 230, '#f2c230', 8, 0.5); Luz([[300, 230], [700, 230]], 0.6, ACC2c, 12); Tx('luz chega ✓', 500, 200, 0.7, { tam: 26, cor: OK });
+      Pth('M700 290 L300 290', RUIM, 6, 1.1); Tx('não autorizada ✗', 500, 340, 1.2, { tam: 26, cor: RUIM });
+      const caixa = (y, a, b, t) => { add('rect', 0, { x: 60, y, width: 880, height: 150, rx: 18, fill: 'rgba(255,176,32,.07)', stroke: '#ffb020', 'stroke-width': 4 }, t, 'pop');
+        Tx(a, 100, y + 62, t, { tam: 32, peso: 900, al: 'start' }); Tx(b, 100, y + 115, t + 0.1, { tam: 24, al: 'start', cor: BR }); };
+      caixa(420, 'número de série não liberado', 'a ONU não está cadastrada naquela porta da OLT', 1.5);
+      caixa(600, 'senha de autenticação errada', 'o perfil cadastrado não bate com o da ONU', 1.9);
+      add('rect', 0, { x: 120, y: 810, width: 760, height: 120, rx: 20, fill: 'rgba(61,255,154,.10)', stroke: OK, 'stroke-width': 5 }, 2.4, 'pop');
+      Tx('resolve no sistema, não no poste', 500, 885, 2.5, { tam: 36, peso: 900, cor: OK });
+    } else if (tipo === 'onu_resumo') {
+      const linhas = [['LOS vermelho', 'luz: fibra, conector, CTO', RUIM, 'fixo'], ['PON piscando', 'registro na OLT', '#ffb020', 'pisca'], ['PON aceso', 'fibra boa e ONU registrada', OK, 'fixo'], ['LAN apagado', 'cabo até o roteador', DIM, 'off']];
+      linhas.forEach(([a, b, cor, modo], k) => { const y = 220 + k * 185, t = 0.4 + k * 0.45;
+        add('rect', 0, { x: 40, y: y - 70, width: 920, height: 140, rx: 18, fill: 'rgba(255,255,255,.04)', stroke: 'none' }, t, 'pop');
+        add('circle', 0, { cx: 115, cy: y, r: 30, fill: modo === 'off' ? 'none' : cor, stroke: cor, 'stroke-width': 5 }, t, 'pop');
+        if (modo === 'pisca') add('circle', 0, { cx: 115, cy: y, r: 46, fill: 'none', stroke: cor, 'stroke-width': 3, 'stroke-dasharray': '8 8' }, t + 0.1, 'pop');
+        Tx(a, 175, y - 6, t, { tam: 34, peso: 900, al: 'start' }); Tx(b, 175, y + 46, t + 0.1, { tam: 27, al: 'start', cor: BR }); });
     }
     // abertura do painel e desenho das linhas
     c.tl.fromTo(painel, { scaleY: 0.02, autoAlpha: 0 }, { scaleY: 1, autoAlpha: 1, duration: 0.5, ease: 'power3.out' }, 0);

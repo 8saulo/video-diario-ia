@@ -1,0 +1,224 @@
+{
+  "tema": "Checklist de visita técnica em fibra: potência, conectores, ONU, roteador, Wi-Fi e teste final com o cliente",
+  "slug": "redes30_checklist_visita",
+  "formato": "curto",
+  "cena3d": "video:redes30",
+  "render_cedo": true,
+  "aprovado": false,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 30,
+    "total": 30,
+    "titulo": "Checklist da visita técnica"
+  },
+  "chapters": [
+    {
+      "title": "Checklist da visita técnica",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "casa",
+            "eyebrow": "Último episódio",
+            "text": "O checklist da visita",
+            "highlight": [
+              "checklist"
+            ]
+          },
+          "text": "Último episódio da série, e ele junta tudo o que a gente viu: o checklist para sair da visita sem precisar voltar."
+        },
+        {
+          "id": "potencia",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "cto",
+            "tipo": "check_potencia",
+            "title": "1. Potência"
+          },
+          "text": "Primeiro, a potência: meça na CTO e na ONU, em mil quatrocentos e noventa. O ideal fica entre menos quinze e menos vinte e quatro dBm."
+        },
+        {
+          "id": "conectores",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "conector",
+            "tipo": "check_conectores",
+            "title": "2. Conectores"
+          },
+          "text": "Segundo, os conectores: limpe antes de encaixar, e confira que verde só encaixa com verde. Nada de misturar APC com UPC."
+        },
+        {
+          "id": "drop",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "drop",
+            "tipo": "check_drop",
+            "title": "3. Drop e curvas"
+          },
+          "text": "Terceiro, o drop: bem preso, sem curva fechada, sem dobra na entrada da casa. Uma curva mal feita hoje vira chamado amanhã."
+        },
+        {
+          "id": "onu",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "onu",
+            "tipo": "check_onu",
+            "title": "4. LEDs da ONU"
+          },
+          "text": "Quarto, a ONU: PON aceso fixo e LOS apagado. Qualquer coisa diferente disso, não feche a visita."
+        },
+        {
+          "id": "roteador",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "tipo": "check_roteador",
+            "title": "5. Roteador"
+          },
+          "text": "Quinto, o roteador: PPPoE conectado, VLAN certa, IP na WAN e, se o provedor entrega, endereço da versão seis também."
+        },
+        {
+          "id": "wifi",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "casa",
+            "tipo": "check_wifi",
+            "title": "6. Wi-Fi"
+          },
+          "text": "Sexto, o Wi-Fi: canal livre, as duas faixas ligadas, e o sinal medido nos cômodos que o cliente mais usa."
+        },
+        {
+          "id": "teste",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "pc",
+            "tipo": "check_teste",
+            "title": "7. Teste de velocidade"
+          },
+          "text": "Sétimo, o teste: primeiro no cabo, depois no Wi-Fi, com o cliente olhando. Ele vê os dois números e entende o resultado."
+        },
+        {
+          "id": "registro",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "celular",
+            "tipo": "check_registro",
+            "title": "8. Registro"
+          },
+          "text": "Oitavo, registre: foto da medição de potência, dos LEDs e do teste no sistema. Se o cliente ligar, o colega já sabe como você deixou."
+        },
+        {
+          "id": "orientar",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "casa",
+            "eyebrow": "Antes de sair",
+            "text": "Explique ao cliente",
+            "highlight": [
+              "Explique"
+            ]
+          },
+          "text": "E antes de sair, explique: onde fica melhor o Wi-Fi, que aparelho usa qual faixa, e o que fazer se a luz vermelha acender."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "casa",
+            "tipo": "check_resumo",
+            "title": "Checklist: resumo"
+          },
+          "text": "Resumindo: potência, conectores, drop, ONU, roteador, Wi-Fi, teste e registro. Oito passos, e a visita não volta."
+        },
+        {
+          "id": "fim",
+          "template": "headline",
+          "emocao": "acolhedor, grato",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Redes na Prática",
+            "text": "Obrigado por acompanhar",
+            "highlight": [
+              "Obrigado"
+            ]
+          },
+          "text": "E assim fechamos a série Redes na Prática. Obrigado por acompanhar até aqui. Salve o checklist e mande para o colega da equipe."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "CHECKLIST"
+      },
+      {
+        "text": "DA VISITA",
+        "hl": true
+      }
+    ],
+    "icon": "check",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 30,
+      "total": 30
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #30 | Checklist da visita técnica",
+      "abertura": "O checklist da visita técnica em fibra, para sair sem precisar voltar: potência na CTO e na ONU (ideal de −15 a −24 dBm em 1490 nm), conectores limpos e APC com APC, drop sem curva fechada, LEDs da ONU, roteador (PPPoE, VLAN, IPv4 e IPv6), Wi-Fi nos cômodos, teste no cabo e no Wi-Fi com o cliente e o registro no sistema. Último episódio da série Redes na Prática.",
+      "topicos": [
+        "📏 Potência: −15 a −24 dBm",
+        "🧽 Conectores limpos, APC com APC",
+        "🌀 Drop sem curva fechada",
+        "💡 PON aceso, LOS apagado",
+        "📡 Roteador e Wi-Fi conferidos",
+        "📝 Teste com o cliente e registro"
+      ],
+      "cta": "O que mais você colocaria nesse checklist? Comenta aí!",
+      "hashtags": [
+        "#gpon",
+        "#ftth",
+        "#fibraoptica"
+      ],
+      "tags": [
+        "checklist visita técnica",
+        "instalação de fibra",
+        "ftth",
+        "potência óptica",
+        "onu",
+        "conector apc",
+        "teste de velocidade",
+        "técnico de fibra",
+        "provedor de internet",
+        "redes"
+      ],
+      "comentario_fixado": "O que mais você colocaria nesse checklist?"
+    },
+    "tiktok": {
+      "legenda": "8 passos para a visita técnica não voltar. Comente!",
+      "hashtags": [
+        "#gpon",
+        "#ftth",
+        "#fibraoptica",
+        "#redes"
+      ],
+      "capa": "#30 Checklist"
+    }
+  }
+}

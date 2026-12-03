@@ -1,0 +1,245 @@
+{
+  "tema": "DNS: como o nome vira IP e por que um DNS fora do ar parece queda de internet",
+  "slug": "redes16_dns",
+  "formato": "curto",
+  "cena3d": "video:redes16",
+  "render_cedo": true,
+  "aprovado": false,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 16,
+    "total": 30,
+    "titulo": "Sem DNS, sem internet"
+  },
+  "chapters": [
+    {
+      "title": "Sem DNS, sem internet",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "pc",
+            "eyebrow": "Cliente: caiu a internet",
+            "text": "Mas o ping responde",
+            "highlight": [
+              "ping"
+            ]
+          },
+          "text": "O cliente jura que a internet caiu, nenhum site abre, mas o ping para um IP da internet responde normal. Isso tem nome: DNS."
+        },
+        {
+          "id": "o_que",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "globo",
+            "eyebrow": "DNS",
+            "text": "A agenda da internet",
+            "highlight": [
+              "agenda"
+            ]
+          },
+          "text": "O DNS é a agenda da internet: transforma o nome do site, que a gente decora, no endereço IP, que a rede usa."
+        },
+        {
+          "id": "pergunta",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "pc",
+            "tipo": "dns_consulta",
+            "title": "A pergunta"
+          },
+          "text": "Quando você digita um endereço, o aparelho pergunta ao servidor DNS qual é o IP daquele nome. Só depois de ter a resposta é que ele conecta no site."
+        },
+        {
+          "id": "caminho",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "globo",
+            "tipo": "dns_hierarquia",
+            "title": "Quem sabe a resposta"
+          },
+          "text": "Se o servidor não sabe, ele pergunta na ordem: primeiro à raiz, depois ao servidor do final, como o ponto b r, e por fim ao servidor que responde por aquele domínio."
+        },
+        {
+          "id": "cache",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "tipo": "dns_cache",
+            "title": "Cache"
+          },
+          "text": "A resposta fica guardada um tempo, no cache. Por isso a segunda visita ao mesmo site é mais rápida."
+        },
+        {
+          "id": "sintoma",
+          "template": "headline",
+          "emocao": "surpresa contida",
+          "params": {
+            "peca": "pc",
+            "eyebrow": "DNS fora do ar",
+            "text": "Parece que a internet caiu",
+            "highlight": [
+              "caiu"
+            ]
+          },
+          "text": "Agora, se o servidor DNS para de responder, nenhum nome vira IP. A conexão está lá, mas para o cliente é como se a internet tivesse caído."
+        },
+        {
+          "id": "teste",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "dns_teste_ping",
+            "title": "O teste que separa"
+          },
+          "text": "O teste que separa as duas coisas: pingue um IP fixo, como oito ponto oito ponto oito ponto oito, e depois um nome. O IP responde e o nome não? É DNS."
+        },
+        {
+          "id": "nslookup",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "dns_nslookup",
+            "title": "nslookup"
+          },
+          "text": "Para confirmar, use o nslookup com o nome do site: ele mostra qual servidor respondeu, e se respondeu."
+        },
+        {
+          "id": "origem",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "roteador",
+            "eyebrow": "De onde vem o DNS",
+            "text": "Do DHCP ou da config",
+            "highlight": [
+              "DHCP"
+            ]
+          },
+          "text": "O endereço do DNS normalmente chega pelo DHCP, junto com o IP. Ou está fixo na configuração do roteador ou do aparelho."
+        },
+        {
+          "id": "dica",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "eyebrow": "Dica de campo",
+            "text": "Confira o DNS configurado",
+            "highlight": [
+              "DNS"
+            ]
+          },
+          "text": "Na visita, veja que DNS está configurado. Um DNS antigo, fixo à mão, ou um servidor fora do ar explicam muito chamado de internet lenta ou caindo."
+        },
+        {
+          "id": "flush",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "dns_flush",
+            "title": "Limpe o cache"
+          },
+          "text": "Trocou o DNS e algum site continua estranho? No Windows, ipconfig barra flushdns limpa o cache do aparelho."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "globo",
+            "tipo": "dns_resumo",
+            "title": "DNS: resumo"
+          },
+          "text": "Resumindo: o DNS transforma nome em IP, a resposta fica em cache, e IP que responde com nome que não responde é problema de DNS, não de conexão."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Próximo · EP 17",
+            "text": "Ping e traceroute",
+            "highlight": [
+              "ping",
+              "traceroute"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender a usar ping e traceroute."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "SEM DNS"
+      },
+      {
+        "text": "SEM INTERNET",
+        "hl": true
+      }
+    ],
+    "icon": "globe",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 16,
+      "total": 30
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #16 | Sem DNS, sem internet",
+      "abertura": "Por que um DNS fora do ar parece queda de internet: como o nome do site vira IP, a consulta da raiz até o servidor do domínio, o cache, o teste que separa conexão de DNS (pingar um IP e depois um nome), o nslookup, de onde vem o DNS (DHCP ou configuração fixa) e o ipconfig /flushdns.",
+      "topicos": [
+        "📒 DNS = agenda da internet",
+        "❓ Nome vira IP antes de conectar",
+        "🌐 Raiz → .br → domínio",
+        "💾 Cache",
+        "🧪 IP responde, nome não = DNS",
+        "🧹 ipconfig /flushdns"
+      ],
+      "cta": "Quantos chamados de 'internet caiu' eram DNS? Comenta aí!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom"
+      ],
+      "tags": [
+        "dns",
+        "dns fora do ar",
+        "servidor dns",
+        "nslookup",
+        "flushdns",
+        "resolução de nomes",
+        "internet não abre site",
+        "redes",
+        "técnico de redes",
+        "provedor de internet"
+      ],
+      "comentario_fixado": "Quantos chamados de 'internet caiu' eram DNS?"
+    },
+    "tiktok": {
+      "legenda": "O ping responde e o site não abre? É DNS. Comente!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom",
+        "#tecnico"
+      ],
+      "capa": "#16 DNS"
+    }
+  }
+}

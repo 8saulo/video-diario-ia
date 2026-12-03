@@ -1,0 +1,252 @@
+{
+  "tema": "Cabo de rede que negocia 100 Mbps em vez de 1 Gbps: 4 pares, pares rompidos, categoria do cabo e crimpagem",
+  "slug": "redes12_cabo_100_1000",
+  "formato": "curto",
+  "cena3d": "video:redes12",
+  "render_cedo": true,
+  "aprovado": false,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 12,
+    "total": 30,
+    "titulo": "Cabo de rede: 100 ou 1 giga?"
+  },
+  "chapters": [
+    {
+      "title": "Cabo de rede",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "roteador",
+            "eyebrow": "Plano de 500 mega",
+            "text": "O teste dá 94",
+            "highlight": [
+              "94"
+            ]
+          },
+          "text": "O cliente contratou quinhentos mega, e o teste no cabo não passa de noventa e quatro. O culpado quase sempre é o próprio cabo de rede."
+        },
+        {
+          "id": "noventa",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "tipo": "cabo_94",
+            "title": "Por que 94?"
+          },
+          "text": "Noventa e quatro é o teto real de uma porta de cem megabits, depois dos cabeçalhos. Esse número é a assinatura de um link que negociou em cem."
+        },
+        {
+          "id": "pares",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "cabo",
+            "tipo": "cabo_pares",
+            "title": "4 pares, 8 fios"
+          },
+          "text": "O cabo tem quatro pares, oito fios. Para cem megabits bastam dois pares, o laranja e o verde. Para um gigabit, precisa dos quatro, todos transmitindo ao mesmo tempo."
+        },
+        {
+          "id": "rompido",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "cabo",
+            "eyebrow": "Par rompido",
+            "text": "O link cai para 100",
+            "highlight": [
+              "100"
+            ]
+          },
+          "text": "Se um fio do par azul ou do marrom estiver rompido, ou mal crimpado, a placa não fecha o gigabit e negocia em cem, sem mostrar erro nenhum."
+        },
+        {
+          "id": "crimpagem",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "conector",
+            "tipo": "cabo_crimpagem",
+            "title": "Crimpagem certa"
+          },
+          "text": "Na crimpagem, use o mesmo padrão nas duas pontas, T quinhentos e sessenta e oito A ou B, e destrance o mínimo: no máximo uns treze milímetros antes do conector."
+        },
+        {
+          "id": "categoria",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "cabo",
+            "eyebrow": "Categoria",
+            "text": "Cat5e ou superior",
+            "highlight": [
+              "Cat5e"
+            ]
+          },
+          "text": "A categoria também importa: para gigabit, no mínimo cat cinco e, ou cat seis. Cabo antigo de categoria cinco pode não segurar."
+        },
+        {
+          "id": "cca",
+          "template": "diagrama",
+          "emocao": "surpresa contida",
+          "params": {
+            "peca": "cabo",
+            "tipo": "cabo_cca",
+            "title": "Cobre ou alumínio?"
+          },
+          "text": "E cuidado com cabo barato de alumínio revestido de cobre, o CCA: tem mais resistência, mais perda, e derruba o link para cem onde o cobre aguentaria."
+        },
+        {
+          "id": "distancia",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "cabo",
+            "eyebrow": "Limite",
+            "text": "Máximo de 100 metros",
+            "highlight": [
+              "100",
+              "metros"
+            ]
+          },
+          "text": "O limite do par trançado é de cem metros por lance. Passou disso, o link fica instável ou desce de velocidade."
+        },
+        {
+          "id": "porta",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "roteador",
+            "eyebrow": "Não é só o cabo",
+            "text": "Porta de 100 no aparelho",
+            "highlight": [
+              "100"
+            ]
+          },
+          "text": "Antes de culpar o cabo, confira as duas pontas: roteador antigo com porta LAN de cem, ou notebook com placa de cem, também travam em noventa e quatro."
+        },
+        {
+          "id": "testar",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "testador",
+            "eyebrow": "Dica de campo",
+            "text": "Testador: os 8 fios",
+            "highlight": [
+              "8",
+              "fios"
+            ]
+          },
+          "text": "Na visita, passe o testador e veja os oito fios acendendo na ordem. Se o quatro, o cinco, o sete ou o oito falhar, achou o motivo."
+        },
+        {
+          "id": "link",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "pc",
+            "tipo": "cabo_link",
+            "title": "Onde ver a velocidade"
+          },
+          "text": "E confirme a velocidade do link no próprio aparelho: no computador, no status da placa de rede; no roteador, na tela das portas. Tem que aparecer mil megabits."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "cabo",
+            "tipo": "cabo_resumo",
+            "title": "100 ou 1 giga: resumo"
+          },
+          "text": "Resumindo: noventa e quatro é link de cem, gigabit precisa dos quatro pares, crimpagem e categoria certas, até cem metros, e porta de gigabit nas duas pontas."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Próximo · EP 13",
+            "text": "Porta do switch não sobe",
+            "highlight": [
+              "não",
+              "sobe"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender a ler o status da porta do switch."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "100 OU"
+      },
+      {
+        "text": "1 GIGA?",
+        "hl": true
+      }
+    ],
+    "icon": "cable",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 12,
+      "total": 30
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #12 | Cabo de rede: 100 ou 1 giga?",
+      "abertura": "Por que o cabo de rede trava em 100 Mbps (94 no teste) quando o plano é maior: o gigabit usa os 4 pares e o 100 só 2, então um fio rompido do par azul ou marrom derruba o link para 100 sem erro. Mais: crimpagem T568A/B, categoria (Cat5e ou Cat6), cabo CCA, limite de 100 m, porta de 100 no aparelho e o teste dos 8 fios.",
+      "topicos": [
+        "🔢 94 Mbps = link de 100",
+        "🧵 Gigabit usa os 4 pares",
+        "✂️ Par azul ou marrom rompido",
+        "🔧 Crimpagem: mesmo padrão, destrance pouco",
+        "📦 Cat5e/Cat6, nada de CCA",
+        "📏 Até 100 m por lance"
+      ],
+      "cta": "Qual foi o cabo mais estranho que você já achou numa visita? Comenta aí!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom"
+      ],
+      "tags": [
+        "cabo de rede",
+        "100 mega",
+        "1 giga",
+        "gigabit",
+        "par trançado",
+        "crimpagem",
+        "t568b",
+        "cat5e",
+        "cat6",
+        "cabo cca",
+        "testador de cabo",
+        "provedor de internet"
+      ],
+      "comentario_fixado": "Qual foi o cabo mais estranho que você já achou numa visita?"
+    },
+    "tiktok": {
+      "legenda": "Plano de 500 e o teste dá 94? O problema é o cabo. Comente!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom",
+        "#tecnico"
+      ],
+      "capa": "#12 Cabo de rede"
+    }
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "tema": "Latência, jitter e perda de pacotes: valores bons para jogo e chamada de vídeo",
+  "slug": "redes18_latencia_jitter",
+  "formato": "curto",
+  "cena3d": "video:redes18",
+  "render_cedo": true,
+  "aprovado": false,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 18,
+    "total": 30,
+    "titulo": "Latência, jitter e perda"
+  },
+  "chapters": [
+    {
+      "title": "Latência, jitter e perda",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "pc",
+            "eyebrow": "Velocidade ótima, mas...",
+            "text": "O jogo trava e a chamada picota",
+            "highlight": [
+              "trava"
+            ]
+          },
+          "text": "O teste de velocidade deu ótimo, mas o jogo trava e a chamada de vídeo picota. O problema não é velocidade: é latência, jitter ou perda."
+        },
+        {
+          "id": "latencia",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "rota",
+            "tipo": "lat_latencia",
+            "title": "Latência"
+          },
+          "text": "Latência é o tempo que o pacote leva para ir e voltar, aquele número do ping, em milissegundos. Quanto menor, mais rápida a resposta."
+        },
+        {
+          "id": "lat_valores",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "pc",
+            "tipo": "lat_valores_jogo",
+            "title": "Latência boa para jogo"
+          },
+          "text": "Para jogo online, abaixo de cinquenta milissegundos é excelente, e até cem ainda dá para jogar. Acima disso, o atraso começa a aparecer."
+        },
+        {
+          "id": "jitter",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "rota",
+            "tipo": "lat_jitter",
+            "title": "Jitter"
+          },
+          "text": "Jitter é a variação da latência: um pacote chega em vinte milissegundos, o outro em cento e vinte. É isso que deixa a voz robotizada na chamada."
+        },
+        {
+          "id": "jitter_valor",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "pc",
+            "tipo": "lat_jitter_valor",
+            "title": "Jitter bom"
+          },
+          "text": "Para chamada de voz e vídeo, o jitter deve ficar abaixo de uns trinta milissegundos."
+        },
+        {
+          "id": "perda",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "rota",
+            "tipo": "lat_perda",
+            "title": "Perda de pacotes"
+          },
+          "text": "E perda é o pacote que simplesmente não chega. O ideal é zero; acima de um por cento, a chamada já picota e o jogo dá teleporte."
+        },
+        {
+          "id": "wifi",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "roteador",
+            "eyebrow": "Suspeito número um",
+            "text": "O Wi-Fi",
+            "highlight": [
+              "Wi-Fi"
+            ]
+          },
+          "text": "O suspeito número um de jitter e perda é o Wi-Fi: parede, distância e interferência fazem os pacotes chegarem atrasados ou nem chegarem."
+        },
+        {
+          "id": "cabo_x_wifi",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "pc",
+            "tipo": "lat_cabo_wifi",
+            "title": "Cabo x Wi-Fi"
+          },
+          "text": "O teste é comparar: o mesmo ping no cabo e no Wi-Fi. Se no cabo fica estável e no Wi-Fi varia muito, achou o culpado."
+        },
+        {
+          "id": "carga",
+          "template": "diagrama",
+          "emocao": "surpresa contida",
+          "params": {
+            "peca": "roteador",
+            "tipo": "lat_carga",
+            "title": "Latência com a rede ocupada"
+          },
+          "text": "Outro clássico: a latência explode quando alguém está baixando ou enviando arquivo grande. É a fila do roteador lotando, e todo o resto espera."
+        },
+        {
+          "id": "teste_carga",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "eyebrow": "Dica de campo",
+            "text": "Pingue durante o download",
+            "highlight": [
+              "durante"
+            ]
+          },
+          "text": "Para pegar isso, deixe um ping rodando e, ao mesmo tempo, faça um download pesado. Se o tempo dispara, o problema é a fila, não a fibra."
+        },
+        {
+          "id": "onde",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "rota",
+            "tipo": "lat_onde",
+            "title": "Onde medir"
+          },
+          "text": "Meça primeiro até o roteador do cliente, depois até o provedor. Perda já dentro de casa não é culpa da rede lá fora."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "pc",
+            "tipo": "lat_resumo",
+            "title": "Latência, jitter e perda: resumo"
+          },
+          "text": "Resumindo: latência é o tempo, jitter é a variação, perda é o pacote que some. Para jogo e chamada, esses três importam mais que a velocidade."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Próximo · EP 19",
+            "text": "Wi-Fi 2,4 GHz ou 5 GHz?",
+            "highlight": [
+              "2,4",
+              "5 GHz?"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender a diferença entre Wi-Fi dois vírgula quatro e cinco gigahertz."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "LATÊNCIA"
+      },
+      {
+        "text": "E JITTER",
+        "hl": true
+      }
+    ],
+    "icon": "signal",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 18,
+      "total": 30
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #18 | Latência, jitter e perda",
+      "abertura": "Por que o teste de velocidade dá ótimo e mesmo assim o jogo trava e a chamada picota: latência (tempo de ida e volta), jitter (variação) e perda de pacotes, com os valores bons para jogo e chamada de vídeo. Mais: o Wi-Fi como suspeito número um, a comparação cabo × Wi-Fi e a latência que explode com a rede ocupada.",
+      "topicos": [
+        "⏱️ Latência: < 50 ms excelente",
+        "〰️ Jitter: < 30 ms para chamada",
+        "📉 Perda: acima de 1% picota",
+        "📶 Wi-Fi: suspeito número um",
+        "🔌 Compare cabo × Wi-Fi",
+        "📦 Pingue durante o download"
+      ],
+      "cta": "O que mais trava o jogo dos seus clientes? Comenta aí!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom"
+      ],
+      "tags": [
+        "latência",
+        "jitter",
+        "perda de pacotes",
+        "ping alto",
+        "chamada picotando",
+        "jogo travando",
+        "bufferbloat",
+        "wi-fi",
+        "redes",
+        "provedor de internet"
+      ],
+      "comentario_fixado": "O que mais trava o jogo dos seus clientes?"
+    },
+    "tiktok": {
+      "legenda": "Velocidade boa e jogo travando? É latência, jitter ou perda. Comente!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom",
+        "#tecnico"
+      ],
+      "capa": "#18 Latência e jitter"
+    }
+  }
+}

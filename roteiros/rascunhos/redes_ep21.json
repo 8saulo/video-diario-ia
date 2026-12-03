@@ -1,0 +1,245 @@
+{
+  "tema": "PPPoE: como o roteador do cliente autentica no provedor, usuário e senha e o MTU de 1492",
+  "slug": "redes21_pppoe",
+  "formato": "curto",
+  "cena3d": "video:redes21",
+  "render_cedo": true,
+  "aprovado": false,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 21,
+    "total": 30,
+    "titulo": "PPPoE: o login do cliente"
+  },
+  "chapters": [
+    {
+      "title": "PPPoE",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "roteador",
+            "eyebrow": "Fibra boa, PON aceso",
+            "text": "E o roteador não conecta",
+            "highlight": [
+              "não",
+              "conecta"
+            ]
+          },
+          "text": "Fibra boa, PON aceso, VLAN certa, e o roteador não conecta. Hora de olhar o PPPoE, o login do cliente no provedor."
+        },
+        {
+          "id": "o_que",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "roteador",
+            "eyebrow": "PPPoE",
+            "text": "Usuário e senha do cliente",
+            "highlight": [
+              "Usuário",
+              "senha"
+            ]
+          },
+          "text": "O PPPoE é como o roteador do cliente se identifica no provedor: com um usuário e uma senha, igual a um login."
+        },
+        {
+          "id": "descoberta",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "rota",
+            "tipo": "pppoe_descoberta",
+            "title": "1. Descoberta"
+          },
+          "text": "Primeiro, a descoberta: o roteador procura um concentrador na rede, o concentrador responde, e os dois combinam uma sessão."
+        },
+        {
+          "id": "autentica",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "concentrador",
+            "tipo": "pppoe_autentica",
+            "title": "2. Autenticação"
+          },
+          "text": "Depois, a autenticação: o roteador manda usuário e senha, e o concentrador confere no servidor de autenticação do provedor."
+        },
+        {
+          "id": "ip",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "concentrador",
+            "tipo": "pppoe_ip",
+            "title": "3. O IP"
+          },
+          "text": "Se estiver tudo certo, o cliente recebe o IP, e só a partir daí navega."
+        },
+        {
+          "id": "erro_senha",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "pppoe_erro_senha",
+            "title": "Senha errada"
+          },
+          "text": "Quando falha, o log do roteador conta onde parou. Falha de autenticação é usuário ou senha errados, ou cadastro bloqueado no sistema."
+        },
+        {
+          "id": "erro_vlan",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "pppoe_erro_vlan",
+            "title": "Sem resposta"
+          },
+          "text": "Já se o roteador fica procurando e ninguém responde, o pedido nem chega ao concentrador: quase sempre VLAN errada ou ONU não liberada."
+        },
+        {
+          "id": "mtu",
+          "template": "headline",
+          "emocao": "surpresa contida",
+          "params": {
+            "peca": "roteador",
+            "eyebrow": "MTU 1492",
+            "text": "O detalhe que trava sites",
+            "highlight": [
+              "1492"
+            ]
+          },
+          "text": "E tem um detalhe que pega muita gente: o MTU. No PPPoE ele é de mil quatrocentos e noventa e dois, não mil e quinhentos."
+        },
+        {
+          "id": "por_que_mtu",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "quadro",
+            "tipo": "pppoe_cabecalho",
+            "title": "Por que 1492"
+          },
+          "text": "É porque o PPPoE acrescenta oito bytes de cabeçalho em cada pacote. Mil e quinhentos menos oito dá mil quatrocentos e noventa e dois."
+        },
+        {
+          "id": "sintoma_mtu",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "pc",
+            "tipo": "pppoe_mtu_sintoma",
+            "title": "MTU errado"
+          },
+          "text": "Com o MTU errado, a conexão sobe e o ping funciona, mas alguns sites não carregam, ou carregam pela metade."
+        },
+        {
+          "id": "dica",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "eyebrow": "Dica de campo",
+            "text": "Confira usuário, VLAN e MTU",
+            "highlight": [
+              "usuário",
+              "VLAN",
+              "MTU"
+            ]
+          },
+          "text": "Na visita, confira nessa ordem: o usuário e a senha, a VLAN da internet e o MTU. Isso resolve a maior parte dos roteadores que não conectam."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "tipo": "pppoe_resumo",
+            "title": "PPPoE: resumo"
+          },
+          "text": "Resumindo: PPPoE é o login do cliente, falha de autenticação é cadastro, sem resposta é VLAN, e o MTU certo é mil quatrocentos e noventa e dois."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Próximo · EP 22",
+            "text": "NAT e CGNAT",
+            "highlight": [
+              "CGNAT"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender o que é NAT e CGNAT."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "PPPoE"
+      },
+      {
+        "text": "NA PRÁTICA",
+        "hl": true
+      }
+    ],
+    "icon": "lock",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 21,
+      "total": 30
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #21 | PPPoE: o login do cliente",
+      "abertura": "Como o PPPoE autentica o cliente no provedor: a descoberta do concentrador, a autenticação com usuário e senha, a entrega do IP e como ler as falhas (autenticação = cadastro; sem resposta = VLAN ou ONU não liberada). Mais: por que o MTU do PPPoE é 1492 (1500 menos 8 bytes de cabeçalho) e o sintoma de MTU errado.",
+      "topicos": [
+        "🔑 PPPoE = login do cliente",
+        "🔍 Descoberta do concentrador",
+        "✅ Autenticação e IP",
+        "❌ Falha de autenticação = cadastro",
+        "📭 Sem resposta = VLAN",
+        "📦 MTU 1492 = 1500 − 8"
+      ],
+      "cta": "Qual erro de PPPoE você mais pega? Comenta aí!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom"
+      ],
+      "tags": [
+        "pppoe",
+        "pppoe autenticação",
+        "mtu 1492",
+        "concentrador",
+        "login do cliente",
+        "falha de autenticação pppoe",
+        "roteador não conecta",
+        "redes",
+        "técnico de redes",
+        "provedor de internet"
+      ],
+      "comentario_fixado": "Qual erro de PPPoE você mais pega?"
+    },
+    "tiktok": {
+      "legenda": "PON aceso e o roteador não conecta? Confira o PPPoE. Comente!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom",
+        "#tecnico"
+      ],
+      "capa": "#21 PPPoE"
+    }
+  }
+}

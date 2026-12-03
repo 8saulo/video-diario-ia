@@ -1,0 +1,240 @@
+{
+  "tema": "Teste de velocidade: cabo x Wi-Fi, servidor, aparelho do cliente e por que o resultado engana",
+  "slug": "redes29_teste_velocidade",
+  "formato": "curto",
+  "cena3d": "video:redes29",
+  "render_cedo": true,
+  "aprovado": false,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 29,
+    "total": 30,
+    "titulo": "Teste de velocidade correto"
+  },
+  "chapters": [
+    {
+      "title": "Teste de velocidade correto",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "celular",
+            "eyebrow": "Plano de 500 mega",
+            "text": "O teste deu 80",
+            "highlight": [
+              "80"
+            ]
+          },
+          "text": "Plano de quinhentos mega, e o teste no celular deu oitenta. O cliente já ligou reclamando. Mas esse teste mede a internet, ou mede o celular?"
+        },
+        {
+          "id": "wifi",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "casa",
+            "tipo": "vel_wifi",
+            "title": "Wi-Fi limita"
+          },
+          "text": "O Wi-Fi é o primeiro gargalo: distância, parede e o próprio celular limitam a velocidade bem abaixo do plano."
+        },
+        {
+          "id": "cabo",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "pc",
+            "eyebrow": "Teste certo",
+            "text": "No cabo, direto no roteador",
+            "highlight": [
+              "cabo"
+            ]
+          },
+          "text": "Por isso o teste que vale é no cabo, com um computador ligado direto no roteador."
+        },
+        {
+          "id": "porta",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "pc",
+            "tipo": "vel_porta_100",
+            "title": "Porta de cem"
+          },
+          "text": "E confira a porta: se o link negociou em cem megabits, o teste para em uns noventa e quatro, não importa o plano."
+        },
+        {
+          "id": "aparelho",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "celular",
+            "tipo": "vel_aparelho",
+            "title": "O aparelho do cliente"
+          },
+          "text": "O aparelho também pesa: celular antigo, notebook com placa fraca ou cheio de programa aberto não alcançam os quinhentos."
+        },
+        {
+          "id": "servidor",
+          "template": "diagrama",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "globo",
+            "tipo": "vel_servidor",
+            "title": "O servidor do teste"
+          },
+          "text": "Depois, o servidor: escolha um próximo, de preferência dentro da rede do provedor. Servidor longe ou lotado derruba o resultado."
+        },
+        {
+          "id": "uso",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "casa",
+            "tipo": "vel_uso",
+            "title": "Quem mais está usando"
+          },
+          "text": "E veja quem mais está usando: a TV no streaming, alguém baixando jogo, o celular fazendo backup. Tudo isso divide a banda."
+        },
+        {
+          "id": "normal",
+          "template": "diagrama",
+          "emocao": "surpresa contida",
+          "params": {
+            "peca": "pc",
+            "tipo": "vel_cabecalho",
+            "title": "O que é normal"
+          },
+          "text": "Mesmo com tudo certo, o teste dá um pouco menos que o plano, por causa dos cabeçalhos. Quinhentos contratados e uns quatrocentos e setenta medidos é normal."
+        },
+        {
+          "id": "repetir",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "pc",
+            "eyebrow": "Dica de campo",
+            "text": "Teste mais de uma vez",
+            "highlight": [
+              "mais",
+              "de",
+              "uma"
+            ]
+          },
+          "text": "Faça o teste mais de uma vez, e anote. Um resultado isolado pode ter pegado um pico de uso."
+        },
+        {
+          "id": "comparar",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "casa",
+            "tipo": "vel_cabo_wifi",
+            "title": "Cabo e Wi-Fi, lado a lado"
+          },
+          "text": "Depois mostre ao cliente os dois números lado a lado: cabo e Wi-Fi. Ele entende na hora que a internet chega, e que o gargalo está dentro de casa."
+        },
+        {
+          "id": "latencia",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "pc",
+            "tipo": "vel_latencia",
+            "title": "Não é só velocidade"
+          },
+          "text": "E olhe também a latência do teste, principalmente com a rede carregada. Para jogo e chamada, ela importa mais que os quinhentos."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "pc",
+            "tipo": "vel_resumo",
+            "title": "Teste de velocidade: resumo"
+          },
+          "text": "Resumindo: teste no cabo, com porta de gigabit, servidor próximo, rede sem uso, mais de uma vez, e mostre cabo e Wi-Fi lado a lado."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Próximo · EP 30",
+            "text": "Checklist da visita técnica",
+            "highlight": [
+              "Checklist"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender o checklist da visita técnica."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "TESTE DE"
+      },
+      {
+        "text": "VELOCIDADE",
+        "hl": true
+      }
+    ],
+    "icon": "signal",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 29,
+      "total": 30
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #29 | Teste de velocidade correto",
+      "abertura": "Como fazer um teste de velocidade correto e por que o resultado engana: o Wi-Fi e o celular como gargalo, o teste no cabo direto no roteador, a porta de 100 Mbps (94 no teste), o aparelho do cliente, a escolha do servidor, outros aparelhos usando a rede e o que é normal (500 contratados ≈ 470 medidos). Com a comparação cabo × Wi-Fi para mostrar ao cliente.",
+      "topicos": [
+        "📶 Wi-Fi e celular limitam",
+        "🔌 Teste no cabo, direto no roteador",
+        "🔢 Porta de 100 trava em 94",
+        "🌐 Servidor próximo",
+        "📺 Outros aparelhos dividem a banda",
+        "📊 Mostre cabo e Wi-Fi lado a lado"
+      ],
+      "cta": "Qual a desculpa mais comum do teste de velocidade baixo? Comenta aí!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom"
+      ],
+      "tags": [
+        "teste de velocidade",
+        "speedtest",
+        "velocidade da internet",
+        "internet lenta",
+        "wi-fi x cabo",
+        "teste no cabo",
+        "servidor do teste",
+        "provedor de internet",
+        "redes",
+        "técnico de redes"
+      ],
+      "comentario_fixado": "Qual a desculpa mais comum do teste de velocidade baixo?"
+    },
+    "tiktok": {
+      "legenda": "Plano de 500 e o teste deu 80? O teste estava errado. Comente!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom",
+        "#tecnico"
+      ],
+      "capa": "#29 Teste de velocidade"
+    }
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "tema": "BGP: sistemas autônomos (AS), prefixos anunciados e como o provedor se conecta à internet",
+  "slug": "redes28_bgp",
+  "formato": "curto",
+  "cena3d": "video:redes28",
+  "render_cedo": true,
+  "aprovado": false,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 28,
+    "total": 30,
+    "titulo": "BGP: como o provedor anuncia"
+  },
+  "chapters": [
+    {
+      "title": "BGP",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "globo",
+            "eyebrow": "Como o mundo acha o provedor?",
+            "text": "BGP",
+            "highlight": [
+              "BGP"
+            ]
+          },
+          "text": "Como um site do outro lado do mundo sabe que o caminho até o seu cliente passa pelo seu provedor? Quem conta isso é o BGP."
+        },
+        {
+          "id": "as",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "globo",
+            "tipo": "bgp_as",
+            "title": "Sistemas autônomos"
+          },
+          "text": "A internet é feita de milhares de redes independentes, os sistemas autônomos. Cada provedor, operadora ou grande empresa é um."
+        },
+        {
+          "id": "asn",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "provedor",
+            "tipo": "bgp_asn",
+            "title": "O número do AS"
+          },
+          "text": "Cada sistema autônomo tem um número próprio, o ASN, e blocos de endereços IP registrados no nome dele."
+        },
+        {
+          "id": "anuncio",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "provedor",
+            "tipo": "bgp_anuncio",
+            "title": "O anúncio"
+          },
+          "text": "Com o BGP, o provedor anuncia aos vizinhos: estes prefixos estão comigo. Os vizinhos repassam adiante, e o mundo inteiro aprende o caminho."
+        },
+        {
+          "id": "caminho",
+          "template": "diagrama",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "globo",
+            "tipo": "bgp_as_path",
+            "title": "O caminho de AS"
+          },
+          "text": "Cada anúncio carrega a lista de sistemas autônomos por onde passou. Entre vários caminhos, um dos critérios é preferir o que atravessa menos sistemas."
+        },
+        {
+          "id": "transito",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "provedor",
+            "tipo": "bgp_transito",
+            "title": "Trânsito"
+          },
+          "text": "O provedor se liga à internet comprando trânsito de operadoras maiores, que levam o tráfego para qualquer destino."
+        },
+        {
+          "id": "ptt",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "provedor",
+            "tipo": "bgp_ptt",
+            "title": "Ponto de troca de tráfego"
+          },
+          "text": "E também num ponto de troca de tráfego, onde várias redes se conectam direto. O caminho fica mais curto e mais barato."
+        },
+        {
+          "id": "redundancia",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "provedor",
+            "eyebrow": "Duas saídas",
+            "text": "Se uma cair, a outra assume",
+            "highlight": [
+              "assume"
+            ]
+          },
+          "text": "Com duas ou mais saídas, se uma operadora cair, o BGP retira as rotas dela e o tráfego vai pela outra."
+        },
+        {
+          "id": "tamanho",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "provedor",
+            "tipo": "bgp_prefixo_minimo",
+            "title": "Tamanho mínimo"
+          },
+          "text": "Atenção ao tamanho: na internet, o menor bloco aceito costuma ser barra vinte e quatro na versão quatro, e barra quarenta e oito na seis. Menor que isso, muita gente descarta."
+        },
+        {
+          "id": "erro",
+          "template": "headline",
+          "emocao": "surpresa contida",
+          "params": {
+            "peca": "globo",
+            "eyebrow": "Cuidado",
+            "text": "Anúncio errado vaza para o mundo",
+            "highlight": [
+              "vaza"
+            ]
+          },
+          "text": "E um anúncio errado não fica em casa: ele se espalha. Por isso, filtre o que você anuncia e o que você aceita dos vizinhos."
+        },
+        {
+          "id": "dica",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "eyebrow": "Dica de campo",
+            "text": "Confira o que você anuncia",
+            "highlight": [
+              "anuncia"
+            ]
+          },
+          "text": "Na dúvida, consulte um looking glass externo: ele mostra se o seu prefixo está sendo visto lá fora, e por qual caminho."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "globo",
+            "tipo": "bgp_resumo",
+            "title": "BGP: resumo"
+          },
+          "text": "Resumindo: a internet é feita de sistemas autônomos, cada um com seu número, o BGP anuncia os prefixos, e duas saídas dão redundância. Filtre sempre."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Próximo · EP 29",
+            "text": "Teste de velocidade correto",
+            "highlight": [
+              "velocidade"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender a fazer um teste de velocidade correto."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "BGP"
+      },
+      {
+        "text": "DO PROVEDOR",
+        "hl": true
+      }
+    ],
+    "icon": "globe",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 28,
+      "total": 30
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #28 | BGP: como o provedor anuncia",
+      "abertura": "BGP para técnico de provedor: a internet como milhares de sistemas autônomos (AS), o ASN e os blocos de IP, como o provedor anuncia seus prefixos e o mundo aprende o caminho, o AS-path, trânsito e ponto de troca de tráfego, a redundância com duas saídas, o tamanho mínimo aceito (/24 IPv4, /48 IPv6) e por que filtrar anúncios.",
+      "topicos": [
+        "🌐 Internet = sistemas autônomos",
+        "🔢 ASN e blocos de IP",
+        "📣 BGP anuncia os prefixos",
+        "🛣️ AS-path",
+        "🔀 Trânsito e ponto de troca",
+        "🧱 Filtre o que anuncia e aceita"
+      ],
+      "cta": "Seu provedor já tem duas saídas com BGP? Comenta aí!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom"
+      ],
+      "tags": [
+        "bgp",
+        "sistema autônomo",
+        "asn",
+        "anúncio de prefixo",
+        "as path",
+        "trânsito ip",
+        "ponto de troca de tráfego",
+        "looking glass",
+        "redes",
+        "provedor de internet"
+      ],
+      "comentario_fixado": "Seu provedor já tem duas saídas com BGP?"
+    },
+    "tiktok": {
+      "legenda": "Como o mundo acha o seu provedor? BGP. Comente!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom",
+        "#tecnico"
+      ],
+      "capa": "#28 BGP"
+    }
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "tema": "MTU: 1500 bytes, fragmentação e o teste com ping de tamanho fixo e bit DF",
+  "slug": "redes24_mtu",
+  "formato": "curto",
+  "cena3d": "video:redes24",
+  "render_cedo": true,
+  "aprovado": false,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 24,
+    "total": 30,
+    "titulo": "MTU: o pacote que não passa"
+  },
+  "chapters": [
+    {
+      "title": "MTU",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "pc",
+            "eyebrow": "Ping funciona, site não abre",
+            "text": "O pacote não passa",
+            "highlight": [
+              "não",
+              "passa"
+            ]
+          },
+          "text": "O ping funciona, alguns sites abrem, outros ficam carregando para sempre. Esse sintoma estranho costuma ser o MTU."
+        },
+        {
+          "id": "o_que",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "quadro",
+            "tipo": "mtu_tamanho",
+            "title": "MTU"
+          },
+          "text": "MTU é o tamanho máximo de pacote que passa num enlace. Na rede comum, mil e quinhentos bytes."
+        },
+        {
+          "id": "maior",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "rota",
+            "tipo": "mtu_maior",
+            "title": "Pacote maior que o MTU"
+          },
+          "text": "Se no caminho tem um trecho com MTU menor, o pacote grande não cabe. Ele precisa ser quebrado em pedaços, a fragmentação, ou é descartado."
+        },
+        {
+          "id": "df",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "quadro",
+            "tipo": "mtu_df",
+            "title": "Não fragmentar"
+          },
+          "text": "Muito pacote sai marcado com não fragmentar. Aí o roteador descarta e devolve um aviso dizendo que o pacote é grande demais."
+        },
+        {
+          "id": "buraco",
+          "template": "headline",
+          "emocao": "surpresa contida",
+          "params": {
+            "peca": "rota",
+            "eyebrow": "O buraco negro",
+            "text": "Quando o aviso não volta",
+            "highlight": [
+              "aviso"
+            ]
+          },
+          "text": "O problema é quando esse aviso é bloqueado no caminho: o pacote some, ninguém avisa, e a conexão fica pendurada."
+        },
+        {
+          "id": "sintoma",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "pc",
+            "tipo": "mtu_sintoma",
+            "title": "O sintoma"
+          },
+          "text": "Por isso o ping pequeno passa e o site não abre: o começo da conexão usa pacotes pequenos, e a página, pacotes grandes."
+        },
+        {
+          "id": "teste",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "mtu_teste_ping",
+            "title": "O teste com ping"
+          },
+          "text": "O teste é um ping com tamanho fixo e não fragmentar. No Windows: ping, o destino, traço f, traço l e o tamanho."
+        },
+        {
+          "id": "conta",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "mtu_28",
+            "title": "Por que 1472"
+          },
+          "text": "Comece com mil quatrocentos e setenta e dois. Somando os vinte e oito bytes de cabeçalho, dá exatamente mil e quinhentos."
+        },
+        {
+          "id": "desce",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "mtu_desce",
+            "title": "Vá descendo"
+          },
+          "text": "Se der que o pacote precisa ser fragmentado, vá diminuindo até passar. O maior que passa, mais vinte e oito, é o MTU real do caminho."
+        },
+        {
+          "id": "pppoe",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "roteador",
+            "eyebrow": "No PPPoE",
+            "text": "O máximo é 1464",
+            "highlight": [
+              "1464"
+            ]
+          },
+          "text": "No PPPoE, o maior que passa é mil quatrocentos e sessenta e quatro. Mais vinte e oito, mil quatrocentos e noventa e dois, o MTU do PPPoE."
+        },
+        {
+          "id": "dica",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "eyebrow": "Dica de campo",
+            "text": "Acerte o MTU do roteador",
+            "highlight": [
+              "MTU"
+            ]
+          },
+          "text": "Na visita, se o teste mostra MTU menor que o configurado, ajuste o MTU da WAN do roteador para o valor real. Sites e VPN voltam a funcionar."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "quadro",
+            "tipo": "mtu_resumo",
+            "title": "MTU: resumo"
+          },
+          "text": "Resumindo: MTU é o tamanho máximo do pacote, mil e quinhentos na rede comum, mil quatrocentos e noventa e dois no PPPoE, e o ping com não fragmentar mostra o valor real."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Próximo · EP 25",
+            "text": "Loop de rede e STP",
+            "highlight": [
+              "Loop"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender o que é loop de rede."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "MTU"
+      },
+      {
+        "text": "1500",
+        "hl": true
+      }
+    ],
+    "icon": "terminal",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 24,
+      "total": 30
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #24 | MTU: o pacote que não passa",
+      "abertura": "MTU: o pacote que não passa. O tamanho máximo de 1500 bytes, a fragmentação e o bit 'não fragmentar' (DF), o buraco negro quando o aviso de pacote grande é bloqueado, e o teste com ping de tamanho fixo: ping -f -l 1472 (1472 + 28 = 1500), descendo até passar. No PPPoE, o máximo é 1464 (MTU 1492).",
+      "topicos": [
+        "📦 MTU = 1500 bytes",
+        "✂️ Fragmentação",
+        "🚫 Bit não fragmentar (DF)",
+        "🕳️ Buraco negro de MTU",
+        "🧪 ping -f -l 1472",
+        "📉 PPPoE: 1464 + 28 = 1492"
+      ],
+      "cta": "Já resolveu site que não abria acertando o MTU? Comenta aí!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom"
+      ],
+      "tags": [
+        "mtu",
+        "mtu 1500",
+        "fragmentação",
+        "ping -f -l",
+        "bit df",
+        "mtu pppoe 1492",
+        "site não abre",
+        "path mtu",
+        "redes",
+        "provedor de internet"
+      ],
+      "comentario_fixado": "Já resolveu site que não abria acertando o MTU?"
+    },
+    "tiktok": {
+      "legenda": "Ping funciona e o site não abre? Pode ser o MTU. Comente!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom",
+        "#tecnico"
+      ],
+      "capa": "#24 MTU"
+    }
+  }
+}

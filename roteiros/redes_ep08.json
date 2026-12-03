@@ -1,0 +1,250 @@
+{
+  "tema": "LEDs da ONU: PON piscando, PON aceso e LOS vermelho, o que cada estado indica e o primeiro teste",
+  "slug": "redes08_onu_leds",
+  "formato": "curto",
+  "cena3d": "video:redes08",
+  "render_cedo": true,
+  "aprovado": true,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 8,
+    "total": 30,
+    "titulo": "ONU: LED PON e LOS"
+  },
+  "chapters": [
+    {
+      "title": "ONU",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "onu",
+            "eyebrow": "Cliente sem internet",
+            "text": "O que a ONU está dizendo?",
+            "highlight": [
+              "dizendo?"
+            ]
+          },
+          "text": "Cliente sem internet e a ONU cheia de luzinha. Antes de trocar qualquer coisa, leia os LEDs: eles já dizem onde está o problema."
+        },
+        {
+          "id": "leds",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "onu",
+            "eyebrow": "Painel da ONU",
+            "text": "Quatro LEDs que importam",
+            "highlight": [
+              "Quatro"
+            ]
+          },
+          "text": "São quatro que importam: POWER, a energia; PON, o registro na OLT; LOS, a luz chegando; e LAN, o cabo até o roteador."
+        },
+        {
+          "id": "los",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "onu",
+            "tipo": "onu_los",
+            "title": "LOS vermelho"
+          },
+          "text": "LOS vermelho é perda de sinal óptico: a luz não chega, ou chega fraca demais para a ONU enxergar. Nesse caso, reiniciar não resolve nada."
+        },
+        {
+          "id": "los_causas",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "drop",
+            "tipo": "onu_los_causas",
+            "title": "LOS: onde procurar"
+          },
+          "text": "As causas mais comuns: drop rompido, conector sujo ou mal encaixado, curva fechada no cabo e porta da CTO com defeito."
+        },
+        {
+          "id": "medir",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "onu",
+            "eyebrow": "Primeiro teste",
+            "text": "Meça a potência",
+            "highlight": [
+              "potência"
+            ]
+          },
+          "text": "O primeiro teste é medir: power meter em mil quatrocentos e noventa nanômetros, no conector que entra na ONU."
+        },
+        {
+          "id": "faixa",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "onu",
+            "tipo": "onu_faixa_rx",
+            "title": "Quanto deveria chegar"
+          },
+          "text": "Entre menos oito e menos vinte e cinco dBm está bom. Abaixo de menos vinte e sete é crítico, e a ONU começa a perder o sinal."
+        },
+        {
+          "id": "pon_pisca",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "olt",
+            "eyebrow": "PON piscando",
+            "text": "A luz chega, o registro não",
+            "highlight": [
+              "registro"
+            ]
+          },
+          "text": "Já o PON piscando, com o LOS apagado, é outra história: a luz está chegando, mas a ONU ainda não terminou o registro na OLT."
+        },
+        {
+          "id": "pon_causa",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "olt",
+            "tipo": "onu_registro",
+            "title": "Por que não registra"
+          },
+          "text": "Quase sempre é cadastro: o número de série da ONU não está liberado na OLT, ou a senha de autenticação está errada. Isso se resolve no sistema, não no poste."
+        },
+        {
+          "id": "pon_aceso",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "onu",
+            "eyebrow": "PON aceso",
+            "text": "Fibra boa e ONU registrada",
+            "highlight": [
+              "registrada"
+            ]
+          },
+          "text": "PON aceso fixo quer dizer fibra boa e ONU registrada. Se mesmo assim o cliente não navega, o problema já saiu da fibra."
+        },
+        {
+          "id": "lan",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "roteador",
+            "eyebrow": "LAN apagado",
+            "text": "Confira o cabo até o roteador",
+            "highlight": [
+              "cabo"
+            ]
+          },
+          "text": "Aí olhe o LAN: apagado é o cabo ou o roteador. Aceso, a próxima suspeita é a configuração, como a VLAN ou o login do cliente."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "onu",
+            "tipo": "onu_resumo",
+            "title": "Leitura rápida"
+          },
+          "text": "Resumindo: LOS vermelho é luz, PON piscando é registro, PON aceso é fibra boa, e LAN apagado é o cabo até o roteador."
+        },
+        {
+          "id": "dica",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "conector",
+            "eyebrow": "Dica de campo",
+            "text": "Limpe antes de trocar",
+            "highlight": [
+              "Limpe"
+            ]
+          },
+          "text": "E uma dica de campo: antes de trocar a ONU, limpe o conector e meça de novo. Muita ONU boa volta para o estoque por causa de conector sujo."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Próximo · EP 09",
+            "text": "Emenda por fusão na prática",
+            "highlight": [
+              "fusão"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender a fazer uma emenda por fusão."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "LED LOS"
+      },
+      {
+        "text": "ACESO?",
+        "hl": true
+      }
+    ],
+    "icon": "onu",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 8,
+      "total": 30
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #08 | ONU: LED PON e LOS",
+      "abertura": "Os LEDs da ONU já dizem onde está o defeito: LOS vermelho (a luz não chega ou chega fraca), PON piscando (a luz chega, mas a ONU não registrou na OLT), PON aceso (fibra boa e ONU registrada) e LAN apagado (cabo até o roteador). Com a faixa de potência certa no power meter e o primeiro teste de cada caso.",
+      "topicos": [
+        "🔴 LOS vermelho = luz",
+        "📏 Meça em 1490 nm: -8 a -25 dBm",
+        "⏳ PON piscando = registro na OLT",
+        "✅ PON aceso = fibra boa",
+        "🔌 LAN apagado = cabo/roteador",
+        "🧽 Limpe o conector antes de trocar a ONU"
+      ],
+      "cta": "Qual LED você mais encontra na visita? Comenta aí!",
+      "hashtags": [
+        "#gpon",
+        "#ftth",
+        "#fibraoptica"
+      ],
+      "tags": [
+        "onu",
+        "led los",
+        "led pon piscando",
+        "onu los vermelho",
+        "onu sem internet",
+        "gpon",
+        "ftth",
+        "power meter",
+        "técnico de fibra",
+        "provedor de internet"
+      ],
+      "comentario_fixado": "Qual LED você mais encontra na visita?"
+    },
+    "tiktok": {
+      "legenda": "LOS vermelho ou PON piscando? Cada LED da ONU aponta um defeito diferente. Comente!",
+      "hashtags": [
+        "#gpon",
+        "#ftth",
+        "#fibraoptica",
+        "#redes"
+      ],
+      "capa": "#08 LEDs da ONU"
+    }
+  }
+}

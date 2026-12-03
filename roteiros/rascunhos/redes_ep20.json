@@ -1,0 +1,242 @@
+{
+  "tema": "Canais de Wi-Fi: 1, 6 e 11 no 2,4 GHz, largura de canal e interferência entre vizinhos",
+  "slug": "redes20_wifi_canais",
+  "formato": "curto",
+  "cena3d": "video:redes20",
+  "render_cedo": true,
+  "aprovado": false,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 20,
+    "total": 30,
+    "titulo": "Canal de Wi-Fi congestionado"
+  },
+  "chapters": [
+    {
+      "title": "Canal de Wi-Fi congestionado",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "predio",
+            "eyebrow": "Sinal forte, internet lenta",
+            "text": "O canal está lotado",
+            "highlight": [
+              "lotado"
+            ]
+          },
+          "text": "Sinal cheio, roteador do lado, e o Wi-Fi lento. No prédio, com dezenas de redes vizinhas, o culpado costuma ser o canal."
+        },
+        {
+          "id": "faixa",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "predio",
+            "tipo": "canal_faixa_24",
+            "title": "Canais do 2,4 GHz"
+          },
+          "text": "No dois vírgula quatro, o Brasil tem treze canais, mas eles ficam a só cinco megahertz um do outro, e cada rede ocupa uns vinte. Um canal pisa no outro."
+        },
+        {
+          "id": "tres",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "predio",
+            "tipo": "canal_1_6_11",
+            "title": "Só 1, 6 e 11"
+          },
+          "text": "Por isso só três canais não se sobrepõem: um, seis e onze. É neles que a rede deve ficar."
+        },
+        {
+          "id": "vizinho",
+          "template": "headline",
+          "emocao": "surpresa contida",
+          "params": {
+            "peca": "predio",
+            "eyebrow": "Vizinho no canal 3",
+            "text": "Pior que no mesmo canal",
+            "highlight": [
+              "Pior"
+            ]
+          },
+          "text": "E aqui vem a parte que surpreende: vizinho no canal três atrapalha mais do que vizinho no mesmo canal que você."
+        },
+        {
+          "id": "por_que",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "predio",
+            "tipo": "canal_sobreposto",
+            "title": "Por que é pior"
+          },
+          "text": "No mesmo canal, os roteadores se enxergam e dividem a vez de falar. Em canal sobreposto, um vira ruído para o outro, e os dois perdem."
+        },
+        {
+          "id": "largura",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "tipo": "canal_largura_24",
+            "title": "Largura no 2,4 GHz"
+          },
+          "text": "A largura também conta. No dois vírgula quatro, use vinte megahertz: com quarenta, a rede ocupa quase a faixa inteira e briga com todo mundo."
+        },
+        {
+          "id": "largura5",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "tipo": "canal_largura_5",
+            "title": "Largura no 5 GHz"
+          },
+          "text": "No cinco gigahertz tem mais espaço: oitenta megahertz costuma ser o melhor equilíbrio entre velocidade e interferência."
+        },
+        {
+          "id": "dfs",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "roteador",
+            "tipo": "canal_dfs",
+            "title": "Canais com radar"
+          },
+          "text": "Mas atenção: alguns canais do cinco são compartilhados com radar. Se o roteador detectar um, ele troca de canal sozinho, e a rede pisca."
+        },
+        {
+          "id": "analisador",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "celular",
+            "eyebrow": "Dica de campo",
+            "text": "Use um analisador de Wi-Fi",
+            "highlight": [
+              "analisador"
+            ]
+          },
+          "text": "Na visita, abra um aplicativo analisador de Wi-Fi no celular: ele mostra todas as redes vizinhas e em que canal cada uma está."
+        },
+        {
+          "id": "escolha",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "celular",
+            "tipo": "canal_escolha",
+            "title": "Como escolher"
+          },
+          "text": "Escolha, entre um, seis e onze, o canal com menos redes fortes. No cinco, o canal mais vazio com a largura que couber."
+        },
+        {
+          "id": "auto",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "roteador",
+            "eyebrow": "Canal automático",
+            "text": "Nem sempre acerta",
+            "highlight": [
+              "Nem",
+              "sempre"
+            ]
+          },
+          "text": "O modo automático ajuda, mas nem sempre acerta, principalmente em prédio. Se o cliente reclama de lentidão em horário fixo, fixe o canal na mão."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "predio",
+            "tipo": "canal_resumo",
+            "title": "Canal de Wi-Fi: resumo"
+          },
+          "text": "Resumindo: no dois vírgula quatro, só um, seis e onze, com vinte megahertz; canal sobreposto é pior que canal igual; e o analisador mostra o canal mais livre."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Próximo · EP 21",
+            "text": "PPPoE: o login do cliente",
+            "highlight": [
+              "PPPoE"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender como o PPPoE autentica o cliente."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "CANAL"
+      },
+      {
+        "text": "CONGESTIONADO",
+        "hl": true
+      }
+    ],
+    "icon": "wifi",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 20,
+      "total": 30
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #20 | Canal de Wi-Fi congestionado",
+      "abertura": "Como escolher o canal do Wi-Fi: no 2,4 GHz só os canais 1, 6 e 11 não se sobrepõem, e por que o vizinho no canal 3 atrapalha mais do que o vizinho no mesmo canal. Mais: largura de 20 MHz no 2,4 e 80 MHz no 5 GHz, os canais com radar (DFS), o analisador de Wi-Fi no celular e quando fixar o canal na mão.",
+      "topicos": [
+        "📻 2,4 GHz: só 1, 6 e 11",
+        "😬 Canal sobreposto é pior que igual",
+        "↔️ 20 MHz no 2,4",
+        "🚀 80 MHz no 5 GHz",
+        "📡 Canais com radar (DFS)",
+        "📱 Analisador de Wi-Fi"
+      ],
+      "cta": "Em que canal você deixa o Wi-Fi do cliente? Comenta aí!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom"
+      ],
+      "tags": [
+        "canal wi-fi",
+        "canais 1 6 11",
+        "wi-fi lento",
+        "interferência wi-fi",
+        "largura de canal",
+        "dfs",
+        "analisador de wi-fi",
+        "roteador",
+        "redes",
+        "provedor de internet"
+      ],
+      "comentario_fixado": "Em que canal você deixa o Wi-Fi do cliente?"
+    },
+    "tiktok": {
+      "legenda": "Sinal cheio e Wi-Fi lento? O canal está lotado. Comente!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom",
+        "#tecnico"
+      ],
+      "capa": "#20 Canal de Wi-Fi"
+    }
+  }
+}

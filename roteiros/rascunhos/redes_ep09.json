@@ -1,0 +1,269 @@
+{
+  "tema": "Emenda por fusão na prática: limpar o gel, tubete, decapar, limpar, clivar, fundir, perda estimada, forno e bandeja",
+  "slug": "redes09_fusao",
+  "formato": "curto",
+  "cena3d": "video:redes09",
+  "render_cedo": true,
+  "aprovado": false,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 9,
+    "total": 30,
+    "titulo": "Emenda por fusão na prática"
+  },
+  "chapters": [
+    {
+      "title": "Emenda por fusão na prática",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "rompimento",
+            "eyebrow": "A fibra rompeu",
+            "text": "Como emendar?",
+            "highlight": [
+              "emendar?"
+            ]
+          },
+          "text": "A árvore derrubou o cabo e a fibra rompeu. Achar o ponto, o OTDR já ensinou. Agora é emendar, e emenda de fibra se faz com fusão."
+        },
+        {
+          "id": "o_que",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "maquina",
+            "eyebrow": "Emenda por fusão",
+            "text": "Vidro unido com vidro",
+            "highlight": [
+              "unido"
+            ]
+          },
+          "text": "Na emenda por fusão, um arco elétrico derrete as duas pontas de vidro e une as fibras como se fossem uma só."
+        },
+        {
+          "id": "abrir",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "cabo",
+            "tipo": "fusao_abrir",
+            "title": "1. Abrir e limpar o gel"
+          },
+          "text": "Primeiro, abra o cabo, separe os tubos e limpe o gel das fibras com o produto de limpeza. Gel na fibra estraga tudo o que vem depois."
+        },
+        {
+          "id": "tubete",
+          "template": "headline",
+          "emocao": "surpresa contida",
+          "params": {
+            "peca": "tubete",
+            "eyebrow": "Antes de cortar",
+            "text": "Passe o tubete",
+            "highlight": [
+              "tubete"
+            ]
+          },
+          "text": "Antes de cortar qualquer coisa, passe o tubete protetor numa das fibras. Esquecer o tubete é refazer a emenda inteira."
+        },
+        {
+          "id": "decapar",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "fibra",
+            "tipo": "fusao_decapar",
+            "title": "2. Decapar"
+          },
+          "text": "Depois, decape: o alicate tira o revestimento colorido e deixa só o vidro, com cento e vinte e cinco micrômetros, a espessura de um fio de cabelo."
+        },
+        {
+          "id": "limpar",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "fibra",
+            "tipo": "fusao_limpar",
+            "title": "3. Limpar"
+          },
+          "text": "Limpe o vidro com álcool isopropílico e lenço que não solta fiapo. Depois de limpo, não encoste em nada."
+        },
+        {
+          "id": "clivar",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "clivador",
+            "tipo": "fusao_clivar",
+            "title": "4. Clivar"
+          },
+          "text": "Agora a clivagem: o clivador corta a fibra num ângulo reto, perfeito. É esse corte que decide se a emenda vai ficar boa."
+        },
+        {
+          "id": "fundir",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "maquina",
+            "tipo": "fusao_fundir",
+            "title": "5. Fundir"
+          },
+          "text": "Coloque as duas pontas na máquina. Ela alinha os núcleos, confere o corte, dispara o arco e funde as fibras em poucos segundos."
+        },
+        {
+          "id": "perda",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "maquina",
+            "tipo": "fusao_perda",
+            "title": "Perda estimada"
+          },
+          "text": "No fim, a máquina mostra a perda estimada. Emenda boa fica entre zero vírgula zero cinco e zero vírgula um dB. Acima disso, refaça."
+        },
+        {
+          "id": "erros",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "maquina",
+            "tipo": "fusao_erros",
+            "title": "Quando dá errado"
+          },
+          "text": "Bolha ou fibra afinada na tela é sujeira; a máquina recusando o corte é clivagem torta. Volte, limpe e clive de novo."
+        },
+        {
+          "id": "forno",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "forno",
+            "eyebrow": "6. Proteger",
+            "text": "Tubete no forno",
+            "highlight": [
+              "forno"
+            ]
+          },
+          "text": "Depois, centralize o tubete sobre a emenda e leve ao forno da máquina. Ele encolhe e protege o ponto mais frágil da fibra."
+        },
+        {
+          "id": "bandeja",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "ceo",
+            "tipo": "fusao_bandeja",
+            "title": "7. Acomodar na bandeja"
+          },
+          "text": "Por fim, acomode na bandeja da caixa de emenda, sem curva fechada. Emenda perfeita com curva apertada vira perda do mesmo jeito."
+        },
+        {
+          "id": "otdr",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "otdr",
+            "eyebrow": "Dica de campo",
+            "text": "Confirme no OTDR",
+            "highlight": [
+              "OTDR"
+            ]
+          },
+          "text": "E lembre: a perda da máquina é estimativa. Confirme no OTDR e, se puder, meça dos dois lados e faça a média."
+        },
+        {
+          "id": "descarte",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "descarte",
+            "eyebrow": "Segurança",
+            "text": "Caco de fibra no descarte",
+            "highlight": [
+              "descarte"
+            ]
+          },
+          "text": "E as sobras de fibra vão para o recipiente de descarte, nunca para o chão: o caco de vidro é quase invisível e entra na pele."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Próximo · EP 10",
+            "text": "OLT e a árvore PON",
+            "highlight": [
+              "árvore"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender como a OLT organiza a rede PON."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "EMENDA POR"
+      },
+      {
+        "text": "FUSÃO",
+        "hl": true
+      }
+    ],
+    "icon": "cable",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 9,
+      "total": 30
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #09 | Emenda por fusão na prática",
+      "abertura": "Emenda por fusão na prática, passo a passo: abrir o cabo e limpar o gel, passar o tubete antes de cortar, decapar até o vidro de 125 µm, limpar com álcool isopropílico, clivar em ângulo reto, fundir na máquina e ler a perda estimada (boa emenda: 0,05 a 0,1 dB). Mais: os erros que a tela mostra, o forno, a bandeja sem curva fechada, a confirmação no OTDR e o descarte das sobras.",
+      "topicos": [
+        "🧴 Limpe o gel",
+        "🧷 Tubete antes de cortar",
+        "✂️ Decapar e clivar",
+        "⚡ Fundir: o arco une o vidro",
+        "📉 Boa emenda: 0,05 a 0,1 dB",
+        "🗑️ Sobras no descarte"
+      ],
+      "cta": "Qual foi a emenda mais difícil que você já fez no poste? Comenta aí!",
+      "hashtags": [
+        "#gpon",
+        "#ftth",
+        "#fibraoptica"
+      ],
+      "tags": [
+        "emenda por fusão",
+        "fusão de fibra",
+        "máquina de fusão",
+        "clivador",
+        "clivagem",
+        "tubete",
+        "perda de emenda",
+        "caixa de emenda",
+        "ftth",
+        "técnico de fibra"
+      ],
+      "comentario_fixado": "Qual foi a emenda mais difícil que você já fez no poste?"
+    },
+    "tiktok": {
+      "legenda": "Fibra rompeu: emenda por fusão passo a passo. Comente!",
+      "hashtags": [
+        "#gpon",
+        "#ftth",
+        "#fibraoptica",
+        "#redes"
+      ],
+      "capa": "#09 Emenda por fusão"
+    }
+  }
+}

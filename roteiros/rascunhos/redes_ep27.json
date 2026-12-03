@@ -1,0 +1,242 @@
+{
+  "tema": "OSPF: custo = banda de referência dividida pela banda do enlace e por que links de 1 e 10 giga empatam no padrão",
+  "slug": "redes27_ospf_custo",
+  "formato": "curto",
+  "cena3d": "video:redes27",
+  "render_cedo": true,
+  "aprovado": false,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 27,
+    "total": 30,
+    "titulo": "OSPF e o custo do enlace"
+  },
+  "chapters": [
+    {
+      "title": "OSPF e o custo do enlace",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "rota",
+            "eyebrow": "Link de 10 giga parado",
+            "text": "O tráfego foi pelo de 1",
+            "highlight": [
+              "1"
+            ]
+          },
+          "text": "Você instala um enlace de dez giga, e o OSPF continua mandando tráfego pelo de um giga. Não é defeito: é a conta do custo."
+        },
+        {
+          "id": "custo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "rota",
+            "tipo": "ospf_custo_soma",
+            "title": "O custo"
+          },
+          "text": "O OSPF dá um custo para cada enlace e escolhe o caminho com a menor soma até o destino."
+        },
+        {
+          "id": "formula",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "rota",
+            "tipo": "ospf_formula",
+            "title": "A fórmula"
+          },
+          "text": "E o custo é calculado assim: banda de referência dividida pela banda do enlace."
+        },
+        {
+          "id": "referencia",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "ospf_ref_100",
+            "title": "A referência padrão"
+          },
+          "text": "O problema é que a referência padrão é de cem megabits. Um enlace de cem dá custo um."
+        },
+        {
+          "id": "empate",
+          "template": "headline",
+          "emocao": "surpresa contida",
+          "params": {
+            "peca": "rota",
+            "eyebrow": "1 giga, 10 giga",
+            "text": "Todos com custo 1",
+            "highlight": [
+              "custo",
+              "1"
+            ]
+          },
+          "text": "E como o custo não fica abaixo de um, o enlace de um giga dá um, e o de dez giga também dá um. Para o OSPF, eles são iguais."
+        },
+        {
+          "id": "efeito",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "rota",
+            "tipo": "ospf_empate",
+            "title": "O efeito"
+          },
+          "text": "Aí ele escolhe pelo número de saltos, ou divide o tráfego entre os dois, e o enlace rápido fica sem uso."
+        },
+        {
+          "id": "correcao",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "ospf_ref_100g",
+            "title": "A correção"
+          },
+          "text": "A correção é aumentar a banda de referência, por exemplo para cem gigabits. Aí o enlace de um giga fica com custo cem, e o de dez giga com custo dez."
+        },
+        {
+          "id": "todos",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "rota",
+            "eyebrow": "Atenção",
+            "text": "Mude em todos os roteadores",
+            "highlight": [
+              "todos"
+            ]
+          },
+          "text": "Mas mude em todos os roteadores da área. Se cada um usar uma referência diferente, os custos não batem e o caminho fica errado."
+        },
+        {
+          "id": "manual",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "ospf_custo_manual",
+            "title": "Custo na mão"
+          },
+          "text": "Também dá para fixar o custo de um enlace na mão, na interface. Útil para forçar um caminho principal e deixar o outro de reserva."
+        },
+        {
+          "id": "ecmp",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "rota",
+            "tipo": "ospf_ecmp",
+            "title": "Custos iguais"
+          },
+          "text": "E quando dois caminhos dão a mesma soma de propósito, o OSPF divide o tráfego entre eles: balanceamento de carga."
+        },
+        {
+          "id": "dica",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "eyebrow": "Dica de campo",
+            "text": "Confira o custo de cada enlace",
+            "highlight": [
+              "custo"
+            ]
+          },
+          "text": "Na dúvida, olhe o custo de cada interface no OSPF. Se o enlace rápido e o lento estiverem com o mesmo número, a referência está no padrão."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "rota",
+            "tipo": "ospf_resumo",
+            "title": "OSPF: resumo"
+          },
+          "text": "Resumindo: o OSPF escolhe a menor soma de custos, custo é referência dividida pela banda, e com a referência padrão um e dez giga empatam. Ajuste em todos."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Próximo · EP 28",
+            "text": "BGP: como o provedor anuncia",
+            "highlight": [
+              "BGP"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender como o provedor anuncia a rede com BGP."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "CUSTO"
+      },
+      {
+        "text": "OSPF",
+        "hl": true
+      }
+    ],
+    "icon": "router",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 27,
+      "total": 30
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #27 | OSPF e o custo do enlace",
+      "abertura": "Como o OSPF escolhe o caminho: o custo de cada enlace, a fórmula banda de referência ÷ banda do enlace e por que, com a referência padrão de 100 Mbps, links de 1 e 10 giga empatam com custo 1. A correção (referência de 100 Gbps: 1G = 100, 10G = 10), igual em todos os roteadores, o custo manual e o balanceamento com custos iguais.",
+      "topicos": [
+        "➕ Menor soma de custos vence",
+        "➗ Custo = referência ÷ banda",
+        "⚠️ Padrão: 100 Mbps",
+        "🟰 1 e 10 giga empatam",
+        "🔧 Referência 100 Gbps: 100 e 10",
+        "🧭 Igual em todos os roteadores"
+      ],
+      "cta": "No seu núcleo, a referência do OSPF já foi ajustada? Comenta aí!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom"
+      ],
+      "tags": [
+        "ospf",
+        "custo ospf",
+        "reference bandwidth",
+        "auto-cost reference-bandwidth",
+        "ospf 10 giga",
+        "ecmp",
+        "roteamento dinâmico",
+        "roteador",
+        "redes",
+        "provedor de internet"
+      ],
+      "comentario_fixado": "No seu núcleo, a referência do OSPF já foi ajustada?"
+    },
+    "tiktok": {
+      "legenda": "Link de 10 giga parado e o tráfego no de 1? É o custo do OSPF. Comente!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom",
+        "#tecnico"
+      ],
+      "capa": "#27 OSPF"
+    }
+  }
+}

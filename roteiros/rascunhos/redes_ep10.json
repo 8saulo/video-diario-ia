@@ -1,0 +1,250 @@
+{
+  "tema": "OLT, porta PON, splitters e ONUs: a árvore da rede GPON, 1490 nm no download e 1310 nm no upload",
+  "slug": "redes10_olt_arvore",
+  "formato": "curto",
+  "cena3d": "video:redes10",
+  "render_cedo": true,
+  "aprovado": false,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 10,
+    "total": 30,
+    "titulo": "OLT e a árvore PON"
+  },
+  "chapters": [
+    {
+      "title": "OLT e a árvore PON",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "olt",
+            "eyebrow": "1 porta PON, dezenas de casas",
+            "text": "Como cabe todo mundo?",
+            "highlight": [
+              "todo",
+              "mundo?"
+            ]
+          },
+          "text": "Uma única fibra sai da OLT e atende dezenas de casas. Como cabe todo mundo no mesmo fio de vidro?"
+        },
+        {
+          "id": "olt",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "olt",
+            "eyebrow": "OLT",
+            "text": "A raiz da árvore",
+            "highlight": [
+              "raiz"
+            ]
+          },
+          "text": "Tudo começa na OLT, lá no provedor. Cada porta PON dela é a raiz de uma árvore de fibra."
+        },
+        {
+          "id": "arvore",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "rota",
+            "tipo": "pon_arvore",
+            "title": "A árvore PON"
+          },
+          "text": "Dessa porta, a fibra vai até a CEO, onde um splitter de um para oito abre os galhos. Em cada galho, uma CTO com splitter de um para dezesseis chega nas casas."
+        },
+        {
+          "id": "conta",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "ceo",
+            "tipo": "pon_divisao",
+            "title": "Quantos por porta"
+          },
+          "text": "Oito vezes dezesseis dá cento e vinte e oito clientes na mesma porta. Isso soma vinte e quatro vírgula três dB só de splitters, e exige óptica classe C mais."
+        },
+        {
+          "id": "passiva",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "cto",
+            "eyebrow": "Rede passiva",
+            "text": "Nada ligado na tomada",
+            "highlight": [
+              "tomada"
+            ]
+          },
+          "text": "E no caminho não tem nada ligado na tomada: splitter é só vidro. Por isso o nome é PON, rede óptica passiva."
+        },
+        {
+          "id": "download",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "olt",
+            "tipo": "pon_download",
+            "title": "Download em 1490 nm"
+          },
+          "text": "No download, a OLT transmite em mil quatrocentos e noventa nanômetros, e o mesmo sinal chega em todas as ONUs. Cada uma só abre o que é dela, porque o tráfego vai criptografado."
+        },
+        {
+          "id": "upload",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "onu",
+            "tipo": "pon_upload",
+            "title": "Upload em 1310 nm"
+          },
+          "text": "No upload, em mil trezentos e dez, ninguém pode falar ao mesmo tempo. A OLT distribui a vez, e cada ONU transmite só na sua janela de tempo."
+        },
+        {
+          "id": "banda",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "olt",
+            "eyebrow": "Banda compartilhada",
+            "text": "2,5 Gbps para dividir",
+            "highlight": [
+              "2,5",
+              "Gbps"
+            ]
+          },
+          "text": "Isso também quer dizer banda dividida: no GPON, cerca de dois vírgula cinco gigabits no download e um vírgula vinte e cinco no upload, para todos os clientes da porta."
+        },
+        {
+          "id": "onu_rogue",
+          "template": "diagrama",
+          "emocao": "surpresa contida",
+          "params": {
+            "peca": "onu",
+            "tipo": "pon_onu_rogue",
+            "title": "A ONU que não para de falar"
+          },
+          "text": "Por isso uma única ONU com defeito, transmitindo fora da sua vez, pode derrubar a porta inteira. O sintoma é o galho todo caindo junto."
+        },
+        {
+          "id": "diagnostico",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "cto",
+            "eyebrow": "Dica de campo",
+            "text": "Caiu um ou caíram todos?",
+            "highlight": [
+              "todos?"
+            ]
+          },
+          "text": "Então pergunte sempre: caiu um ou caíram todos? Um só, olhe o drop e a ONU. A CTO inteira, suba para o splitter. A porta toda, é na OLT ou no tronco."
+        },
+        {
+          "id": "alcance",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "rota",
+            "eyebrow": "Alcance",
+            "text": "Até 20 km da OLT",
+            "highlight": [
+              "20",
+              "km"
+            ]
+          },
+          "text": "E o alcance típico é de até vinte quilômetros entre a OLT e a ONU, desde que o orçamento de potência feche."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "rota",
+            "tipo": "pon_resumo",
+            "title": "Árvore PON: resumo"
+          },
+          "text": "Resumindo: uma porta, splitters em cascata, rede passiva, download para todos em mil quatrocentos e noventa e upload com hora marcada em mil trezentos e dez."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Próximo · EP 11",
+            "text": "VLAN na prática",
+            "highlight": [
+              "VLAN"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender a separar o tráfego com VLAN."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "OLT E"
+      },
+      {
+        "text": "PON",
+        "hl": true
+      }
+    ],
+    "icon": "olt",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 10,
+      "total": 30
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #10 | OLT e a árvore PON",
+      "abertura": "Como uma porta PON da OLT atende dezenas de clientes: a árvore de splitters (1:8 na CEO × 1:16 na CTO = 128 clientes e 24,3 dB, exige óptica C+), a rede passiva, o download em 1490 nm que chega em todas as ONUs (criptografado) e o upload em 1310 nm com janela de tempo para cada ONU. E por que uma ONU com defeito derruba a porta inteira.",
+      "topicos": [
+        "🌳 Porta PON = raiz da árvore",
+        "✖️ 1:8 × 1:16 = 128 clientes",
+        "🔌 Rede passiva: splitter é vidro",
+        "⬇️ Download 1490 nm para todos",
+        "⬆️ Upload 1310 nm com hora marcada",
+        "⚠️ ONU defeituosa derruba a porta"
+      ],
+      "cta": "Já pegou uma ONU derrubando a porta PON inteira? Comenta aí!",
+      "hashtags": [
+        "#gpon",
+        "#ftth",
+        "#fibraoptica"
+      ],
+      "tags": [
+        "olt",
+        "porta pon",
+        "árvore pon",
+        "gpon",
+        "splitter",
+        "1490 nm",
+        "1310 nm",
+        "rede óptica passiva",
+        "ftth",
+        "provedor de internet"
+      ],
+      "comentario_fixado": "Já pegou uma ONU derrubando a porta PON inteira?"
+    },
+    "tiktok": {
+      "legenda": "Uma fibra, 128 clientes: entenda a árvore PON. Comente!",
+      "hashtags": [
+        "#gpon",
+        "#ftth",
+        "#fibraoptica",
+        "#redes"
+      ],
+      "capa": "#10 OLT e PON"
+    }
+  }
+}

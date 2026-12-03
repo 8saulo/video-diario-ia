@@ -1,0 +1,247 @@
+{
+  "tema": "Status de porta de switch: connected, notconnect, disabled e err-disabled e o que fazer em cada um",
+  "slug": "redes13_porta_switch",
+  "formato": "curto",
+  "cena3d": "video:redes13",
+  "render_cedo": true,
+  "aprovado": false,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 13,
+    "total": 30,
+    "titulo": "Porta do switch não sobe"
+  },
+  "chapters": [
+    {
+      "title": "Porta do switch não sobe",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "switch",
+            "eyebrow": "Cabo ligado, aparelho ligado",
+            "text": "A porta não sobe",
+            "highlight": [
+              "não",
+              "sobe"
+            ]
+          },
+          "text": "Cabo ligado, aparelho ligado, e a porta do switch não sobe. Antes de sair trocando cabo, leia o status da porta: ele já diz o motivo."
+        },
+        {
+          "id": "comando",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "porta_show",
+            "title": "show interfaces status"
+          },
+          "text": "O comando é show interfaces status. Ele mostra cada porta com um estado: connected, notconnect, disabled ou err-disabled."
+        },
+        {
+          "id": "connected",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "porta",
+            "eyebrow": "connected",
+            "text": "Link no ar",
+            "highlight": [
+              "no",
+              "ar"
+            ]
+          },
+          "text": "Connected é link no ar: o cabo e as duas pontas estão bem. Se mesmo assim não navega, o problema é VLAN ou configuração, não o físico."
+        },
+        {
+          "id": "notconnect",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "porta",
+            "tipo": "porta_notconnect",
+            "title": "notconnect"
+          },
+          "text": "Notconnect quer dizer que o switch não enxerga sinal do outro lado: cabo solto ou rompido, aparelho desligado, ou porta queimada na outra ponta."
+        },
+        {
+          "id": "troca",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "cabo",
+            "eyebrow": "Dica de campo",
+            "text": "Troque a ponta, não o switch",
+            "highlight": [
+              "ponta"
+            ]
+          },
+          "text": "O teste é rápido: troque por um cabo bom, conhecido, e ligue um notebook direto. Se subir, o defeito está no cabo ou no aparelho do cliente."
+        },
+        {
+          "id": "disabled",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "porta_disabled",
+            "title": "disabled"
+          },
+          "text": "Disabled é porta desligada de propósito, por alguém, com o comando shutdown. Não é defeito: confirme se pode, e reative com no shutdown."
+        },
+        {
+          "id": "errdis",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "porta",
+            "eyebrow": "err-disabled",
+            "text": "O switch derrubou a porta",
+            "highlight": [
+              "derrubou"
+            ]
+          },
+          "text": "Já err-disabled é o switch se protegendo: ele mesmo derrubou a porta porque detectou um problema."
+        },
+        {
+          "id": "causas",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "switch",
+            "tipo": "porta_errdisable_causas",
+            "title": "Por que err-disabled"
+          },
+          "text": "As causas mais comuns: violação de segurança, quando entra um aparelho não autorizado; BPDU guard, quando alguém liga um switch onde não devia; e loop detectado."
+        },
+        {
+          "id": "motivo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "porta_errdisable_ver",
+            "title": "Leia o motivo"
+          },
+          "text": "O motivo aparece no log e no show interfaces status err-disabled. Leia antes de mexer, porque é ele que diz o que corrigir."
+        },
+        {
+          "id": "ordem",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "porta",
+            "eyebrow": "Ordem certa",
+            "text": "Corrija, depois reative",
+            "highlight": [
+              "Corrija"
+            ]
+          },
+          "text": "E a ordem é essa: primeiro remova a causa, depois dê shutdown e no shutdown na porta. Se reativar sem corrigir, ela cai de novo."
+        },
+        {
+          "id": "crc",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "porta_crc",
+            "title": "Sobe, mas com erro"
+          },
+          "text": "E porta connected com erro também conta: no show interfaces, contador de CRC subindo é cabo ruim, conector mal crimpado ou interferência."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "switch",
+            "tipo": "porta_resumo",
+            "title": "Status da porta: resumo"
+          },
+          "text": "Resumindo: connected é link bom, notconnect é físico, disabled é shutdown, e err-disabled é o switch se protegendo: ache a causa antes de reativar."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Próximo · EP 14",
+            "text": "IP e máscara sem mistério",
+            "highlight": [
+              "IP",
+              "máscara"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender endereço IP e máscara sem mistério."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "PORTA"
+      },
+      {
+        "text": "NÃO SOBE",
+        "hl": true
+      }
+    ],
+    "icon": "switch",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 13,
+      "total": 30
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #13 | Porta do switch não sobe",
+      "abertura": "Como ler o status da porta do switch e o que fazer em cada um: connected (link no ar), notconnect (problema físico: cabo, aparelho ou porta), disabled (shutdown administrativo) e err-disabled (o switch derrubou a porta por segurança, BPDU guard ou loop). Mais: como ver o motivo, a ordem certa para reativar e os erros de CRC.",
+      "topicos": [
+        "🟢 connected = link no ar",
+        "⚫ notconnect = físico",
+        "⛔ disabled = shutdown",
+        "🛡️ err-disabled = switch se protegendo",
+        "🔁 Corrija, depois shutdown / no shutdown",
+        "📈 CRC subindo = cabo ruim"
+      ],
+      "cta": "Qual é a causa de err-disabled que você mais pega? Comenta aí!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom"
+      ],
+      "tags": [
+        "switch",
+        "porta do switch",
+        "show interfaces status",
+        "err-disabled",
+        "notconnect",
+        "bpdu guard",
+        "port security",
+        "erro crc",
+        "redes",
+        "técnico de redes"
+      ],
+      "comentario_fixado": "Qual é a causa de err-disabled que você mais pega?"
+    },
+    "tiktok": {
+      "legenda": "Porta do switch não sobe? O status já diz o motivo. Comente!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom",
+        "#tecnico"
+      ],
+      "capa": "#13 Porta do switch"
+    }
+  }
+}

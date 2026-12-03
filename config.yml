@@ -203,6 +203,7 @@ narracao:
     dBm: dê-bê-ême
     dB: dê-bê                       # perda (dBm continua dê-bê-ême)
     OTDR: Ó-Tê-Dê-Érre              # soletrado
+    LOS: Éle-Ó-Ésse
 
 # ---------------- VISUAL ----------------
 visual:
@@ -392,8 +393,10 @@ serie:
        tema: "Como medir potência óptica com power meter: comprimento de onda certo, valores de RX aceitáveis na ONU", buscas: ["optical power meter GPON ONU RX power range", "GPON ONU receive sensitivity -27 dBm"]}
     - {titulo: "OTDR: lendo o gráfico", capa: ["OTDR", "NA PRÁTICA"], icone: chart, proximo: "o que os LEDs da ONU estão dizendo",
        tema: "OTDR: como funciona e como ler eventos no gráfico (conector, emenda, quebra, fim da fibra)", buscas: ["OTDR trace events explained", "how OTDR works backscatter"]}
-    - {titulo: "ONU: LED PON e LOS", capa: ["LED LOS", "ACESO?"], icone: onu, proximo: "como a OLT organiza a rede PON",
+    - {titulo: "ONU: LED PON e LOS", capa: ["LED LOS", "ACESO?"], icone: onu, proximo: "a fazer uma emenda por fusão",
        tema: "LEDs da ONU: PON piscando, PON aceso e LOS vermelho, o que cada estado indica e o primeiro teste", buscas: ["ONU LOS light red meaning", "GPON ONU PON LED blinking"]}
+    - {titulo: "Emenda por fusão na prática", capa: ["EMENDA POR", "FUSÃO"], icone: cable, proximo: "como a OLT organiza a rede PON",
+       tema: "Emenda por fusão na prática: limpar o gel, tubete, decapar, limpar, clivar, fundir, perda estimada, forno e bandeja", buscas: ["fiber fusion splicing steps cleave", "fusion splice typical loss dB"]}
     - {titulo: "OLT e a árvore PON", capa: ["OLT E", "PON"], icone: olt, proximo: "a separar o tráfego com VLAN",
        tema: "OLT, porta PON, splitters e ONUs: a árvore da rede GPON, 1490 nm no download e 1310 nm no upload", buscas: ["GPON architecture OLT ONU splitter", "GPON 1490 nm downstream 1310 nm upstream"]}
     - {titulo: "VLAN na prática", capa: ["VLAN", "NA PRÁTICA"], icone: switch, proximo: "por que o cabo de rede só dá 100 mega",

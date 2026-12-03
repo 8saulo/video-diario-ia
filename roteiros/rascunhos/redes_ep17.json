@@ -1,0 +1,242 @@
+{
+  "tema": "Ping e traceroute: o que medem, como ler tempo e TTL e onde o caminho trava",
+  "slug": "redes17_ping_traceroute",
+  "formato": "curto",
+  "cena3d": "video:redes17",
+  "render_cedo": true,
+  "aprovado": false,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 17,
+    "total": 30,
+    "titulo": "Ping e traceroute"
+  },
+  "chapters": [
+    {
+      "title": "Ping e traceroute",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "terminal",
+            "eyebrow": "Está lento. Onde?",
+            "text": "Duas ferramentas respondem",
+            "highlight": [
+              "Duas"
+            ]
+          },
+          "text": "O cliente reclama de lentidão. Está na casa dele, no provedor ou lá fora? Duas ferramentas respondem isso: ping e traceroute."
+        },
+        {
+          "id": "ping",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "ping_eco",
+            "title": "Ping: o eco"
+          },
+          "text": "O ping manda um pacotinho e espera o eco. Se volta, o destino está alcançável. Se não volta, aparece esgotado o tempo limite."
+        },
+        {
+          "id": "tempo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "ping_tempo",
+            "title": "O tempo"
+          },
+          "text": "O número em milissegundos é o tempo de ida e volta. Dentro da casa, deve dar menos de um milissegundo no cabo. Até o provedor, poucos milissegundos."
+        },
+        {
+          "id": "ttl",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "ping_ttl",
+            "title": "O TTL"
+          },
+          "text": "O TTL é um contador que cada roteador diminui em um. Na resposta, ele dá uma pista de quantos saltos o pacote atravessou."
+        },
+        {
+          "id": "trace",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "rota",
+            "eyebrow": "Traceroute",
+            "text": "O mapa do caminho",
+            "highlight": [
+              "mapa"
+            ]
+          },
+          "text": "Já o traceroute mostra o caminho inteiro, roteador por roteador, do aparelho até o destino."
+        },
+        {
+          "id": "truque",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "rota",
+            "tipo": "trace_ttl",
+            "title": "O truque do TTL"
+          },
+          "text": "O truque é o TTL: ele manda um pacote com TTL um, que morre no primeiro roteador, e esse roteador avisa. Depois TTL dois, três, e assim vai montando o mapa."
+        },
+        {
+          "id": "tres",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "trace_saida",
+            "title": "Três medidas por salto"
+          },
+          "text": "Cada linha é um salto, com três medidas de tempo. No Windows o comando é tracert; no Linux, traceroute."
+        },
+        {
+          "id": "asterisco",
+          "template": "headline",
+          "emocao": "surpresa contida",
+          "params": {
+            "peca": "terminal",
+            "eyebrow": "Asterisco",
+            "text": "Nem sempre é problema",
+            "highlight": [
+              "Nem",
+              "sempre"
+            ]
+          },
+          "text": "Asterisco no meio do caminho nem sempre é problema: muito roteador só não responde a esse tipo de pacote, mas encaminha o resto normalmente."
+        },
+        {
+          "id": "salto",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "trace_salto",
+            "title": "O salto que conta"
+          },
+          "text": "O que importa é o padrão: se o tempo sobe num salto e continua alto até o fim, o atraso começou ali. Se sobe num só e volta ao normal, é só aquele roteador respondendo devagar."
+        },
+        {
+          "id": "trava",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "rota",
+            "tipo": "trace_trava",
+            "title": "Onde o caminho trava"
+          },
+          "text": "E se, a partir de um salto, tudo vira asterisco e o destino nunca chega, o caminho está parando ali."
+        },
+        {
+          "id": "dica",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "eyebrow": "Dica de campo",
+            "text": "Teste por partes",
+            "highlight": [
+              "partes"
+            ]
+          },
+          "text": "Na visita, teste por partes: ping no roteador do cliente, depois no gateway do provedor, depois num site. Onde o tempo pular, é ali o problema."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "terminal",
+            "tipo": "ping_trace_resumo",
+            "title": "Ping e traceroute: resumo"
+          },
+          "text": "Resumindo: ping mede se chega e quanto demora, traceroute mostra o caminho salto por salto, e o atraso que continua até o fim é o que vale."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Próximo · EP 18",
+            "text": "Latência, jitter e perda",
+            "highlight": [
+              "jitter"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender latência, jitter e perda de pacotes."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "PING E"
+      },
+      {
+        "text": "TRACEROUTE",
+        "hl": true
+      }
+    ],
+    "icon": "terminal",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 17,
+      "total": 30
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #17 | Ping e traceroute",
+      "abertura": "Ping e traceroute na prática: o eco do ping, o tempo de ida e volta em milissegundos, o TTL, como o traceroute usa o TTL para montar o caminho salto por salto, por que asterisco nem sempre é problema e como achar o salto onde o atraso realmente começa. Com o teste por partes que o técnico faz na visita.",
+      "topicos": [
+        "📡 Ping = eco",
+        "⏱️ Tempo de ida e volta",
+        "🔢 TTL diminui a cada roteador",
+        "🗺️ Traceroute = mapa do caminho",
+        "✳️ Asterisco nem sempre é problema",
+        "📈 Atraso que continua até o fim é o que vale"
+      ],
+      "cta": "Você usa mais ping ou traceroute no dia a dia? Comenta aí!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom"
+      ],
+      "tags": [
+        "ping",
+        "traceroute",
+        "tracert",
+        "ttl",
+        "latência",
+        "esgotado o tempo limite",
+        "diagnóstico de rede",
+        "redes",
+        "técnico de redes",
+        "provedor de internet"
+      ],
+      "comentario_fixado": "Você usa mais ping ou traceroute no dia a dia?"
+    },
+    "tiktok": {
+      "legenda": "Lentidão: na casa, no provedor ou lá fora? Ping e traceroute dizem. Comente!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom",
+        "#tecnico"
+      ],
+      "capa": "#17 Ping e traceroute"
+    }
+  }
+}

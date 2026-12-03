@@ -1,0 +1,243 @@
+{
+  "tema": "Loop de camada 2: tempestade de broadcast e como o Spanning Tree bloqueia a porta redundante",
+  "slug": "redes25_loop_stp",
+  "formato": "curto",
+  "cena3d": "video:redes25",
+  "render_cedo": true,
+  "aprovado": false,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 25,
+    "total": 30,
+    "titulo": "Loop de rede e STP"
+  },
+  "chapters": [
+    {
+      "title": "Loop de rede e STP",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "switch",
+            "eyebrow": "Todos os LEDs piscando",
+            "text": "A rede inteira parou",
+            "highlight": [
+              "parou"
+            ]
+          },
+          "text": "De repente, todos os LEDs do switch piscando sem parar, e a rede inteira para. Alguém acabou de fechar um loop."
+        },
+        {
+          "id": "o_que",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "switch",
+            "tipo": "loop_cabo",
+            "title": "O loop"
+          },
+          "text": "Loop é quando existe mais de um caminho entre dois pontos da rede: um cabo a mais entre dois switches, ou um cabo saindo e voltando no mesmo switch."
+        },
+        {
+          "id": "broadcast",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "switch",
+            "tipo": "loop_broadcast",
+            "title": "O broadcast que não morre"
+          },
+          "text": "O problema é o broadcast: o switch repete esse quadro em todas as portas. Com loop, ele volta, é repetido de novo, e nunca para."
+        },
+        {
+          "id": "ttl",
+          "template": "diagrama",
+          "emocao": "surpresa contida",
+          "params": {
+            "peca": "quadro",
+            "tipo": "loop_sem_ttl",
+            "title": "Sem prazo de validade"
+          },
+          "text": "Na camada dois o quadro não tem prazo de validade, como o TTL do IP. Então ele roda para sempre, e se multiplica a cada volta."
+        },
+        {
+          "id": "tempestade",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "switch",
+            "eyebrow": "Tempestade de broadcast",
+            "text": "Em segundos, a rede trava",
+            "highlight": [
+              "segundos"
+            ]
+          },
+          "text": "Isso é a tempestade de broadcast: em segundos, os enlaces lotam, a CPU do switch dispara, e nada mais passa."
+        },
+        {
+          "id": "tabela",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "switch",
+            "tipo": "loop_tabela_mac",
+            "title": "A tabela fica louca"
+          },
+          "text": "De quebra, a tabela de endereços do switch enlouquece: o mesmo aparelho aparece ora numa porta, ora noutra."
+        },
+        {
+          "id": "stp",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "switch",
+            "eyebrow": "Spanning Tree",
+            "text": "O protocolo que evita o loop",
+            "highlight": [
+              "evita"
+            ]
+          },
+          "text": "Para evitar isso existe o Spanning Tree, o STP. Os switches conversam entre si e descobrem onde estão os caminhos repetidos."
+        },
+        {
+          "id": "raiz",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "switch",
+            "tipo": "stp_raiz",
+            "title": "A ponte raiz"
+          },
+          "text": "Eles elegem um switch raiz e calculam o melhor caminho até ele. A porta que formaria o loop fica bloqueada."
+        },
+        {
+          "id": "reserva",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "switch",
+            "tipo": "stp_reserva",
+            "title": "A porta reserva"
+          },
+          "text": "E a porta bloqueada não é desperdício: é reserva. Se o caminho principal cair, ela é liberada e a rede continua. No modo rápido, em poucos segundos."
+        },
+        {
+          "id": "campo",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "casa",
+            "eyebrow": "Dica de campo",
+            "text": "Desligue um cabo por vez",
+            "highlight": [
+              "um",
+              "cabo"
+            ]
+          },
+          "text": "No campo, o loop costuma estar num switch barato do cliente, sem STP, com um cabo ligado nas duas pontas. Desligue um cabo por vez até a rede voltar."
+        },
+        {
+          "id": "protecao",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "switch",
+            "tipo": "stp_bpdu_guard",
+            "title": "Proteja as portas"
+          },
+          "text": "E no switch do provedor, ligue as proteções nas portas de cliente, como detecção de loop e BPDU guard: a porta cai sozinha antes de derrubar o resto."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "switch",
+            "tipo": "loop_resumo",
+            "title": "Loop e STP: resumo"
+          },
+          "text": "Resumindo: loop é caminho duplicado, o broadcast roda para sempre e trava a rede, e o Spanning Tree bloqueia a porta repetida e guarda ela de reserva."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Próximo · EP 26",
+            "text": "Rota estática ou dinâmica?",
+            "highlight": [
+              "estática",
+              "dinâmica?"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender rota estática e rota dinâmica."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "LOOP"
+      },
+      {
+        "text": "DE REDE",
+        "hl": true
+      }
+    ],
+    "icon": "switch",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 25,
+      "total": 30
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #25 | Loop de rede e STP",
+      "abertura": "Loop de rede na camada 2: o caminho duplicado entre switches, o broadcast que não morre (o quadro não tem TTL), a tempestade de broadcast que trava a rede em segundos e a tabela MAC enlouquecida. E como o Spanning Tree (STP) elege o switch raiz e bloqueia a porta redundante, que fica de reserva. Com a dica de campo e as proteções (detecção de loop, BPDU guard).",
+      "topicos": [
+        "🔁 Loop = caminho duplicado",
+        "📢 Broadcast que não morre",
+        "🌪️ Tempestade de broadcast",
+        "🌳 STP elege a raiz",
+        "⛔ Porta bloqueada fica de reserva",
+        "🛡️ BPDU guard nas portas de cliente"
+      ],
+      "cta": "Qual foi o loop mais difícil de achar que você já pegou? Comenta aí!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom"
+      ],
+      "tags": [
+        "loop de rede",
+        "tempestade de broadcast",
+        "spanning tree",
+        "stp",
+        "rstp",
+        "bpdu guard",
+        "loop detection",
+        "switch",
+        "redes",
+        "provedor de internet"
+      ],
+      "comentario_fixado": "Qual foi o loop mais difícil de achar que você já pegou?"
+    },
+    "tiktok": {
+      "legenda": "Todos os LEDs piscando e a rede parada? É loop. Comente!",
+      "hashtags": [
+        "#redes",
+        "#provedor",
+        "#telecom",
+        "#tecnico"
+      ],
+      "capa": "#25 Loop e STP"
+    }
+  }
+}
