@@ -1,0 +1,268 @@
+{
+  "tema": "OTDR: como funciona (pulso, retroespalhamento, tempo vira distância) e como ler os eventos do gráfico (perda da fibra, emenda, conector, curva, rompimento e fim da fibra)",
+  "slug": "redes07_otdr",
+  "formato": "curto",
+  "cena3d": "video:redes07",
+  "render_cedo": true,
+  "aprovado": true,
+  "serie": {
+    "id": "redes",
+    "nome": "Redes na Prática",
+    "n": 7,
+    "total": 29,
+    "titulo": "OTDR: lendo o gráfico"
+  },
+  "chapters": [
+    {
+      "title": "OTDR",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "rota",
+            "eyebrow": "3 km de cabo nos postes",
+            "text": "Onde a fibra rompeu?",
+            "highlight": [
+              "rompeu?"
+            ]
+          },
+          "text": "A fibra rompeu, e são três quilômetros de cabo nos postes. Onde foi? Com o OTDR, você descobre sem caçar poste por poste."
+        },
+        {
+          "id": "o_que",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "pop",
+            "eyebrow": "OTDR",
+            "text": "Um radar de luz dentro da fibra",
+            "highlight": [
+              "radar",
+              "de",
+              "luz"
+            ]
+          },
+          "text": "O OTDR funciona como um radar de luz: dispara pulsos curtinhos na fibra e escuta o que volta."
+        },
+        {
+          "id": "eco",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "nucleo",
+            "eyebrow": "Retroespalhamento",
+            "text": "O vidro devolve um pouco da luz",
+            "highlight": [
+              "devolve"
+            ]
+          },
+          "text": "Enquanto o pulso viaja, o próprio vidro devolve um pouquinho de luz, o retroespalhamento. Em conector ou ponta quebrada, volta um reflexo forte."
+        },
+        {
+          "id": "conta",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "nucleo",
+            "tipo": "otdr_conta",
+            "title": "O tempo vira distância"
+          },
+          "text": "O aparelho cronometra a ida e a volta. Na fibra, a luz anda a uns duzentos mil quilômetros por segundo. Voltou em quinze microssegundos? Divide por dois: um quilômetro e meio."
+        },
+        {
+          "id": "mapa",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "mapa",
+            "eyebrow": "O gráfico",
+            "text": "É um mapa da fibra",
+            "highlight": [
+              "mapa"
+            ]
+          },
+          "text": "Por isso o gráfico é um mapa da fibra: na horizontal, a distância; na vertical, o nível da luz que voltou, em dB."
+        },
+        {
+          "id": "eventos",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "mapa",
+            "eyebrow": "Lendo o traço",
+            "text": "Da esquerda para a direita",
+            "highlight": [
+              "esquerda",
+              "direita"
+            ]
+          },
+          "text": "Leia da esquerda para a direita. Linha descendo devagar é a perda normal da fibra. Degrau para baixo, sem pico, é emenda por fusão ou curva. Pico com degrau é conector. E a linha que despenca até o ruído é o fim da fibra, ou o rompimento."
+        },
+        {
+          "id": "rompeu",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "rompeu",
+            "eyebrow": "No nosso caso",
+            "text": "Rompeu em 1,5 km",
+            "highlight": [
+              "1,5",
+              "km"
+            ],
+            "km": "1.5"
+          },
+          "text": "No nosso caso, a linha despenca em um quilômetro e meio. Põe o cursor ali, desconta as sobras de cabo enroladas no caminho e vai direto no poste certo."
+        },
+        {
+          "id": "curva",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "mapa",
+            "tipo": "otdr_curva",
+            "title": "Curva ou emenda?"
+          },
+          "text": "Dica de campo: degrau que cresce em mil quinhentos e cinquenta e quase some em mil trezentos e dez é curva, não emenda."
+        },
+        {
+          "id": "ganho",
+          "template": "diagrama",
+          "emocao": "surpresa contida",
+          "params": {
+            "peca": "mapa",
+            "tipo": "otdr_media",
+            "title": "Emenda que “dá ganho”?"
+          },
+          "text": "Degrau para cima, como se a emenda desse ganho? É efeito de fibras diferentes. Meça dos dois lados e faça a média."
+        },
+        {
+          "id": "bobina",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "bobina",
+            "eyebrow": "Sempre",
+            "text": "Use a bobina de lançamento",
+            "highlight": [
+              "bobina"
+            ]
+          },
+          "text": "E use bobina de lançamento: logo na saída o OTDR fica cego por alguns metros, e sem ela você não enxerga o primeiro conector."
+        },
+        {
+          "id": "ativa",
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "ativa",
+            "eyebrow": "Rede com cliente ativo",
+            "text": "Teste em 1625 ou 1650 nm",
+            "highlight": [
+              "1625",
+              "1650"
+            ]
+          },
+          "text": "Com cliente ativo na PON, não dispare em mil trezentos e dez, que é o upload das ONUs: use mil seiscentos e vinte e cinco ou mil seiscentos e cinquenta nanômetros, que não derrubam o tráfego."
+        },
+        {
+          "id": "resumo",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "rota",
+            "tipo": "otdr_resumo",
+            "title": "OTDR: resumo"
+          },
+          "text": "Resumindo: o tempo vira distância, a inclinação é a perda da fibra, degrau é emenda, pico é conector, e a queda no ruído mostra onde a fibra acaba."
+        },
+        {
+          "id": "proximo_ep",
+          "template": "headline",
+          "emocao": "curioso, intrigante",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Próximo · EP 08",
+            "text": "O que os LEDs da ONU dizem",
+            "highlight": [
+              "LEDs"
+            ]
+          },
+          "text": "No próximo vídeo, vamos aprender o que os LEDs da ONU estão dizendo."
+        }
+      ]
+    }
+  ],
+  "thumb": {
+    "lines": [
+      {
+        "text": "OTDR"
+      },
+      {
+        "text": "NA PRÁTICA",
+        "hl": true
+      }
+    ],
+    "icon": "chart",
+    "serie": {
+      "nome": "Redes na Prática",
+      "ep": 7,
+      "total": 29
+    }
+  },
+  "creditos_fotos": [],
+  "publicacao": {
+    "youtube": {
+      "titulo": "Redes na Prática #07 | OTDR: lendo o gráfico",
+      "abertura": "Como o OTDR acha um rompimento sem você caçar poste por poste: o pulso de luz, o retroespalhamento, a conta que transforma tempo em distância (≈ 200.000 km/s, ida e volta ÷ 2) e como ler cada evento do traço: perda da fibra, emenda, conector, curva, fim da fibra e rompimento. Mais: curva x emenda em 1310/1550 nm, a emenda que \"dá ganho\", a bobina de lançamento e o teste em rede ativa com 1625/1650 nm.",
+      "topicos": [
+        "📡 Radar de luz: pulso e retroespalhamento",
+        "⏱️ Tempo vira distância (÷ 2)",
+        "📉 Inclinação = perda da fibra",
+        "🔻 Degrau = emenda ou curva",
+        "📍 Pico = conector",
+        "💥 Queda no ruído = fim ou rompimento",
+        "🌀 1550 ≫ 1310 = curva",
+        "↔️ Ganho falso: meça dos dois lados",
+        "🧵 Bobina de lançamento",
+        "🟢 Rede ativa: 1625/1650 nm"
+      ],
+      "cta": "Qual foi o rompimento mais difícil que você já achou no OTDR? Comenta aí!",
+      "hashtags": [
+        "#gpon",
+        "#ftth",
+        "#fibraoptica"
+      ],
+      "tags": [
+        "otdr",
+        "como usar otdr",
+        "gráfico do otdr",
+        "traço otdr",
+        "eventos otdr",
+        "rompimento de fibra",
+        "emenda por fusão",
+        "conector óptico",
+        "bobina de lançamento",
+        "retroespalhamento",
+        "1625 nm",
+        "gpon",
+        "ftth",
+        "fibra óptica",
+        "técnico de fibra"
+      ],
+      "comentario_fixado": "Qual foi o rompimento mais difícil que você já achou no OTDR?"
+    },
+    "tiktok": {
+      "legenda": "Fibra rompeu? O OTDR te leva direto no poste certo. Comente!",
+      "hashtags": [
+        "#gpon",
+        "#ftth",
+        "#fibraoptica",
+        "#redes"
+      ],
+      "capa": "#07 OTDR"
+    }
+  }
+}

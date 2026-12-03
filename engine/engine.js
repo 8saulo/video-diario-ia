@@ -1022,6 +1022,65 @@
         add('rect', 0, { x: 40, y: y - 58, width: 920, height: 116, rx: 16, fill: 'rgba(255,255,255,.04)', stroke: 'none' }, t, 'pop');
         add('rect', 0, { x: 40, y: y - 58, width: 12, height: 116, rx: 6, fill: cor, stroke: 'none' }, t, 'pop');
         Tx(a, 80, y + 12, t, { tam: 32, al: 'start', cor: BR }); Tx(b, 930, y + 12, t + 0.1, { tam: 32, peso: 900, al: 'end', cor }); });
+    } else if (tipo === 'otdr_conta') {
+      // #07: o pulso vai até o evento e volta; o aparelho cronometra a ida e volta e divide por dois
+      const X0 = 230, X1 = 940, k2x = k => X0 + (X1 - X0) * k / 3;    // régua de 0 a 3 km
+      Rr(30, 150, 170, 130, ACCc, 0.1); Tx('OTDR', 115, 228, 0.15, { tam: 30 });
+      L(200, 215, X1, 215, '#f2c230', 8, 0.25);
+      [0, 0.5, 1, 1.5, 2, 2.5, 3].forEach((k, i) => { L(k2x(k), 240, k2x(k), 262, BR, 3, 0.35 + i * 0.04); Tx(String(k).replace('.', ','), k2x(k), 310, 0.4 + i * 0.04, { tam: 27, cor: BR, mono: true }); });
+      Tx('km', X1, 345, 0.7, { tam: 20, cor: DIM, al: 'end' });
+      add('path', 0, { d: `M${k2x(1.5)} 170 L${k2x(1.5)} 260`, stroke: RUIM, 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }, 0.6);
+      Tag('rompimento', k2x(1.5), 140, RUIM, 0.75);
+      Tx('ida', k2x(0.75), 190, 0.9, { tam: 27, cor: ACC2c }); Tx('volta', k2x(0.75), 262, 1.4, { tam: 27, cor: '#ffb020' });
+      Luz([[200, 205], [k2x(1.5), 205]], 0.9, ACC2c, 13); Luz([[k2x(1.5), 228], [200, 228]], 1.45, '#ffb020', 10);
+      // cronômetro
+      add('circle', 0, { cx: 170, cy: 560, r: 115, fill: 'rgba(255,255,255,.04)', stroke: BR, 'stroke-width': 6 }, 1.6, 'pop');
+      add('path', 0, { d: 'M170 560 L170 465', stroke: '#ffb020', 'stroke-width': 8, fill: 'none', 'stroke-linecap': 'round' }, 1.7);
+      add('path', 0, { d: 'M170 445 A115 115 0 0 1 270 503', stroke: ACC2c, 'stroke-width': 14, fill: 'none', 'stroke-linecap': 'round' }, 1.8);
+      Tx('15 µs', 170, 735, 1.9, { tam: 44, peso: 900, mono: true }); Tx('ida + volta', 170, 790, 2.0, { tam: 28, cor: BR });
+      // conta
+      Rr(340, 430, 620, 400, ACC2c, 2.1, 'rgba(61,255,154,.05)');
+      Tx('distância = velocidade × tempo ÷ 2', 650, 500, 2.2, { tam: 27, peso: 800 });
+      Tx('200.000 km/s × 15 µs ÷ 2', 650, 580, 2.5, { tam: 31, peso: 900, cor: '#ffb020', mono: true });
+      add('rect', 0, { x: 400, y: 625, width: 500, height: 130, rx: 18, fill: 'rgba(61,255,154,.12)', stroke: ACC2c, 'stroke-width': 5 }, 2.9, 'pop');
+      Tx('= 1,5 km', 650, 718, 3.0, { tam: 66, peso: 900, cor: ACC2c, mono: true });
+      Tx('÷ 2: o tempo é de ida e volta', 650, 800, 3.2, { tam: 28, cor: BR });
+      Tx('luz na fibra ≈ 2/3 da velocidade no vácuo', 500, 930, 3.4, { tam: 30, cor: BR });
+    } else if (tipo === 'otdr_curva') {
+      // #07: mesmo traço em 1310 e 1550 nm; a emenda perde igual nas duas, a curva cresce muito em 1550 (valores de exemplo)
+      const X0 = 90, X1 = 950, k2x = k => X0 + (X1 - X0) * k / 3, Yb = 200, esc = 70;
+      L(X0, 120, X0, 600, DIM, 3, 0.05); L(X0, 600, X1, 600, DIM, 3, 0.05);
+      const traco = (sl, e1, e2) => { const y0 = Yb, y = (k, p) => y0 + esc * (sl * k + p);
+        return `M${k2x(0)} ${y(0, 0)} L${k2x(0.9)} ${y(0.9, 0)} L${k2x(0.9)} ${y(0.9, e1)} L${k2x(1.9)} ${y(1.9, e1)} L${k2x(1.9)} ${y(1.9, e1 + e2)} L${k2x(3)} ${y(3, e1 + e2)}`; };
+      Pth(traco(0.35 * 2.2, 0.06 * 5, 0.1 * 5), ACC2c, 6, 0.3);
+      Pth(traco(0.2 * 2.2, 0.06 * 5, 0.9 * 5), '#ffb020', 6, 1.0);
+      Tx('1310 nm', X1, 395, 0.6, { tam: 32, peso: 900, cor: ACC2c, al: 'end' }); Tx('1550 nm', X1, 565, 1.3, { tam: 32, peso: 900, cor: '#ffb020', al: 'end' });
+      Tag('emenda', k2x(0.9), 140, '#e8ecf2', 1.6); Tag('curva', k2x(1.9), 140, RUIM, 2.0);
+      Rr(40, 660, 440, 270, '#e8ecf2', 2.3, 'rgba(255,255,255,.04)'); Tx('EMENDA', 260, 720, 2.35, { tam: 34, peso: 900 });
+      Tx('1310 nm: 0,06 dB', 260, 780, 2.45, { tam: 28, cor: BR, mono: true }); Tx('1550 nm: 0,06 dB', 260, 830, 2.5, { tam: 28, cor: BR, mono: true }); Tx('igual nas duas', 260, 895, 2.55, { tam: 30, cor: OK });
+      Rr(520, 660, 440, 270, RUIM, 2.7, 'rgba(255,77,77,.06)'); Tx('CURVA', 740, 720, 2.75, { tam: 34, peso: 900, cor: RUIM });
+      Tx('1310 nm: 0,1 dB', 740, 780, 2.85, { tam: 28, cor: BR, mono: true }); Tx('1550 nm: 0,9 dB', 740, 830, 2.9, { tam: 28, cor: BR, mono: true }); Tx('1550 ≫ 1310', 740, 895, 2.95, { tam: 30, cor: '#ffb020' });
+      Tx('valores de exemplo', 500, 985, 3.2, { tam: 26, cor: BR });
+    } else if (tipo === 'otdr_media') {
+      // #07: emenda entre fibras diferentes "dá ganho" num sentido e perde mais no outro: a perda real é a média dos dois
+      const bloco = (y, rot, sobe, val, cor, t) => {
+        Tx(rot, 80, y, t, { tam: 38, peso: 900, al: 'start' });
+        const yb = y + 90, d = sobe ? -45 : 70;
+        Pth(`M80 ${yb} L480 ${yb + 30} L480 ${yb + 30 + d} L920 ${yb + 66 + d}`, cor, 6, t + 0.15);
+        Tag(val, 700, yb - 10 + (sobe ? -20 : 30), cor, t + 0.5);
+      };
+      bloco(130, 'A → B', true, 'perda −0,06 dB', '#ffb020', 0.3);
+      bloco(420, 'B → A', false, 'perda 0,20 dB', ACC2c, 1.2);
+      Rr(80, 690, 840, 200, OK, 2.0, 'rgba(61,255,154,.06)');
+      Tx('(−0,06 + 0,20) ÷ 2', 500, 765, 2.2, { tam: 38, peso: 900, cor: '#e8ecf2', mono: true });
+      Tx('= 0,07 dB de perda real', 500, 850, 2.6, { tam: 44, peso: 900, cor: OK });
+      Tx('valores de exemplo', 500, 965, 2.9, { tam: 26, cor: BR });
+    } else if (tipo === 'otdr_resumo') {
+      const linhas = [['tempo', 'vira distância (÷ 2)', ACC2c], ['inclinação', 'perda da fibra (dB/km)', BR], ['degrau', 'emenda ou curva', '#e8ecf2'], ['pico + degrau', 'conector', '#ffb020'], ['queda no ruído', 'fim ou rompimento', RUIM], ['rede ativa', '1625 ou 1650 nm', OK]];
+      linhas.forEach(([a, b, cor], k) => { const y = 170 + k * 135, t = 0.4 + k * 0.35;
+        add('rect', 0, { x: 40, y: y - 54, width: 920, height: 108, rx: 16, fill: 'rgba(255,255,255,.04)', stroke: 'none' }, t, 'pop');
+        add('rect', 0, { x: 40, y: y - 54, width: 12, height: 108, rx: 6, fill: cor, stroke: 'none' }, t, 'pop');
+        Tx(a, 80, y + 14, t, { tam: 35, al: 'start', cor: BR }); Tx(b, 930, y + 14, t + 0.1, { tam: 35, peso: 900, al: 'end', cor }); });
     }
     // abertura do painel e desenho das linhas
     c.tl.fromTo(painel, { scaleY: 0.02, autoAlpha: 0 }, { scaleY: 1, autoAlpha: 1, duration: 0.5, ease: 'power3.out' }, 0);

@@ -201,6 +201,8 @@ narracao:
     CTO: Cê-Tê-Ó                    # soletrado (caixa de terminação óptica)
     OLT: Ó-Éle-Tê                   # soletrado
     dBm: dê-bê-ême
+    dB: dê-bê                       # perda (dBm continua dê-bê-ême)
+    OTDR: Ó-Tê-Dê-Érre              # soletrado
 
 # ---------------- VISUAL ----------------
 visual:
