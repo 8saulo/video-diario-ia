@@ -462,5 +462,20 @@
     "referencia": "",
     "youtube": "vTDaTiglo9M",
     "titulo": "Alucinações na IA: 94% duvidam e erros chocantes #shorts"
+  },
+  {
+    "data": "2026-12-03",
+    "tema": "OTDR: como funciona (pulso, retroespalhamento, tempo vira distância) e como ler os eventos do gráfico (perda da fibra, emenda, conector, curva, rompimento e fim da fibra)",
+    "tema_pesquisa": "",
+    "slug": "redes07_otdr",
+    "paleta": "redes",
+    "formato": "curto",
+    "categoria": "",
+    "serie": "redes",
+    "episodio": 7,
+    "gancho": "A fibra rompeu, e são três quilômetros de cabo nos postes. Onde foi? Com o OTDR, você descobre sem caçar poste por poste",
+    "referencia": "",
+    "youtube": "AWlqnDfrlDw",
+    "titulo": "Redes na Prática #07 | OTDR: lendo o gráfico #shorts"
   }
 ]
