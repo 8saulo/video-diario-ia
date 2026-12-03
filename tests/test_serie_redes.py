@@ -247,10 +247,13 @@ def test_video_no_estilo_redes_exige_cenas_tecnicas():
 
 
 def test_episodio_so_sai_com_roteiro_e_cena_proprios():
-    """26/11: o #02 automático reaproveitou o cenário do #01. Episódio sem roteiros/redes_epNN.json não sai (curto normal)."""
+    """26/11: o #02 automático reaproveitou o cenário do #01. Episódio sem roteiros/redes_epNN.json não sai.
+    03/12: e no lugar dele também não sai curto de tema sorteado (antes saía o "curto normal")."""
+    import pytest
     c = copy.deepcopy(CFG); c["formato"] = "curto"
     assert c["serie"]["roteiro_fixo"] == "roteiros/redes_ep{n:02d}.json"
-    assert serie.aplicar(c, INICIO, []) is None, "ep. 1 não tem roteiro próprio no repositório"
+    with pytest.raises(serie.EpisodioSemRoteiro):
+        serie.aplicar(c, INICIO, [])  # ep. 1 não tem roteiro próprio no repositório
     c2 = copy.deepcopy(CFG); c2["formato"] = "curto"
     info = serie.aplicar(c2, dt.date(2026, 11, 26), [{"data": "2026-11-24", "serie": "redes", "episodio": 1}])
     assert info and info["n"] == 2 and c2["tema"]["roteiro_fixo"] == "roteiros/redes_ep02.json"
@@ -258,3 +261,21 @@ def test_episodio_so_sai_com_roteiro_e_cena_proprios():
     assert r["cena3d"] == "video:redes02" and (RAIZ / "engine" / "videos" / "redes02.js").exists()
     assert r["chapters"][0]["scenes"][-1]["text"].startswith("No próximo vídeo, vamos aprender")
     assert CFG["serie"]["episodios"][2]["titulo"].startswith("Splitter"), "o orçamento óptico entrou no #02; o #03 é o splitter"
+
+
+def test_dia_da_serie_sem_roteiro_do_episodio_nao_gera_curto_sorteado(tmp_path):
+    """03/12: o #07 não tinha roteiro e a rotina publicou um curto de tema sorteado (IA) no lugar, quebrando a sequência
+    da série. Agora o dia fica sem curto: a lista de formatos sai sem "curto", o job checar pula e o run não sorteia."""
+    hist = [{"data": "2026-12-02", "serie": "redes", "episodio": 6}]
+    (tmp_path / "historico").mkdir(); (tmp_path / "roteiros").mkdir()
+    (tmp_path / "historico" / "temas.json").write_text(json.dumps(hist), encoding="utf-8")
+    dia = dt.date(2026, 12, 3)
+    c = copy.deepcopy(CFG); c["longo_semanal"] = ""; c["pautas"] = {}
+    assert pauta.episodio_sem_roteiro(c, dia, tmp_path)
+    for ev, fmt in (("schedule", ""), ("workflow_dispatch", ""), ("workflow_dispatch", "curto")):
+        assert pauta.formatos(c, dia, ev, fmt, raiz=tmp_path) == [], (ev, fmt)
+    assert pauta.formatos(c, dia, "workflow_dispatch", "curto", tema_in="X", raiz=tmp_path) == ["curto"], "tema pedido à mão ainda sai"
+    (tmp_path / "roteiros" / "redes_ep07.json").write_text("{}", encoding="utf-8")
+    assert not pauta.episodio_sem_roteiro(c, dia, tmp_path) and pauta.formatos(c, dia, raiz=tmp_path) == ["curto"]
+    wf = (RAIZ / ".github" / "workflows" / "video-diario.yml").read_text(encoding="utf-8")
+    assert "steps.f.outputs.formatos }}' = '[]'" in wf, "lista vazia pula o job (matrix vazia quebraria o workflow)"

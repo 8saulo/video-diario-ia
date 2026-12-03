@@ -69,8 +69,17 @@ def dia_do_longo(cfg: dict, data: dt.date) -> bool:
     return d in DIAS_SEMANA and data.weekday() == DIAS_SEMANA[d]
 
 
-def formatos(cfg: dict, data: dt.date, evento: str = "schedule", formato_in: str = "", tema_in: str = "", refazer: str = "") -> list[str]:
-    """Formatos que a rotina do dia gera. Com pauta (e sem tema/refazer pedidos na execução): os da pauta."""
+def formatos(cfg: dict, data: dt.date, evento: str = "schedule", formato_in: str = "", tema_in: str = "", refazer: str = "",
+             raiz: Path | None = None) -> list[str]:
+    """Formatos que a rotina do dia gera. Com pauta (e sem tema/refazer pedidos na execução): os da pauta. Dia da série
+    com o episódio sem roteiro: sem curto (nada de tema sorteado no lugar do episódio)."""
+    fs = _formatos(cfg, data, evento, formato_in, tema_in, refazer)
+    if not (refazer.strip() or tema_in.strip()) and episodio_sem_roteiro(cfg, data, raiz):
+        fs = [f for f in fs if f != "curto"]
+    return fs
+
+
+def _formatos(cfg: dict, data: dt.date, evento: str, formato_in: str, tema_in: str, refazer: str) -> list[str]:
     padrao = [formato_in or cfg.get("formato") or "curto"]
     if refazer.strip() or tema_in.strip():
         return padrao
@@ -88,12 +97,12 @@ def formatos(cfg: dict, data: dt.date, evento: str = "schedule", formato_in: str
     return list(dict.fromkeys(fs)) or padrao
 
 
-def roteiro_do_episodio(cfg: dict, data: dt.date, raiz: Path | None = None) -> dict | None:
-    """Roteiro próprio (roteiros/redes_epNN.json) do episódio que sai em `data`, ou None se não é dia da série ou o
-    episódio ainda não tem roteiro. Só PyYAML aqui (o job "checar" usa antes de instalar o projeto): repete a conta
-    do número do episódio de serie.py."""
+def _arquivo_do_episodio(cfg: dict, data: dt.date, raiz: Path | None = None) -> Path | None:
+    """Caminho do roteiro próprio (roteiros/redes_epNN.json) do episódio que sai em `data` (exista ou não), ou None se
+    não é dia da série. Só PyYAML aqui (o job "checar" usa antes de instalar o projeto): repete a conta do número do
+    episódio de serie.py."""
     s = cfg.get("serie") or {}
-    if not s.get("ativo") or not s.get("roteiro_fixo"):
+    if not s.get("ativo") or not s.get("roteiro_fixo") or not s.get("episodios"):
         return None
     try:
         ini = dt.date.fromisoformat(str(s.get("inicio")))
@@ -106,10 +115,24 @@ def roteiro_do_episodio(cfg: dict, data: dt.date, raiz: Path | None = None) -> d
     de_hoje = [int(h["episodio"]) for h in hist if h.get("serie") == s.get("id") and h.get("episodio") and h.get("data") == data.isoformat()]
     feitos = [int(h["episodio"]) for h in hist if h.get("serie") == s.get("id") and h.get("episodio") and h.get("data", "") < data.isoformat()]
     n = de_hoje[-1] if de_hoje else (max(feitos) if feitos else 0) + 1
-    arq = raiz / str(s["roteiro_fixo"]).format(n=n)
-    if not arq.exists():
+    if n > len(s["episodios"]):
+        return None  # série acabou: volta o curto normal
+    return raiz / str(s["roteiro_fixo"]).format(n=n)
+
+
+def roteiro_do_episodio(cfg: dict, data: dt.date, raiz: Path | None = None) -> dict | None:
+    """Roteiro próprio do episódio que sai em `data`, ou None se não é dia da série ou o episódio ainda não tem roteiro."""
+    arq = _arquivo_do_episodio(cfg, data, raiz)
+    if not arq or not arq.exists():
         return None
     return json.loads(arq.read_text(encoding="utf-8"))
+
+
+def episodio_sem_roteiro(cfg: dict, data: dt.date, raiz: Path | None = None) -> bool:
+    """03/12: dia da série cujo episódio ainda não tem roteiro próprio. Antes saía um curto de tema sorteado no lugar
+    do episódio, quebrando a sequência; agora o dia fica sem curto até o episódio ficar pronto."""
+    arq = _arquivo_do_episodio(cfg, data, raiz)
+    return bool(arq and not arq.exists())
 
 
 def render_cedo(cfg: dict, data: dt.date, raiz: Path | None = None) -> bool:
@@ -173,7 +196,7 @@ def main(argv=None):
     if a.previa:
         print("1" if segura_para_previa(cfg, data, a.formato or "curto", Path(a.config).resolve().parent) else "0")
         return
-    print(json.dumps(formatos(cfg, data, a.evento, a.formato, a.tema, a.refazer)))
+    print(json.dumps(formatos(cfg, data, a.evento, a.formato, a.tema, a.refazer, Path(a.config).resolve().parent)))
 
 
 if __name__ == "__main__":

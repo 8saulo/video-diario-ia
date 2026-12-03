@@ -29,6 +29,10 @@ import re
 from .util import log, nota
 
 
+class EpisodioSemRoteiro(RuntimeError):
+    """Dia da série sem o roteiro próprio do episódio: o curto do dia não sai."""
+
+
 def _cfg_serie(cfg: dict) -> dict | None:
     s = cfg.get("serie")
     if not isinstance(s, dict) or not s.get("ativo") or not s.get("episodios"):
@@ -89,9 +93,9 @@ def aplicar(cfg: dict, data: dt.date, hist: list) -> dict | None:
     if arq:  # 26/11: cada episódio tem roteiro e cena próprios; sem eles, o episódio não sai (nada de cenário reaproveitado)
         from .util import RAIZ
         if not (RAIZ / arq).exists():
-            nota(f"Série '{s.get('nome')}': o episódio {n} ainda não tem roteiro e cena próprios ({arq}); hoje sai o curto normal "
-                 f"e a série continua do episódio {n} no próximo dia da série.")
-            return None
+            # 03/12: antes saía um curto de tema sorteado no lugar; o usuário quer a sequência da série, sem tapa-buraco
+            raise EpisodioSemRoteiro(f"Série '{s.get('nome')}': o episódio {n} ainda não tem roteiro e cena próprios ({arq}); "
+                                     "hoje não sai curto de tema sorteado. Crie o roteiro do episódio (ou passe --tema).")
     ep, prox = eps[n - 1], (eps[n] if n < len(eps) else None)
     novo = _merge(cfg, s.get("config") or {})
     cfg.clear(); cfg.update(novo)

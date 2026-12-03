@@ -105,7 +105,7 @@ def test_sem_crivo_e_proibido_no_github(monkeypatch):
     from videobot import __main__ as m
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     with pytest.raises(SystemExit) as e:
-        m.main(["run", "--sem-crivo"])
+        m.main(["run", "--sem-crivo", "--tema", "X"])  # tema fixo: sem depender de hoje ser dia de episódio da série
     assert "não é permitido no GitHub" in str(e.value)
 
 

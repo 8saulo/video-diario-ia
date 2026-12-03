@@ -87,7 +87,10 @@ def main(argv=None):
     if a.modo == "completo" and not a.tema.strip() and not a.refazer.strip() and not p:
         from . import pauta, serie  # dia da série (um sim, outro não): o curto do dia é o episódio
         from .pipeline import historico
-        serie.aplicar(cfg, pauta.hoje_brasilia(), historico())
+        try:
+            serie.aplicar(cfg, pauta.hoje_brasilia(), historico())
+        except serie.EpisodioSemRoteiro as e:
+            raise SystemExit(str(e))
     if a.narracao:
         cfg["narracao"]["provedor"] = a.narracao
     if a.voz.strip():

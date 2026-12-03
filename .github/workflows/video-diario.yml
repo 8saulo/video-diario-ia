@@ -91,6 +91,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # 03/12: dia da série com o episódio sem roteiro não tem curto (nada de tema sorteado no lugar)
+          if [ '${{ steps.f.outputs.formatos }}' = '[]' ]; then echo "nenhum vídeo hoje: episódio da série sem roteiro"; echo "pular=1" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ "${{ github.event_name }}" != "schedule" ]; then echo "pular=0" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ "${{ github.event.schedule }}" = "7 3 * * *" ]; then
             cedo=$(python -m videobot.pauta --cedo)
