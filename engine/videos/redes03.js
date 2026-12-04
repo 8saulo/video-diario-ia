@@ -191,5 +191,6 @@
     R.render(S, C);
   };
   window.VIDEO3D = window.VIDEO3D || {};
+  M3.cena = function () { return { S: S, C: C, R: R }; };   // para o crivo 3D (câmera e luz)
   window.VIDEO3D.redes03 = M3;
 })();

@@ -198,6 +198,37 @@ def previa(data: dict, pasta: Path) -> list:
     return issues
 
 
+# ---------------------------------------------------------------- CRIVO 3D (04/12)
+def agrupar_crivo3d(amostras: list, tem_cena: bool = True) -> list:
+    """Junta as amostras do crivo 3D (engine.js → window.crivo3d) em alertas por cena e problema.
+
+    Cada problema vira um alerta só, com o primeiro e o último instante em que apareceu. Se o vídeo tem
+    cena 3D própria e nenhuma amostra voltou, a cena 3D não desenhou (erro de JS ou módulo sem cena())."""
+    if tem_cena and not amostras:
+        return [{"seg": "*", "tipo": "3D: a cena 3D não desenhou nenhum quadro", "de": 0.0, "ate": 0.0}]
+    grupos: dict = {}
+    for a in amostras:
+        for prob in a.get("problemas") or []:
+            chave = (a["seg"], prob.split(" (")[0].split(" cobrindo")[0])
+            g = grupos.setdefault(chave, {"seg": a["seg"], "tipo": "3D: " + chave[1], "de": a["lt"], "ate": a["lt"]})
+            g["ate"] = a["lt"]
+    return list(grupos.values())
+
+
+def crivo_3d(data: dict, passo: float = 1.0) -> list:
+    """Percorre os quadros da cena 3D própria do vídeo e devolve os alertas de câmera/luz (ver agrupar_crivo3d)."""
+    if not str(data.get("scene3d") or "").startswith("video:"):
+        return []
+    garantir_gsap()
+    pw, br, pg = _abrir(data["w"], data["h"])
+    try:
+        _boot(pg, data)
+        amostras = pg.evaluate("p => window.crivo3d(p)", passo)
+    finally:
+        br.close(); pw.stop()
+    return agrupar_crivo3d(amostras)
+
+
 def folha(thumbs, out: Path, cols: int):
     if not thumbs:
         return

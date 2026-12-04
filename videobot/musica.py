@@ -51,24 +51,42 @@ def escolher(cfg: dict, pasta: Path, semente: int = 0) -> dict | None:
             if c["url"] in usadas:
                 continue
             usadas.add(c["url"])
-            mp3 = pasta / "_musica.mp3"
-            wav = pasta / "_musica.wav"
             try:
-                with requests.get(c["url"], headers={"User-Agent": UA}, timeout=60, stream=True) as r:
-                    r.raise_for_status()
-                    tam = 0
-                    with open(mp3, "wb") as f:
-                        for b in r.iter_content(1 << 16):
-                            tam += len(b)
-                            if tam > 25 << 20:
-                                raise RuntimeError("arquivo grande demais")
-                            f.write(b)
-                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp3), "-ac", "1", "-ar", "44100", "-sample_fmt", "s16", str(wav)], check=True)
+                return baixar(c, pasta)
             except Exception as e:
                 log(f"  música: não consegui baixar '{c['titulo']}' ({str(e)[:70]})")
-                continue
-            finally:
-                mp3.unlink(missing_ok=True)
-            log(f"  música: '{c['titulo']}' — {c['autor']} ({c['licenca']}, {c['fonte']})")
-            return {"wav": wav, "titulo": "trilha", "credito": f"Música: {c['titulo']} — {c['autor']} ({c['licenca']})", "pagina": c["pagina"]}
     return None
+
+
+def baixar(c: dict, pasta: Path) -> dict:
+    """Baixa a faixa c (url, titulo, autor, licenca, pagina) e converte para WAV mono 44,1 kHz."""
+    mp3 = pasta / "_musica.mp3"
+    wav = pasta / "_musica.wav"
+    try:
+        with requests.get(c["url"], headers={"User-Agent": UA}, timeout=60, stream=True) as r:
+            r.raise_for_status()
+            tam = 0
+            with open(mp3, "wb") as f:
+                for b in r.iter_content(1 << 16):
+                    tam += len(b)
+                    if tam > 25 << 20:
+                        raise RuntimeError("arquivo grande demais")
+                    f.write(b)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp3), "-ac", "1", "-ar", "44100", "-sample_fmt", "s16", str(wav)], check=True)
+    finally:
+        mp3.unlink(missing_ok=True)
+    log(f"  música: '{c['titulo']}' — {c['autor']} ({c['licenca']}, {c.get('fonte', '')})")
+    return {"wav": wav, "titulo": "trilha", "credito": f"Música: {c['titulo']} — {c['autor']} ({c['licenca']})", "pagina": c.get("pagina", "")}
+
+
+def da_trilha(roteiro: dict, cfg: dict, pasta: Path, semente: int = 0) -> dict | None:
+    """04/12: o roteiro pode fixar a faixa ("trilha": {url, titulo, autor, licenca, pagina}); senão, sorteia como antes.
+
+    A escolha automática usa a data como semente, então refazer o vídeo no mesmo dia repetiria a mesma música."""
+    fixa = roteiro.get("trilha")
+    if fixa:
+        try:
+            return baixar(fixa, pasta)
+        except Exception as e:
+            log(f"  música: a faixa fixada no roteiro falhou ({str(e)[:70]}); sorteando outra")
+    return escolher(cfg, pasta, semente=semente)

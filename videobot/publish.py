@@ -231,7 +231,10 @@ def escrever(roteiro, data, pesquisa, fatos, voz, conf, medidas, issues, pasta: 
         if fatos.get("cortados"):
             fatos_md += ["", "## Cortados (não confirmados na página da fonte)", ""] + [f"- {c['afirmacao']} — {c['motivo']} ({c.get('url', '')})" for c in fatos["cortados"]]
         (pasta / "fatos.md").write_text("\n".join(fatos_md) + "\n", encoding="utf-8")
-    R += ["", "## Conferências", f"- CRIVO 5 (layout): {'limpo' if not issues else str(len(issues)) + ' alerta(s)'} · ver `previa_crivo5.png`",
+    a3d = [i for i in issues if str(i.get("tipo", "")).startswith("3D:")]
+    lay = [i for i in issues if i not in a3d]
+    R += ["", "## Conferências", f"- CRIVO 5 (layout): {'limpo' if not lay else str(len(lay)) + ' alerta(s)'} · ver `previa_crivo5.png`",
+          f"- CRIVO 3D (câmera e luz): {'limpo' if not a3d else '; '.join(a['seg'] + ' ' + a['tipo'][4:] for a in a3d[:6])}",
           f"- CRIVO 6: {conf['largura']}×{conf['altura']}, {conf['duracao']} s, áudio {'ok' if conf['audio'] else 'ausente'}; "
           f"mean_volume {medidas.get('mean_volume')} dB, {medidas.get('lufs')} LUFS, pico {medidas.get('true_peak')} dBTP · ver `folha_crivo6.png`",
           "", "## O que foi trocado ou não foi possível"]

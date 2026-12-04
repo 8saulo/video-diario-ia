@@ -1548,6 +1548,56 @@
   };
 
   /* CRIVO 5 automático: tudo dentro da área segura, nada vazando da caixa de conteúdo. */
+  // CRIVO 3D (04/12): a câmera não pode entrar em objeto, ter objeto colado na lente cobrindo a tela
+  // nem mostrar área estourada (luz colada numa superfície ou brilho gigante). Mede quadros amostrados.
+  window.crivo3d = function (passo, so) {
+    const m3 = modulo3d(), out = [];
+    if (!m3 || !m3.on || typeof m3.cena !== 'function' || !window.THREE) return out;
+    const NX = 6, NY = 11, rc = new THREE.Raycaster(), v2 = new THREE.Vector2();
+    rc.params.Points = { threshold: 0 }; rc.params.Line = { threshold: 0 };
+    const cvs = document.createElement('canvas'); cvs.width = 36; cvs.height = 64; const g2 = cvs.getContext('2d', { willReadFrequently: true });
+    const opaco = o => { const ms = [].concat(o.material || []); return ms.some(mt => mt && mt.visible !== false && !(mt.transparent && (mt.opacity == null ? 1 : mt.opacity) < 0.3)); };
+    const visivel = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+    ST.segments.forEach(s => {
+      if (s.kind !== 'scene' || (so && so.length && !so.includes(s.id))) return;
+      for (let lt = 0.25; lt < s.dur - 0.1; lt += (passo || 0.5)) {
+        const t = s.start + lt; window.renderAt(t);
+        const cv = document.getElementById('gl3d');
+        if (!cv || cv.style.visibility === 'hidden' || cv.style.opacity === '0') continue;
+        const { S, C } = m3.cena(); if (!S || !C) continue;
+        C.updateMatrixWorld(); rc.camera = C;
+        const alvos = []; S.traverseVisible(o => { if ((o.isMesh || o.isSprite) && visivel(o) && opaco(o) && !(o.material && o.material.side === THREE.BackSide && o.geometry && o.geometry.boundingSphere && o.geometry.boundingSphere.radius > 50)) alvos.push(o); });
+        const dist = [], quem = []; let briga = 0, alem = 0;
+        for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) {
+          v2.set(-1 + (i + 0.5) * 2 / NX, -1 + (j + 0.5) * 2 / NY); rc.setFromCamera(v2, C);
+          const hs = rc.intersectObjects(alvos, false), h = hs[0]; dist.push(h ? h.distance : Infinity); quem.push(h ? h.object : null);
+          // duas superfícies no mesmo lugar (ex.: teto e laje em y=2,7) brigam na profundidade e piscam
+          if (h && h.distance > C.far) alem++;
+          if (h && hs[1] && hs[1].object !== h.object && hs[1].distance - h.distance < 4e-4 * h.distance && h.face && hs[1].face) {
+            // só conta se as duas faces estão viradas para o mesmo lado (coplanares); quina de peça encaixada não pisca
+            const n0 = h.face.normal.clone().transformDirection(h.object.matrixWorld), n1 = hs[1].face.normal.clone().transformDirection(hs[1].object.matrixWorld);
+            if (n0.dot(n1) > 0.98) briga++; } }
+        const fin = dist.filter(isFinite).sort((a, b) => a - b), med = fin.length ? fin[Math.floor(fin.length / 2)] : Infinity;
+        const n = dist.length, encostado = dist.filter(d => d < 0.02).length / n;
+        // objeto colado: um mesmo objeto bem mais perto que o resto cobrindo boa parte da tela
+        const cont = new Map(); dist.forEach((d, k) => { if (d < 0.3 * med && quem[k]) cont.set(quem[k], (cont.get(quem[k]) || 0) + 1); });
+        const colado = cont.size ? Math.max(...cont.values()) / n : 0;
+        g2.drawImage(cv, 0, 0, 36, 64); const px = g2.getImageData(0, 0, 36, 64).data; let br = 0, cor = 0;
+        for (let k = 0; k < px.length; k += 4) { const r = px[k], g = px[k + 1], b = px[k + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+          if (mn >= 250) br++; else if (mx >= 245 && mn < 110) cor++; }
+        const branco = br / (px.length / 4), estouro = cor / (px.length / 4), sobreposto = briga / n, cortado = alem / n, problemas = [];
+        if (cortado >= 0.03) problemas.push('fundo cortado pelo alcance da câmera (' + Math.round(cortado * 100) + '% da tela preta)');
+        if (sobreposto >= 0.03) problemas.push('superfícies sobrepostas piscando (' + Math.round(sobreposto * 100) + '% da tela)');
+        if (encostado >= 0.08) problemas.push('câmera dentro ou encostada num objeto');
+        if (colado >= 0.3) problemas.push('objeto colado na câmera cobrindo ' + Math.round(colado * 100) + '% da tela');
+        if (branco >= 0.1) problemas.push('área branca estourada (' + Math.round(branco * 100) + '%)');
+        if (estouro >= 0.12) problemas.push('cor estourada por luz (' + Math.round(estouro * 100) + '%)');
+        out.push({ seg: s.id, t: +t.toFixed(2), lt: +lt.toFixed(2), encostado: +encostado.toFixed(3), colado: +colado.toFixed(3), branco: +branco.toFixed(3), estouro: +estouro.toFixed(3), sobreposto: +sobreposto.toFixed(3), cortado: +cortado.toFixed(3), problemas });
+      }
+    });
+    return out;
+  };
+
   window.audit = function () {
     const issues = [];
     const W = ST.w, H = ST.h, m = 14;

@@ -149,6 +149,9 @@ def publicar(cfg: dict) -> str | None:
     video = Path(ultimo.get("video", ""))
     if not video.exists():
         raise RuntimeError("não achei o vídeo de saida/ultimo.json")
+    if ultimo.get("alertas3d"):  # 04/12: vídeo com câmera atravessando objeto ou cena piscando não vai ao ar
+        a = ultimo["alertas3d"]
+        raise RuntimeError("CRIVO 3D barrou a publicação: " + "; ".join(f"{x['seg']}: {x['tipo'][4:]}" for x in a[:5]))
     meta = metadados(Path(ultimo.get("publicacao", "")), ultimo, cfg)
     tk = _token()
     log(f"YouTube: enviando para o canal {canal_do_token(tk) or '(nome não lido)'}")

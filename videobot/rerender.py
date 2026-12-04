@@ -61,7 +61,7 @@ def refazer_imagem(pasta: Path, video: Path | None = None) -> Path:
     data = preparar(pasta)
     audio = pasta / "_audio_original.wav"
     run(["ffmpeg", "-v", "error", "-y", "-i", video, "-vn", "-ac", "2", "-ar", "44100", "-c:a", "pcm_s16le", audio])
-    alertas = render.previa(data, pasta)
+    alertas = render.previa(data, pasta) + render.crivo_3d(data)
     log(f"rerender: CRIVO 5 com {len(alertas)} alerta(s) de layout"
         + (": " + "; ".join(f"{i['seg']}:{i['tipo']}" for i in alertas[:12]) if alertas else ""))
     out = render.render(data, audio, pasta, video.stem + "_v2.mp4")

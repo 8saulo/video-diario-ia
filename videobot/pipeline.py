@@ -215,12 +215,18 @@ def executar(cfg: dict, modo: str = "completo", refazer: str = "") -> dict:
     data = render.montar_timeline(roteiro, narr, cfg)
     escrever_json(pasta / "timeline.json", data)
     issues = render.previa(data, pasta)
+    # CRIVO 3D (04/12): câmera dentro de objeto, objeto colado na lente, superfícies piscando, luz estourada
+    alertas3d = render.crivo_3d(data)
+    if alertas3d:
+        nota("CRIVO 3D: " + "; ".join(f"{a['seg']} {a['de']:.1f}–{a['ate']:.1f}s: {a['tipo'][4:]}" for a in alertas3d[:8])
+             + ". NÃO publicar antes de corrigir a câmera ou a cena.")
+    issues = issues + alertas3d
     if issues:
         nota(f"CRIVO 5: {len(issues)} alerta(s) de layout na prévia (ver previa_crivo5.png): "
              + "; ".join(f"{i['seg']}:{i['tipo']}" for i in issues[:8]))
     etapa("audio", "Trilha, efeitos e mixagem")
     from . import musica
-    trilha_real = musica.escolher(cfg, pasta, semente=data_hoje.toordinal())
+    trilha_real = musica.da_trilha(roteiro, cfg, pasta, semente=data_hoje.toordinal())
     if trilha_real:
         roteiro.setdefault("creditos_fotos", []).append({k: trilha_real[k] for k in ("titulo", "credito", "pagina")})
     mix, medidas = audio.mixar(data["segments"], data["duration"], pasta, cfg, trilha_real["wav"] if trilha_real else None)
@@ -254,7 +260,7 @@ def executar(cfg: dict, modo: str = "completo", refazer: str = "") -> dict:
     saida = {"pasta": str(pasta), "video": str(video), "previa": str(prev) if prev else "", "thumbs": [str(t) for t in th],
              "publicacao": str(pacote["publicacao"]), "relatorio": str(pacote["relatorio"]), "tag": (f"video-{data_hoje.isoformat()}-{slug}-{cfg['formato']}"[:90]
                     + (f"-r{os.environ.get('GITHUB_RUN_NUMBER') or dt.datetime.now().strftime('%H%M')}" if orig else "")),
-             "titulo": pacote["titulo"], "modo": modo}
+             "titulo": pacote["titulo"], "modo": modo, "alertas3d": alertas3d}
     escrever_json(RAIZ / "saida" / "ultimo.json", saida)
     resumo_github(Path(pacote["relatorio"]).read_text(encoding="utf-8"))
     try:

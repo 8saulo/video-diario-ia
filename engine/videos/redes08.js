@@ -49,7 +49,7 @@
   const PTO_P = V(-0.82, 1.42, PAREDE_Z + 0.03);
   const JANELA = { x0: 1.1, x1: 2.7, y0: 0.9, y1: 2.25 };
   const POSTE_X = [3, 33, 63, -27], POSTE_Z = -10, CTO_P = V(3.28, 6.15, -10);
-  const CENTRAL_P = V(220, 0, 0), MACRO_P = V(-220, 0, 0), ESC_MACRO = 40;   // a ferrule de 2,5 mm vira 10 cm
+  const CENTRAL_P = V(220, 0, 0), MACRO_P = V(-220, 0, 0), ESC_MACRO = 40, MACRO_DIST = 1.6;   // a ferrule de 2,5 mm vira 10 cm
 
   // ---------------------------------------------------------------- ciclo
   const M3 = { on: false };
@@ -69,7 +69,7 @@
     ceuDoBairro(); luzesDaCasa(); comodoCliente(); prateleiraOnu(); LEDS = onuHeroi(); ROT = roteadorCasa(); ptoParede();
     ruaBairro(); posteConcreto(); ctoPoste(); dropAereo(); PM = powerMeterBancada(); FLUXO = luzNaFibra(CORDAO_ONU, 22); FLUXO_PM = luzNaFibra(CORDAO_PM, 14);
     centralOlt(); NOC = monitorNoc(); MAC = conectorMacro();
-    C = new THREE.PerspectiveCamera(PORT ? 50 : 38, W / H, 0.005, 600);
+    C = new THREE.PerspectiveCamera(PORT ? 50 : 38, W / H, 0.005, 1200);   // o céu (raio 400 na origem) fica a até 620 m do macro
     if (PORT) C.setViewOffset(W, H, 0, -H * 0.12, W, H);
     S.add(C);
     M3.on = true; return cv;
@@ -88,7 +88,7 @@
   function luzesDaCasa() {
     S.add(new THREE.HemisphereLight(0x9fb6e6, 0x2a2418, 1.5));
     const lua = new THREE.DirectionalLight(0xc8d6ff, 2.4); lua.position.set(-30, 40, -60); S.add(lua);
-    const abajur = new THREE.PointLight(0xffc98a, 9, 9, 1.6); abajur.position.set(0.6, 2.35, 0.4); abajur.castShadow = true; abajur.shadow.mapSize.set(1024, 1024); CASA.add(abajur);
+    const abajur = new THREE.PointLight(0xffc98a, 9, 9, 1.6); abajur.position.set(0.6, 2.35, 0.4); abajur.castShadow = true; abajur.shadow.mapSize.set(1024, 1024); abajur.shadow.bias = -0.002; abajur.shadow.normalBias = 0.02; CASA.add(abajur);
     const prat = new THREE.SpotLight(0xfff0dd, 6, 4, 0.6, 0.6, 1.4); prat.position.set(-0.9, 2.2, -0.9); prat.target.position.copy(ONU_P); CASA.add(prat, prat.target);
     const rua = new THREE.PointLight(0xffb36b, 60, 40, 1.4); rua.position.set(-12, 7.5, -10.5);
     const rua2 = new THREE.PointLight(0xffd2a0, 40, 30, 1.4); rua2.position.set(8, 7.2, -9); CASA.add(rua2); CASA.add(rua);
@@ -106,7 +106,7 @@
     [[-3, x0, 0, AL], [x1, 3, 0, AL], [x0, x1, 0, y0], [x0, x1, y1, AL]].forEach(([a, b, c, d]) => {
       sombra(m(new THREE.BoxGeometry(b - a, d - c, E), pm, (a + b) / 2, (c + d) / 2, PAREDE_Z - E / 2), true); });
     m(new THREE.BoxGeometry(E, AL, 5.2), pm, -3, AL / 2, 0.6); m(new THREE.BoxGeometry(E, AL, 5.2), pm, 3, AL / 2, 0.6);
-    m(new THREE.PlaneGeometry(6, 5.2), std(0xe9e5dc, { roughness: 1 }), 0, AL, 0.6).rotation.x = Math.PI / 2;
+    m(new THREE.PlaneGeometry(6, 5.2), std(0xe9e5dc, { roughness: 1 }), 0, AL - 0.02, 0.6).rotation.x = Math.PI / 2;   // 2 cm abaixo da laje: sem briga de profundidade
     // rodapé, janela (caixilho e vidro), cortina
     m(new THREE.BoxGeometry(6, 0.09, 0.02), std(0xf4f1ea), 0, 0.045, PAREDE_Z + 0.01);
     const cx = std(0xeeeeee, { roughness: 0.4 });
@@ -326,20 +326,20 @@
     sombra(m(RB(0.0068 * s, 0.0054 * s, 0.006 * s, 0.0005 * s), std(0x177a3c), 0, 0, 0.0025 * s, g));
     const fer = sombra(m(new THREE.CylinderGeometry(0.00125 * s, 0.00125 * s, 0.006 * s, 40), std(0xf2efe8, { roughness: 0.25 }), 0, 0, 0.007 * s, g)); fer.rotation.x = Math.PI / 2;
     const face = m(new THREE.CircleGeometry(0.00125 * s, 40), std(0xd9d4c8, { roughness: 0.3 }), 0, 0, 0.0101 * s, g); face.rotation.x = -0.14;
-    const nucleo = glow(0x8ff3ff, 0.012 * s, 0.9); nucleo.position.set(0, 0, 0.0104 * s); g.add(nucleo);
+    const nucleo = glow(0x8ff3ff, 0.0015 * s, 0.9); nucleo.position.set(0, 0, 0.0104 * s); g.add(nucleo);
     tubo([V(0, 0, -0.024 * s), V(0, -0.002 * s, -0.04 * s), V(0.01 * s, -0.006 * s, -0.08 * s)], 0.0015 * s, std(AMARELO), g);
     // sujeira na face: pontinhos e uma mancha de gordura (hash fixo)
     const sujo = [];
     for (let i = 0; i < 14; i++) { const a = hash(i) * 6.283, r = Math.sqrt(hash(i + 40)) * 0.00105 * s;
       const p = m(new THREE.SphereGeometry((0.00004 + hash(i + 80) * 0.00009) * s, 8, 6), std(0x3a2f22, { roughness: 1 }), Math.cos(a) * r, Math.sin(a) * r, 0.0103 * s, g); sujo.push(p); }
     const mancha = m(new THREE.CircleGeometry(0.0004 * s, 24), bas(0x6b5a3a, { transparent: true, opacity: 0.55 }), 0.0003 * s, -0.0002 * s, 0.01035 * s, g); mancha.rotation.x = -0.14; sujo.push(mancha);
-    const et = etiqueta('sujeira = perda', '#ffb020', 0.018, P, 640); et.position.set(-0.07, 0.04, 0.41); et.material.opacity = 0;
+    const et = etiqueta('sujeira = perda', '#ffb020', 0.05, P, 640); et.position.set(0, 0.3, 0.3); et.material.opacity = 0;
     // caneta de limpeza (clique): corpo azul, ponta com fita
     const caneta = new THREE.Group(); P.add(caneta);
     sombra(m(new THREE.CylinderGeometry(0.006 * s, 0.006 * s, 0.11 * s, 24), std(0x2f6fe0, { roughness: 0.4 }), 0, 0, 0.065 * s, caneta)).rotation.x = Math.PI / 2;
     m(new THREE.CylinderGeometry(0.0022 * s, 0.003 * s, 0.012 * s, 20), std(0xdedede), 0, 0, 0.0045 * s, caneta).rotation.x = Math.PI / 2;
     m(new THREE.CylinderGeometry(0.0062 * s, 0.0062 * s, 0.012 * s, 24), std(0xeeeeee), 0, 0, 0.12 * s, caneta).rotation.x = Math.PI / 2;
-    const etC = etiqueta('caneta de limpeza', '#5fd7ff', 0.018, P, 768); etC.material.opacity = 0;
+    const etC = etiqueta('caneta de limpeza', '#5fd7ff', 0.05, P, 768); etC.material.opacity = 0;
     return { g, sujo, nucleo, caneta, et, etC };
   }
 
@@ -348,13 +348,14 @@
   const frente = (dx, dy, dz) => V(ONU_P.x + dx, ONU_P.y + 0.025 + dy, ONU_P.z + 0.0681 + dz);
   const baixo = (p) => p.clone().add(V(0, -0.028, 0));
   const ledX = (n) => ONU_P.x - 0.1 + 0.2 * (210 + ['power', 'pon', 'los', 'lan'].indexOf(n) * 170) / 1024;
+  const GANCHO_FIM = { pos: V(-0.45, 1.35, 0.3), alvo: V(-0.78, 0.86, -1.9) };
   function plano(id, lt, d) {
     const u = clamp(lt / d), s = ease(u);
     switch (id) {
-      case 'gancho': {   // colado no LOS piscando; recua até ver a sala, a janela e o poste lá fora
+      case 'gancho': {   // colado no LOS piscando; recua até a prateleira inteira: PTO, cordão, ONU e roteador (04/12: antes parava numa parede vazia)
         const k = ease(clamp((lt - 1.4) / (d - 1.6)));
         return mistura({ pos: V(ledX('los') + 0.02, ONU_P.y + 0.05, ONU_P.z + 0.22), alvo: V(ledX('los'), ONU_P.y + 0.002, ONU_P.z + 0.068) },
-          { pos: V(2.0, 1.6, 1.9), alvo: V(0.5, 1.3, -2.2) }, k); }
+          GANCHO_FIM, k); }
       case 'leds': return M3._camLeds;
       case 'los': { const a = -0.5 + 0.5 * s; return { pos: frente(0.36 * Math.sin(a), 0.14, 0.36 * Math.cos(a)), alvo: baixo(frente(0, 0, -0.05)) }; }
       case 'los_causas': { const a = s; return { pos: V(6.5 - 2 * a, 4.2 + 0.6 * a, -3.6 - a), alvo: V(1.4, 4.0, -7.2) }; }
@@ -370,8 +371,9 @@
       case 'pon_aceso': { const a = 0.6 - 1.0 * s; return { pos: frente(0.3 * Math.sin(a), 0.1 + 0.03 * s, 0.3 * Math.cos(a)), alvo: baixo(frente(0, -0.005, -0.04)) }; }
       case 'lan': { const k = ease(clamp(lt / (d * 0.5))); return mistura({ pos: V(-0.2, 1.2, -1.25), alvo: V(-0.75, PRAT_Y + 0.02, -1.92) }, { pos: V(-0.36, 1.08, -1.5), alvo: V(-0.52, PRAT_Y + 0.02, -1.82) }, k); }
       case 'resumo': { const a = s; return { pos: V(0.4 - 0.4 * a, 1.45, 0.4 - 0.3 * a), alvo: V(-0.9, 1.05, -1.9) }; }
-      case 'dica': {     // macro: a câmera roda em volta da ferrule; a caneta entra na palavra "limpe"
-        const a = -0.45 + 0.6 * s; return { pos: V(Math.sin(a) * 0.32, 0.06 + 0.03 * s, 0.4 + Math.cos(a) * 0.32).add(MACRO_P), alvo: V(0, 0, 0.39).add(MACRO_P) }; }
+      // macro: começa de 3/4 (vê a sujeira) e gira para o lado; o eixo da caneta fica a mais de 1,2 m da lente
+      case 'dica': {     // macro de lado (3/4): a caneta entra pelo eixo do conector e passa longe da lente
+        const a = -0.85 - 0.4 * s, r = MACRO_DIST; return { pos: V(Math.sin(a) * r, 0.2 + 0.04 * s, 0.42 + Math.cos(a) * r).add(MACRO_P), alvo: V(0, 0.02, 0.42).add(MACRO_P) }; }
       case 'proximo_ep': { // sai pela janela e sobe: a rua, os postes e, longe, a faísca da fusão
         const k1 = ease(clamp(lt / (d * 0.45))), k2 = ease(clamp((lt - d * 0.4) / (d * 0.6)));
         const a = mistura({ pos: V(1.9, 1.55, -0.4), alvo: V(1.9, 1.6, -6) }, { pos: V(1.9, 1.6, -2.6), alvo: V(4, 4, -10) }, k1);
@@ -431,9 +433,9 @@
       const limpo = lt > tl + 0.45;
       MAC.sujo.forEach(o => { o.visible = !limpo; });
       MAC.et.material.opacity = limpo ? 0 : clamp(lt / 0.5) * (1 - kc);
-      MAC.etC.position.set(0.09, 0.045, 0.42 + 0.9 * (1 - ease(kc))); MAC.etC.material.opacity = kc * (1 - sai);
+      MAC.etC.position.set(0, 0.32, 0.55 + 0.9 * (1 - ease(kc))); MAC.etC.material.opacity = kc * (1 - sai);
       MAC.nucleo.material.opacity = limpo ? 0.95 : 0.35 + 0.1 * Math.sin(t * 7);
-      MAC.nucleo.scale.setScalar((limpo ? 0.6 : 0.35) * (1 + 0.08 * Math.sin(t * 9)));
+      MAC.nucleo.scale.setScalar((limpo ? 0.07 : 0.04) * (1 + 0.08 * Math.sin(t * 9)));
     }
     // rótulo da CTO só nas cenas de fora; faísca da fusão lá longe no fim
     M3._etCto.material.opacity = id === 'los_causas' ? 1 : 0;
@@ -444,5 +446,6 @@
     R.render(S, C);
   };
   window.VIDEO3D = window.VIDEO3D || {};
+  M3.cena = function () { return { S: S, C: C, R: R }; };   // para o crivo 3D (câmera e luz)
   window.VIDEO3D.redes08 = M3;
 })();
