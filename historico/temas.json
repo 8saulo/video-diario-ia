@@ -490,5 +490,20 @@
     "episodio": 8,
     "gancho": "Cliente sem internet e a ONU cheia de luzinha. Antes de trocar qualquer coisa, leia os LEDs: eles já dizem onde está o p",
     "referencia": ""
+  },
+  {
+    "data": "2026-12-04",
+    "tema": "LEDs da ONU: PON piscando, PON aceso e LOS vermelho, o que cada estado indica e o primeiro teste",
+    "tema_pesquisa": "",
+    "slug": "redes08_onu_leds",
+    "paleta": "redes",
+    "formato": "curto",
+    "categoria": "",
+    "serie": "redes",
+    "episodio": 8,
+    "gancho": "Cliente sem internet e a ONU cheia de luzinha. Antes de trocar qualquer coisa, leia os LEDs: eles já dizem onde está o p",
+    "referencia": "",
+    "youtube": "fnNV6eB7Hlw",
+    "titulo": "Redes na Prática #08 | ONU: LED PON e LOS #shorts"
   }
 ]
