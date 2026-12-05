@@ -28,7 +28,7 @@
               "IP?"
             ]
           },
-          "text": "Você liga o cabo e, em segundos, o aparelho já tem IP, máscara, gateway e DNS. Quem entregou tudo isso foi o DHCP."
+          "text": "O aparelho ficou sem IP? Quem entrega o endereço é o DHCP, e dá para ver em que passo ele falhou."
         },
         {
           "id": "o_que",
@@ -161,7 +161,7 @@
             "tipo": "dhcp_resumo",
             "title": "DHCP: resumo"
           },
-          "text": "Resumindo: o DHCP entrega IP, máscara, gateway e DNS em quatro mensagens, o endereço tem prazo, e cento e sessenta e nove quer dizer que o DHCP não respondeu."
+          "text": "Resumindo: o DHCP entrega IP, máscara, gateway e DNS em quatro mensagens, o endereço tem prazo, e cento e sessenta e nove quer dizer que o DHCP não respondeu. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -175,7 +175,7 @@
               "DNS"
             ]
           },
-          "text": "No próximo vídeo, vamos aprender por que sem DNS parece que a internet caiu."
+          "text": "No próximo vídeo, vamos aprender por que sem DNS parece que a internet caiu. Segue o canal para não perder."
         }
       ]
     }
@@ -210,7 +210,7 @@
         "⏳ Concessão com prazo",
         "⚠️ 169.254 = DHCP não respondeu"
       ],
-      "cta": "Já pegou dois DHCP brigando na casa do cliente? Comenta aí!",
+      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. Já pegou dois DHCP brigando na casa do cliente? Comenta aí!",
       "hashtags": [
         "#redes",
         "#provedor",
@@ -231,7 +231,7 @@
       "comentario_fixado": "Já pegou dois DHCP brigando na casa do cliente?"
     },
     "tiktok": {
-      "legenda": "Apareceu IP 169.254? O DHCP não respondeu. Comente!",
+      "legenda": "Apareceu IP 169.254? O DHCP não respondeu. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",

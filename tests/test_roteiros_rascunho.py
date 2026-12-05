@@ -57,3 +57,26 @@ def test_roteiro_so_sai_do_rascunho_com_a_cena_3d_propria():
         rot = json.loads(arq.read_text(encoding="utf-8"))
         assert rot["aprovado"] is False, "rascunho ainda não foi aprovado pelo usuário"
         assert not (RAIZ / "roteiros" / arq.name).exists(), "rascunho duplicado com o roteiro final"
+
+
+@pytest.mark.parametrize("n", range(9, len(EPS) + 1))
+def test_episodio_abre_com_problema_e_fecha_com_salvar_enviar_e_seguir(n):
+    """04/12 (pedido do usuário, olhando os números da conta: 159 saves em 30 dias, conteúdo de referência):
+    - gancho: o problema e o resultado nos três primeiros segundos, em pergunta, antes da teoria (como o
+      "Onde a fibra rompeu?" do OTDR);
+    - o quadro-resumo continua no fim e, com ele na tela, a voz pede para salvar para consultar no campo
+      e mandar para o colega;
+    - o fim anuncia o próximo episódio e dá o motivo para seguir o canal."""
+    arq, rot = _roteiro(n)
+    cenas = [sc for ch in rot["chapters"] for sc in ch["scenes"]]
+    abertura = cenas[0]["text"].split()
+    pergunta = next((i for i, w in enumerate(abertura) if w.endswith("?")), 99)
+    assert pergunta < 12, f"{arq.name}: a pergunta do problema tem que vir nas primeiras palavras (~3 s)"
+    ultima = n == len(EPS)
+    resumo = cenas[-2]
+    assert resumo["id"] == "resumo", f"{arq.name}: o quadro-resumo é a penúltima cena"
+    pedido = (cenas[-1] if ultima else resumo)["text"]
+    assert re.search(r"\bSalv[ae]\b", pedido) and "colega" in pedido, f"{arq.name}: pedir para salvar e mandar para o colega"
+    if not ultima:
+        assert "Segue o canal" in cenas[-1]["text"], f"{arq.name}: motivo para seguir junto do próximo episódio"
+    assert "Salva" in rot["publicacao"]["youtube"]["cta"] and "colega" in rot["publicacao"]["youtube"]["cta"]

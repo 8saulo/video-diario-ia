@@ -29,7 +29,7 @@
               "passa"
             ]
           },
-          "text": "O ping funciona, alguns sites abrem, outros ficam carregando para sempre. Esse sintoma estranho costuma ser o MTU."
+          "text": "O ping funciona, mas alguns sites ficam carregando para sempre? Esse sintoma costuma ser o MTU."
         },
         {
           "id": "o_que",
@@ -159,7 +159,7 @@
             "tipo": "mtu_resumo",
             "title": "MTU: resumo"
           },
-          "text": "Resumindo: MTU é o tamanho máximo do pacote, mil e quinhentos na rede comum, mil quatrocentos e noventa e dois no PPPoE, e o ping com não fragmentar mostra o valor real."
+          "text": "Resumindo: MTU é o tamanho máximo do pacote, mil e quinhentos na rede comum, mil quatrocentos e noventa e dois no PPPoE, e o ping com não fragmentar mostra o valor real. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -173,7 +173,7 @@
               "Loop"
             ]
           },
-          "text": "No próximo vídeo, vamos aprender o que é loop de rede."
+          "text": "No próximo vídeo, vamos aprender o que é loop de rede. Segue o canal para não perder."
         }
       ]
     }
@@ -208,7 +208,7 @@
         "🧪 ping -f -l 1472",
         "📉 PPPoE: 1464 + 28 = 1492"
       ],
-      "cta": "Já resolveu site que não abria acertando o MTU? Comenta aí!",
+      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. Já resolveu site que não abria acertando o MTU? Comenta aí!",
       "hashtags": [
         "#redes",
         "#provedor",
@@ -229,7 +229,7 @@
       "comentario_fixado": "Já resolveu site que não abria acertando o MTU?"
     },
     "tiktok": {
-      "legenda": "Ping funciona e o site não abre? Pode ser o MTU. Comente!",
+      "legenda": "Ping funciona e o site não abre? Pode ser o MTU. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",

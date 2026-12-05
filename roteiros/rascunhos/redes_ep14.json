@@ -29,7 +29,7 @@
               "enxerga"
             ]
           },
-          "text": "Dois aparelhos no mesmo switch, cabo bom, e um não pinga o outro. Quase sempre o problema é o endereço IP e a máscara."
+          "text": "Mesmo switch, cabo bom, e um aparelho não pinga o outro? Quase sempre o problema é o IP e a máscara."
         },
         {
           "id": "ip",
@@ -163,7 +163,7 @@
             "tipo": "ip_resumo",
             "title": "IP e máscara: resumo"
           },
-          "text": "Resumindo: o IP identifica o aparelho, a máscara separa rede e aparelho, mesma rede exige mesma faixa, e o gateway é a saída para fora."
+          "text": "Resumindo: o IP identifica o aparelho, a máscara separa rede e aparelho, mesma rede exige mesma faixa, e o gateway é a saída para fora. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -177,7 +177,7 @@
               "DHCP"
             ]
           },
-          "text": "No próximo vídeo, vamos aprender como o DHCP entrega o IP."
+          "text": "No próximo vídeo, vamos aprender como o DHCP entrega o IP. Segue o canal para não perder."
         }
       ]
     }
@@ -212,7 +212,7 @@
         "🚪 Gateway = saída da rede",
         "⚠️ IP duplicado: cai e volta"
       ],
-      "cta": "Qual erro de IP você mais encontra no cliente? Comenta aí!",
+      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. Qual erro de IP você mais encontra no cliente? Comenta aí!",
       "hashtags": [
         "#redes",
         "#provedor",
@@ -233,7 +233,7 @@
       "comentario_fixado": "Qual erro de IP você mais encontra no cliente?"
     },
     "tiktok": {
-      "legenda": "Mesmo switch e um não enxerga o outro? É IP e máscara. Comente!",
+      "legenda": "Mesmo switch e um não enxerga o outro? É IP e máscara. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",

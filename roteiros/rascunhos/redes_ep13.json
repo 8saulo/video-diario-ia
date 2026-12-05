@@ -29,7 +29,7 @@
               "sobe"
             ]
           },
-          "text": "Cabo ligado, aparelho ligado, e a porta do switch não sobe. Antes de sair trocando cabo, leia o status da porta: ele já diz o motivo."
+          "text": "A porta do switch não sobe? Antes de trocar o cabo, leia o status da porta: ele já diz o motivo."
         },
         {
           "id": "comando",
@@ -163,7 +163,7 @@
             "tipo": "porta_resumo",
             "title": "Status da porta: resumo"
           },
-          "text": "Resumindo: connected é link bom, notconnect é físico, disabled é shutdown, e err-disabled é o switch se protegendo: ache a causa antes de reativar."
+          "text": "Resumindo: connected é link bom, notconnect é físico, disabled é shutdown, e err-disabled é o switch se protegendo: ache a causa antes de reativar. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -178,7 +178,7 @@
               "máscara"
             ]
           },
-          "text": "No próximo vídeo, vamos aprender endereço IP e máscara sem mistério."
+          "text": "No próximo vídeo, vamos aprender endereço IP e máscara sem mistério. Segue o canal para não perder."
         }
       ]
     }
@@ -213,7 +213,7 @@
         "🔁 Corrija, depois shutdown / no shutdown",
         "📈 CRC subindo = cabo ruim"
       ],
-      "cta": "Qual é a causa de err-disabled que você mais pega? Comenta aí!",
+      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. Qual é a causa de err-disabled que você mais pega? Comenta aí!",
       "hashtags": [
         "#redes",
         "#provedor",
@@ -234,7 +234,7 @@
       "comentario_fixado": "Qual é a causa de err-disabled que você mais pega?"
     },
     "tiktok": {
-      "legenda": "Porta do switch não sobe? O status já diz o motivo. Comente!",
+      "legenda": "Porta do switch não sobe? O status já diz o motivo. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",

@@ -28,7 +28,7 @@
               "lotado"
             ]
           },
-          "text": "Sinal cheio, roteador do lado, e o Wi-Fi lento. No prédio, com dezenas de redes vizinhas, o culpado costuma ser o canal."
+          "text": "Sinal cheio e Wi-Fi lento? No prédio, o culpado costuma ser o canal congestionado."
         },
         {
           "id": "faixa",
@@ -159,7 +159,7 @@
             "tipo": "canal_resumo",
             "title": "Canal de Wi-Fi: resumo"
           },
-          "text": "Resumindo: no dois vírgula quatro, só um, seis e onze, com vinte megahertz; canal sobreposto é pior que canal igual; e o analisador mostra o canal mais livre."
+          "text": "Resumindo: no dois vírgula quatro, só um, seis e onze, com vinte megahertz; canal sobreposto é pior que canal igual; e o analisador mostra o canal mais livre. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -173,7 +173,7 @@
               "PPPoE"
             ]
           },
-          "text": "No próximo vídeo, vamos aprender como o PPPoE autentica o cliente."
+          "text": "No próximo vídeo, vamos aprender como o PPPoE autentica o cliente. Segue o canal para não perder."
         }
       ]
     }
@@ -208,7 +208,7 @@
         "📡 Canais com radar (DFS)",
         "📱 Analisador de Wi-Fi"
       ],
-      "cta": "Em que canal você deixa o Wi-Fi do cliente? Comenta aí!",
+      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. Em que canal você deixa o Wi-Fi do cliente? Comenta aí!",
       "hashtags": [
         "#redes",
         "#provedor",
@@ -229,7 +229,7 @@
       "comentario_fixado": "Em que canal você deixa o Wi-Fi do cliente?"
     },
     "tiktok": {
-      "legenda": "Sinal cheio e Wi-Fi lento? O canal está lotado. Comente!",
+      "legenda": "Sinal cheio e Wi-Fi lento? O canal está lotado. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",

@@ -29,7 +29,7 @@
               "onde"
             ]
           },
-          "text": "Um pacote chega no roteador. Como ele decide para onde mandar? Olhando a tabela de rotas."
+          "text": "Como o roteador sabe para onde mandar cada pacote? Ele olha a tabela de rotas, e você também pode ler."
         },
         {
           "id": "tabela",
@@ -162,7 +162,7 @@
             "tipo": "rota_resumo",
             "title": "Rotas: resumo"
           },
-          "text": "Resumindo: a tabela decide, a rota mais específica vence, a rota padrão pega o resto, estática é simples mas não vê falha, e dinâmica desvia sozinha."
+          "text": "Resumindo: a tabela decide, a rota mais específica vence, a rota padrão pega o resto, estática é simples mas não vê falha, e dinâmica desvia sozinha. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -176,7 +176,7 @@
               "OSPF"
             ]
           },
-          "text": "No próximo vídeo, vamos aprender como o OSPF escolhe o caminho."
+          "text": "No próximo vídeo, vamos aprender como o OSPF escolhe o caminho. Segue o canal para não perder."
         }
       ]
     }
@@ -211,7 +211,7 @@
         "🔄 Dinâmica: desvia sozinha",
         "💻 show ip route"
       ],
-      "cta": "No seu provedor, o núcleo roda OSPF? Comenta aí!",
+      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. No seu provedor, o núcleo roda OSPF? Comenta aí!",
       "hashtags": [
         "#redes",
         "#provedor",
@@ -232,7 +232,7 @@
       "comentario_fixado": "No seu provedor, o núcleo roda OSPF?"
     },
     "tiktok": {
-      "legenda": "Rota estática ou dinâmica? Cada uma tem a sua hora. Comente!",
+      "legenda": "Rota estática ou dinâmica? Cada uma tem a sua hora. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",

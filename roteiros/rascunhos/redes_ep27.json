@@ -28,7 +28,7 @@
               "1"
             ]
           },
-          "text": "Você instala um enlace de dez giga, e o OSPF continua mandando tráfego pelo de um giga. Não é defeito: é a conta do custo."
+          "text": "Enlace de dez giga e o OSPF insiste no de um giga? Não é defeito: é a conta do custo."
         },
         {
           "id": "custo",
@@ -159,7 +159,7 @@
             "tipo": "ospf_resumo",
             "title": "OSPF: resumo"
           },
-          "text": "Resumindo: o OSPF escolhe a menor soma de custos, custo é referência dividida pela banda, e com a referência padrão um e dez giga empatam. Ajuste em todos."
+          "text": "Resumindo: o OSPF escolhe a menor soma de custos, custo é referência dividida pela banda, e com a referência padrão um e dez giga empatam. Ajuste em todos. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -173,7 +173,7 @@
               "BGP"
             ]
           },
-          "text": "No próximo vídeo, vamos aprender como o provedor anuncia a rede com BGP."
+          "text": "No próximo vídeo, vamos aprender como o provedor anuncia a rede com BGP. Segue o canal para não perder."
         }
       ]
     }
@@ -208,7 +208,7 @@
         "🔧 Referência 100 Gbps: 100 e 10",
         "🧭 Igual em todos os roteadores"
       ],
-      "cta": "No seu núcleo, a referência do OSPF já foi ajustada? Comenta aí!",
+      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. No seu núcleo, a referência do OSPF já foi ajustada? Comenta aí!",
       "hashtags": [
         "#redes",
         "#provedor",
@@ -229,7 +229,7 @@
       "comentario_fixado": "No seu núcleo, a referência do OSPF já foi ajustada?"
     },
     "tiktok": {
-      "legenda": "Link de 10 giga parado e o tráfego no de 1? É o custo do OSPF. Comente!",
+      "legenda": "Link de 10 giga parado e o tráfego no de 1? É o custo do OSPF. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",

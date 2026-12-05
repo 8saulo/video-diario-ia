@@ -28,7 +28,7 @@
               "mistura?"
             ]
           },
-          "text": "Internet, telefone e TV chegam pela mesma fibra na casa do cliente. Como um não se mistura com o outro? VLAN."
+          "text": "Internet, TV e telefone na mesma fibra sem se misturar? É a VLAN: cada serviço anda na sua faixa."
         },
         {
           "id": "o_que",
@@ -167,7 +167,7 @@
             "tipo": "vlan_resumo",
             "title": "VLAN: resumo"
           },
-          "text": "Resumindo: VLAN separa redes no mesmo cabo, a tag carrega o número, access é uma VLAN sem etiqueta, e trunk leva várias, etiquetadas."
+          "text": "Resumindo: VLAN separa redes no mesmo cabo, a tag carrega o número, access é uma VLAN sem etiqueta, e trunk leva várias, etiquetadas. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -182,7 +182,7 @@
               "1 giga?"
             ]
           },
-          "text": "No próximo vídeo, vamos aprender por que o cabo de rede só dá cem mega."
+          "text": "No próximo vídeo, vamos aprender por que o cabo de rede só dá cem mega. Segue o canal para não perder."
         }
       ]
     }
@@ -217,7 +217,7 @@
         "⚠️ VLAN nativa igual nas duas pontas",
         "🛠️ VLAN errada = cliente sem IP"
       ],
-      "cta": "Quantas VLANs tem no seu provedor? Comenta aí!",
+      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. Quantas VLANs tem no seu provedor? Comenta aí!",
       "hashtags": [
         "#redes",
         "#provedor",
@@ -238,7 +238,7 @@
       "comentario_fixado": "Quantas VLANs tem no seu provedor?"
     },
     "tiktok": {
-      "legenda": "PON aceso e cliente sem IP? Pode ser a VLAN. Comente!",
+      "legenda": "PON aceso e cliente sem IP? Pode ser a VLAN. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",

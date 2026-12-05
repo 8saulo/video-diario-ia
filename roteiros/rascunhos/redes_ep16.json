@@ -28,7 +28,7 @@
               "ping"
             ]
           },
-          "text": "O cliente jura que a internet caiu, nenhum site abre, mas o ping para um IP da internet responde normal. Isso tem nome: DNS."
+          "text": "Nenhum site abre, mas o ping responde? Não é a internet que caiu: é o DNS."
         },
         {
           "id": "o_que",
@@ -161,7 +161,7 @@
             "tipo": "dns_resumo",
             "title": "DNS: resumo"
           },
-          "text": "Resumindo: o DNS transforma nome em IP, a resposta fica em cache, e IP que responde com nome que não responde é problema de DNS, não de conexão."
+          "text": "Resumindo: o DNS transforma nome em IP, a resposta fica em cache, e IP que responde com nome que não responde é problema de DNS, não de conexão. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -176,7 +176,7 @@
               "traceroute"
             ]
           },
-          "text": "No próximo vídeo, vamos aprender a usar ping e traceroute."
+          "text": "No próximo vídeo, vamos aprender a usar ping e traceroute. Segue o canal para não perder."
         }
       ]
     }
@@ -211,7 +211,7 @@
         "🧪 IP responde, nome não = DNS",
         "🧹 ipconfig /flushdns"
       ],
-      "cta": "Quantos chamados de 'internet caiu' eram DNS? Comenta aí!",
+      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. Quantos chamados de 'internet caiu' eram DNS? Comenta aí!",
       "hashtags": [
         "#redes",
         "#provedor",
@@ -232,7 +232,7 @@
       "comentario_fixado": "Quantos chamados de 'internet caiu' eram DNS?"
     },
     "tiktok": {
-      "legenda": "O ping responde e o site não abre? É DNS. Comente!",
+      "legenda": "O ping responde e o site não abre? É DNS. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",

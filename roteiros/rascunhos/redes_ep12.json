@@ -28,7 +28,7 @@
               "94"
             ]
           },
-          "text": "O cliente contratou quinhentos mega, e o teste no cabo não passa de noventa e quatro. O culpado quase sempre é o próprio cabo de rede."
+          "text": "Plano de quinhentos mega e o cabo trava em noventa e quatro? O culpado quase sempre é o próprio cabo de rede."
         },
         {
           "id": "noventa",
@@ -166,7 +166,7 @@
             "tipo": "cabo_resumo",
             "title": "100 ou 1 giga: resumo"
           },
-          "text": "Resumindo: noventa e quatro é link de cem, gigabit precisa dos quatro pares, crimpagem e categoria certas, até cem metros, e porta de gigabit nas duas pontas."
+          "text": "Resumindo: noventa e quatro é link de cem, gigabit precisa dos quatro pares, crimpagem e categoria certas, até cem metros, e porta de gigabit nas duas pontas. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -181,7 +181,7 @@
               "sobe"
             ]
           },
-          "text": "No próximo vídeo, vamos aprender a ler o status da porta do switch."
+          "text": "No próximo vídeo, vamos aprender a ler o status da porta do switch. Segue o canal para não perder."
         }
       ]
     }
@@ -216,7 +216,7 @@
         "📦 Cat5e/Cat6, nada de CCA",
         "📏 Até 100 m por lance"
       ],
-      "cta": "Qual foi o cabo mais estranho que você já achou numa visita? Comenta aí!",
+      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. Qual foi o cabo mais estranho que você já achou numa visita? Comenta aí!",
       "hashtags": [
         "#redes",
         "#provedor",
@@ -239,7 +239,7 @@
       "comentario_fixado": "Qual foi o cabo mais estranho que você já achou numa visita?"
     },
     "tiktok": {
-      "legenda": "Plano de 500 e o teste dá 94? O problema é o cabo. Comente!",
+      "legenda": "Plano de 500 e o teste dá 94? O problema é o cabo. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",

@@ -28,7 +28,7 @@
               "trava"
             ]
           },
-          "text": "O teste de velocidade deu ótimo, mas o jogo trava e a chamada de vídeo picota. O problema não é velocidade: é latência, jitter ou perda."
+          "text": "Velocidade ótima e o jogo trava? O problema não é velocidade: é latência, jitter ou perda."
         },
         {
           "id": "latencia",
@@ -155,7 +155,7 @@
             "tipo": "lat_resumo",
             "title": "Latência, jitter e perda: resumo"
           },
-          "text": "Resumindo: latência é o tempo, jitter é a variação, perda é o pacote que some. Para jogo e chamada, esses três importam mais que a velocidade."
+          "text": "Resumindo: latência é o tempo, jitter é a variação, perda é o pacote que some. Para jogo e chamada, esses três importam mais que a velocidade. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -170,7 +170,7 @@
               "5 GHz?"
             ]
           },
-          "text": "No próximo vídeo, vamos aprender a diferença entre Wi-Fi dois vírgula quatro e cinco gigahertz."
+          "text": "No próximo vídeo, vamos aprender a diferença entre Wi-Fi dois vírgula quatro e cinco gigahertz. Segue o canal para não perder."
         }
       ]
     }
@@ -205,7 +205,7 @@
         "🔌 Compare cabo × Wi-Fi",
         "📦 Pingue durante o download"
       ],
-      "cta": "O que mais trava o jogo dos seus clientes? Comenta aí!",
+      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. O que mais trava o jogo dos seus clientes? Comenta aí!",
       "hashtags": [
         "#redes",
         "#provedor",
@@ -226,7 +226,7 @@
       "comentario_fixado": "O que mais trava o jogo dos seus clientes?"
     },
     "tiktok": {
-      "legenda": "Velocidade boa e jogo travando? É latência, jitter ou perda. Comente!",
+      "legenda": "Velocidade boa e jogo travando? É latência, jitter ou perda. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",

@@ -28,7 +28,7 @@
               "porta"
             ]
           },
-          "text": "O cliente quer acessar a câmera de fora, abriu a porta no roteador, e nada. Quase sempre o motivo tem nome: CGNAT."
+          "text": "Abriu a porta e a câmera não acessa de fora? Quase sempre o motivo tem nome: CGNAT."
         },
         {
           "id": "privado",
@@ -155,7 +155,7 @@
             "tipo": "nat_resumo",
             "title": "NAT e CGNAT: resumo"
           },
-          "text": "Resumindo: NAT põe a casa toda num IP público, CGNAT divide esse IP entre clientes, e WAN em cem ponto sessenta e quatro quer dizer porta que não abre."
+          "text": "Resumindo: NAT põe a casa toda num IP público, CGNAT divide esse IP entre clientes, e WAN em cem ponto sessenta e quatro quer dizer porta que não abre. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -169,7 +169,7 @@
               "IPv6"
             ]
           },
-          "text": "No próximo vídeo, vamos aprender IPv seis na rede do cliente."
+          "text": "No próximo vídeo, vamos aprender IPv seis na rede do cliente. Segue o canal para não perder."
         }
       ]
     }
@@ -204,7 +204,7 @@
         "🏢 CGNAT: clientes dividem o IP",
         "🔎 WAN 100.64 = CGNAT"
       ],
-      "cta": "Quantos clientes já te pediram para abrir porta com CGNAT? Comenta aí!",
+      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. Quantos clientes já te pediram para abrir porta com CGNAT? Comenta aí!",
       "hashtags": [
         "#redes",
         "#provedor",
@@ -225,7 +225,7 @@
       "comentario_fixado": "Quantos clientes já te pediram para abrir porta com CGNAT?"
     },
     "tiktok": {
-      "legenda": "Abriu a porta e nada? Pode ser CGNAT. Comente!",
+      "legenda": "Abriu a porta e nada? Pode ser CGNAT. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",

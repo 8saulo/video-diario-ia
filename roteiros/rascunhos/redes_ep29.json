@@ -28,7 +28,7 @@
               "80"
             ]
           },
-          "text": "Plano de quinhentos mega, e o teste no celular deu oitenta. O cliente já ligou reclamando. Mas esse teste mede a internet, ou mede o celular?"
+          "text": "Teste deu oitenta num plano de quinhentos mega? Antes de abrir chamado, veja se o teste mede a internet ou o celular."
         },
         {
           "id": "wifi",
@@ -157,7 +157,7 @@
             "tipo": "vel_resumo",
             "title": "Teste de velocidade: resumo"
           },
-          "text": "Resumindo: teste no cabo, com porta de gigabit, servidor próximo, rede sem uso, mais de uma vez, e mostre cabo e Wi-Fi lado a lado."
+          "text": "Resumindo: teste no cabo, com porta de gigabit, servidor próximo, rede sem uso, mais de uma vez, e mostre cabo e Wi-Fi lado a lado. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -171,7 +171,7 @@
               "Checklist"
             ]
           },
-          "text": "No próximo vídeo, vamos aprender o checklist da visita técnica."
+          "text": "No próximo vídeo, vamos aprender o checklist da visita técnica. Segue o canal para não perder."
         }
       ]
     }
@@ -206,7 +206,7 @@
         "📺 Outros aparelhos dividem a banda",
         "📊 Mostre cabo e Wi-Fi lado a lado"
       ],
-      "cta": "Qual a desculpa mais comum do teste de velocidade baixo? Comenta aí!",
+      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. Qual a desculpa mais comum do teste de velocidade baixo? Comenta aí!",
       "hashtags": [
         "#redes",
         "#provedor",
@@ -227,7 +227,7 @@
       "comentario_fixado": "Qual a desculpa mais comum do teste de velocidade baixo?"
     },
     "tiktok": {
-      "legenda": "Plano de 500 e o teste deu 80? O teste estava errado. Comente!",
+      "legenda": "Plano de 500 e o teste deu 80? O teste estava errado. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",

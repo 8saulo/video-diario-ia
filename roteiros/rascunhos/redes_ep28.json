@@ -28,7 +28,7 @@
               "BGP"
             ]
           },
-          "text": "Como um site do outro lado do mundo sabe que o caminho até o seu cliente passa pelo seu provedor? Quem conta isso é o BGP."
+          "text": "Como a internet inteira acha o caminho até o seu cliente? Quem conta isso é o BGP."
         },
         {
           "id": "as",
@@ -158,7 +158,7 @@
             "tipo": "bgp_resumo",
             "title": "BGP: resumo"
           },
-          "text": "Resumindo: a internet é feita de sistemas autônomos, cada um com seu número, o BGP anuncia os prefixos, e duas saídas dão redundância. Filtre sempre."
+          "text": "Resumindo: a internet é feita de sistemas autônomos, cada um com seu número, o BGP anuncia os prefixos, e duas saídas dão redundância. Filtre sempre. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -172,7 +172,7 @@
               "velocidade"
             ]
           },
-          "text": "No próximo vídeo, vamos aprender a fazer um teste de velocidade correto."
+          "text": "No próximo vídeo, vamos aprender a fazer um teste de velocidade correto. Segue o canal para não perder."
         }
       ]
     }
@@ -207,7 +207,7 @@
         "🔀 Trânsito e ponto de troca",
         "🧱 Filtre o que anuncia e aceita"
       ],
-      "cta": "Seu provedor já tem duas saídas com BGP? Comenta aí!",
+      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. Seu provedor já tem duas saídas com BGP? Comenta aí!",
       "hashtags": [
         "#redes",
         "#provedor",
@@ -228,7 +228,7 @@
       "comentario_fixado": "Seu provedor já tem duas saídas com BGP?"
     },
     "tiktok": {
-      "legenda": "Como o mundo acha o seu provedor? BGP. Comente!",
+      "legenda": "Como o mundo acha o seu provedor? BGP. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",

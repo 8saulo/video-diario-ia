@@ -28,7 +28,7 @@
               "parou"
             ]
           },
-          "text": "De repente, todos os LEDs do switch piscando sem parar, e a rede inteira para. Alguém acabou de fechar um loop."
+          "text": "Todos os LEDs do switch piscando e a rede inteira parou? Alguém acabou de fechar um loop."
         },
         {
           "id": "o_que",
@@ -159,7 +159,7 @@
             "tipo": "loop_resumo",
             "title": "Loop e STP: resumo"
           },
-          "text": "Resumindo: loop é caminho duplicado, o broadcast roda para sempre e trava a rede, e o Spanning Tree bloqueia a porta repetida e guarda ela de reserva."
+          "text": "Resumindo: loop é caminho duplicado, o broadcast roda para sempre e trava a rede, e o Spanning Tree bloqueia a porta repetida e guarda ela de reserva. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -174,7 +174,7 @@
               "dinâmica?"
             ]
           },
-          "text": "No próximo vídeo, vamos aprender rota estática e rota dinâmica."
+          "text": "No próximo vídeo, vamos aprender rota estática e rota dinâmica. Segue o canal para não perder."
         }
       ]
     }
@@ -209,7 +209,7 @@
         "⛔ Porta bloqueada fica de reserva",
         "🛡️ BPDU guard nas portas de cliente"
       ],
-      "cta": "Qual foi o loop mais difícil de achar que você já pegou? Comenta aí!",
+      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. Qual foi o loop mais difícil de achar que você já pegou? Comenta aí!",
       "hashtags": [
         "#redes",
         "#provedor",
@@ -230,7 +230,7 @@
       "comentario_fixado": "Qual foi o loop mais difícil de achar que você já pegou?"
     },
     "tiktok": {
-      "legenda": "Todos os LEDs piscando e a rede parada? É loop. Comente!",
+      "legenda": "Todos os LEDs piscando e a rede parada? É loop. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",

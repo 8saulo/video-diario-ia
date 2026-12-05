@@ -28,7 +28,7 @@
               "Duas"
             ]
           },
-          "text": "O cliente reclama de lentidão. Está na casa dele, no provedor ou lá fora? Duas ferramentas respondem isso: ping e traceroute."
+          "text": "A lentidão é na casa, no provedor ou lá fora? Ping e traceroute respondem em dois comandos."
         },
         {
           "id": "ping",
@@ -159,7 +159,7 @@
             "tipo": "ping_trace_resumo",
             "title": "Ping e traceroute: resumo"
           },
-          "text": "Resumindo: ping mede se chega e quanto demora, traceroute mostra o caminho salto por salto, e o atraso que continua até o fim é o que vale."
+          "text": "Resumindo: ping mede se chega e quanto demora, traceroute mostra o caminho salto por salto, e o atraso que continua até o fim é o que vale. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -173,7 +173,7 @@
               "jitter"
             ]
           },
-          "text": "No próximo vídeo, vamos aprender latência, jitter e perda de pacotes."
+          "text": "No próximo vídeo, vamos aprender latência, jitter e perda de pacotes. Segue o canal para não perder."
         }
       ]
     }
@@ -208,7 +208,7 @@
         "✳️ Asterisco nem sempre é problema",
         "📈 Atraso que continua até o fim é o que vale"
       ],
-      "cta": "Você usa mais ping ou traceroute no dia a dia? Comenta aí!",
+      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. Você usa mais ping ou traceroute no dia a dia? Comenta aí!",
       "hashtags": [
         "#redes",
         "#provedor",
@@ -229,7 +229,7 @@
       "comentario_fixado": "Você usa mais ping ou traceroute no dia a dia?"
     },
     "tiktok": {
-      "legenda": "Lentidão: na casa, no provedor ou lá fora? Ping e traceroute dizem. Comente!",
+      "legenda": "Lentidão: na casa, no provedor ou lá fora? Ping e traceroute dizem. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",

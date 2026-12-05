@@ -28,7 +28,7 @@
               "emendar?"
             ]
           },
-          "text": "A árvore derrubou o cabo e a fibra rompeu. Achar o ponto, o OTDR já ensinou. Agora é emendar, e emenda de fibra se faz com fusão."
+          "text": "A fibra rompeu. Como emendar sem perder sinal? Com a máquina de fusão, a emenda perde quase nada. Vem ver o passo a passo."
         },
         {
           "id": "o_que",
@@ -122,7 +122,7 @@
             "tipo": "fusao_perda",
             "title": "Perda estimada"
           },
-          "text": "No fim, a máquina mostra a perda estimada. Emenda boa fica entre zero vírgula zero cinco e zero vírgula um dB. Acima disso, refaça."
+          "text": "No fim, a máquina mostra a perda estimada. Emenda boa fica entre zero vírgula zero cinco e zero vírgula um dB. Acima disso, refaça, e confirme depois no OTDR."
         },
         {
           "id": "erros",
@@ -161,20 +161,6 @@
           "text": "Por fim, acomode na bandeja da caixa de emenda, sem curva fechada. Emenda perfeita com curva apertada vira perda do mesmo jeito."
         },
         {
-          "id": "otdr",
-          "template": "headline",
-          "emocao": "firme, analítico",
-          "params": {
-            "peca": "otdr",
-            "eyebrow": "Dica de campo",
-            "text": "Confirme no OTDR",
-            "highlight": [
-              "OTDR"
-            ]
-          },
-          "text": "E lembre: a perda da máquina é estimativa. Confirme no OTDR e, se puder, meça dos dois lados e faça a média."
-        },
-        {
           "id": "descarte",
           "template": "headline",
           "emocao": "firme, analítico",
@@ -186,7 +172,21 @@
               "descarte"
             ]
           },
-          "text": "E as sobras de fibra vão para o recipiente de descarte, nunca para o chão: o caco de vidro é quase invisível e entra na pele."
+          "text": "E as sobras de fibra vão para o recipiente de descarte, nunca para o chão: o caco de vidro entra na pele."
+        },
+        {
+          "template": "headline",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "descarte",
+            "eyebrow": "Segurança",
+            "text": "Caco de fibra no descarte",
+            "highlight": [
+              "descarte"
+            ]
+          },
+          "id": "resumo",
+          "text": "Resumindo: limpe o gel, passe o tubete, decape, limpe com álcool, clive reto, funda, confira a perda e proteja no forno. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -200,7 +200,7 @@
               "árvore"
             ]
           },
-          "text": "No próximo vídeo, vamos aprender como a OLT organiza a rede PON."
+          "text": "No próximo vídeo, vamos aprender como a OLT organiza a rede PON. Segue o canal para não perder."
         }
       ]
     }
@@ -235,7 +235,7 @@
         "📉 Boa emenda: 0,05 a 0,1 dB",
         "🗑️ Sobras no descarte"
       ],
-      "cta": "Qual foi a emenda mais difícil que você já fez no poste? Comenta aí!",
+      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. Qual foi a emenda mais difícil que você já fez no poste? Comenta aí!",
       "hashtags": [
         "#gpon",
         "#ftth",
@@ -256,7 +256,7 @@
       "comentario_fixado": "Qual foi a emenda mais difícil que você já fez no poste?"
     },
     "tiktok": {
-      "legenda": "Fibra rompeu: emenda por fusão passo a passo. Comente!",
+      "legenda": "Fibra rompeu: emenda por fusão passo a passo. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#gpon",
         "#ftth",

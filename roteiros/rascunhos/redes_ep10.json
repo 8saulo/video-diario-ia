@@ -29,7 +29,7 @@
               "mundo?"
             ]
           },
-          "text": "Uma única fibra sai da OLT e atende dezenas de casas. Como cabe todo mundo no mesmo fio de vidro?"
+          "text": "Uma fibra e dezenas de casas. Como cabe todo mundo? A resposta é a árvore PON que sai da OLT."
         },
         {
           "id": "olt",
@@ -167,7 +167,7 @@
             "tipo": "pon_resumo",
             "title": "Árvore PON: resumo"
           },
-          "text": "Resumindo: uma porta, splitters em cascata, rede passiva, download para todos em mil quatrocentos e noventa e upload com hora marcada em mil trezentos e dez."
+          "text": "Resumindo: uma porta, splitters em cascata, rede passiva, download para todos em mil quatrocentos e noventa e upload com hora marcada em mil trezentos e dez. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -181,7 +181,7 @@
               "VLAN"
             ]
           },
-          "text": "No próximo vídeo, vamos aprender a separar o tráfego com VLAN."
+          "text": "No próximo vídeo, vamos aprender a separar o tráfego com VLAN. Segue o canal para não perder."
         }
       ]
     }
@@ -216,7 +216,7 @@
         "⬆️ Upload 1310 nm com hora marcada",
         "⚠️ ONU defeituosa derruba a porta"
       ],
-      "cta": "Já pegou uma ONU derrubando a porta PON inteira? Comenta aí!",
+      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. Já pegou uma ONU derrubando a porta PON inteira? Comenta aí!",
       "hashtags": [
         "#gpon",
         "#ftth",
@@ -237,7 +237,7 @@
       "comentario_fixado": "Já pegou uma ONU derrubando a porta PON inteira?"
     },
     "tiktok": {
-      "legenda": "Uma fibra, 128 clientes: entenda a árvore PON. Comente!",
+      "legenda": "Uma fibra, 128 clientes: entenda a árvore PON. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#gpon",
         "#ftth",

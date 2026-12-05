@@ -29,7 +29,7 @@
               "conecta"
             ]
           },
-          "text": "Fibra boa, PON aceso, VLAN certa, e o roteador não conecta. Hora de olhar o PPPoE, o login do cliente no provedor."
+          "text": "PON aceso e o roteador não conecta? Hora de olhar o PPPoE, o login do cliente no provedor."
         },
         {
           "id": "o_que",
@@ -162,7 +162,7 @@
             "tipo": "pppoe_resumo",
             "title": "PPPoE: resumo"
           },
-          "text": "Resumindo: PPPoE é o login do cliente, falha de autenticação é cadastro, sem resposta é VLAN, e o MTU certo é mil quatrocentos e noventa e dois."
+          "text": "Resumindo: PPPoE é o login do cliente, falha de autenticação é cadastro, sem resposta é VLAN, e o MTU certo é mil quatrocentos e noventa e dois. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -176,7 +176,7 @@
               "CGNAT"
             ]
           },
-          "text": "No próximo vídeo, vamos aprender o que é NAT e CGNAT."
+          "text": "No próximo vídeo, vamos aprender o que é NAT e CGNAT. Segue o canal para não perder."
         }
       ]
     }
@@ -211,7 +211,7 @@
         "📭 Sem resposta = VLAN",
         "📦 MTU 1492 = 1500 − 8"
       ],
-      "cta": "Qual erro de PPPoE você mais pega? Comenta aí!",
+      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. Qual erro de PPPoE você mais pega? Comenta aí!",
       "hashtags": [
         "#redes",
         "#provedor",
@@ -232,7 +232,7 @@
       "comentario_fixado": "Qual erro de PPPoE você mais pega?"
     },
     "tiktok": {
-      "legenda": "PON aceso e o roteador não conecta? Confira o PPPoE. Comente!",
+      "legenda": "PON aceso e o roteador não conecta? Confira o PPPoE. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",

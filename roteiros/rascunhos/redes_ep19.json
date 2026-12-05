@@ -28,7 +28,7 @@
               "Qual"
             ]
           },
-          "text": "O roteador mostra duas redes, uma de dois vírgula quatro e outra de cinco gigahertz. Qual o cliente deve usar? Depende de onde ele está."
+          "text": "Dois vírgula quatro ou cinco gigahertz: qual o cliente deve usar? Depende de onde ele está, e dá para decidir na hora."
         },
         {
           "id": "alcance",
@@ -159,7 +159,7 @@
             "tipo": "wifi_bandas_resumo",
             "title": "2,4 ou 5 GHz: resumo"
           },
-          "text": "Resumindo: dois vírgula quatro tem alcance e atravessa parede, cinco tem velocidade e menos interferência. Perto, cinco; longe, dois vírgula quatro."
+          "text": "Resumindo: dois vírgula quatro tem alcance e atravessa parede, cinco tem velocidade e menos interferência. Perto, cinco; longe, dois vírgula quatro. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -173,7 +173,7 @@
               "congestionado"
             ]
           },
-          "text": "No próximo vídeo, vamos aprender como escolher o canal do Wi-Fi."
+          "text": "No próximo vídeo, vamos aprender como escolher o canal do Wi-Fi. Segue o canal para não perder."
         }
       ]
     }
@@ -208,7 +208,7 @@
         "📍 Perto: 5 · Longe: 2,4",
         "💡 Casa inteligente só fala 2,4"
       ],
-      "cta": "Seus clientes usam mais o 2,4 ou o 5? Comenta aí!",
+      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. Seus clientes usam mais o 2,4 ou o 5? Comenta aí!",
       "hashtags": [
         "#redes",
         "#provedor",
@@ -229,7 +229,7 @@
       "comentario_fixado": "Seus clientes usam mais o 2,4 ou o 5?"
     },
     "tiktok": {
-      "legenda": "2,4 ou 5 GHz? Depende de onde o cliente está. Comente!",
+      "legenda": "2,4 ou 5 GHz? Depende de onde o cliente está. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",

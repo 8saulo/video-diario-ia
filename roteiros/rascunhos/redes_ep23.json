@@ -28,7 +28,7 @@
               "Acabaram"
             ]
           },
-          "text": "Os endereços da versão quatro acabaram. A saída já está rodando em muito cliente, e todo técnico vai precisar entender: IPv seis."
+          "text": "Endereço gigante, cheio de letras, no roteador do cliente? É IPv seis, e ler ele é mais fácil do que parece."
         },
         {
           "id": "tamanho",
@@ -159,7 +159,7 @@
             "tipo": "v6_resumo",
             "title": "IPv6: resumo"
           },
-          "text": "Resumindo: cento e vinte e oito bits, escrita em hexadecimal, barra sessenta e quatro na casa do cliente, sem NAT, mas com firewall, e os dois protocolos lado a lado."
+          "text": "Resumindo: cento e vinte e oito bits, escrita em hexadecimal, barra sessenta e quatro na casa do cliente, sem NAT, mas com firewall, e os dois protocolos lado a lado. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -173,7 +173,7 @@
               "MTU"
             ]
           },
-          "text": "No próximo vídeo, vamos aprender o pacote que não passa por causa do MTU."
+          "text": "No próximo vídeo, vamos aprender o pacote que não passa por causa do MTU. Segue o canal para não perder."
         }
       ]
     }
@@ -208,7 +208,7 @@
         "🚫 Sem NAT",
         "🛡️ Firewall continua"
       ],
-      "cta": "Os clientes do seu provedor já recebem IPv6? Comenta aí!",
+      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. Os clientes do seu provedor já recebem IPv6? Comenta aí!",
       "hashtags": [
         "#redes",
         "#provedor",
@@ -229,7 +229,7 @@
       "comentario_fixado": "Os clientes do seu provedor já recebem IPv6?"
     },
     "tiktok": {
-      "legenda": "128 bits e endereço que não acaba: IPv6 sem medo. Comente!",
+      "legenda": "128 bits e endereço que não acaba: IPv6 sem medo. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",
