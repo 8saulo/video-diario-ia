@@ -12,3 +12,11 @@ def test_legenda_social_tem_no_maximo_5_hashtags_contando_cabecalho_e_texto():
     assert len({t.lower() for t in tags}) == 5, "sem hashtag repetida (#FTTH e #ftth)"
     assert "Clivou torto? Comente!" in s and "#fibraoptica" in s
     assert re.findall(r"#\w+", legenda_social("", "Oi Comente!", ["#a", "#b"])) == ["#a", "#b"]
+
+
+def test_cta_da_legenda_nao_repete_comente():
+    """05/12 (#09): "...passo a passo. Comente! Salva e manda pro colega!" virava "... Comente! Salva... Comente!"."""
+    from videobot.publish import cta_legenda
+    s = cta_legenda("Fibra rompeu: emenda por fusão passo a passo. Comente! Salva e manda pro colega!")
+    assert s == "Fibra rompeu: emenda por fusão passo a passo. Salva e manda pro colega! Comente!"
+    assert cta_legenda("Já termina certo. Comente!") == "Já termina certo. Comente!"

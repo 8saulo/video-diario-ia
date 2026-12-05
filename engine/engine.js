@@ -1656,6 +1656,52 @@
   /* CRIVO 5 automático: tudo dentro da área segura, nada vazando da caixa de conteúdo. */
   // CRIVO 3D (04/12): a câmera não pode entrar em objeto, ter objeto colado na lente cobrindo a tela
   // nem mostrar área estourada (luz colada numa superfície ou brilho gigante). Mede quadros amostrados.
+  // Colisão: a cena declara m3.colisao = { solidos: [Object3D], moveis: [Object3D] } (userData.nome em cada um).
+  // Um ponto (vértice amostrado) de um móvel visível dentro da caixa local de uma malha sólida visível = atravessando.
+  // A caixa é a do próprio objeto (gira junto com ele) encolhida em `folga`, para encostar não contar como colisão.
+  function colisoes(m3, folga) {
+    const dec = m3 && m3.colisao, achou = [];
+    if (!dec || !window.THREE) return achou;
+    folga = folga == null ? 0.0004 : folga;
+    const vis = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+    const malhas = (raiz) => { const l = []; if (raiz) raiz.traverse(o => { if (o.isMesh && o.geometry && vis(o)) l.push(o); }); return l; };
+    const nome = (o, raiz) => { for (let p = o; p; p = p.parent) { if (p.userData && p.userData.nome) return p.userData.nome; if (p === raiz) break; } return o.type; };
+    const sol = []; (dec.solidos || []).forEach(r => malhas(r).forEach(o => {
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      const b = o.geometry.boundingBox.clone(); b.min.addScalar(folga); b.max.addScalar(-folga);
+      if (b.isEmpty()) return;
+      o.updateMatrixWorld(); sol.push({ o, b, inv: o.matrixWorld.clone().invert(), nome: nome(o, r) }); }));
+    const p = new THREE.Vector3(), q = new THREE.Vector3(), vistos = new Set();
+    (dec.moveis || []).forEach(r => malhas(r).forEach(o => {
+      const pos = o.geometry.attributes.position; if (!pos) return;
+      o.updateMatrixWorld();
+      const passo = Math.max(1, Math.floor(pos.count / 120)), nm = nome(o, r);
+      for (let i = 0; i < pos.count; i += passo) {
+        p.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld);
+        for (const s of sol) {
+          if (s.o === o) continue;
+          q.copy(p).applyMatrix4(s.inv);
+          if (s.b.containsPoint(q)) { const k = nm + ' em ' + s.nome; if (!vistos.has(k)) { vistos.add(k); achou.push(k); } break; }
+        }
+      }
+    }));
+    return achou;
+  }
+  window.colisoes3d = function () { return colisoes(modulo3d()); };
+  // varredura só de colisão (rápida, sem raios): [{seg, lt, problemas}] de cada instante com peça atravessando outra
+  window.colisoesNoVideo = function (passo) {
+    const out = [];
+    ST.segments.forEach(s => {
+      if (s.kind !== 'scene') return;
+      for (let lt = 0.1; lt < s.dur; lt += (passo || 0.25)) {
+        window.renderAt(s.start + lt);
+        const c = colisoes(modulo3d());
+        if (c.length) out.push({ seg: s.id, lt: +lt.toFixed(2), problemas: c });
+      }
+    });
+    return out;
+  };
+
   window.crivo3d = function (passo, so) {
     const m3 = modulo3d(), out = [];
     if (!m3 || !m3.on || typeof m3.cena !== 'function' || !window.THREE) return out;
@@ -1698,6 +1744,8 @@
         if (colado >= 0.3) problemas.push('objeto colado na câmera cobrindo ' + Math.round(colado * 100) + '% da tela');
         if (branco >= 0.1) problemas.push('área branca estourada (' + Math.round(branco * 100) + '%)');
         if (estouro >= 0.12) problemas.push('cor estourada por luz (' + Math.round(estouro * 100) + '%)');
+        // 05/12: peça atravessando peça (fibra dentro da mesa, alicate dentro da máquina, lenço atravessando tudo)
+        colisoes(m3).forEach(c => problemas.push('objeto atravessando outro (' + c + ')'));
         out.push({ seg: s.id, t: +t.toFixed(2), lt: +lt.toFixed(2), encostado: +encostado.toFixed(3), colado: +colado.toFixed(3), branco: +branco.toFixed(3), estouro: +estouro.toFixed(3), sobreposto: +sobreposto.toFixed(3), cortado: +cortado.toFixed(3), problemas });
       }
     });

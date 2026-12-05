@@ -105,6 +105,8 @@ def cta_legenda(legenda: str) -> str:
     s = _CTA_BINARIO.sub("", legenda or "")
     s = re.sub(r"\s+([.!?,])", r"\1", re.sub(r"\s{2,}", " ", s)).strip()
     if not re.search(r"\bcomente!\s*$", s, re.I):
+        # 05/12: "Comente!" no meio + outro no fim saía repetido; fica um só, sempre no fim
+        s = re.sub(r"\s*\bcomente!\s*", " ", s, flags=re.I).strip()
         s = (s.rstrip() + " Comente!").strip()
     return s
 

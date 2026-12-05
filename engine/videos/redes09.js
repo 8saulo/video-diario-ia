@@ -22,6 +22,10 @@
   function canvasTex(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return { c, g: c.getContext('2d'), t }; }
   function tex(w, h, f, rep) { const k = canvasTex(w, h); f(k.g, w, h); if (rep) { k.t.wrapS = k.t.wrapT = THREE.RepeatWrapping; k.t.repeat.set(rep[0], rep[1]); } k.t.needsUpdate = true; return k.t; }
   function tubo(pts, r, mat, pai, seg) { const c = new THREE.CatmullRomCurve3(pts); const o = m(new THREE.TubeGeometry(c, seg || 64, r, 8, false), mat, 0, 0, 0, pai); o.userData.curva = c; return o; }
+  // peças para o CRIVO de colisão (engine.js → colisoes): sólidas não podem ser atravessadas pelas móveis
+  const SOL = [], MOV = [];
+  function solido(o, nome) { o.userData.nome = nome; SOL.push(o); return o; }
+  function movel(o, nome) { o.userData.nome = nome; MOV.push(o); return o; }
   function sombra(o, recebe) { o.traverse(k => { if (k.isMesh) { k.castShadow = true; if (recebe) k.receiveShadow = true; } }); return o; }
   function etiqueta(txt, cor, alt, pai, larg) {
     const L = larg || 512, k = canvasTex(L, 128), g = k.g;
@@ -72,6 +76,7 @@
     C = new THREE.PerspectiveCamera(PORT ? 50 : 38, W / H, 0.005, 1200);   // o céu (raio 400 na origem) fica a até 620 m do macro
     if (PORT) C.setViewOffset(W, H, 0, -H * 0.12, W, H);
     S.add(C);
+    M3.colisao = { solidos: SOL, moveis: MOV };
     FADE = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), bas(0xffffff, { transparent: true, opacity: 0, depthTest: false, depthWrite: false, toneMapped: false, fog: false }));
     FADE.renderOrder = 999; FADE.visible = false; C.add(FADE);
     { const dz = 0.02, h = 2 * dz * Math.tan(C.fov * Math.PI / 360);   // enche o quadro; com o deslocamento do retrato, sobe 12% da altura
@@ -137,9 +142,16 @@
     ROMPIDO.children[ROMPIDO.children.length - 1].position.set(QUEBRA_X + 0.1, CABO_Y - 1.0, -4.6);
     // emendado: o cabo inteiro com a caixa de emenda no meio do vão (próximo episódio)
     REPARO = new THREE.Group(); RUA.add(REPARO);
-    tubo([V(POSTE_A.x, CABO_Y, POSTE_A.z + 0.2), V(QUEBRA_X, CABO_Y - 0.55, -4.8), V(POSTE_B.x, CABO_Y, POSTE_B.z + 0.2)], 0.018, preto, REPARO, 96);
-    sombra(m(new THREE.CylinderGeometry(0.13, 0.13, 0.55, 20), std(0x1d1f24, { roughness: 0.5 }), QUEBRA_X, CABO_Y - 0.82, -4.8, REPARO));
-    m(new THREE.SphereGeometry(0.13, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), std(0x1d1f24, { roughness: 0.5 }), QUEBRA_X, CABO_Y - 0.545, -4.8, REPARO);
+    // CEO aérea deitada no vão (horizontal, no sentido do cabo): o cabo entra por uma ponta e sai pela outra
+    const ceoY = CABO_Y - 0.5, ceoL = 0.62, ceoR = 0.12, cx0 = QUEBRA_X - ceoL / 2 - 0.04, cx1 = QUEBRA_X + ceoL / 2 + 0.04;
+    tubo([V(POSTE_A.x, CABO_Y, POSTE_A.z + 0.2), V((POSTE_A.x + cx0) / 2, CABO_Y - 0.32, -4.82), V(cx0 - 0.6, ceoY + 0.03, -4.8), V(cx0, ceoY, -4.8), V(QUEBRA_X, ceoY, -4.8)], 0.018, preto, REPARO, 96);
+    tubo([V(QUEBRA_X, ceoY, -4.8), V(cx1, ceoY, -4.8), V(cx1 + 0.6, ceoY + 0.03, -4.8), V((POSTE_B.x + cx1) / 2, CABO_Y - 0.32, -4.82), V(POSTE_B.x, CABO_Y, POSTE_B.z + 0.2)], 0.018, preto, REPARO, 96);
+    const corpoCeo = std(0x1d1f24, { roughness: 0.5 });
+    const ceoA = sombra(m(new THREE.CylinderGeometry(ceoR, ceoR, ceoL, 24), corpoCeo, QUEBRA_X, ceoY, -4.8, REPARO)); ceoA.rotation.z = Math.PI / 2;
+    [-1, 1].forEach(sd => {
+      const tampa = sombra(m(new THREE.CylinderGeometry(ceoR * 0.55, ceoR * 1.02, 0.07, 24), corpoCeo, QUEBRA_X + sd * (ceoL / 2 + 0.035), ceoY, -4.8, REPARO)); tampa.rotation.z = -sd * Math.PI / 2;
+      const aba = m(new THREE.TorusGeometry(ceoR * 1.01, 0.012, 8, 28), std(0x2c2f36, { roughness: 0.4 }), QUEBRA_X + sd * (ceoL / 2 - 0.02), ceoY, -4.8, REPARO); aba.rotation.y = Math.PI / 2;   // abraçadeiras das pontas
+    });
     REPARO.visible = false;
   }
   function vanDoTecnico() {
@@ -164,9 +176,9 @@
   // ---------------------------------------------------------------- bancada
   function bancadaDeEmenda() {
     const tampo = tex(256, 128, (g) => { g.fillStyle = '#d8dde3'; g.fillRect(0, 0, 256, 128); g.strokeStyle = 'rgba(0,0,0,.08)'; for (let i = 0; i < 16; i++) { g.beginPath(); g.moveTo(i * 16, 0); g.lineTo(i * 16, 128); g.stroke(); } });
-    sombra(m(new THREE.BoxGeometry(1.2, 0.04, 0.6), std(0xffffff, { map: tampo, roughness: 0.7 }), 0, MESA_Y - 0.02, 0, BANCADA), true);
+    solido(sombra(m(new THREE.BoxGeometry(1.2, 0.04, 0.6), std(0xffffff, { map: tampo, roughness: 0.7 }), 0, MESA_Y - 0.02, 0, BANCADA), true), 'mesa');
     // manta antiestática verde sob a máquina
-    m(new THREE.BoxGeometry(0.5, 0.003, 0.36), std(0x2f6b4a, { roughness: 0.95 }), 0, MESA_Y + 0.0015, 0.02, BANCADA).receiveShadow = true;
+    solido(m(new THREE.BoxGeometry(0.5, 0.003, 0.36), std(0x2f6b4a, { roughness: 0.95 }), 0, MESA_Y + 0.0015, 0.02, BANCADA), 'manta').receiveShadow = true;
     const met = std(0x9aa0a8, { metalness: 0.5, roughness: 0.4 });
     [[-0.56, -0.26], [0.56, -0.26], [-0.56, 0.26], [0.56, 0.26]].forEach(([x, z]) => sombra(m(new THREE.CylinderGeometry(0.015, 0.015, MESA_Y - 0.04, 8), met, x, (MESA_Y - 0.04) / 2, z, BANCADA)));
   }
@@ -205,7 +217,7 @@
   function maquinaDeFusao() {
     const g = new THREE.Group(); g.position.set(0, MESA_Y + 0.0035, 0); BANCADA.add(g);
     const corpo = std(0x30343c, { roughness: 0.45 });
-    sombra(m(RB(0.17, 0.1, 0.19, 0.012), corpo, 0, 0.05, 0, g), true);
+    solido(sombra(m(RB(0.17, 0.1, 0.19, 0.012), corpo, 0, 0.05, 0, g), true), 'máquina de fusão');
     m(new THREE.BoxGeometry(0.172, 0.012, 0.192), std(LARANJA, { roughness: 0.5 }), 0, 0.012, 0, g);   // faixa da marca (sem nome)
     // berço das fibras: blocos dos sulcos em V, garras e eletrodos
     m(new THREE.BoxGeometry(0.03, 0.006, 0.012), std(0x8d949e, { metalness: 0.6, roughness: 0.3 }), 0, 0.1 + 0.003, 0, g);
@@ -231,7 +243,7 @@
   function clivador() {
     const g = new THREE.Group(); g.position.copy(CL_P).add(V(0, 0.0005, 0)); g.rotation.y = -0.35; BANCADA.add(g);
     const aco = std(0xb9c0c8, { metalness: 0.5, roughness: 0.3 }), borracha = std(0x1e2127, { roughness: 0.9 });
-    sombra(m(RB(0.065, 0.03, 0.06, 0.005), aco, 0, 0.015, 0, g), true);
+    solido(sombra(m(RB(0.065, 0.03, 0.06, 0.005), aco, 0, 0.015, 0, g), true), 'clivador');
     // trilho da lâmina (atravessa a fibra) e o carro com o disco: corre de trás para a frente na palavra "corta"
     m(new THREE.BoxGeometry(0.007, 0.0012, 0.056), std(0x2b2f36), 0.008, 0.0302, 0, g);
     const car = new THREE.Group(); car.position.set(0.008, 0, -0.021); g.add(car);
@@ -253,17 +265,19 @@
     // coletor de cacos ao lado: caixinha preta aberta em cima
     const col = new THREE.Group(); col.position.set(0.046, 0, 0); g.add(col);
     const preto = std(0x16181c, { roughness: 0.5 });
-    m(new THREE.BoxGeometry(0.022, 0.002, 0.03), preto, 0, 0.001, 0, col);
-    [[-0.0105, 0, 0.001, 0.03], [0.0105, 0, 0.001, 0.03], [0, -0.0145, 0.022, 0.001], [0, 0.0145, 0.022, 0.001]].forEach(([x, z, w, dd]) => sombra(m(new THREE.BoxGeometry(w, 0.024, dd), preto, x, 0.012, z, col)));
-    m(new THREE.BoxGeometry(0.0222, 0.004, 0.0302), std(AMARELO), 0, 0.022, 0, col);
+    solido(m(new THREE.BoxGeometry(0.022, 0.002, 0.03), preto, 0, 0.001, 0, col), 'fundo do coletor');
+    [[-0.0105, 0, 0.001, 0.03], [0.0105, 0, 0.001, 0.03], [0, -0.0145, 0.022, 0.001], [0, 0.0145, 0.022, 0.001]].forEach(([x, z, w, dd]) => solido(sombra(m(new THREE.BoxGeometry(w, 0.024, dd), preto, x, 0.012, z, col)), 'parede do coletor'));
+    // borda amarela só na volta da boca (moldura): o meio fica aberto para o caco entrar
+    const borda = std(AMARELO);
+    [[-0.0105, 0, 0.0016, 0.0302], [0.0105, 0, 0.0016, 0.0302], [0, -0.0145, 0.0222, 0.0016], [0, 0.0145, 0.0222, 0.0016]].forEach(([x, z, w, dd]) => solido(m(new THREE.BoxGeometry(w, 0.004, dd), borda, x, 0.022, z, col), 'borda do coletor'));
     const et = etiqueta('clivador', '#ff8a8a', 0.02, g, 512); et.position.set(0, 0.09, 0); et.material.opacity = 0;
     // a fibra deitada na garra: revestimento azul, vidro nu e a sobra que vira caco depois do corte
-    const fib = new THREE.Group(); g.add(fib);
+    const fib = movel(new THREE.Group(), 'fibra no clivador'); g.add(fib);
     const cil = (x0, x1, r, mat, pai) => { const o = m(new THREE.CylinderGeometry(r, r, x1 - x0, 12), mat, (x0 + x1) / 2, 0.0325, 0, pai || fib); o.rotation.z = Math.PI / 2; return o; };
     cil(-0.09, -0.016, 0.0006, std(AZUL, { roughness: 0.4 }));
     const vidroCl = std(0xe8f8ff, { roughness: 0.05, metalness: 0.1, emissive: 0x7fd8ff, emissiveIntensity: 0.9 });
     cil(-0.016, 0.008, 0.0005, vidroCl);
-    const sobra = new THREE.Group(); sobra.position.set(0.017, 0.0325, 0); fib.add(sobra);   // pivô no meio do caco (gira ao cair)
+    const sobra = movel(new THREE.Group(), 'caco da fibra'); sobra.position.set(0.017, 0.0325, 0); fib.add(sobra);   // pivô no meio do caco (gira ao cair)
     cil(0.008, 0.026, 0.0005, vidroCl, sobra).position.set(0, 0, 0);
     const tic = glow(0xffffff, 0.012, 0); tic.position.set(0.008, 0.0325, 0); g.add(tic);   // o estalo do vidro partindo
     const risco = glow(0xbfe8ff, 0.006, 0); risco.position.set(0.008, 0.032, 0); g.add(risco);
@@ -271,29 +285,29 @@
     return { g, piv, et, fib, sobra, car, tic, risco };
   }
   function alicate() {
-    const g = new THREE.Group(); g.position.set(-0.25, MESA_Y + 0.006, 0.17); g.rotation.y = 0.3; BANCADA.add(g);
+    const g = new THREE.Group(); g.position.set(-0.25, MESA_Y + 0.0085, 0.17); g.rotation.y = 0.3; BANCADA.add(g);
     const cabo = std(AMARELO, { roughness: 0.5 }), aco = std(0xb0b6be, { metalness: 0.7, roughness: 0.3 });
     [-1, 1].forEach(s => { const h = m(RB(0.1, 0.01, 0.018, 0.004), cabo, -0.05, 0, s * 0.014, g); h.rotation.y = -s * 0.12; });
     m(new THREE.BoxGeometry(0.045, 0.008, 0.016), aco, 0.03, 0, 0, g);
     const et = etiqueta('alicate decapador', '#f2c230', 0.02, g, 768); et.position.set(0, 0.07, 0); et.material.opacity = 0;
     g.userData.casa = g.position.clone(); g.userData.et = et;
-    return g;
+    return movel(g, 'alicate');
   }
   function alcoolELencos() {
     const g = new THREE.Group(); g.position.copy(ALC_P); BANCADA.add(g);
-    sombra(m(new THREE.CylinderGeometry(0.032, 0.035, 0.09, 24), std(0xf4f4f2, { roughness: 0.4 }), 0, 0.0455, 0, g));
+    solido(sombra(m(new THREE.CylinderGeometry(0.032, 0.035, 0.09, 24), std(0xf4f4f2, { roughness: 0.4 }), 0, 0.0455, 0, g)), 'frasco de álcool');
     m(new THREE.CylinderGeometry(0.036, 0.036, 0.012, 24), std(0xd8262e), 0, 0.096, 0, g);
     m(new THREE.CylinderGeometry(0.006, 0.006, 0.02, 12), std(0xe8e8e8), 0, 0.112, 0, g);
     const rot = tex(256, 96, (c) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, 256, 96); c.fillStyle = '#1f6fd6'; c.font = 'bold 34px "DejaVu Sans", sans-serif'; c.textAlign = 'center'; c.fillText('ÁLCOOL', 128, 44); c.font = 'bold 22px "DejaVu Sans", sans-serif'; c.fillText('isopropílico 99%', 128, 78); });
     const l = m(new THREE.CylinderGeometry(0.0355, 0.0355, 0.036, 24, 1, true, -0.9, 1.8), bas(0xffffff, { map: rot }), 0, 0.05, 0, g);
     l.rotation.y = Math.PI / 2;
-    sombra(m(RB(0.11, 0.05, 0.07, 0.006), std(0x8fc6e8, { roughness: 0.6 }), 0.07, 0.025, -0.22, g));   // caixa de lenços que não soltam fiapo
+    solido(sombra(m(RB(0.11, 0.05, 0.07, 0.006), std(0x8fc6e8, { roughness: 0.6 }), 0.07, 0.025, -0.22, g)), 'caixa de lenços');   // caixa de lenços que não soltam fiapo
     m(new THREE.BoxGeometry(0.04, 0.012, 0.03), std(0xffffff, { roughness: 1 }), 0.07, 0.055, -0.22, g);
-    LENCO = m(new THREE.BoxGeometry(0.03, 0.004, 0.022), std(0xffffff, { roughness: 1 }), 0, 0, 0, BANCADA); LENCO.visible = false;
+    LENCO = movel(m(new THREE.BoxGeometry(0.03, 0.004, 0.022), std(0xffffff, { roughness: 1 }), 0, 0, 0, BANCADA), 'lenço'); LENCO.visible = false;
   }
   function descarte() {
     const g = new THREE.Group(); g.position.copy(DESC_P); BANCADA.add(g);
-    sombra(m(new THREE.CylinderGeometry(0.03, 0.03, 0.06, 24), std(0x1c1e22, { roughness: 0.5 }), 0, 0.0305, 0, g));
+    solido(sombra(m(new THREE.CylinderGeometry(0.03, 0.03, 0.06, 24), std(0x1c1e22, { roughness: 0.5 }), 0, 0.0305, 0, g)), 'pote de descarte');
     m(new THREE.CylinderGeometry(0.032, 0.032, 0.008, 24), std(AMARELO), 0, 0.064, 0, g);
     const rot = tex(256, 64, (c) => { c.fillStyle = '#f2c230'; c.fillRect(0, 0, 256, 64); c.fillStyle = '#16181c'; c.font = 'bold 34px "DejaVu Sans", sans-serif'; c.textAlign = 'center'; c.fillText('DESCARTE', 128, 44); });
     m(new THREE.CylinderGeometry(0.0305, 0.0305, 0.016, 24, 1, true, -0.8, 1.6), bas(0xffffff, { map: rot }), 0, 0.035, 0, g).rotation.y = -0.7;
@@ -304,11 +318,24 @@
   }
   function caixaDeEmenda() {
     const g = new THREE.Group(); g.position.copy(CEO_P).add(V(0, 0.0005, 0)); g.rotation.y = -0.25; BANCADA.add(g);
-    sombra(m(new THREE.CylinderGeometry(0.075, 0.075, 0.03, 28), std(0x1d1f24, { roughness: 0.5 }), 0, 0.015, 0, g), true);
+    solido(sombra(m(new THREE.CylinderGeometry(0.075, 0.075, 0.03, 28), std(0x1d1f24, { roughness: 0.5 }), 0, 0.015, 0, g), true), 'base da CEO');
     const bj = new THREE.Group(); bj.position.set(0, 0.034, 0); bj.rotation.x = -0.18; g.add(bj);
     sombra(m(RB(0.2, 0.008, 0.12, 0.004), std(0xdcdfe3, { roughness: 0.6 }), 0, 0, 0, bj), true);
     [[AZUL, 0.042], [LARANJA, 0.036]].forEach(([cor, r]) => { const tr = m(new THREE.TorusGeometry(r, 0.0011, 6, 48), std(cor, { roughness: 0.4 }), 0, 0.006, 0, bj); tr.rotation.x = Math.PI / 2; tr.scale.set(1.9, 1, 1); });
-    for (let i = 0; i < 4; i++) { const s = m(new THREE.CylinderGeometry(0.0016, 0.0016, 0.04, 10), std(0xeaf2ff, { roughness: 0.2, transparent: true, opacity: 0.9 }), 0, 0.007, -0.012 + i * 0.008, bj); s.rotation.z = Math.PI / 2; }
+    // os dois cabos entram pela base (vindos de trás, deitados no tampo) e soltam o tubo loose até a bandeja
+    const preto = std(0x16181c, { roughness: 0.55 });
+    [[-0.03, AZUL], [0.03, LARANJA]].forEach(([x, cor]) => {
+      tubo([V(x * 1.4, 0.0065, -0.26), V(x * 1.2, 0.0065, -0.14), V(x, 0.012, -0.085), V(x, 0.012, -0.05)], 0.006, preto, g, 32);
+      tubo([V(x, -0.004, -0.078), V(x, 0.004, -0.062), V(x * 1.6, 0.006, -0.045), V(x * 2.4, 0.006, -0.036)], 0.0014, std(cor, { roughness: 0.35 }), bj, 24);
+    });
+    // as fibras saem das voltas, atravessam cada tubete no berço (entra por uma ponta e sai pela outra) e voltam às voltas
+    const fibAz = std(AZUL, { roughness: 0.4 }), fibLa = std(LARANJA, { roughness: 0.4 });
+    for (let i = 0; i < 4; i++) {
+      const z = -0.012 + i * 0.008, sd = i < 2 ? -1 : 1;
+      tubo([V(-0.079, 0.006, sd * 0.012), V(-0.05, 0.0072, z), V(-0.022, 0.0078, z), V(0.022, 0.0078, z), V(0.05, 0.0072, z), V(0.067, 0.006, sd * 0.012)], 0.0005, i % 2 ? fibLa : fibAz, bj, 40);
+      const s = m(new THREE.CylinderGeometry(0.0016, 0.0016, 0.04, 10, 1, true), std(0xeaf2ff, { roughness: 0.2, transparent: true, opacity: 0.5, side: THREE.DoubleSide }), 0, 0.0078, z, bj); s.rotation.z = Math.PI / 2; s.renderOrder = 3;
+      m(new THREE.CylinderGeometry(0.0004, 0.0004, 0.038, 6), std(0xb0b6be, { metalness: 0.8, roughness: 0.25 }), 0, 0.0074, z + 0.0009, bj).rotation.z = Math.PI / 2;   // vareta de aço do tubete
+    }
     m(new THREE.BoxGeometry(0.05, 0.004, 0.04), std(0x9aa0a8), 0, 0.005, 0, bj);   // berço dos tubetes
     const et = etiqueta('bandeja', '#5fd7ff', 0.02, g, 512); et.position.set(0, 0.12, 0); et.material.opacity = 0;
     M3._etCeo = et;
@@ -318,25 +345,25 @@
     const cores = [AZUL, LARANJA, VERDE, 0xa0522d];
     [[CABO_E, -1], [CABO_D, 1]].forEach(([p, s]) => {
       // o cabo sobe do chão pela perna da bancada e deita no tampo até a ponta aberta
-      tubo([V(s * 0.75, 0.01, -0.5), V(s * 0.62, 0.4, -0.32), V(s * 0.56, MESA_Y + 0.012, -0.24), p.clone().add(V(s * 0.12, 0, 0)), p.clone()], 0.006, preto, BANCADA, 48);
+      movel(tubo([V(s * 0.75, 0.01, -0.5), V(s * 0.6, 0.4, -0.38), V(s * 0.56, MESA_Y - 0.03, -0.33), V(s * 0.555, MESA_Y + 0.008, -0.312), V(s * 0.55, MESA_Y + 0.013, -0.29), V(s * 0.5, MESA_Y + 0.012, -0.26), p.clone().add(V(s * 0.12, 0, 0)), p.clone()], 0.006, preto, BANCADA, 64), 'cabo');
       cores.forEach((cor, k) => tubo([p.clone(), p.clone().add(V(-s * 0.03, 0, 0.004 * (k - 1.5))), p.clone().add(V(-s * 0.08, 0.002, -0.03 + 0.02 * k))], 0.0012, std(cor, { roughness: 0.35 }), BANCADA, 16));
       for (let k = 0; k < 5; k++) m(new THREE.SphereGeometry(0.0022, 8, 6), std(0xf2c230, { roughness: 0.15, transparent: true, opacity: 0.7 }), p.x - s * (0.03 + 0.012 * k), p.y + 0.002, p.z + 0.01 * (k - 2), BANCADA);   // gel
     });
     // as duas fibras (revestimento azul e laranja) entram na máquina; vidro nu só no berço
-    const fe = tubo([CABO_E.clone().add(V(0.08, 0.002, 0.03)), V(-0.2, MESA_Y + 0.004, -0.08), V(-0.13, MESA_Y + 0.06, -0.02), V(-0.075, FY, 0), V(-0.03, FY, 0)], 0.0006, std(AZUL, { roughness: 0.4 }), BANCADA, 64);
-    const fd = tubo([CABO_D.clone().add(V(-0.08, 0.002, 0.03)), V(0.2, MESA_Y + 0.004, -0.08), V(0.13, MESA_Y + 0.06, -0.02), V(0.075, FY, 0), V(0.03, FY, 0)], 0.0006, std(LARANJA, { roughness: 0.4 }), BANCADA, 64);
-    FIBRA_E = fe; FIBRA_D = fd;
+    const fe = tubo([CABO_E.clone().add(V(0.08, 0.002, 0.03)), V(-0.2, MESA_Y + 0.03, -0.12), V(-0.18, FY - 0.035, -0.035), V(-0.135, FY, 0), V(-0.075, FY, 0), V(-0.03, FY, 0)], 0.0006, std(AZUL, { roughness: 0.4 }), BANCADA, 96);
+    const fd = tubo([CABO_D.clone().add(V(-0.08, 0.002, 0.03)), V(0.2, MESA_Y + 0.03, -0.12), V(0.18, FY - 0.035, -0.035), V(0.135, FY, 0), V(0.075, FY, 0), V(0.03, FY, 0)], 0.0006, std(LARANJA, { roughness: 0.4 }), BANCADA, 96);
+    FIBRA_E = movel(fe, 'fibra azul'); FIBRA_D = movel(fd, 'fibra laranja');
     const vidro = std(0xdff3ff, { roughness: 0.05, metalness: 0.1, emissive: 0x5fb8d8, emissiveIntensity: 0.25 });
     M3._vidroE = m(new THREE.CylinderGeometry(0.00035, 0.00035, 0.028, 8), vidro, -0.016, FY, 0, BANCADA); M3._vidroE.rotation.z = Math.PI / 2;
     M3._vidroD = m(new THREE.CylinderGeometry(0.00035, 0.00035, 0.028, 8), vidro, 0.016, FY, 0, BANCADA); M3._vidroD.rotation.z = Math.PI / 2;
     // tubete termocontrátil com a vareta de aço
-    TUB = new THREE.Group(); BANCADA.add(TUB);
+    TUB = movel(new THREE.Group(), 'tubete'); BANCADA.add(TUB);
     const t1 = m(new THREE.CylinderGeometry(0.0018, 0.0018, 0.04, 16, 1, true), std(0xeaf6ff, { roughness: 0.15, transparent: true, opacity: 0.55, side: THREE.DoubleSide }), 0, 0, 0, TUB);
     m(new THREE.CylinderGeometry(0.0005, 0.0005, 0.038, 8), std(0xb0b6be, { metalness: 0.8, roughness: 0.25 }), 0.0011, 0, 0, TUB);
     t1.renderOrder = 3; TUB.userData.tubo = t1;
     const etT = etiqueta('tubete', '#ffb020', 0.016, TUB, 512); etT.position.set(0, 0.025, 0); etT.material.opacity = 0; TUB.userData.et = etT;
     // pedaço de revestimento que o alicate puxa
-    CAPA = m(new THREE.CylinderGeometry(0.00062, 0.00062, 0.02, 8), std(AZUL, { roughness: 0.4 }), 0, 0, 0, BANCADA); CAPA.rotation.z = Math.PI / 2; CAPA.visible = false;
+    CAPA = movel(m(new THREE.CylinderGeometry(0.00062, 0.00062, 0.02, 8), std(AZUL, { roughness: 0.4 }), 0, 0, 0, BANCADA), 'revestimento'); CAPA.rotation.z = Math.PI / 2; CAPA.visible = false;
   }
 
     function osso(a, b, r1, r2, mat, pai) {   // cilindro de a até b (braço, antebraço, perna)
@@ -655,7 +682,7 @@
       case 'abrir': { const a = s; return { pos: V(-0.22 - 0.04 * a, 1.1, 0.02 - 0.02 * a), alvo: V(-0.3, MESA_Y + 0.01, -0.22) }; }
       case 'tubete': { const a = s; return { pos: V(-0.06 - 0.04 * a, 0.96, 0.17), alvo: V(-0.15, MESA_Y + 0.03, -0.04) }; }
       case 'decapar':
-      case 'limpar': { const a = s; return { pos: V(-0.17 + 0.03 * a, FY + 0.15, 0.13), alvo: V(-0.03, FY, 0) }; }
+      case 'limpar': { const a = s; return { pos: V(-0.25 + 0.03 * a, FY + 0.2, 0.2), alvo: V(-0.13, FY + 0.045, 0) }; }
       case 'clivar': {   // de cima do técnico, por trás do ombro, descendo até a lâmina do clivador; perto na hora do corte
         const L = M3._lamina, tf = quando(seg, 'feche'), tc = quando(seg, 'corta'), C0 = CL_P.clone().add(V(0, 0.03, 0));
         const k1 = ease(clamp(lt / Math.max(0.6, d * 0.4))), k2 = ease(clamp((lt - d * 0.3) / Math.max(0.6, tf - d * 0.3)));
@@ -760,11 +787,11 @@
     // decapar: o alicate vai até a ponta e puxa o revestimento; limpar: o lenço passa pelo vidro
     if (id === 'decapar') {
       const tp = quando(seg, 'tira'), ka = ease(clamp((lt - tp + 1.2) / 0.8)), kp = ease(clamp((lt - tp) / 1.0));
-      ALICATE.position.copy(ALICATE.userData.casa).lerp(V(-0.045 + 0.04 * kp, FY + 0.004, 0.012), ka); ALICATE.rotation.set(0, 0.3 * (1 - ka) + Math.PI / 2 * ka * 0, 0);
-      CAPA.visible = kp > 0.02 && kp < 0.98; CAPA.position.set(-0.03 + 0.05 * kp, FY, 0);
+      ALICATE.position.copy(ALICATE.userData.casa).lerp(V(-0.172 + 0.012 * kp, FY, 0), ka); ALICATE.rotation.set(0, 0.3 * (1 - ka), 0);   // ponta das garras em x -0.12..-0.107: longe da máquina (borda em -0.085)
+      CAPA.visible = kp > 0.02 && kp < 0.98; CAPA.position.set(-0.13 + 0.012 * kp, FY + 0.0002, 0.0012);
       ALICATE.userData.et.material.opacity = ka * (1 - clamp((lt - tp - 1.8) / 0.4));
     } else { ALICATE.position.copy(ALICATE.userData.casa); ALICATE.rotation.set(0, 0.3, 0); CAPA.visible = false; ALICATE.userData.et.material.opacity = 0; }
-    if (id === 'limpar' || id === 'decapar') { const k = clamp((lt - quando(seg, 'limpe')) / 1.4) % 1; LENCO.visible = lt > quando(seg, 'limpe') - 0.1 && lt < quando(seg, 'limpe') + 1.5; LENCO.position.set(-0.03 + 0.03 * ease(k), FY + 0.002, 0); }
+    if (id === 'limpar' || id === 'decapar') { const k = clamp((lt - quando(seg, 'limpe')) / 1.4) % 1; LENCO.visible = lt > quando(seg, 'limpe') - 0.1 && lt < quando(seg, 'limpe') + 1.5; LENCO.position.set(-0.15 + 0.035 * ease(k), FY, 0); }   // dobrado em volta da fibra, fora da máquina
     else LENCO.visible = false;
     // clivador: a fibra deita na garra ("deite"), a tampa fecha ("feche"), o carro corre e a lâmina risca ("corta");
     // a ponta parte com o "tic" (params.sons, corta + 0,3 s), a tampa abre e o caco cai no coletor

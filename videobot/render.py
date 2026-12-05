@@ -206,7 +206,8 @@ def agrupar_crivo3d(amostras: list, tem_cena: bool = True) -> list:
     grupos: dict = {}
     for a in amostras:
         for prob in a.get("problemas") or []:
-            chave = (a["seg"], prob.split(" (")[0].split(" cobrindo")[0])
+            # colisão guarda quem atravessa quem ("fibra em mesa"); os outros juntam pelo tipo, sem a porcentagem
+            chave = (a["seg"], prob if prob.startswith("objeto atravessando") else prob.split(" (")[0].split(" cobrindo")[0])
             g = grupos.setdefault(chave, {"seg": a["seg"], "tipo": "3D: " + chave[1], "de": a["lt"], "ate": a["lt"]})
             g["ate"] = a["lt"]
     return list(grupos.values())

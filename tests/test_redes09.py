@@ -72,3 +72,30 @@ def test_09_camera_nunca_sobe_ate_a_lona_da_tenda():
         ys = re.findall(r"pos: V\([-\d.]+, ([\d.]+), [-\d.]+\)", bloco)
         assert ys and all(float(y) < tenda - 0.1 for y in ys), (caso, ys)
     assert "a.pos.y +=" not in JS
+
+
+def test_crivo_3d_aponta_peca_atravessando_outra():
+    """O usuário viu fibra atravessando a mesa, alicate e lenço dentro da máquina e o caco furando a tampa do
+    coletor sem o CRIVO acusar: o motor agora testa as peças móveis declaradas contra as sólidas."""
+    assert "function colisoes(" in ENG and "objeto atravessando outro (" in ENG
+    assert "window.colisoesNoVideo" in ENG
+    m = re.search(r"M3\.colisao = \{ solidos: SOL, moveis: MOV \}", JS)
+    assert m, "redes09 precisa declarar as peças para o crivo de colisão"
+    for nome in ("mesa", "manta", "máquina de fusão", "borda do coletor", "base da CEO"):
+        assert f"'{nome}')" in JS, nome
+    for nome in ("fibra azul", "fibra laranja", "alicate", "lenço", "tubete", "caco da fibra", "cabo"):
+        assert f"'{nome}')" in JS, nome
+    render = (RAIZ / "videobot" / "render.py").read_text(encoding="utf-8")
+    assert 'prob.startswith("objeto atravessando")' in render, "o agrupamento não pode apagar quem atravessa quem"
+
+
+def test_09_correcoes_do_usuario_na_bancada_e_na_rua():
+    """Alicate e lenço trabalham na fibra fora da máquina (borda em x -0.085); coletor com boca aberta;
+    bandeja com cabos entrando e fibras passando pelos tubetes; CEO aérea deitada no sentido do cabo."""
+    alic = re.search(r"ALICATE\.position\.copy\(ALICATE\.userData\.casa\)\.lerp\(V\(([-\d.]+) \+ ([\d.]+) \* kp", JS)
+    assert alic and float(alic.group(1)) + float(alic.group(2)) + 0.0525 < -0.085, "garras do alicate dentro da máquina"
+    lenco = re.search(r"LENCO\.position\.set\(([-\d.]+) \+ ([\d.]+) \* ease\(k\)", JS)
+    assert lenco and float(lenco.group(1)) + float(lenco.group(2)) + 0.015 < -0.085, "lenço dentro da máquina"
+    assert "std(AMARELO), 0, 0.022, 0, col)" not in JS, "borda do coletor não pode ser uma tampa fechada"
+    assert "atravessam cada tubete no berço" in JS and "os dois cabos entram pela base" in JS
+    assert "CEO aérea deitada no vão" in JS and "ceoA.rotation.z = Math.PI / 2" in JS
