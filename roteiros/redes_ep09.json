@@ -4,7 +4,7 @@
   "formato": "curto",
   "cena3d": "video:redes09",
   "render_cedo": true,
-  "aprovado": false,
+  "aprovado": true,
   "serie": {
     "id": "redes",
     "nome": "Redes na Prática",
@@ -53,7 +53,7 @@
             "tipo": "fusao_abrir",
             "title": "1. Abrir e limpar o gel"
           },
-          "text": "Primeiro, abra o cabo, separe os tubos e limpe o gel das fibras com o produto de limpeza. Gel na fibra estraga tudo o que vem depois."
+          "text": "Primeiro, abra o cabo, separe os tubos e limpe o gel das fibras. Gel na fibra estraga tudo o que vem depois."
         },
         {
           "id": "tubete",
@@ -67,7 +67,7 @@
               "tubete"
             ]
           },
-          "text": "Antes de cortar qualquer coisa, passe o tubete protetor numa das fibras. Esquecer o tubete é refazer a emenda inteira."
+          "text": "Antes de cortar, passe o tubete protetor numa das fibras. Esquecer o tubete é refazer a emenda."
         },
         {
           "id": "decapar",
@@ -76,20 +76,9 @@
           "params": {
             "peca": "fibra",
             "tipo": "fusao_decapar",
-            "title": "2. Decapar"
+            "title": "2. Decapar e limpar"
           },
-          "text": "Depois, decape: o alicate tira o revestimento colorido e deixa só o vidro, com cento e vinte e cinco micrômetros, a espessura de um fio de cabelo."
-        },
-        {
-          "id": "limpar",
-          "template": "diagrama",
-          "emocao": "firme, analítico",
-          "params": {
-            "peca": "fibra",
-            "tipo": "fusao_limpar",
-            "title": "3. Limpar"
-          },
-          "text": "Limpe o vidro com álcool isopropílico e lenço que não solta fiapo. Depois de limpo, não encoste em nada."
+          "text": "Depois, decape: o alicate tira o revestimento e deixa só o vidro, fino como um fio de cabelo. Limpe com álcool isopropílico e não encoste em mais nada."
         },
         {
           "id": "clivar",
@@ -97,10 +86,28 @@
           "emocao": "firme, analítico",
           "params": {
             "peca": "clivador",
-            "tipo": "fusao_clivar",
-            "title": "4. Clivar"
+            "tipo": "fusao_clivador",
+            "title": "3. Clivar",
+            "sons": [
+              {
+                "som": "tic",
+                "palavra": "corta",
+                "atraso": 0.3
+              }
+            ]
           },
-          "text": "Agora a clivagem: o clivador corta a fibra num ângulo reto, perfeito. É esse corte que decide se a emenda vai ficar boa."
+          "text": "Agora a clivagem: deite o vidro nu na garra do clivador, na medida da régua, feche a tampa e a lâmina corta."
+        },
+        {
+          "id": "clivar_micro",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "clivador",
+            "tipo": "fusao_clivar",
+            "title": "O corte por dentro"
+          },
+          "text": "A lâmina risca o vidro e a fibra se parte num ângulo reto, perfeito. É esse corte que decide se a emenda vai ficar boa."
         },
         {
           "id": "fundir",
@@ -108,10 +115,21 @@
           "emocao": "firme, analítico",
           "params": {
             "peca": "maquina",
-            "tipo": "fusao_fundir",
-            "title": "5. Fundir"
+            "tipo": "fusao_colocar",
+            "title": "4. Fundir"
           },
-          "text": "Coloque as duas pontas na máquina. Ela alinha os núcleos, confere o corte, dispara o arco e funde as fibras em poucos segundos."
+          "text": "Coloque as duas pontas nos sulcos da máquina, sem encostar uma na outra, e feche a tampa."
+        },
+        {
+          "id": "fundir_micro",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "maquina",
+            "tipo": "fusao_fundir",
+            "title": "Pelo microscópio"
+          },
+          "text": "Pelas câmeras, ela posiciona as fibras, alinha os núcleos, aproxima as pontas, dispara o arco e funde tudo em poucos segundos."
         },
         {
           "id": "perda",
@@ -122,7 +140,7 @@
             "tipo": "fusao_perda",
             "title": "Perda estimada"
           },
-          "text": "No fim, a máquina mostra a perda estimada. Emenda boa fica entre zero vírgula zero cinco e zero vírgula um dB. Acima disso, refaça, e confirme depois no OTDR."
+          "text": "A máquina mostra a perda estimada: emenda boa fica entre zero vírgula zero cinco e zero vírgula um dB. Acima disso, refaça. Confirme depois no OTDR."
         },
         {
           "id": "erros",
@@ -141,13 +159,13 @@
           "emocao": "didático, acolhedor",
           "params": {
             "peca": "forno",
-            "eyebrow": "6. Proteger",
+            "eyebrow": "5. Proteger",
             "text": "Tubete no forno",
             "highlight": [
               "forno"
             ]
           },
-          "text": "Depois, centralize o tubete sobre a emenda e leve ao forno da máquina. Ele encolhe e protege o ponto mais frágil da fibra."
+          "text": "Centralize o tubete sobre a emenda e leve ao forno. Ele encolhe e protege o ponto mais frágil da fibra."
         },
         {
           "id": "bandeja",
@@ -156,9 +174,9 @@
           "params": {
             "peca": "ceo",
             "tipo": "fusao_bandeja",
-            "title": "7. Acomodar na bandeja"
+            "title": "6. Acomodar na bandeja"
           },
-          "text": "Por fim, acomode na bandeja da caixa de emenda, sem curva fechada. Emenda perfeita com curva apertada vira perda do mesmo jeito."
+          "text": "Por fim, acomode na bandeja da caixa de emenda, sem curva fechada: curva apertada vira perda do mesmo jeito."
         },
         {
           "id": "descarte",
@@ -172,18 +190,15 @@
               "descarte"
             ]
           },
-          "text": "E as sobras de fibra vão para o recipiente de descarte, nunca para o chão: o caco de vidro entra na pele."
+          "text": "As sobras de fibra vão para o recipiente de descarte, nunca para o chão: o caco entra na pele."
         },
         {
-          "template": "headline",
+          "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "descarte",
-            "eyebrow": "Segurança",
-            "text": "Caco de fibra no descarte",
-            "highlight": [
-              "descarte"
-            ]
+            "peca": "bancada",
+            "tipo": "fusao_resumo",
+            "title": "Emenda em 6 passos"
           },
           "id": "resumo",
           "text": "Resumindo: limpe o gel, passe o tubete, decape, limpe com álcool, clive reto, funda, confira a perda e proteja no forno. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."

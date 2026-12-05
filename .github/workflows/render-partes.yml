@@ -1,0 +1,73 @@
+name: Render em partes
+run-name: "Render em partes: ${{ inputs.tag }}"
+
+# 05/12: o PC dispara (videobot/render_dividido.py, RENDER_DIVIDIDO=1) com a timeline num Release rascunho; cada
+# máquina renderiza uma fatia de quadros e devolve no artefato; o PC renderiza o começo e junta tudo com o áudio.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release rascunho com _render_partes.zip"
+        type: string
+        required: true
+      partes:
+        description: "JSON [[k, f0, f1], ...]"
+        type: string
+        required: true
+      ref:
+        description: "commit do motor (o mesmo do PC)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write   # baixar o anexo de um Release rascunho
+
+jobs:
+  parte:
+    strategy:
+      fail-fast: true
+      matrix:
+        p: ${{ fromJson(inputs.partes) }}
+    name: parte ${{ matrix.p[0] }} (${{ matrix.p[1] }}–${{ matrix.p[2] }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Cache do Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+
+      - name: Instalar dependências
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Baixar a timeline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "${{ inputs.tag }}" -p _render_partes.zip -D partes
+
+      - name: Renderizar a fatia
+        run: |
+          k=$(printf '%02d' ${{ matrix.p[0] }})
+          python -m videobot.render_dividido partes/_render_partes.zip ${{ matrix.p[0] }} ${{ matrix.p[1] }} ${{ matrix.p[2] }} "partes/parte_$k.mp4"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parte-${{ matrix.p[0] }}
+          path: partes/parte_*.mp4
+          retention-days: 2
+          compression-level: 0

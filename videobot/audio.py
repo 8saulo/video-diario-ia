@@ -115,6 +115,40 @@ def pop() -> np.ndarray:
     return (np.sin(2 * np.pi * np.cumsum(fq) / SR) * np.exp(-t * 45) * 0.12).astype(np.float32)
 
 
+def tic() -> np.ndarray:
+    """Vidro da fibra partindo no clivador: estalo seco e agudo, bem curto."""
+    L = int(0.05 * SR)
+    t = np.arange(L) / SR
+    tom = np.sin(2 * np.pi * 5200 * t) * np.exp(-t * 260)
+    ruido = np.random.default_rng(7).standard_normal(L) * np.exp(-t * 420) * 0.6
+    return ((tom + ruido) * 0.16).astype(np.float32)
+
+
+def _norm(w: str) -> str:
+    import unicodedata
+    w = unicodedata.normalize("NFD", str(w or "").lower())
+    return re.sub(r"[^a-z0-9]", "", "".join(c for c in w if unicodedata.category(c) != "Mn"))
+
+
+def instante_da_palavra(seg: dict, palavra: str, captions: list | None) -> float:
+    """Instante absoluto (s) em que a narração da cena diz a palavra; o mesmo critério de quando() nos vídeos 3D:
+    pelas legendas com tempo de palavra e, sem elas, pela posição da palavra no texto."""
+    t0, t1, k = seg["start"], seg["start"] + seg["dur"], _norm(palavra)
+    for c in captions or []:
+        for w in c.get("words") or []:
+            if t0 - 0.05 <= w["s"] < t1 and _norm(w["w"]).startswith(k):
+                return w["s"]
+    tx = _norm_texto(seg.get("text", ""))
+    i = tx.find(k)
+    return t0 + (seg["dur"] * 0.5 if i < 0 else seg["dur"] * i / max(1, len(tx)))
+
+
+def _norm_texto(s: str) -> str:
+    import unicodedata
+    s = unicodedata.normalize("NFD", str(s or "").lower())
+    return "".join(c for c in s if unicodedata.category(c) != "Mn")
+
+
 def batida() -> np.ndarray:
     """Carimbo batendo no papel: grave curto + estalo."""
     L = int(0.22 * SR)
@@ -122,6 +156,9 @@ def batida() -> np.ndarray:
     grave = np.sin(2 * np.pi * (55 + 90 * np.exp(-t * 30)) * t) * np.exp(-t * 18)
     estalo = np.random.default_rng(3).standard_normal(L) * np.exp(-t * 160) * 0.5
     return ((grave + estalo) * 0.32).astype(np.float32)
+
+
+SONS = {"tic": tic, "pop": pop, "batida": batida}   # efeitos que uma cena pode pedir em params.sons
 
 
 def musica_em_loop(wav: Path, n: int, inicio: float = 0.2, xfade: float = 2.0) -> np.ndarray:
@@ -180,7 +217,8 @@ def medir(path: Path) -> dict:
             "lufs": g(r"I:\s*(-?[\d.]+) LUFS"), "true_peak": g(r"Peak:\s*(-?[\d.]+) dBFS")}
 
 
-def mixar(segs: list[dict], total: float, pasta: Path, cfg: dict, musica_wav: Path | None = None) -> tuple[Path, dict]:
+def mixar(segs: list[dict], total: float, pasta: Path, cfg: dict, musica_wav: Path | None = None,
+          captions: list | None = None) -> tuple[Path, dict]:
     n = int(total * SR) + SR
     voz = np.zeros(n, np.float32)
     fx = np.zeros(n, np.float32)
@@ -200,6 +238,13 @@ def mixar(segs: list[dict], total: float, pasta: Path, cfg: dict, musica_wav: Pa
                     fx[j:j + len(pp)] += pp[:max(0, n - j)]
             elif s["start"] > 0.1:
                 fx[i0:i0 + len(pp)] += pp[:n - i0] * 0.6
+            for so in (s.get("params") or {}).get("sons") or []:  # efeito no tempo de uma palavra (ex.: "tic" no "corta")
+                f = SONS.get(so.get("som"))
+                if f:
+                    x = f()
+                    j = int((instante_da_palavra(s, so.get("palavra", ""), captions) + float(so.get("atraso", 0))) * SR)
+                    if 0 <= j < n:
+                        fx[j:j + len(x)] += x[:n - j]
             q = (s.get("params") or {}).get("_quadro")
             if q:  # efeitos no ritmo das animações do quadro (engine/quadro.js): alfinete de cada recorte e o carimbo
                 k = min(4, len(q.get("itens") or []))

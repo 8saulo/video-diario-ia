@@ -38,3 +38,26 @@ def test_efeitos_entram_no_tempo_do_quadro(monkeypatch, tmp_path, cfg):
     t = lambda s: int(s * 44100)
     assert np.abs(y[t(1.50):t(1.60)]).max() > 0.01, "toc do primeiro alfinete"
     assert np.abs(y[t(2.17):t(2.30)]).max() > 0.05, "batida do carimbo"
+
+
+def test_som_da_cena_toca_no_instante_da_palavra(tmp_path, monkeypatch, cfg):
+    """params.sons toca o efeito quando a narração diz a palavra (+ atraso): o "tic" do vidro partindo no "corta"
+    do #09 cai no mesmo quadro em que o clivador separa a ponta, e não no começo da cena."""
+    capturado = {}
+    monkeypatch.setattr(audio, "loudnorm", lambda a, b: capturado.setdefault("bruto", a))
+    monkeypatch.setattr(audio, "medir", lambda p: {"mean_volume": -16, "max_volume": -2, "lufs": -14, "true_peak": -1})
+    seg = {"id": "clivar", "kind": "scene", "start": 0.05, "dur": 4.0, "text": "feche a tampa e a lâmina corta.",
+           "params": {"sons": [{"som": "tic", "palavra": "corta", "atraso": 0.3}]}}
+    caps = [{"start": 0.05, "end": 4.0, "words": [{"w": "lâmina", "s": 1.8}, {"w": "corta.", "s": 2.6}]}]
+    cfg = dict(cfg, visual=dict(cfg["visual"], musica=False))
+    audio.mixar([seg], 5.0, tmp_path, cfg, captions=caps)
+    y = audio.ler_wav(capturado["bruto"])
+    t = lambda s: int(s * 44100)
+    assert np.abs(y[t(2.90):t(2.95)]).max() > 0.05, "tic em corta + 0,3 s"
+    assert np.abs(y[t(0.5):t(2.85)]).max() < 0.01, "nada antes do corte"
+
+
+def test_instante_da_palavra_sem_legenda_usa_posicao_no_texto():
+    """Sem legendas com tempo, a palavra é estimada pela posição no texto (como quando() no engine)."""
+    seg = {"start": 10.0, "dur": 4.0, "text": "abcd corta"}
+    assert abs(audio.instante_da_palavra(seg, "corta", None) - (10.0 + 4.0 * 5 / 10)) < 1e-6

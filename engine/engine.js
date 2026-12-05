@@ -1138,6 +1138,112 @@
         add('circle', 0, { cx: 115, cy: y, r: 30, fill: modo === 'off' ? 'none' : cor, stroke: cor, 'stroke-width': 5 }, t, 'pop');
         if (modo === 'pisca') add('circle', 0, { cx: 115, cy: y, r: 46, fill: 'none', stroke: cor, 'stroke-width': 3, 'stroke-dasharray': '8 8' }, t + 0.1, 'pop');
         Tx(a, 175, y - 6, t, { tam: 34, peso: 900, al: 'start' }); Tx(b, 175, y + 46, t + 0.1, { tam: 27, al: 'start', cor: BR }); });
+    } else if (tipo === 'fusao_abrir') {
+      // #09: abrir o cabo, separar os tubos loose e limpar o gel das fibras (gel na fibra estraga decapar, clivar e fundir)
+      Pth('M40 260 L380 260', '#2a2e36', 70, 0.1); Tx('cabo', 200, 200, 0.15, { tam: 28, cor: BR });
+      const cores = ['#2f7bff', '#ff8a1e', '#2fd36b', '#a0522d'];
+      cores.forEach((cor, k) => Pth(`M380 ${236 + k * 16} C 470 ${236 + k * 16}, 520 ${150 + k * 70}, 640 ${150 + k * 70} L 940 ${150 + k * 70}`, cor, 12, 0.4 + k * 0.12));
+      Tx('tubos loose', 790, 120, 0.9, { tam: 26, cor: BR });
+      [0, 1, 2, 3, 4, 5].forEach(k => add('circle', 0, { cx: 700 + (k % 3) * 80, cy: 165 + Math.floor(k / 3) * 140, r: 16, fill: 'rgba(242,194,48,.55)', stroke: 'none' }, 1.1 + k * 0.05, 'pop'));
+      Tx('gel', 940, 400, 1.3, { tam: 28, peso: 900, cor: '#f2c230', al: 'end' });
+      Rr(60, 520, 410, 330, '#ffb020', 1.6, 'rgba(255,176,32,.06)'); Tx('com gel', 265, 590, 1.7, { tam: 34, peso: 900, cor: '#ffb020' });
+      Tx('decapa mal', 265, 670, 1.8, { tam: 28, cor: BR }); Tx('clivagem suja', 265, 730, 1.85, { tam: 28, cor: BR }); Tx('bolha na fusão', 265, 790, 1.9, { tam: 28, cor: RUIM });
+      Rr(530, 520, 410, 330, OK, 2.3, 'rgba(61,255,154,.06)'); Tx('limpa', 735, 590, 2.4, { tam: 34, peso: 900, cor: OK });
+      Tx('produto de limpeza', 735, 670, 2.5, { tam: 28, cor: BR }); Tx('fibra por fibra', 735, 730, 2.55, { tam: 28, cor: BR }); Tx('pronta para decapar', 735, 790, 2.6, { tam: 28, cor: OK });
+    } else if (tipo === 'fusao_decapar') {
+      // #09: camadas da fibra: revestimento colorido 250 µm, vidro 125 µm (casca) e núcleo 9 µm; o alicate tira só o revestimento
+      const cy = 330;
+      add('rect', 0, { x: 60, y: cy - 60, width: 420, height: 120, rx: 60, fill: '#2f7bff', stroke: 'none' }, 0.2, 'pop');
+      add('rect', 0, { x: 380, y: cy - 30, width: 560, height: 60, rx: 30, fill: 'rgba(200,235,255,.35)', stroke: '#bfe6ff', 'stroke-width': 3 }, 0.6, 'pop');
+      L(380, cy, 940, cy, '#7fe0ff', 8, 0.9);
+      Pth('M470 160 L430 250 M520 160 L560 250', '#f2c230', 10, 1.2); Tx('alicate decapador', 495, 130, 1.25, { tam: 26, cor: '#f2c230' });
+      Tag('revestimento 250 µm', 270, cy + 140, '#2f7bff', 1.5); Tag('vidro 125 µm', 690, cy + 140, '#bfe6ff', 1.8);
+      Tx('núcleo 9 µm: por onde a luz anda', 690, cy + 225, 2.0, { tam: 26, cor: '#7fe0ff' });
+      add('rect', 0, { x: 120, y: 760, width: 760, height: 140, rx: 20, fill: 'rgba(61,255,154,.08)', stroke: OK, 'stroke-width': 4 }, 2.4, 'pop');
+      Tx('125 µm ≈ um fio de cabelo', 500, 845, 2.5, { tam: 40, peso: 900, cor: OK });
+    } else if (tipo === 'fusao_limpar') {
+      // #09: álcool isopropílico + lenço que não solta fiapo, um passe só; depois de limpo, não encosta em nada
+      add('rect', 0, { x: 80, y: 300, width: 840, height: 46, rx: 23, fill: 'rgba(200,235,255,.35)', stroke: '#bfe6ff', 'stroke-width': 3 }, 0.2, 'pop');
+      [0, 1, 2, 3, 4].forEach(k => add('circle', 0, { cx: 260 + k * 120, cy: 323, r: 10, fill: '#8a6a3a', stroke: 'none' }, 0.4 + k * 0.05, 'pop'));
+      Rr(110, 230, 150, 190, '#ffffff', 0.8, 'rgba(255,255,255,.18)'); Tx('lenço', 185, 470, 0.9, { tam: 26, cor: BR });
+      Pth('M270 200 L860 200', ACC2c, 5, 1.0); add('path', 0, { d: 'M860 180 L900 200 L860 220 Z', fill: ACC2c, stroke: 'none' }, 1.3, 'pop'); Tx('um passe só, para fora', 580, 170, 1.1, { tam: 26, cor: ACC2c });
+      Tag('álcool isopropílico', 500, 580, '#5fd7ff', 1.6);
+      const nao = (s, x, t) => { Rr(x, 680, 270, 200, RUIM, t, 'rgba(255,77,77,.07)'); Pth(`M${x + 30} 710 L${x + 70} 750 M${x + 70} 710 L${x + 30} 750`, RUIM, 6, t + 0.1); Tx(s, x + 135, 820, t + 0.1, { tam: 30, peso: 900 }); };
+      nao('dedo', 50, 2.0); nao('bancada', 365, 2.2); nao('assoprar', 680, 2.4);
+    } else if (tipo === 'fusao_clivador') {
+      // #09: o clivador por fora: vidro limpo na régua, garras, tampa e lâmina; o caco vai para o coletor
+      Rr(120, 150, 760, 300, BR, 0.1, 'rgba(255,255,255,.04)'); Tx('clivador', 500, 205, 0.15, { tam: 26, cor: BR });
+      Pth('M60 330 L330 330', '#2f7bff', 14, 0.3); Pth('M330 330 L760 330', '#bfe6ff', 7, 0.5);
+      [[260, 'garra'], [640, 'garra']].forEach(([x, s], k) => { add('rect', 0, { x: x - 40, y: 296, width: 80, height: 22, rx: 6, fill: '#3a4048', stroke: 'none' }, 0.7 + k * 0.1, 'pop'); add('rect', 0, { x: x - 40, y: 342, width: 80, height: 22, rx: 6, fill: '#3a4048', stroke: 'none' }, 0.7 + k * 0.1, 'pop'); });
+      add('circle', 0, { cx: 470, cy: 410, r: 42, fill: 'none', stroke: RUIM, 'stroke-width': 6 }, 1.0, 'pop'); Tx('lâmina', 470, 500, 1.05, { tam: 26, cor: RUIM });
+      Pth('M330 260 L470 260', '#ffb020', 4, 1.2); Tx('medida da régua', 400, 245, 1.25, { tam: 22, cor: '#ffb020' });
+      const passos = [['1', 'vidro limpo na régua'], ['2', 'garras e tampa fechadas'], ['3', 'a lâmina risca e parte'], ['4', 'caco no coletor']];
+      passos.forEach(([n, b], k) => { const y = 600 + k * 100, tt = 1.5 + k * 0.4;
+        add('circle', 0, { cx: 110, cy: y, r: 32, fill: ACCc, stroke: 'none' }, tt, 'pop'); Tx(n, 110, y + 13, tt, { tam: 30, peso: 900, cor: '#0b0d12' });
+        Tx(b, 170, y + 13, tt + 0.1, { tam: 34, peso: 900, al: 'start' }); });
+    } else if (tipo === 'fusao_clivar') {
+      // #09: o clivador corta em ângulo reto (≤ 1°); corte torto, lascado ou com ressalto vira perda ou bolha
+      const ponta = (x, y, d, cor, t, rot) => { add('rect', 0, { x, y: y - 22, width: 300, height: 44, rx: 6, fill: 'rgba(200,235,255,.30)', stroke: '#bfe6ff', 'stroke-width': 3 }, t, 'pop'); Pth(d, cor, 8, t + 0.2); Tx(rot, x + 150, y + 100, t + 0.3, { tam: 30, peso: 900, cor }); };
+      ponta(60, 230, 'M360 200 L360 260', OK, 0.3, 'reto: até 1°');
+      ponta(560, 230, 'M850 200 L870 260', RUIM, 0.9, 'torto');
+      ponta(60, 520, 'M360 490 L352 505 L362 520 L354 540', RUIM, 1.4, 'lascado');
+      ponta(560, 520, 'M860 490 L860 512 L872 512 L872 550', RUIM, 1.8, 'com ressalto');
+      add('rect', 0, { x: 90, y: 760, width: 820, height: 150, rx: 20, fill: 'rgba(255,176,32,.08)', stroke: '#ffb020', 'stroke-width': 4 }, 2.3, 'pop');
+      Tx('o corte decide a emenda', 500, 830, 2.4, { tam: 40, peso: 900, cor: '#ffb020' }); Tx('lâmina limpa e bem regulada', 500, 885, 2.5, { tam: 26, cor: BR });
+    } else if (tipo === 'fusao_colocar') {
+      // #09: as duas pontas clivadas nos sulcos em V, com a ponta entre os eletrodos (sem encostar), garras e tampa fechadas
+      add('rect', 0, { x: 60, y: 300, width: 880, height: 90, rx: 10, fill: 'rgba(255,255,255,.05)', stroke: '#5c6370', 'stroke-width': 3 }, 0.1, 'pop');
+      Pth('M100 345 L420 345', '#bfe6ff', 12, 0.3); Pth('M580 345 L900 345', '#bfe6ff', 12, 0.5);
+      add('path', 0, { d: 'M500 200 L485 290 L515 290 Z', fill: BR, stroke: 'none' }, 0.8, 'pop'); add('path', 0, { d: 'M500 490 L485 400 L515 400 Z', fill: BR, stroke: 'none' }, 0.8, 'pop');
+      Tx('eletrodos', 640, 220, 0.9, { tam: 26, cor: BR }); Tx('sulco em V', 260, 440, 1.0, { tam: 26, cor: BR });
+      Tx('sem encostar a ponta', 500, 560, 1.2, { tam: 30, peso: 900, cor: '#ffb020' });
+      const passos = [['1', 'fibra no sulco em V'], ['2', 'ponta entre os eletrodos'], ['3', 'garras e tampa fechadas']];
+      passos.forEach(([n, b], k) => { const y = 680 + k * 105, tt = 1.5 + k * 0.4;
+        add('circle', 0, { cx: 110, cy: y, r: 32, fill: ACCc, stroke: 'none' }, tt, 'pop'); Tx(n, 110, y + 13, tt, { tam: 30, peso: 900, cor: '#0b0d12' });
+        Tx(b, 170, y + 13, tt + 0.1, { tam: 34, peso: 900, al: 'start' }); });
+    } else if (tipo === 'fusao_fundir') {
+      // #09: a máquina alinha os núcleos (câmeras X e Y), confere o corte, dispara o arco e funde
+      const passos = [['alinha os núcleos', 'câmeras X e Y'], ['confere o corte', 'ângulo e face'], ['dispara o arco', 'eletrodos'], ['funde', 'em poucos segundos']];
+      passos.forEach(([a, b], k) => { const y = 160 + k * 150, t = 0.3 + k * 0.5;
+        add('circle', 0, { cx: 110, cy: y, r: 42, fill: k === 3 ? OK : 'rgba(255,255,255,.06)', stroke: k === 3 ? OK : ACCc, 'stroke-width': 5 }, t, 'pop');
+        Tx(String(k + 1), 110, y + 14, t, { tam: 34, peso: 900, cor: k === 3 ? '#0b0d12' : '#e8ecf2' });
+        Tx(a, 180, y - 4, t + 0.05, { tam: 34, peso: 900, al: 'start' }); Tx(b, 180, y + 44, t + 0.1, { tam: 25, al: 'start', cor: BR }); });
+      add('rect', 0, { x: 100, y: 800, width: 330, height: 40, rx: 8, fill: 'rgba(200,235,255,.30)', stroke: '#bfe6ff', 'stroke-width': 3 }, 2.4, 'pop');
+      add('rect', 0, { x: 570, y: 800, width: 330, height: 40, rx: 8, fill: 'rgba(200,235,255,.30)', stroke: '#bfe6ff', 'stroke-width': 3 }, 2.4, 'pop');
+      L(500, 700, 500, 770, BR, 10, 2.5); L(500, 870, 500, 940, BR, 10, 2.5);
+      Pth('M500 772 L488 795 L512 808 L494 828 L506 868', '#cfe8ff', 6, 2.8); Tx('arco', 600, 735, 2.9, { tam: 28, cor: '#cfe8ff' });
+    } else if (tipo === 'fusao_perda') {
+      // #09: perda estimada na tela: boa 0,05 a 0,1 dB; acima disso, refaz; confirma no OTDR (#07)
+      Rr(220, 140, 560, 300, ACCc, 0.2, 'rgba(10,20,30,.6)'); Tx('perda estimada', 500, 230, 0.3, { tam: 30, cor: BR });
+      Tx('0,03 dB', 500, 360, 0.6, { tam: 80, peso: 900, cor: OK, mono: true });
+      const Y = 560, x = v => 120 + v * 3800;   // 0 a 0,2 dB
+      add('rect', 0, { x: x(0), y: Y, width: x(0.1) - x(0), height: 60, fill: OK, opacity: 0.55, stroke: 'none' }, 1.0, 'pop');
+      add('rect', 0, { x: x(0.1), y: Y, width: x(0.2) - x(0.1), height: 60, fill: RUIM, opacity: 0.7, stroke: 'none' }, 1.3, 'pop');
+      [[0, '0'], [0.05, '0,05'], [0.1, '0,1'], [0.2, '0,2 dB']].forEach(([v, s], i) => { L(x(v), Y + 60, x(v), Y + 85, BR, 4, 1.4 + i * 0.08); Tx(s, x(v), Y + 130, 1.45 + i * 0.08, { tam: 26, cor: BR, mono: true }); });
+      Tx('boa emenda', (x(0) + x(0.1)) / 2, Y - 25, 1.7, { tam: 30, peso: 900, cor: OK }); Tx('refaça', (x(0.1) + x(0.2)) / 2, Y - 25, 1.9, { tam: 30, peso: 900, cor: RUIM });
+      add('rect', 0, { x: 120, y: 820, width: 760, height: 120, rx: 20, fill: 'rgba(255,255,255,.04)', stroke: ACCc, 'stroke-width': 4 }, 2.3, 'pop');
+      Tx('é estimativa: confirme no OTDR', 500, 895, 2.4, { tam: 36, peso: 900, cor: '#e8ecf2' });
+    } else if (tipo === 'fusao_erros') {
+      // #09: o que a tela mostra quando dá errado e o que fazer
+      const caso = (y, desenho, a, b, t) => { add('rect', 0, { x: 40, y, width: 920, height: 250, rx: 20, fill: 'rgba(255,255,255,.04)', stroke: 'rgba(255,77,77,.6)', 'stroke-width': 3 }, t, 'pop'); desenho(y, t); Tx(a, 470, y + 100, t + 0.1, { tam: 32, peso: 900, al: 'start', cor: RUIM }); Tx(b, 470, y + 160, t + 0.15, { tam: 26, al: 'start', cor: BR }); };
+      caso(130, (y, t) => { add('rect', 0, { x: 80, y: y + 105, width: 320, height: 40, rx: 8, fill: 'rgba(200,235,255,.30)', stroke: '#bfe6ff', 'stroke-width': 3 }, t, 'pop'); add('circle', 0, { cx: 240, cy: y + 125, r: 16, fill: 'none', stroke: RUIM, 'stroke-width': 5 }, t + 0.2, 'pop'); }, 'bolha', 'sujeira: limpe e clive de novo', 0.3);
+      caso(420, (y, t) => { Pth(`M80 ${y + 105} L200 ${y + 105} Q240 ${y + 125} 280 ${y + 105} L400 ${y + 105} M80 ${y + 145} L200 ${y + 145} Q240 ${y + 125} 280 ${y + 145} L400 ${y + 145}`, '#bfe6ff', 4, t); }, 'fibra afinada', 'sujeira ou arco forte: refaça', 1.0);
+      caso(710, (y, t) => { add('rect', 0, { x: 80, y: y + 105, width: 140, height: 40, rx: 6, fill: 'rgba(200,235,255,.30)', stroke: '#bfe6ff', 'stroke-width': 3 }, t, 'pop'); Pth(`M220 ${y + 100} L232 ${y + 150}`, RUIM, 6, t + 0.1); add('rect', 0, { x: 260, y: y + 105, width: 140, height: 40, rx: 6, fill: 'rgba(200,235,255,.30)', stroke: '#bfe6ff', 'stroke-width': 3 }, t, 'pop'); }, 'corte recusado', 'clivagem torta: clive de novo', 1.7);
+    } else if (tipo === 'fusao_bandeja') {
+      // #09: bandeja da caixa de emenda: tubete no berço e sobra em voltas largas (raio ≥ 30 mm), sem curva fechada
+      Rr(80, 140, 840, 560, BR, 0.1, 'rgba(255,255,255,.03)'); Tx('bandeja', 500, 200, 0.15, { tam: 28, cor: BR });
+      Pth('M200 420 C 200 270, 800 270, 800 420 C 800 580, 200 580, 200 420', '#2f7bff', 7, 0.4);
+      Pth('M230 420 C 230 300, 770 300, 770 420 C 770 550, 230 550, 230 420', '#ff8a1e', 7, 0.6);
+      [0, 1, 2, 3].forEach(k => add('rect', 0, { x: 420, y: 395 + k * 18 - 30, width: 160, height: 12, rx: 6, fill: 'rgba(230,240,255,.8)', stroke: 'none' }, 0.9 + k * 0.08, 'pop'));
+      Tx('tubetes no berço', 500, 630, 1.2, { tam: 26, cor: '#e8ecf2' });
+      Rr(80, 760, 400, 170, OK, 1.6, 'rgba(61,255,154,.06)'); Tx('volta larga', 280, 830, 1.7, { tam: 32, peso: 900, cor: OK }); Tx('raio ≥ 30 mm', 280, 885, 1.75, { tam: 26, cor: BR });
+      Rr(520, 760, 400, 170, RUIM, 2.0, 'rgba(255,77,77,.06)'); Tx('curva fechada', 720, 830, 2.1, { tam: 32, peso: 900, cor: RUIM }); Tx('vira perda (1550 nm)', 720, 885, 2.15, { tam: 26, cor: BR });
+    } else if (tipo === 'fusao_resumo') {
+      const linhas = [['1', 'limpe o gel', BR], ['2', 'passe o tubete', '#ffb020'], ['3', 'decape e limpe com álcool', BR], ['4', 'clive reto', ACC2c], ['5', 'funda e confira a perda', OK], ['6', 'forno e bandeja', BR]];
+      linhas.forEach(([n, b, cor], k) => { const y = 160 + k * 140, t = 0.4 + k * 0.35;
+        add('rect', 0, { x: 40, y: y - 56, width: 920, height: 112, rx: 16, fill: 'rgba(255,255,255,.04)', stroke: 'none' }, t, 'pop');
+        add('circle', 0, { cx: 110, cy: y, r: 34, fill: cor, stroke: 'none' }, t, 'pop'); Tx(n, 110, y + 13, t, { tam: 32, peso: 900, cor: '#0b0d12' });
+        Tx(b, 175, y + 14, t + 0.1, { tam: 36, peso: 900, al: 'start' }); });
     }
     // abertura do painel e desenho das linhas
     c.tl.fromTo(painel, { scaleY: 0.02, autoAlpha: 0 }, { scaleY: 1, autoAlpha: 1, duration: 0.5, ease: 'power3.out' }, 0);

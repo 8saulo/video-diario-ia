@@ -109,6 +109,27 @@ def cta_legenda(legenda: str) -> str:
     return s
 
 
+MAX_HASHTAGS_SOCIAL = 5  # 05/12: Instagram e TikTok não aceitam mais que 5 hashtags por legenda
+
+
+def legenda_social(cab: str, legenda: str, hashtags: list, maximo: int = MAX_HASHTAGS_SOCIAL) -> str:
+    """Legenda pronta para TikTok/Instagram com no máximo `maximo` hashtags NO TOTAL: conta as do cabeçalho
+    ("Redes na Prática #09"), tira as que vieram soltas no texto da legenda (voltam para a lista, sem repetir) e corta o resto."""
+    achar = re.compile(r"(?<![\w&])#\w+", re.U)
+    fixas = achar.findall(cab or "")
+    soltas = achar.findall(legenda or "")
+    texto = re.sub(r"\s{2,}", " ", achar.sub("", legenda or "")).strip()
+    texto = re.sub(r"\s+([.!?,])", r"", texto)
+    vistas = {h.lower() for h in fixas}
+    lista = []
+    for h in list(hashtags or []) + soltas:
+        h = "#" + str(h).strip().lstrip("#")
+        if len(h) > 1 and h.lower() not in vistas:
+            vistas.add(h.lower()); lista.append(h)
+    lista = lista[:max(0, maximo - len(fixas))]
+    return (cab + (texto + " " + " ".join(lista)).strip()).strip()
+
+
 def _sim_nao(v, padrao_resp: str, padrao_motivo: str) -> dict:
     if isinstance(v, dict):
         return {"resposta": _texto(v.get("resposta")) or padrao_resp, "motivo": _texto(v.get("motivo")) or padrao_motivo}
@@ -202,7 +223,7 @@ def escrever(roteiro, data, pesquisa, fatos, voz, conf, medidas, issues, pasta: 
     se = roteiro.get("serie") or {}
     # 30/11: episódio da série abre a legenda com "Redes na Prática #NN | título" (continuidade no Instagram/TikTok)
     cab = f"{se['nome']} #{int(se['n']):02d} | {se['titulo']}\n" if se.get("nome") and se.get("n") and se.get("titulo") else ""
-    L += ["### Legenda", "```", cab + (tk.get("legenda", "").strip() + " " + " ".join(tk.get("hashtags", [])[:5])).strip(), "```", "",
+    L += ["### Legenda (TikTok e Instagram, até 5 hashtags)", "```", legenda_social(cab, tk.get("legenda", ""), tk.get("hashtags", [])), "```", "",
           "### Texto da capa", "```", tk.get("capa", ""), "```", "", "### Primeira frase (prende em até 2 s)", f"\"{(corte or {}).get('frase') or tk.get('primeira_frase', '')}\"", "",
           "### Rótulo \"Conteúdo gerado por IA\"", f"**{tk['rotulo_ia']['resposta']}.** {tk['rotulo_ia']['motivo']}", "",
           "### Som", tk.get("som", ""), "", "### Horário sugerido", tk.get("horario", ""), "",
@@ -223,7 +244,7 @@ def escrever(roteiro, data, pesquisa, fatos, voz, conf, medidas, issues, pasta: 
         R += [pesquisa.get("md_vencedor", ""), ""]
         (pasta / "pesquisa.md").write_text(pesquisa.get("md", ""), encoding="utf-8")
     R += ["## YouTube", "```", titulo, "```", "```", descricao, "```", "```", ", ".join(tags), "```", "", "## TikTok", "```",
-          (tk.get("legenda", "").strip() + " " + " ".join(tk.get("hashtags", [])[:5])).strip(), "```", f"Capa: **{tk.get('capa', '')}**"]
+          legenda_social("", tk.get("legenda", ""), tk.get("hashtags", [])), "```", f"Capa: **{tk.get('capa', '')}**"]
     if corte:
         R.append(f"Corte: **{corte['ini']} → {corte['fim']}** (\"{corte['titulo']}\")")
     if usados:

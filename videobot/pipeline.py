@@ -239,10 +239,15 @@ def executar(cfg: dict, modo: str = "completo", refazer: str = "") -> dict:
     trilha_real = musica.da_trilha(roteiro, cfg, pasta, semente=data_hoje.toordinal())
     if trilha_real:
         roteiro.setdefault("creditos_fotos", []).append({k: trilha_real[k] for k in ("titulo", "credito", "pagina")})
-    mix, medidas = audio.mixar(data["segments"], data["duration"], pasta, cfg, trilha_real["wav"] if trilha_real else None)
+    mix, medidas = audio.mixar(data["segments"], data["duration"], pasta, cfg, trilha_real["wav"] if trilha_real else None,
+                                  captions=data.get("captions"))
     nome = f"{slug}_{'curto' if curto else 'longo'}.mp4"
     etapa("render", "Render quadro a quadro")
-    video = render.render(data, mix, pasta, nome, int(cfg["visual"].get("workers", 0)))
+    if os.environ.get("RENDER_DIVIDIDO") == "1" and not os.environ.get("GITHUB_ACTIONS"):  # PC + várias máquinas do GitHub
+        from . import render_dividido
+        video = render_dividido.render(data, mix, pasta, nome)
+    else:
+        video = render.render(data, mix, pasta, nome, int(cfg["visual"].get("workers", 0)))
     etapa("conferencia", "Conferência do arquivo e prévia leve")
     conf = render.conferir(video, data, pasta)
     prev = render.previa_leve(video, pasta, float(cfg["entrega"].get("limite_previa_mb", 30)))
