@@ -81,17 +81,21 @@ def _texto(v) -> str:
     return "" if v is None else str(v)
 
 
+# vírgula que separa itens; a vírgula decimal ("0,05 a 0,1 dB") fica no item
+_SEP_LISTA = re.compile(r"(?<!\d),|,(?!\d)")
+
+
 def _lista(v) -> list:
     if v is None or v == "":
         return []
     if isinstance(v, (list, tuple)):
         out = []
         for x in v:  # ["IA, energia, data center"] também vira 3 itens
-            out += [p.strip() for p in str(x).split(",") if p.strip()] if "," in str(x) else [str(x)]
+            out += [p.strip() for p in _SEP_LISTA.split(str(x)) if p.strip()]
         return out
     # alguns modelos mandam a lista como texto: "IA, OpenAI, ..." ou "#ia #tecnologia"
     s = str(v)
-    partes = s.split(",") if "," in s else (s.split() if s.count("#") > 1 else [s])
+    partes = _SEP_LISTA.split(s) if _SEP_LISTA.search(s) else (s.split() if s.count("#") > 1 else [s])
     return [p.strip() for p in partes if p.strip()]
 
 

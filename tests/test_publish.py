@@ -20,3 +20,11 @@ def test_cta_da_legenda_nao_repete_comente():
     s = cta_legenda("Fibra rompeu: emenda por fusão passo a passo. Comente! Salva e manda pro colega!")
     assert s == "Fibra rompeu: emenda por fusão passo a passo. Salva e manda pro colega! Comente!"
     assert cta_legenda("Já termina certo. Comente!") == "Já termina certo. Comente!"
+
+
+def test_topico_com_numero_decimal_nao_quebra_na_virgula():
+    """#09: "📉 Boa emenda: 0,05 a 0,1 dB" saiu na descrição em três linhas ("0" / "05 a 0" / "1 dB")."""
+    from videobot.publish import _lista
+    assert _lista(["📉 Boa emenda: 0,05 a 0,1 dB", "🧴 Limpe o gel"]) == ["📉 Boa emenda: 0,05 a 0,1 dB", "🧴 Limpe o gel"]
+    assert _lista(["IA, energia, data center"]) == ["IA", "energia", "data center"]
+    assert _lista("fibra, 2,5 dB, otdr") == ["fibra", "2,5 dB", "otdr"]
