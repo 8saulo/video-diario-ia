@@ -52,8 +52,8 @@ def test_perfis_aparecem_quando_configurados(cfg):
 def test_publicacao_aceita_a_cena_de_seguir(cfg):
     """capitulos() e corte_tiktok() percorrem os segmentos; a cena final (sem texto) não pode quebrar o pacote."""
     data = render.montar_timeline(_roteiro("longo"), _narr(), cfg)
-    assert publish.capitulos(data, _roteiro("longo"))
-    publish.corte_tiktok(data, _roteiro("longo"))
+    assert publish.capitulos(data, _roteiro("longo")) == []   # 05/12: longo contínuo, sem capítulos na descrição
+    assert publish.corte_tiktok(data, _roteiro("longo"))
 
 
 def test_mixer_poe_um_clique_em_cada_toque(cfg, tmp_path, monkeypatch):

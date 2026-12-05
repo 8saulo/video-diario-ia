@@ -4,168 +4,105 @@
 
 # ---------------- TEMA E PESQUISA ----------------
 tema:
-  nicho: "tecnologia e TI"          # assunto geral do canal; no dia vira o rótulo da categoria sorteada
+  # 04/12: o canal é só telecom, para profissionais (campo, NOC, suporte interno) e para o usuário em casa.
+  nicho: "telecom"                  # assunto geral do canal; no dia vira o rótulo da categoria sorteada
   tema_fixo: ""                     # se preencher, pula a pesquisa no YouTube e usa este tema
-  buscas:                           # buscas gerais de tecnologia (somadas às da categoria do dia; total ≥ 12)
-    - tech news this week
-    - new technology explained
-    - how it works animation
-    - tech explained in 60 seconds
-    - technology innovation 2026
-    - engineering explained animation
+  buscas:                           # buscas gerais de telecom (somadas às da categoria do dia)
+    - telecom explained
+    - how internet providers work
+    - fiber optic network explained
+    - network troubleshooting explained
+    - internet infrastructure explained
+    - how wifi works
+    - ISP technician day in the life
+    - network engineer explained
   buscas_extras: []                 # somadas às de cima (ex.: notícias do dia)
   janela_dias: 15                   # CRIVO 1: só vídeos publicados nos últimos N dias
   nao_repetir_dias: 7               # veta tema usado nos últimos N dias (historico/temas.json)
   nao_repetir_categoria_dias: 2     # a categoria sorteada não pode ter saído nos últimos N dias
-  assuntos_cansados:                # assuntos que saturaram o canal: vetados por mais tempo
-    dias: 30
-    termos: [energia, energetico, eletricidade, "conta de luz", "data center", "data centers", "consumo de agua"]
   candidatos_por_busca: 20
-  # Categorias sorteadas a cada dia (peso = chance relativa). A pesquisa do YouTube usa as buscas da
+  # Categorias de telecom sorteadas a cada dia (peso = chance relativa). A pesquisa do YouTube usa as buscas da
   # categoria; a triagem descarta o que for de outra categoria; a reserva começa pelos temas dela.
   categorias:
-    redes:
-      rotulo: "Redes e internet"
+    campo:
+      rotulo: "Fibra no campo (FTTH/FTTx)"
       peso: 2
-      palavras: [rede, redes, internet, wifi, 5g, 6g, fibra, ftth, gpon, cabo, cabos, roteador, dns, bgp, ipv4, ipv6, tcp, udp, starlink, telecom, latencia, provedor, ping]
-      buscas: [computer networking explained, how the internet works animation, submarine internet cables, fiber optic internet explained, 5G explained, Wi-Fi 7 explained, DNS explained, Starlink satellites explained, network latency explained, how routers work]
+      palavras: [fibra, ftth, fttx, gpon, xgspon, cto, ceo, splitter, drop, emenda, fusao, conector, onu, ont, olt, otdr, potencia, atenuacao, poste, instalacao, tecnico]
+      buscas: [FTTH installation explained, fiber splicing tips, GPON troubleshooting, OTDR explained, fiber optic connector cleaning, drop cable installation, splitter loss explained]
       temas_reserva:
-        - "Cabos submarinos: a internet passa pelo fundo do mar"
+        - "Os erros mais comuns na instalação de fibra"
+        - "Por que a fibra quebra dentro de casa"
+        - "Conector sujo: o defeito mais barato da fibra"
+        - "Como a internet chega do poste até a sua casa"
+        - "XGS-PON: o que muda depois do GPON"
+        - "CTO cheia: o que o provedor faz"
+    noc:
+      rotulo: "NOC e redes de provedor"
+      peso: 2
+      palavras: [noc, bgp, ospf, mpls, roteamento, backbone, enlace, link, trafego, monitoramento, zabbix, incidente, queda, ddos, cgnat, ipv6, latencia, peering, ix, datacenter]
+      buscas: [network operations center explained, BGP explained, ISP network architecture, DDoS attack explained, CGNAT explained, internet exchange point explained, network monitoring explained]
+      temas_reserva:
+        - "Como um NOC descobre uma queda antes do cliente"
+        - "O dia em que um erro de BGP derrubou o Facebook"
+        - "Ataque DDoS: como o provedor segura a enxurrada"
+        - "Ponto de troca de tráfego: o atalho da internet brasileira"
+        - "Por que o seu IP é compartilhado (CGNAT)"
         - "Como um pacote de dados atravessa o mundo"
-        - "DNS: a lista telefônica da internet"
-        - "Fibra óptica: como a luz carrega a internet"
+    suporte:
+      rotulo: "Suporte e atendimento"
+      peso: 1.5
+      palavras: [suporte, atendimento, chamado, cliente, diagnostico, remoto, n1, n2, help, desk, ticket, reclamacao, lentidao, acesso, senha, pppoe, dhcp, dns]
+      buscas: [ISP technical support tips, help desk troubleshooting, remote network diagnosis, customer support internet slow, troubleshooting internet connection]
+      temas_reserva:
+        - "As perguntas certas quando o cliente diz que a internet caiu"
+        - "Diagnóstico remoto: o que o suporte vê do outro lado"
+        - "Lentidão: como separar Wi-Fi, aparelho e provedor"
+        - "Do chamado à visita: quando mandar o técnico"
+        - "O que o suporte N1, N2 e N3 resolvem"
+    casa:
+      rotulo: "Internet e Wi-Fi em casa"
+      peso: 2
+      palavras: [wifi, wi-fi, roteador, mesh, repetidor, velocidade, internet, casa, sinal, megas, plano, celular, tv, streaming, jogo, ping, teste]
+      buscas: [home wifi tips, wifi mesh explained, internet speed test explained, why is my internet slow, best place for wifi router, wifi 7 explained]
+      temas_reserva:
+        - "Onde colocar o roteador para o Wi-Fi chegar em tudo"
+        - "Mesh ou repetidor: qual resolve o seu Wi-Fi"
+        - "Por que o teste de velocidade engana"
+        - "Quantos megas você precisa de verdade"
         - "Wi-Fi 7: o que muda na sua casa"
+        - "Ping e latência: por que o jogo trava"
+    radio:
+      rotulo: "Rádio, 5G e satélite"
+      peso: 1.5
+      palavras: [radio, enlace, ptp, ptmp, micro-ondas, antena, 5g, 4g, lte, satelite, starlink, leo, frequencia, espectro, torre, visada, fresnel]
+      buscas: [point to point wireless link explained, 5G explained, Starlink how it works, microwave backhaul explained, Fresnel zone explained, fixed wireless access explained]
+      temas_reserva:
+        - "Rádio enlace: internet que viaja pelo ar"
+        - "Zona de Fresnel: por que a árvore derruba o link"
         - "5G no Brasil: onde já funciona de verdade"
         - "Starlink: como funciona a internet por satélite"
-        - "Ping e latência: por que o jogo trava"
-        - "IPv4 acabou: como a internet sobrevive"
-        - "O dia em que um erro de BGP derrubou o Facebook"
-        - "Como funciona um provedor de internet por dentro"
-        - "TCP e UDP: as duas formas de mandar dados"
-    robos:
-      rotulo: "Robôs"
-      peso: 2
-      palavras: [robo, robos, robotica, humanoide, humanoides, optimus, atlas, drone, drones, exoesqueleto]
-      buscas: [humanoid robots news, robotics explained, Boston Dynamics Atlas, Tesla Optimus update, warehouse robots, robot dog explained, surgical robots, delivery drones explained, robot hands dexterity]
-      temas_reserva:
-        - "Robôs humanoides nas fábricas: quantos já trabalham"
-        - "Robôs cirurgiões: como operam com precisão"
-        - "Robôs de armazém: como a Amazon entrega tão rápido"
-        - "Cães robôs: para que servem de verdade"
-        - "Drones de entrega: por que ainda são raros"
-        - "Mão robótica: por que segurar um ovo é difícil"
-        - "Exoesqueletos: robôs que fazem pessoas andar"
-        - "Robôs aspiradores: como mapeiam sua casa"
-    carros:
-      rotulo: "Carros autônomos e elétricos"
-      peso: 2
-      palavras: [carro, carros, autonomo, autonomos, waymo, tesla, veiculo, veiculos, eletrico, eletricos, bateria, baterias, lidar, robotaxi, robotaxis, byd]
-      buscas: [self-driving cars explained, Waymo robotaxi, Tesla FSD update, electric car battery explained, lidar explained, solid state battery, EV charging explained, autonomous trucks]
-      temas_reserva:
-        - "Robotáxis: quantas corridas já rodam sem motorista"
-        - "Lidar: como o carro autônomo enxerga"
-        - "Níveis de direção autônoma: do 0 ao 5"
-        - "Bateria de estado sólido: o que muda nos carros"
-        - "Carro elétrico: quanto tempo dura a bateria"
-        - "Caminhões autônomos nas estradas"
-        - "Recarga rápida: como encher a bateria em minutos"
-        - "Carros chineses: como a BYD cresceu tão rápido"
-    espaco:
-      rotulo: "Foguetes e espaço"
-      peso: 2
-      palavras: [foguete, foguetes, starship, spacex, nasa, espaco, espacial, orbita, lua, marte, satelite, satelites, artemis, telescopio]
-      buscas: [SpaceX Starship launch, rocket explained animation, reusable rockets explained, Artemis moon mission, Mars mission news, satellite constellation explained, James Webb telescope discovery, space station news]
-      temas_reserva:
-        - "Foguete reutilizável: como ele pousa de pé"
-        - "Starship: o maior foguete já construído"
-        - "Artemis: a volta do ser humano à Lua"
-        - "Quanto custa mandar 1 kg para a órbita"
-        - "Lixo espacial: o trânsito em volta da Terra"
-        - "Telescópio James Webb: o que já descobriu"
-        - "Quanto tempo leva uma viagem até Marte"
-        - "Brasil no espaço: Alcântara e os satélites nacionais"
-    novidades:
-      rotulo: "Notícias de tecnologia"
-      peso: 2
-      palavras: [lancamento, novidade, novidades, anuncio, apple, iphone, samsung, galaxy, google, microsoft, ces, gadget, gadgets, invencao, invencoes, oculos, dobravel]
-      buscas: [biggest tech news this week, new gadgets 2026, tech announcements, CES highlights, Apple event recap, Samsung new phone, weird new technology, inventions that will change the world]
-      temas_reserva:
-        - "As invenções de tecnologia mais curiosas do ano"
-        - "Tecnologias que prometiam e sumiram"
-        - "Óculos inteligentes: o próximo celular?"
-        - "Tela dobrável: quanto ela aguenta"
-        - "Impressão 3D de casas: já é real"
-        - "Como funciona o GPS"
-        - "Como o celular sabe onde você está"
-    ciberseguranca:
-      rotulo: "Cibersegurança"
-      peso: 1.5
-      palavras: [hacker, hackers, ataque, ataques, senha, senhas, golpe, golpes, ransomware, phishing, vazamento, vazamentos, seguranca, virus, malware, criptografia]
-      buscas: [cybersecurity explained, biggest hacks explained, ransomware attack explained, how hackers steal passwords, phishing explained, data breach news, encryption explained animation]
-      temas_reserva:
-        - "Ransomware: o sequestro de dados de empresas"
-        - "Como uma senha é quebrada"
-        - "Phishing: o golpe que começa num e-mail"
-        - "Criptografia de ponta a ponta: como funciona"
-        - "Os maiores vazamentos de dados da história"
-        - "Autenticação em dois fatores: por que importa"
-        - "Golpe do Pix: como os criminosos agem"
-    hardware:
-      rotulo: "Chips e hardware"
-      peso: 1.5
-      palavras: [chip, chips, processador, processadores, nvidia, intel, amd, tsmc, semicondutor, semicondutores, transistor, transistores, gpu, cpu, ssd]
-      buscas: [how computer chips are made, semiconductor explained, transistor explained animation, TSMC explained, CPU vs GPU explained, how SSD works, Moore law explained]
-      temas_reserva:
-        - "Como se fabrica um chip de 3 nanômetros"
-        - "CPU e GPU: qual a diferença de verdade"
-        - "TSMC: a fábrica de que o mundo depende"
-        - "Lei de Moore: ainda vale?"
-        - "SSD e HD: por que um é tão mais rápido"
-        - "Quantos transistores cabem num celular"
-    software:
-      rotulo: "Software e programação"
+        - "Internet rural: fibra, rádio ou satélite"
+    mercado:
+      rotulo: "Mercado de telecom no Brasil"
       peso: 1
-      palavras: [software, programacao, programar, codigo, linux, windows, nuvem, cloud, app, apps, bug, bugs, open source]
-      buscas: [programming explained animation, how software works, Linux explained, cloud computing explained, biggest software bugs, open source explained, how apps make money]
+      palavras: [anatel, provedor, provedores, isp, operadora, operadoras, leilao, regulacao, mercado, assinantes, cabo, submarino, banda, larga]
+      buscas: [Brazil ISP market, submarine internet cables explained, Anatel news, how internet providers make money, broadband market Brazil]
       temas_reserva:
-        - "Os bugs de software mais caros da história"
-        - "Linux: o sistema que roda o mundo sem você ver"
-        - "Nuvem: onde ficam suas fotos de verdade"
-        - "Open source: código grátis que move bilhões"
-        - "O bug do milênio: o que aconteceu de fato"
-        - "Como funciona o Pix por dentro"
-    quantica:
-      rotulo: "Computação quântica"
-      peso: 0.7
-      palavras: [quantica, quantico, quanticos, qubit, qubits]
-      buscas: [quantum computing explained, quantum computer news, qubits explained animation, quantum supremacy, quantum computer explained simply, IBM quantum news, Google quantum chip]
-      temas_reserva:
-        - "Computação quântica: o que já é real"
-        - "Qubit: como um bit pode ser 0 e 1 ao mesmo tempo"
-        - "Computador quântico quebra senhas?"
-    ia:
-      rotulo: "Inteligência artificial"
-      peso: 1.2
-      palavras: [ia, ias, inteligencia, chatgpt, openai, anthropic, claude, gemini, llm, agente, agentes, deepfake, deepfakes, altman]
-      buscas: [AI news, AI explained animation, AI agents explained, open source AI models, AI in medicine, AI breakthroughs explained]
-      temas_reserva:
-        - "Agentes de IA: o que já funciona de verdade"
-        - "Alucinações: por que a IA inventa respostas"
-        - "IA na medicina: diagnósticos que já acertam"
-        - "Golpes com voz clonada por IA"
-        - "IA que programa: quanto código ela já escreve"
-        - "Modelos de IA abertos vs fechados"
-        - "Direitos autorais e imagens geradas por IA"
-        - "Tradução por IA: o fim da barreira do idioma"
+        - "Como os pequenos provedores dominaram a fibra no Brasil"
+        - "Cabos submarinos: a internet passa pelo fundo do mar"
+        - "Como funciona um provedor de internet por dentro"
+        - "O que a Anatel fiscaliza na sua internet"
   temas_reserva:                    # reserva geral (quando a da categoria do dia esgota)
-    - "O que acontece quando você aperta Enter numa busca"
-    - "QR Code: como ele guarda informação"
-    - "Bluetooth: como dois aparelhos se encontram"
-    - "Como funciona o reconhecimento facial do celular"
+    - "O caminho da internet até a casa do cliente"
+    - "Fibra óptica: como a luz carrega a internet"
+    - "DNS: a lista telefônica da internet"
 
 # ---------------- FORMATO ----------------
-formato: curto                      # longo (16:9, capítulos) | curto (9:16, Shorts/TikTok)
+formato: curto                      # longo (16:9, conversa contínua) | curto (9:16, Shorts/TikTok)
 longo_semanal: domingo              # a rotina também faz um longo neste dia da semana ("" desliga)
+longo_visual:                       # 05/12: longo contínuo com fotos/vídeos em tela cheia (sem cenário 3D único, sem quadro de dossiê)
+  cena3d: ""
+  quadro: false
 duracao:
   longo_min: 7                      # alvo em minutos (o prompt aceita 6 a 10)
   curto_seg: 65                     # alvo em segundos (55 a 75)
@@ -212,7 +149,7 @@ narracao:
 # ---------------- VISUAL ----------------
 visual:
   fps: 30
-  paleta: rodizio                   # rodizio = alterna a cada vídeo publicado | laranja | roxo | azul | fixa = usa acento/acento2 abaixo
+  paleta: redes                     # 04/12: a paleta da série em todos os vídeos (identidade do canal) | rodizio | laranja | roxo | azul | fixa
   paletas:                          # cores de cada paleta (acento = principal, acento2 = legenda ativa, acento_suave = barra de progresso)
     laranja:
       acento: "#ff4f12"
@@ -448,10 +385,6 @@ serie:
 # Vale para a rotina daquele dia (agendada ou disparada pelo PC) quando ela não traz tema próprio.
 # formatos: [curto, longo] gera os dois (um job do GitHub para cada). "config" sobrepõe o resto deste arquivo só nesse dia.
 pautas:
-  "2026-11-29":                     # longo de domingo com roteiro revisado pelo usuário; o curto do dia segue automático
-    tema: "Voyager 1 a um dia-luz da Terra"
-    formato: longo
-    roteiro_fixo: roteiros/2026-11-29_voyager1_longo.json
   "2026-11-24":                     # vídeo avulso pedido pelo usuário: o caminho da internet (modelo do resto da série)
     tema: "O caminho da internet até a casa do cliente"
     formatos: [curto]
@@ -488,47 +421,3 @@ pautas:
           casa -> ondas -> paredes -> obstaculos -> distancia -> zona_morta -> bandas -> interferencia -> mesh ->
           backhaul -> roaming -> posicionamento -> cta. O titulo de cada cena descreve o que aparece (até 7 palavras).
           Nada de marca de roteador. Vídeo avulso: não é episódio de série; não diga "no próximo vídeo".
-  "2026-11-22":
-    tema: "O IPO da Anthropic"
-    formatos: [curto, longo]
-    angulo: >-
-      Explicar com fatos verificados o IPO da Anthropic, a empresa que criou o Claude e o Claude Code: em que pé ele está,
-      quanto a empresa vale e fatura, por que abrir capital agora e o que isso muda no mercado de IA.
-    financas: true
-    buscas_fatos:
-      - Anthropic IPO
-      - Anthropic IPO filing bankers
-      - Anthropic valuation 2026
-      - Anthropic annual revenue run rate
-      - Anthropic funding round investors
-      - Claude Code revenue growth
-      - OpenAI IPO plans
-    config:
-      duracao:
-        curto_seg: 75
-        longo_min: 9
-      roteiro:
-        estilo: educativo
-        notas: >-
-          - O tema é o IPO (oferta pública inicial de ações) da Anthropic, a empresa que criou o Claude e o Claude Code.
-          Explique o que é um IPO na introdução, em uma frase simples.
-          - Diga o status do IPO exatamente como os fatos mostram (rumor, preparação, pedido protocolado, data marcada ou já
-          realizado). Se os fatos não confirmam que ele aconteceu, não diga que aconteceu.
-          - Conte como enredo: a origem da empresa, como ela cresceu (Claude, Claude Code, clientes), quanto vale e fatura,
-          por que abrir capital agora, os riscos (custo de computação, concorrência com OpenAI e Google, regulação) e o que
-          observar daqui para a frente. Use só o que os fatos sustentam.
-          - Explique valor de mercado, receita anual e rodada de investimento quando aparecerem.
-          - Na conclusão, diga "isto não é recomendação de investimento".
-      narracao:
-        gemini_voz: Charon
-        direcao: >-
-          Narre como um apresentador brasileiro de telejornal de economia e tecnologia contando uma boa história: voz grave,
-          segura e calorosa; interesse genuíno pelo assunto; entonação expressiva e humana, com subidas e descidas naturais
-          (curiosidade nas perguntas, peso nos números, leve sorriso nas viradas positivas, gravidade nos riscos); ritmo que
-          varia com a ideia, com pausas curtas para o espectador absorver. Expressivo, mas sem exagero: nada teatral,
-          eufórico ou de locutor de propaganda; nunca robótico nem monótono.
-        edge_voz: pt-BR-AntonioNeural
-        edge_velocidade: "+0%"
-      visual:
-        paleta: claude
-        fundo: terminal

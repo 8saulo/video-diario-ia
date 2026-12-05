@@ -109,7 +109,7 @@ def test_estrutura_longa_pede_gancho_promessa_e_foto_da_thumb(cfg):
     from videobot import script_longo
     c = dict(cfg, formato="longo")
     p = script_longo.prompt_estrutura({"titulo": ""}, {"tema": "t", "fatos": []}, c, dt.date(2026, 11, 13), script._alvos(c))
-    assert "primeiros 30 segundos" in p and '"promessa"' in p and '"thumb_foto"' in p and "até 60 caracteres" in p
+    assert "primeiros 30 s" in p and '"promessa"' in p and '"thumb_foto"' in p and "até 60 caracteres" in p
 
 
 def test_capitulos_tem_papel_e_orcamento(cfg):

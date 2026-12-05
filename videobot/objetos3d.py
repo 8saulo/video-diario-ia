@@ -57,6 +57,13 @@ CATALOGO: dict[str, tuple[str, tuple[str, ...]]] = {
     "balanca": ("balança (justiça/equilíbrio)", ("justica", "processo", "juiz", "equilibrio", "comparacao", "versus", "debate", "contra")),
 }
 
+# 04/12: o canal virou só telecom. Só estes objetos entram na escolha das cenas; os outros (foguete, chip, moedas,
+# usina, carro...) ficam desligados e serão apagados depois do teste sem eles.
+TELECOM = frozenset({"fibra", "onu", "roteador", "switch", "satelite", "servidor", "datacenter", "celular", "notebook",
+                     "globo", "nuvem", "cadeado", "relogio", "lupa", "documento", "pessoas", "predio_governo",
+                     "grafico_alta", "grafico_queda"})
+ATIVOS = {k: v for k, v in CATALOGO.items() if k in TELECOM}
+
 CAMERAS = ("orbita", "aproxima", "sobe", "lateral")
 
 # Objetos "parentes": quando um já apareceu demais no vídeo, o parente entra no lugar (mesma ideia, outro visual)
@@ -83,7 +90,7 @@ def diversificar(objs: list, usos: dict, limite: int = LIMITE_PRINCIPAL) -> list
 
 
 def prompt_catalogo() -> str:
-    itens = "; ".join(f"{k} ({d})" for k, (d, _) in CATALOGO.items())
+    itens = "; ".join(f"{k} ({d})" for k, (d, _) in ATIVOS.items())
     return ("CATÁLOGO 3D (campo \"objetos3d\" em cada cena: 1 a 3 ids, o 1º é o principal; escolha o que ilustra AQUELA cena, "
             "use SOMENTE os ids abaixo (os nomes de ICONE não valem aqui), "
             "ligado ao tema; varie o principal entre cenas seguidas): " + itens)
@@ -101,7 +108,7 @@ def _texto_cena(sc: dict) -> str:
 
 def _pontua(txt: str) -> list[tuple[int, str]]:
     out = []
-    for k, (_, palavras) in CATALOGO.items():
+    for k, (_, palavras) in ATIVOS.items():
         n = sum(len(re.findall(r"(?<![a-z])" + re.escape(p), txt)) for p in palavras)
         if n:
             out.append((n, k))
@@ -117,7 +124,7 @@ def escolher(sc: dict, tema: str, anterior: str = "") -> list[str]:
     Sem nenhum objeto ligado à fala, a cena fica sem objeto (lista vazia)."""
     ligados = [k for _, k in _pontua(_texto_cena(sc))]
     marcados = [str(x).strip().lower() for x in (sc.get("objetos3d") or [])]
-    ids = [m for m in dict.fromkeys(marcados) if m in CATALOGO and m in ligados]
+    ids = [m for m in dict.fromkeys(marcados) if m in ATIVOS and m in ligados]
     ids += [k for k in ligados if k not in ids]
     if len(ids) > 1 and ids[0] == anterior:  # evita o mesmo objeto principal em cenas seguidas
         ids = ids[1:] + ids[:1]
@@ -125,7 +132,7 @@ def escolher(sc: dict, tema: str, anterior: str = "") -> list[str]:
 
 
 def _prompt_revisao(cenas: list[dict]) -> str:
-    itens = "; ".join(f"{k} ({d})" for k, (d, _) in CATALOGO.items())
+    itens = "; ".join(f"{k} ({d})" for k, (d, _) in ATIVOS.items())
     linhas = "\n".join(f'- [{sc["id"]}] {sc["text"]}' for sc in cenas)
     return f"""Você é diretor de arte. Para cada cena, escolha de 0 a 2 objetos 3D do catálogo que mostram LITERALMENTE algo
 que a frase daquela cena cita (o objeto, o lugar, a ação ou o dado dela). É OBRIGATÓRIO que o objeto tenha ligação direta com a
@@ -159,7 +166,7 @@ def revisar(roteiro: dict, cfg: dict, todas: bool = False) -> int:
         c = por_id.get(sc["id"])
         if c is None:
             continue
-        sc["objetos_revisados"] = [str(o).strip().lower() for o in (c.get("objetos") or []) if str(o).strip().lower() in CATALOGO][:2]
+        sc["objetos_revisados"] = [str(o).strip().lower() for o in (c.get("objetos") or []) if str(o).strip().lower() in ATIVOS][:2]
         n += 1
     return n
 

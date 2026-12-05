@@ -82,6 +82,14 @@ def roteiro_do_formato(achados: list[Path], formato: str) -> Path:
     return (mesmo or achados)[0]
 
 
+def visual_do_formato(cfg: dict) -> None:
+    """05/12: o longo é uma conversa contínua com fotos e vídeos em tela cheia trocando com a fala (como os canais
+    explicativos que mais retêm), sem o cenário 3D único com objetos passando e sem o quadro de dossiê.
+    config.yml → longo_visual sobrepõe visual só no longo."""
+    if cfg.get("formato") == "longo":
+        cfg["visual"].update(cfg.get("longo_visual") or {})
+
+
 def executar(cfg: dict, modo: str = "completo", refazer: str = "") -> dict:
     data_hoje = hoje()
     orig = None
@@ -100,6 +108,7 @@ def executar(cfg: dict, modo: str = "completo", refazer: str = "") -> dict:
         _paleta_do_slug(cfg, roteiro0.get("slug") or slugify(roteiro0.get("tema", "video")))
     paleta = escolher_paleta(cfg, historico(), data_hoje)
     curto = cfg["formato"] == "curto"
+    visual_do_formato(cfg)
     pesquisa = fatos = None
     if orig:
         roteiro = roteiro0
@@ -107,6 +116,7 @@ def executar(cfg: dict, modo: str = "completo", refazer: str = "") -> dict:
         fatos = ler_json(orig / "fatos.json", None)
         cfg["formato"] = roteiro.get("formato", cfg["formato"])
         curto = cfg["formato"] == "curto"
+        visual_do_formato(cfg)
         tit = (((roteiro.get("publicacao") or {}).get("youtube") or {}).get("titulo"))
         if not curto and fatos and not tit:
             from .script_longo import embalar

@@ -1,4 +1,4 @@
-"""Feedback de 23/11: o canal é de TI, não só de IA. Categoria sorteada por dia, energia/data center
+"""Feedback de 23/11 (04/12: o canal virou só telecom): categoria sorteada por dia, energia/data center
 saturados ficam vetados por mais tempo e a rotina faz um vídeo longo por semana."""
 from __future__ import annotations
 
@@ -28,16 +28,15 @@ def _cfg():
     return copy.deepcopy(CFG)
 
 
-def test_config_tem_categorias_de_ti_alem_de_ia():
-    """Redes, robôs, carros autônomos, foguetes e notícias de tecnologia entram no sorteio; IA não domina os pesos."""
+def test_config_so_tem_categorias_de_telecom():
+    """04/12: o canal virou só telecom, para profissionais (campo, NOC, suporte interno) e para o usuário em casa.
+    Robôs, carros, foguetes, IA etc. saíram do sorteio."""
     cats = CFG["tema"]["categorias"]
-    for k in ("redes", "robos", "carros", "espaco", "novidades", "ia"):
-        assert k in cats, k
-        assert len(cats[k]["temas_reserva"]) >= 3 and cats[k]["buscas"]
-    total = sum(float(c["peso"]) for c in cats.values())
-    assert float(cats["ia"]["peso"]) / total < 0.15
+    assert set(cats) == {"campo", "noc", "suporte", "casa", "radio", "mercado"}
     for nome, c in cats.items():
+        assert len(c["temas_reserva"]) >= 3 and c["buscas"] and c["palavras"], nome
         assert len(set(list(c["buscas"]) + list(CFG["tema"]["buscas"]))) >= 12, f"{nome}: o prompt mestre pede ≥ 12 buscas"
+    assert CFG["tema"]["nicho"] == "telecom"
 
 
 def test_buscas_gerais_nao_sao_mais_so_de_ia():
@@ -45,27 +44,28 @@ def test_buscas_gerais_nao_sao_mais_so_de_ia():
     assert not any("ai " in f" {b.lower()} " for b in CFG["tema"]["buscas"])
 
 
-def test_categoria_de_classifica_os_temas_do_historico():
+def test_categoria_de_classifica_os_temas_de_telecom():
     cats = CFG["tema"]["categorias"]
-    assert research.categoria_de("IPO da Anthropic", cats) == "ia"
-    assert research.categoria_de("Cabos submarinos: a internet passa pelo fundo do mar", cats) == "redes"
-    assert research.categoria_de("Robotáxis: quantas corridas já rodam sem motorista", cats) == "carros"
-    assert research.categoria_de("Starship: o maior foguete já construído", cats) == "espaco"
-    assert research.categoria_de("Chips de IA: por que a Nvidia vale tanto", cats) == "hardware"
+    assert research.categoria_de("Conector sujo: o defeito mais barato da fibra", cats) == "campo"
+    assert research.categoria_de("O dia em que um erro de BGP derrubou o Facebook", cats) == "noc"
+    assert research.categoria_de("Mesh ou repetidor: qual resolve o seu Wi-Fi", cats) == "casa"
+    assert research.categoria_de("Zona de Fresnel: por que a árvore derruba o link de rádio", cats) == "radio"
+    assert research.categoria_de("O que a Anatel fiscaliza nos provedores", cats) == "mercado"
 
 
 def test_sorteio_nao_repete_a_categoria_dos_ultimos_dias():
-    """Com IA nos últimos dias, a categoria do dia nunca é IA."""
+    """Com fibra no campo nos últimos dias, a categoria do dia nunca é campo."""
+    hist = [{"data": "2026-11-22", "tema": "Conector sujo", "categoria": "campo"},
+            {"data": "2026-11-23", "tema": "Emenda por fusão", "categoria": "campo"}]
     for i in range(40):
-        assert research.escolher_categoria(_cfg(), HIST_REAL, HOJE, random.Random(i)) != "ia"
+        assert research.escolher_categoria(_cfg(), hist, HOJE, random.Random(i)) != "campo"
 
 
-def test_sorteio_varia_entre_muitas_categorias():
-    """Em 300 dias sorteados, saem pelo menos 8 categorias e IA fica longe de ser maioria."""
+def test_sorteio_varia_entre_as_categorias_de_telecom():
+    """Em 300 dias sorteados, saem as seis categorias e nenhuma passa de 40%."""
     cont = collections.Counter(research.escolher_categoria(_cfg(), [], HOJE + dt.timedelta(days=i)) for i in range(300))
-    assert len(cont) >= 8
-    assert cont["ia"] < 300 * 0.15
-    assert cont["redes"] > cont["ia"]
+    assert len(cont) == 6
+    assert max(cont.values()) < 300 * 0.4
 
 
 def test_sorteio_e_estavel_no_mesmo_dia_e_formato():
@@ -76,24 +76,28 @@ def test_sorteio_e_estavel_no_mesmo_dia_e_formato():
 
 def test_aplicar_categoria_troca_buscas_nicho_e_reserva():
     cfg = _cfg()
-    research.aplicar_categoria(cfg, "robos", random.Random(1))
+    research.aplicar_categoria(cfg, "campo", random.Random(1))
     t = cfg["tema"]
-    assert t["nicho"] == "Robôs" and t["categoria"] == "robos"
-    assert t["buscas"][0] in CFG["tema"]["categorias"]["robos"]["buscas"]
-    assert set(t["temas_reserva"][:len(CFG["tema"]["categorias"]["robos"]["temas_reserva"])]) == \
-        set(CFG["tema"]["categorias"]["robos"]["temas_reserva"]), "a reserva começa pelos temas da categoria"
-    research.aplicar_categoria(cfg, "espaco", random.Random(1))  # aplicar de novo não acumula a categoria anterior
-    assert not set(t["buscas"]) & set(CFG["tema"]["categorias"]["robos"]["buscas"])
+    assert t["nicho"] == "Fibra no campo (FTTH/FTTx)" and t["categoria"] == "campo"
+    assert t["buscas"][0] in CFG["tema"]["categorias"]["campo"]["buscas"]
+    assert set(t["temas_reserva"][:len(CFG["tema"]["categorias"]["campo"]["temas_reserva"])]) ==         set(CFG["tema"]["categorias"]["campo"]["temas_reserva"]), "a reserva começa pelos temas da categoria"
+    research.aplicar_categoria(cfg, "radio", random.Random(1))  # aplicar de novo não acumula a categoria anterior
+    assert not set(t["buscas"]) & set(CFG["tema"]["categorias"]["campo"]["buscas"])
 
 
-def test_energia_e_data_center_ficam_vetados_por_30_dias():
-    """O vídeo de 23/11 ('dinheiro em data centers') passou porque o veto de 7 dias só olhava palavras parecidas."""
-    t = CFG["tema"]
+CANSADOS = {"dias": 30, "termos": ["energia", "energetico", "data center", "data centers"]}
+
+
+def test_assunto_cansado_fica_vetado_por_30_dias():
+    """O vídeo de 23/11 ('dinheiro em data centers') passou porque o veto de 7 dias só olhava palavras parecidas.
+    (04/12: o config de telecom não tem assunto cansado; o mecanismo continua e é testado com a lista antiga.)"""
+    t = dict(CFG["tema"], assuntos_cansados=CANSADOS)
     hist = [{"data": "2026-11-05", "tema": "Data centers e o custo de energia"}]
     assert research._cansado("Por que tanto dinheiro está indo para data centers de IA", t, hist, HOJE)
     assert research._cansado("Consumo energético da IA", t, hist, HOJE)
     assert not research._cansado("Cabos submarinos: a internet passa pelo fundo do mar", t, hist, HOJE)
     assert not research._cansado("Consumo energético da IA", t, [{"data": "2026-10-01", "tema": "Energia da IA"}], HOJE)
+    assert not research._cansado("Consumo energético da IA", CFG["tema"], hist, HOJE), "sem lista no config, nada é vetado"
 
 
 def test_pesquisa_usa_buscas_da_categoria_e_reserva_sem_energia(monkeypatch):
@@ -105,7 +109,7 @@ def test_pesquisa_usa_buscas_da_categoria_e_reserva_sem_energia(monkeypatch):
     cfg = _cfg()
     out = research.pesquisar(cfg, HIST_REAL, HOJE)
     cat = cfg["tema"]["categoria"]
-    assert cat and cat != "ia"
+    assert cat in CFG["tema"]["categorias"]
     assert set(CFG["tema"]["categorias"][cat]["buscas"]) <= set(usadas)
     temas = [r["tema"] for r in out["ranking"]]
     assert temas[0] in CFG["tema"]["categorias"][cat]["temas_reserva"]
@@ -123,7 +127,8 @@ def test_triagem_descarta_referencia_de_assunto_saturado(monkeypatch):
     monkeypatch.setattr(research, "gerar_json", lambda *a, **k: ([{"id": "v1", "titulo_ingles": True,
                                                                      "tema_pt": "Dinheiro em data centers de IA"}], {}, "falso"))
     hist = [{"data": (hoje - dt.timedelta(days=10)).isoformat(), "tema": "Consumo energético da IA"}]
-    out = research.pesquisar(_cfg(), hist, hoje)
+    cfg = _cfg(); cfg["tema"]["assuntos_cansados"] = CANSADOS   # 04/12: lista antiga só no teste do mecanismo
+    out = research.pesquisar(cfg, hist, hoje)
     assert all(r.get("reserva") for r in out["ranking"]), "a referência saturada não entra no ranking"
     assert "assunto saturado" in out["md"] or out["ranking"][0].get("reserva")
 

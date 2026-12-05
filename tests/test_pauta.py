@@ -66,15 +66,14 @@ def test_linha_de_comando_aplica_a_pauta_quando_nao_vem_tema(monkeypatch, cfg):
     assert visto["c"]["tema"]["tema_fixo"] == "outra coisa" and visto["c"]["roteiro"].get("estilo") != "educativo"
 
 
-def test_config_tem_a_pauta_do_ipo_da_anthropic_para_22_11():
+def test_config_so_tem_pautas_de_telecom():
+    """04/12: o canal virou só telecom. As pautas do IPO da Anthropic (22/11) e da Voyager (29/11) saíram do config;
+    as de telecom (caminho da internet e Wi-Fi em casa) continuam."""
     import yaml
     c = yaml.safe_load((RAIZ / "config.yml").read_text(encoding="utf-8"))
-    p = c["pautas"]["2026-11-22"]
-    assert "Anthropic" in p["tema"] and p["formatos"] == ["curto", "longo"] and p["financas"] is True
-    assert p["config"]["roteiro"]["estilo"] == "educativo"
-    assert p["config"]["visual"] == {"paleta": "claude", "fundo": "terminal"}
-    assert "apresentador" in p["config"]["narracao"]["direcao"] and "robótico" in p["config"]["narracao"]["direcao"]
-    assert pauta.formatos(c, DIA, "schedule") == ["curto", "longo"]
+    assert "2026-11-22" not in c["pautas"] and "2026-11-29" not in c["pautas"]
+    assert {"2026-11-23", "2026-11-24"} <= set(c["pautas"])
+    assert not any(p.get("financas") for p in c["pautas"].values())
 
 
 def test_checagem_de_fatos_usa_as_buscas_e_o_angulo_da_pauta(monkeypatch, cfg):
@@ -143,14 +142,16 @@ def test_roteiro_viral_continua_igual_sem_pauta(cfg):
     assert "levemente irônico" in p and "ORIENTAÇÕES DESTE VÍDEO" not in p
 
 
-def test_longo_educativo_usa_estrutura_explicativa_nos_dois_pedidos(cfg):
+def test_longo_usa_conversa_continua_e_notas_da_pauta_nos_dois_pedidos(cfg):
+    """05/12: todo longo é conversa contínua (antes, o estilo educativo usava a estrutura de telejornal); as notas da
+    pauta continuam nos dois pedidos e a ironia continua fora."""
     c = _cfg_pauta(cfg); pauta.aplicar(c, DIA); c["formato"] = "longo"
     alvos = script._alvos(c)
     pe = script_longo.prompt_estrutura({"tema": "IPO"}, FATOS, c, DIA, alvos)
     est = {"promessa": "p", "capitulos": [{"title": "A"}, {"title": "B"}, {"title": "C"}]}
     pc = script_longo.prompt_capitulo({"tema": "IPO"}, FATOS, c, DIA, est, 1, 200, "")
     for p in (pe, pc):
-        assert "ESTRUTURA DE VÍDEO EXPLICATIVO" in p and "Explique o que é um IPO." in p
+        assert "CONVERSA CONTÍNUA" in p and "Explique o que é um IPO." in p
         assert "leve ironia" not in p
     assert "irônico, sorrindo" not in pc
 
@@ -260,11 +261,12 @@ def test_workflow_formato_padrao_vazio_para_o_pc_seguir_a_pauta():
 
 
 def test_voz_do_ipo_expressiva_sem_exagero():
-    """A voz de 22/11 saiu sem emoção: a direção pede expressividade, mas proíbe o teatral/eufórico."""
+    """A voz de 22/11 saiu sem emoção: a direção pede expressividade, mas proíbe o teatral/eufórico.
+    (04/12: a pauta do IPO saiu do config; a regra vale na direção padrão da narração.)"""
     import yaml
     from videobot.script import ESTILOS
     cfg = yaml.safe_load(open("config.yml", encoding="utf-8"))
-    d = cfg["pautas"]["2026-11-22"]["config"]["narracao"]["direcao"]
+    d = cfg["narracao"]["direcao"]
     assert "expressiv" in d and "sem exagero" in d and "eufórico" in d
     assert "sem empolgação, sem sorriso" not in d
     em = ESTILOS["educativo"]["emocoes"]

@@ -19,6 +19,9 @@ DOM = dt.date(2026, 11, 29)
 def _cfg(formato):
     c = copy.deepcopy(CFG)
     c["formato"] = formato
+    # 04/12: a pauta real da Voyager saiu do config (canal só de telecom); a regra é testada com uma pauta igual
+    c.setdefault("pautas", {})["2026-11-29"] = {"tema": "Voyager 1 a um dia-luz da Terra", "formato": "longo",
+                                                 "roteiro_fixo": "roteiros/2026-11-29_voyager1_longo.json"}
     return c
 
 

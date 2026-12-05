@@ -42,8 +42,30 @@ REGRAS_EDUCATIVO = """ESTRUTURA DE VÍDEO EXPLICATIVO (YouTube, vídeo longo, to
   sem ironia, sem exageros ("chocante", "inacreditável", "absurdo" estão proibidos). No máximo um "!" no vídeo todo."""
 
 
+REGRAS_CONVERSA = """COMO É O VÍDEO LONGO (05/12: canal de telecom; inspirado nos explicativos que mais retêm no YouTube):
+- É UMA CONVERSA CONTÍNUA, do começo ao fim, como alguém experiente explicando para um amigo. Não existe "capítulo", "parte 1",
+  "bloco", "agora vamos falar de", "no próximo tópico": as partes do plano são só a ordem das ideias e NUNCA aparecem na fala.
+  Cada cena nasce da anterior com conectivos naturais ("só que...", "e aí vem o detalhe...", "o problema é que...", "lembra do...?").
+- Nada de tom de telejornal nem de aula técnica. Linguagem simples para quem usa a internet em casa e também para o técnico:
+  todo termo técnico vem com uma analogia do dia a dia na primeira vez (fibra = mangueira de luz, splitter = régua que divide,
+  DNS = lista de contatos do celular...). Siglas só depois de explicadas, e poucas.
+- GANCHO (primeiros 30 s): uma situação real que o espectador já viveu ou um mistério concreto ("a internet cai sempre às oito da
+  noite...", "por que o Wi-Fi do quarto é pior?"), dito em pergunta, e a PROMESSA do que ele vai entender até o fim.
+  Nada de "olá", "neste vídeo", "fala pessoal", apresentação de canal.
+- LAÇOS ABERTOS: abra uma pergunta no começo e só responda perto do fim; ao longo do vídeo abra perguntas menores e responda
+  algumas cenas depois ("guarda essa ideia, porque ela vai explicar o que acontece com o seu roteador").
+- A cada ~1 minuto, uma quebra de padrão: pergunta direta ao espectador, um caso real, um "teste aí na sua casa", um número que
+  surpreende com contexto (comparação, escala).
+- Uma ideia por cena; o visual troca a cada cena, então cada cena pede uma imagem concreta (lugar, equipamento, pessoa, situação).
+- FINAL: responde a pergunta do gancho com a última virada, junta o que o espectador aprendeu em duas ou três frases e pergunta
+  algo para os comentários. Inclua o outro lado (limites, quando não vale a pena) de forma honesta.
+- Tom: caloroso, claro, seguro, com "você". Frases curtas e completas, sem gíria pesada, sem exagero ("chocante", "inacreditável",
+  "absurdo" estão proibidos). No máximo um "!" no vídeo todo."""
+
+
 def regras_estrutura(cfg: dict) -> str:
-    return REGRAS_EDUCATIVO if nome_estilo(cfg) == "educativo" else REGRAS_VIRAL
+    """05/12: todo longo segue a conversa contínua (REGRAS_VIRAL e REGRAS_EDUCATIVO saem na fase 2 da limpeza)."""
+    return REGRAS_CONVERSA
 
 
 REGRAS_TEXTO = """REGRAS DE TEXTO
@@ -63,8 +85,8 @@ def _fatos_txt(fatos: dict) -> str:
 
 def prompt_estrutura(cand: dict, fatos: dict, cfg: dict, hoje, alvos: dict) -> str:
     caps = alvos["caps"]
-    return f"""Você é o roteirista-chefe de um canal brasileiro de {cfg['tema'].get('nicho', 'IA e tecnologia')} no YouTube que faz vídeos
-longos com alta retenção (motion graphics, fotos e vídeos reais, voz narrada). Data de hoje: {hoje.strftime('%d/%m/%Y')}.
+    return f"""Você é o roteirista-chefe de um canal brasileiro de {cfg['tema'].get('nicho', 'telecom')} no YouTube que faz vídeos
+longos com alta retenção (fotos e vídeos reais em tela cheia, animações simples, voz narrada). Data de hoje: {hoje.strftime('%d/%m/%Y')}.
 Tema: "{fatos['tema']}". Ângulo: {fatos.get('angulo', '')}.
 {('Referência (copie só TEMA e FORMATO, nunca o conteúdo): "' + cand['titulo'] + '"') if cand.get('titulo') else ''}
 
@@ -77,17 +99,18 @@ FATOS VERIFICADOS (a base de tudo; cite os ids):
 
 {licoes_do_canal()}
 
-Monte a ESTRUTURA de um vídeo de ~{alvos['seg'] / 60:.0f} minutos com {caps[0]} a {caps[1]} capítulos:
-- capítulo 1 = o gancho (30 a 45 s) + a promessa; o último = payoff + virada final + pergunta para os comentários.
-- títulos de capítulo com até 4 palavras, intrigantes (viram cartela na tela e capítulos na descrição).
-- distribua os fatos: cada fato no capítulo onde ele tem mais impacto; guarde um fato forte para o final.
+Monte o PLANO de um vídeo de ~{alvos['seg'] / 60:.0f} minutos em {caps[0]} a {caps[1]} partes (a ordem das ideias de uma conversa
+contínua; as partes NÃO aparecem na tela nem na fala, e o campo "capitulos" do JSON é só esse plano interno):
+- parte 1 = o gancho (30 a 45 s) + a promessa; a última = resposta do gancho + virada final + pergunta para os comentários.
+- "title" de cada parte: até 4 palavras, só para organizar.
+- distribua os fatos: cada fato na parte onde ele tem mais impacto; guarde um fato forte para o final.
 
 TÍTULO E THUMB (o que faz clicar):
 - youtube.titulo: até 60 caracteres, palavra-chave no começo, curiosidade (lacuna de informação) com número ou contraste,
   promessa que o vídeo CUMPRE (nada de mentira). 3 alternativos bem diferentes entre si para teste A/B.
 - thumb: 2 a 4 palavras GRANDES que COMPLEMENTAM o título (não repetem), emoção/tensão; um número forte dos fatos.
 - thumb_foto: busca curta EM INGLÊS (2 a 4 palavras) da foto real que deve estar na thumb: o rosto/pessoa, a empresa, o produto
-  ou o lugar central do tema (ex.: "Sam Altman", "Nvidia headquarters", "Tesla Optimus robot").
+  ou o lugar central do tema (ex.: "fiber optic technician", "wifi router home", "telecom tower").
 
 PUBLICAÇÃO
 - youtube.abertura: 2 linhas com gancho e palavra-chave. topicos: 4 a 6 linhas começando com emoji. cta: pergunta de comentário.
@@ -110,18 +133,19 @@ def prompt_capitulo(cand, fatos, cfg, hoje, est: dict, i: int, palavras: int, an
     from .script import TEMPLATES
     caps = est["capitulos"]
     ch = caps[i]
-    n_cenas = max(4, round(palavras / 26))
-    papel = ("GANCHO: a primeira cena tem no máximo 16 palavras e é o fato mais forte do vídeo; nas seguintes, o que está em jogo e a "
+    n_cenas = max(4, round(palavras / 21))
+    papel = ("GANCHO: a primeira cena tem no máximo 16 palavras e é a situação real ou o mistério do vídeo, em pergunta; nas seguintes, o que está em jogo e a "
              f"PROMESSA (\"{est.get('promessa', '')}\"). Sem saudação, sem apresentar o canal." if i == 0 else
              "FINAL: entregue a promessa, traga a última virada e feche com uma cena template cta (kind \"comment\", options binárias) "
              "pedindo comentário e convidando para o próximo vídeo." if i == len(caps) - 1 else
-             "MEIO: abra com uma pergunta/tensão, uma revelação por cena, uma pergunta direta ao espectador no meio, feche com o gancho.")
+             "MEIO: continue a conversa a partir da última fala, uma ideia por cena, uma pergunta direta ao espectador no meio, "
+             "e termine deixando uma pergunta no ar que a próxima parte responde (sem anunciar a próxima parte).")
     if i == max(1, len(caps) // 2 - 1):
         papel += (" Este capítulo tem, depois de uma revelação forte, UMA cena template cta (kind \"subscribe\") curta e natural "
                   "pedindo inscrição (sem números).")
     plano = "\n".join(f'{k + 1}. {c["title"]}: {c.get("objetivo", "")} (fatos {c.get("fact_ids", [])})' for k, c in enumerate(caps))
-    p = f"""Você escreve o capítulo {i + 1} de {len(caps)} de um vídeo longo do YouTube sobre "{fatos['tema']}" (canal brasileiro de
-{cfg['tema'].get('nicho', 'IA e tecnologia')}, motion graphics com fotos/vídeos reais e voz narrada). Data de hoje: {hoje.strftime('%d/%m/%Y')}.
+    p = f"""Você escreve a parte {i + 1} de {len(caps)} (conversa contínua) de um vídeo longo do YouTube sobre "{fatos['tema']}" (canal brasileiro de
+{cfg['tema'].get('nicho', 'telecom')}, fotos e vídeos reais em tela cheia e voz narrada). Data de hoje: {hoje.strftime('%d/%m/%Y')}.
 
 PLANO DO VÍDEO:
 {plano}
@@ -132,7 +156,9 @@ Papel: {papel}
 {('Termine com este gancho para o próximo capítulo: "' + ch.get('gancho_final', '') + '"') if i < len(caps) - 1 else ''}
 {('Última fala do capítulo anterior (continue a partir dela, sem repetir): "' + anterior_txt + '"') if anterior_txt else ''}
 
-TAMANHO: {n_cenas} cenas (± 2), cerca de {palavras} palavras de narração no capítulo (cada cena com 18 a 35 palavras, 2 ou 3 frases curtas).
+TAMANHO: {n_cenas} cenas (± 2), cerca de {palavras} palavras de narração nesta parte (cada cena com 14 a 28 palavras, 1 a 3 frases
+curtas: a imagem troca a cada cena e os canais que mais retêm trocam o visual a cada 5 a 10 segundos).
+A fala desta parte continua a conversa: nunca diga "capítulo", "parte", "bloco" nem anuncie o assunto seguinte como tópico.
 Conte as palavras: frases curtas NÃO significam capítulo curto. Varie o template entre cenas (nunca 3 iguais seguidas).
 
 FATOS VERIFICADOS (use SOMENTE estes números; prefira os do capítulo {ch.get('fact_ids', [])}):
@@ -187,8 +213,8 @@ Crie:
 - thumb: 2 a 4 palavras GRANDES que COMPLEMENTAM o título (não repetem), emoção/tensão sem sensacionalismo falso;
   um número forte dos fatos (com algarismos) e um rótulo de até 4 palavras que diga a unidade/contexto do número.
 - thumb_foto: busca EM INGLÊS (2 a 4 palavras) de uma foto real VISUALMENTE FORTE e reconhecível para a thumb: o rosto da pessoa
-  central, o produto, a fachada/logo da empresa, ou a cena concreta mais impactante (ex.: "Sam Altman", "Nvidia H100 GPU",
-  "power plant cooling towers"). Evite ambientes genéricos e escuros (ex.: "data center interior").
+  central, o produto, a fachada/logo da empresa, ou a cena concreta mais impactante (ex.: "fiber optic splicing",
+  "cell tower antenna", "network operations center"). Evite ambientes genéricos e escuros (ex.: "data center interior").
 
 Revise o português (concordância: "SUA conta", não "SEU conta"; acentos) antes de responder.
 Responda SOMENTE com JSON:

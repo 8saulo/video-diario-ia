@@ -99,18 +99,15 @@ def montar_timeline(roteiro: dict, narr: dict, cfg: dict) -> dict:
     W, H = (1920, 1080) if longo else (1080, 1920)
     segs, caps = [], []
     t = 0.0
-    nch = len(roteiro["chapters"])
     for ci, ch in enumerate(roteiro["chapters"]):
-        if longo and ci > 0:
-            segs.append({"id": f"cap{ci + 1}", "kind": "chapter", "start": t, "dur": CARD_DUR, "num": ci + 1, "total": nch,
-                         "title": ch["title"], "chapterTitle": ch["title"]})
-            t += CARD_DUR
+        # 05/12: o longo é contínuo, sem cartela "Capítulo N" entre as partes (parecia telejornal); as partes ficam só
+        # no campo "bloco" das cenas (corte do TikTok)
         for sc in ch["scenes"]:
             a = narr["cenas"][sc["id"]]
             d = a["dur"] + CAUDA
             seg = {"id": sc["id"], "kind": "scene", "template": sc.get("template", "headline"), "params": corrigir_numeros(sc.get("params", {})),
                    "start": t, "dur": d, "wav": a["wav"], "source": sc.get("source", ""), "text": sc["text"],
-                   "chapterTitle": (f"Cap {ci + 1} · {ch['title']}" if longo else (cfg["tema"].get("nicho") or ""))}
+                   "chapterTitle": ("" if longo else (cfg["tema"].get("nicho") or "")), "bloco": ci, "blocoTitulo": ch["title"]}
             segs.append(seg)
             ws = a["words"]
             for g in range(0, len(ws), 4):

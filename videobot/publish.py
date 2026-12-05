@@ -13,11 +13,11 @@ def _mmss(t: float) -> str:
 
 
 def capitulos(data: dict, roteiro: dict) -> list[tuple[str, str]]:
-    out = [("00:00", roteiro["chapters"][0]["title"])]
-    for s in data["segments"]:
-        if s["kind"] == "chapter":
-            out.append((_mmss(s["start"]), s["title"]))
-    return out
+    """Capítulos da descrição: só em timeline antiga com cartelas. O longo de 05/12 em diante é contínuo (sem capítulos)."""
+    cards = [s for s in data["segments"] if s["kind"] == "chapter"]
+    if not cards:
+        return []
+    return [("00:00", roteiro["chapters"][0]["title"])] + [(_mmss(s["start"]), s["title"]) for s in cards]
 
 
 def corte_tiktok(data: dict, roteiro: dict) -> dict | None:
@@ -28,6 +28,9 @@ def corte_tiktok(data: dict, roteiro: dict) -> dict | None:
     for s in segs:
         if s["kind"] == "chapter":
             atual = {"titulo": s["title"], "ini": s["start"] + s["dur"], "fim": s["start"] + s["dur"], "primeira": None}
+            blocos.append(atual)
+        elif s.get("bloco") and (not atual or atual.get("bloco") != s["bloco"]) and s["kind"] == "scene":
+            atual = {"titulo": s.get("blocoTitulo", ""), "ini": s["start"], "fim": s["start"] + s["dur"], "primeira": s["text"], "bloco": s["bloco"]}
             blocos.append(atual)
         elif atual:
             atual["fim"] = s["start"] + s["dur"]
