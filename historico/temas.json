@@ -533,5 +533,18 @@
     "episodio": 10,
     "gancho": "Uma fibra e dezenas de casas. Como cabe todo mundo? A resposta é a rede PON que sai da OLT.",
     "referencia": ""
+  },
+  {
+    "data": "2026-12-06",
+    "tema": "Posicionamento ideal do roteador doméstico",
+    "tema_pesquisa": "Posicionamento ideal do roteador doméstico",
+    "slug": "posicionamento_ideal_do_roteador_domesti",
+    "paleta": "redes",
+    "formato": "longo",
+    "categoria": "noc",
+    "gancho": "Por que o Wi‑Fi do quarto morre enquanto o da sala funciona?",
+    "referencia": "https://www.youtube.com/watch?v=wWZm3f7RGp4",
+    "youtube": "R2Um4KB1mkU",
+    "titulo": "Wi‑Fi: Posicione o roteador e dobre sua velocidade em casa"
   }
 ]
