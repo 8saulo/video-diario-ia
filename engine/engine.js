@@ -1385,6 +1385,78 @@
         add('rect', 0, { x: 40, y: y - 56, width: 920, height: 112, rx: 16, fill: 'rgba(255,255,255,.04)', stroke: 'none' }, t, 'pop');
         add('rect', 0, { x: 40, y: y - 56, width: 12, height: 112, rx: 6, fill: cor, stroke: 'none' }, t, 'pop');
         Tx(a, 80, y + 14, t, { tam: 34, peso: 900, al: 'start', cor }); Tx(b, 340, y + 14, t + 0.1, { tam: 28, al: 'start', cor: '#e8ecf2' }); });
+    } else if (tipo === 'cabo_94') {
+      // #12: link de 100 Mbps menos os cabeçalhos (Ethernet + IP + TCP ≈ 6%) = ~94 no teste; o mesmo em 1 giga dá ~940
+      Tx('link de 100 Mbps', 500, 150, 0.2, { tam: 34, peso: 900, cor: BR });
+      add('rect', 0, { x: 100, y: 200, width: 800, height: 110, rx: 14, fill: 'rgba(255,255,255,.05)', stroke: BR, 'stroke-width': 4 }, 0.3, 'pop');
+      add('rect', 0, { x: 100, y: 200, width: 752, height: 110, rx: 14, fill: '#ffb020', stroke: 'none' }, 0.8, 'pop');
+      add('rect', 0, { x: 852, y: 200, width: 48, height: 110, rx: 8, fill: DIM, stroke: 'none' }, 1.1, 'pop');
+      Tx('94 dados', 470, 272, 0.9, { tam: 36, peso: 900, cor: '#0b0d12' }); Tx('cabeçalhos ≈ 6%', 876, 370, 1.2, { tam: 24, cor: BR, al: 'end' });
+      Tx('94', 500, 590, 1.6, { tam: 190, peso: 900, cor: '#ffb020' }); Tx('= assinatura do link de 100', 500, 680, 1.9, { tam: 34, peso: 900 });
+      add('rect', 0, { x: 120, y: 800, width: 760, height: 130, rx: 20, fill: 'rgba(61,255,154,.08)', stroke: OK, 'stroke-width': 5 }, 2.4, 'pop');
+      Tx('link de 1 giga: ~940 no teste', 500, 882, 2.5, { tam: 34, peso: 900, cor: OK });
+    } else if (tipo === 'cabo_pares') {
+      // #12: 4 pares, 8 fios (pinos T568B); 100BASE-TX usa laranja (1-2) e verde (3-6); 1000BASE-T usa os quatro, nos dois sentidos
+      const pares = [['laranja', '1 · 2', '#ff7a1a', true], ['verde', '3 · 6', '#22b14c', true], ['azul', '4 · 5', '#2f6fe0', false], ['marrom', '7 · 8', '#9a6a44', false]];
+      Tx('100 Mbps', 330, 120, 0.2, { tam: 32, peso: 900, cor: '#ffb020' }); Tx('1 Gbps', 790, 120, 0.3, { tam: 32, peso: 900, cor: OK });
+      pares.forEach(([n, pin, cor, usa100], k) => { const y = 220 + k * 170, t = 0.4 + k * 0.2;
+        Tx(n, 40, y + 12, t, { tam: 28, peso: 900, al: 'start', cor }); Tx('pinos ' + pin, 40, y + 56, t, { tam: 20, al: 'start', cor: DIM, mono: true });
+        const rompido = n === 'azul';   // o mesmo par azul rompido do 3D: o fio liso tem um vão com o cobre exposto nas pontas
+        if (rompido) {
+          Pth(`M230 ${y - 10} C300 ${y - 30} 340 ${y + 10} 386 ${y - 5}`, cor, 9, t + 0.1);
+          Pth(`M476 ${y - 4} C510 ${y + 6} 560 ${y + 10} 620 ${y - 10}`, cor, 9, t + 0.1);
+          L(386, y - 5, 404, y - 6, "#d07a3a", 6, t + 0.2); L(458, y - 3, 476, y - 4, "#d07a3a", 6, t + 0.2);
+          Tag('rompido', 431, y + 54, RUIM, t + 0.3);   // embaixo do fio: em cima fica o traço da coluna 100
+        } else Pth(`M230 ${y - 10} C300 ${y - 30} 340 ${y + 10} 420 ${y - 10} S560 ${y + 10} 620 ${y - 10}`, cor, 9, t + 0.1);
+        Pth(`M230 ${y + 14} C300 ${y + 34} 340 ${y - 6} 420 ${y + 14} S560 ${y - 6} 620 ${y + 14}`, '#eef0ee', 7, t + 0.15);
+        Tx(usa100 ? '✓' : '—', 330, y - 40, 1.5 + k * 0.1, { tam: 30, peso: 900, cor: usa100 ? '#ffb020' : DIM });
+        Tx(rompido ? '✗' : '✓ ⇄', 790, y + 14, 2.3 + k * 0.1, { tam: 36, peso: 900, cor: rompido ? RUIM : OK });
+        if (usa100) Luz([[230, y], [620, y]], 1.6, '#ffb020', 10);
+        Luz([[230, y + 8], [rompido ? 386 : 620, y + 8]], 2.6, rompido ? RUIM : OK, 9); });   // no azul a luz para no rompimento
+      add('rect', 0, { x: 60, y: 900, width: 880, height: 100, rx: 20, fill: 'rgba(255,77,77,.08)', stroke: RUIM, 'stroke-width': 4 }, 3.0, 'pop');
+      Tx('giga precisa dos 4: azul rompido = 100', 500, 965, 3.1, { tam: 32, peso: 900, cor: RUIM });
+    } else if (tipo === 'cabo_crimpagem') {
+      // #12: ordem T568B dos 8 fios até os contatos; destrançado de no máximo ~13 mm; o mesmo padrão nas duas pontas
+      const fios = [['#ff7a1a', 1], ['#ff7a1a', 0], ['#22b14c', 1], ['#2f6fe0', 0], ['#2f6fe0', 1], ['#22b14c', 0], ['#9a6a44', 1], ['#9a6a44', 0]];
+      Rr(250, 120, 500, 330, BR, 0.2, 'rgba(216,236,255,.06)'); Tx('RJ45 · T568B', 500, 100, 0.25, { tam: 26, cor: BR });
+      fios.forEach(([cor, br], i) => { const x = 300 + i * 57, t = 0.4 + i * 0.08;
+        add('rect', 0, { x: x - 14, y: 140, width: 28, height: 60, rx: 4, fill: '#d4a640', stroke: 'none' }, t + 0.6, 'pop');
+        Tx(String(i + 1), x, 240, t + 0.7, { tam: 22, peso: 900, cor: '#0b0d12', mono: true });
+        L(x, 260, x, 600, br ? '#eef0ee' : cor, 22, t);
+        if (br) for (let y = 280; y < 600; y += 36) L(x - 9, y, x + 9, y + 18, cor, 7, t + 0.05); });
+      Pth('M790 450 L820 450 L820 600 L790 600', OK, 5, 1.8); Tx('≤ 13 mm', 840, 540, 1.9, { tam: 30, peso: 900, cor: OK, al: 'start' }); Tx('destrançado', 840, 580, 1.95, { tam: 22, cor: BR, al: 'start' });
+      add('rect', 0, { x: 260, y: 600, width: 480, height: 150, rx: 18, fill: '#9aa3ad', stroke: 'none' }, 1.2, 'pop'); Tx('capa dentro do conector', 500, 690, 1.3, { tam: 24, peso: 900, cor: '#0b0d12' });
+      add('rect', 0, { x: 120, y: 820, width: 760, height: 130, rx: 20, fill: 'rgba(61,255,154,.08)', stroke: OK, 'stroke-width': 5 }, 2.4, 'pop');
+      Tx('A ou B: o mesmo nas duas pontas', 500, 902, 2.5, { tam: 34, peso: 900, cor: OK });
+    } else if (tipo === 'cabo_cca') {
+      // #12: cobre maciço x CCA (alumínio revestido de cobre): resistência maior, mais perda, link cai para 100
+      const corte = (cx, nome, cca, cor, t) => {
+        add('circle', 0, { cx, cy: 330, r: 150, fill: '#2f6fe0', stroke: 'none' }, t, 'pop');
+        add('circle', 0, { cx, cy: 330, r: 88, fill: cca ? '#d07a3a' : '#d07a3a', stroke: 'none' }, t + 0.1, 'pop');
+        if (cca) add('circle', 0, { cx, cy: 330, r: 76, fill: '#c9ced6', stroke: 'none' }, t + 0.2, 'pop');
+        Tx(nome, cx, 560, t + 0.2, { tam: 34, peso: 900, cor }); };
+      corte(260, 'cobre maciço', false, OK, 0.2); corte(740, 'CCA', true, RUIM, 0.9);
+      Tx('alumínio', 740, 342, 1.2, { tam: 24, peso: 900, cor: '#0b0d12' }); Tx('casca de cobre', 740, 150, 1.3, { tam: 22, cor: '#ffb020' });
+      [['resistência', '1×', '≈ 1,5×'], ['perda', 'baixa', 'alta'], ['gigabit', 'segura', 'cai para 100']].forEach(([a, b, c2], k) => { const y = 660 + k * 90, t = 1.8 + k * 0.3;
+        Tx(a, 500, y, t, { tam: 26, cor: BR }); Tx(b, 260, y, t + 0.05, { tam: 30, peso: 900, cor: OK }); Tx(c2, 740, y, t + 0.1, { tam: 30, peso: 900, cor: RUIM }); });
+      Tx('na bobina: procure "cobre" ou "Cu"', 500, 970, 2.8, { tam: 28, peso: 900 });
+    } else if (tipo === 'cabo_link') {
+      // #12: onde ler a velocidade negociada: status da placa no computador e tela das portas no roteador
+      Rr(60, 110, 880, 330, BR, 0.2); Tx('computador · status da placa de rede', 500, 170, 0.3, { tam: 26, cor: BR });
+      Tx('Velocidade', 120, 290, 0.5, { tam: 34, peso: 900, al: 'start', cor: BR });
+      add('rect', 0, { x: 520, y: 235, width: 360, height: 90, rx: 14, fill: OK, stroke: 'none' }, 0.8, 'pop'); Tx('1,0 Gbps', 700, 296, 0.85, { tam: 40, peso: 900, cor: '#0b0d12', mono: true });
+      Tx('100 Mbps = link de 100', 500, 400, 1.1, { tam: 26, cor: '#ffb020' });
+      Rr(60, 520, 880, 330, BR, 1.4); Tx('roteador · tela das portas', 500, 580, 1.5, { tam: 26, cor: BR });
+      [['LAN1', '1000M', OK], ['LAN2', '100M', '#ffb020'], ['LAN3', '—', DIM], ['LAN4', '—', DIM]].forEach(([p, v, cor], k) => { const x = 140 + k * 210, t = 1.7 + k * 0.15;
+        add('rect', 0, { x: x - 80, y: 640, width: 160, height: 150, rx: 14, fill: 'rgba(255,255,255,.04)', stroke: cor, 'stroke-width': 5 }, t, 'pop');
+        Tx(p, x, 700, t + 0.05, { tam: 26, peso: 900 }); Tx(v, x, 760, t + 0.1, { tam: 28, peso: 900, cor, mono: true }); });
+      Tx('tem que aparecer mil', 500, 960, 2.6, { tam: 34, peso: 900, cor: OK });
+    } else if (tipo === 'cabo_resumo') {
+      const linhas = [['94 Mbps', 'é link de 100', '#ffb020'], ['1 giga', 'precisa dos 4 pares', OK], ['crimpagem', 'mesmo padrão, destrance pouco', ACCc], ['categoria', 'Cat5e ou Cat6, nada de CCA', '#e8ecf2'], ['distância', 'até 100 m por lance', '#b06bff'], ['portas', 'gigabit nas duas pontas', RUIM]];
+      linhas.forEach(([a, b, cor], k) => { const y = 150 + k * 140, t = 0.4 + k * 0.35;
+        add('rect', 0, { x: 40, y: y - 56, width: 920, height: 112, rx: 16, fill: 'rgba(255,255,255,.04)', stroke: 'none' }, t, 'pop');
+        add('rect', 0, { x: 40, y: y - 56, width: 12, height: 112, rx: 6, fill: cor, stroke: 'none' }, t, 'pop');
+        Tx(a, 80, y + 14, t, { tam: 34, peso: 900, al: 'start', cor }); Tx(b, 340, y + 14, t + 0.1, { tam: 28, al: 'start', cor: '#e8ecf2' }); });
     }
     // abertura do painel e desenho das linhas
     c.tl.fromTo(painel, { scaleY: 0.02, autoAlpha: 0 }, { scaleY: 1, autoAlpha: 1, duration: 0.5, ease: 'power3.out' }, 0);
