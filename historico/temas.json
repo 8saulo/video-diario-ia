@@ -520,5 +520,18 @@
     "referencia": "",
     "youtube": "0zkSQv3FQes",
     "titulo": "Redes na Prática #09 | Emenda por fusão na prática #shorts"
+  },
+  {
+    "data": "2026-12-06",
+    "tema": "OLT, porta PON, splitters e ONUs: a rede PON (GPON), 1490 nm no download e 1310 nm no upload",
+    "tema_pesquisa": "",
+    "slug": "redes10_olt_arvore",
+    "paleta": "redes",
+    "formato": "curto",
+    "categoria": "",
+    "serie": "redes",
+    "episodio": 10,
+    "gancho": "Uma fibra e dezenas de casas. Como cabe todo mundo? A resposta é a rede PON que sai da OLT.",
+    "referencia": ""
   }
 ]
