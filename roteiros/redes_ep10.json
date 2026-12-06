@@ -1,20 +1,20 @@
 {
-  "tema": "OLT, porta PON, splitters e ONUs: a árvore da rede GPON, 1490 nm no download e 1310 nm no upload",
+  "tema": "OLT, porta PON, splitters e ONUs: a rede PON (GPON), 1490 nm no download e 1310 nm no upload",
   "slug": "redes10_olt_arvore",
   "formato": "curto",
   "cena3d": "video:redes10",
   "render_cedo": true,
-  "aprovado": false,
+  "aprovado": true,
   "serie": {
     "id": "redes",
     "nome": "Redes na Prática",
     "n": 10,
     "total": 30,
-    "titulo": "OLT e a árvore PON"
+    "titulo": "OLT e a rede PON"
   },
   "chapters": [
     {
-      "title": "OLT e a árvore PON",
+      "title": "OLT e a rede PON",
       "scenes": [
         {
           "id": "gancho",
@@ -29,7 +29,7 @@
               "mundo?"
             ]
           },
-          "text": "Uma fibra e dezenas de casas. Como cabe todo mundo? A resposta é a árvore PON que sai da OLT."
+          "text": "Uma fibra e dezenas de casas. Como cabe todo mundo? A resposta é a rede PON que sai da OLT."
         },
         {
           "id": "olt",
@@ -38,12 +38,12 @@
           "params": {
             "peca": "olt",
             "eyebrow": "OLT",
-            "text": "A raiz da árvore",
+            "text": "Onde a PON começa",
             "highlight": [
-              "raiz"
+              "começa"
             ]
           },
-          "text": "Tudo começa na OLT, lá no provedor. Cada porta PON dela é a raiz de uma árvore de fibra."
+          "text": "Tudo começa na OLT, lá no provedor. Cada porta PON dela é o começo de uma rede de fibra: a PON."
         },
         {
           "id": "arvore",
@@ -52,9 +52,9 @@
           "params": {
             "peca": "rota",
             "tipo": "pon_arvore",
-            "title": "A árvore PON"
+            "title": "A rede PON"
           },
-          "text": "Dessa porta, a fibra vai até a CEO, onde um splitter de um para oito abre os galhos. Em cada galho, uma CTO com splitter de um para dezesseis chega nas casas."
+          "text": "Dessa porta, a fibra vai até a CEO, onde um splitter de um para oito abre os ramos. Em cada ramo, uma CTO com splitter de um para dezesseis chega nas casas."
         },
         {
           "id": "conta",
@@ -127,7 +127,7 @@
             "tipo": "pon_onu_rogue",
             "title": "A ONU que não para de falar"
           },
-          "text": "Por isso uma única ONU com defeito, transmitindo fora da sua vez, pode derrubar a porta inteira. O sintoma é o galho todo caindo junto."
+          "text": "Por isso uma única ONU com defeito, transmitindo fora da sua vez, pode derrubar a porta inteira. O sintoma é a PON inteira caindo junto."
         },
         {
           "id": "diagnostico",
@@ -165,7 +165,7 @@
           "params": {
             "peca": "rota",
             "tipo": "pon_resumo",
-            "title": "Árvore PON: resumo"
+            "title": "Rede PON: resumo"
           },
           "text": "Resumindo: uma porta, splitters em cascata, rede passiva, download para todos em mil quatrocentos e noventa e upload com hora marcada em mil trezentos e dez. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
@@ -206,10 +206,10 @@
   "creditos_fotos": [],
   "publicacao": {
     "youtube": {
-      "titulo": "Redes na Prática #10 | OLT e a árvore PON",
-      "abertura": "Como uma porta PON da OLT atende dezenas de clientes: a árvore de splitters (1:8 na CEO × 1:16 na CTO = 128 clientes e 24,3 dB, exige óptica C+), a rede passiva, o download em 1490 nm que chega em todas as ONUs (criptografado) e o upload em 1310 nm com janela de tempo para cada ONU. E por que uma ONU com defeito derruba a porta inteira.",
+      "titulo": "Redes na Prática #10 | OLT e a rede PON",
+      "abertura": "Como uma porta PON da OLT atende dezenas de clientes: os splitters em cascata (1:8 na CEO × 1:16 na CTO = 128 clientes e 24,3 dB, exige óptica C+), a rede passiva, o download em 1490 nm que chega em todas as ONUs (criptografado) e o upload em 1310 nm com janela de tempo para cada ONU. E por que uma ONU com defeito derruba a porta inteira.",
       "topicos": [
-        "🌳 Porta PON = raiz da árvore",
+        "💡 Porta PON: onde a PON começa",
         "✖️ 1:8 × 1:16 = 128 clientes",
         "🔌 Rede passiva: splitter é vidro",
         "⬇️ Download 1490 nm para todos",
@@ -225,7 +225,7 @@
       "tags": [
         "olt",
         "porta pon",
-        "árvore pon",
+        "rede pon",
         "gpon",
         "splitter",
         "1490 nm",
@@ -237,7 +237,7 @@
       "comentario_fixado": "Já pegou uma ONU derrubando a porta PON inteira?"
     },
     "tiktok": {
-      "legenda": "Uma fibra, 128 clientes: entenda a árvore PON. Comente! Salva e manda pro colega!",
+      "legenda": "Uma fibra, 128 clientes: entenda a rede PON. Comente! Salva e manda pro colega!",
       "hashtags": [
         "#gpon",
         "#ftth",

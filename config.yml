@@ -338,8 +338,8 @@ serie:
        tema: "LEDs da ONU: PON piscando, PON aceso e LOS vermelho, o que cada estado indica e o primeiro teste", buscas: ["ONU LOS light red meaning", "GPON ONU PON LED blinking"]}
     - {titulo: "Emenda por fusão na prática", capa: ["EMENDA POR", "FUSÃO"], icone: cable, proximo: "como a OLT organiza a rede PON",
        tema: "Emenda por fusão na prática: limpar o gel, tubete, decapar, limpar, clivar, fundir, perda estimada, forno e bandeja", buscas: ["fiber fusion splicing steps cleave", "fusion splice typical loss dB"]}
-    - {titulo: "OLT e a árvore PON", capa: ["OLT E", "PON"], icone: olt, proximo: "a separar o tráfego com VLAN",
-       tema: "OLT, porta PON, splitters e ONUs: a árvore da rede GPON, 1490 nm no download e 1310 nm no upload", buscas: ["GPON architecture OLT ONU splitter", "GPON 1490 nm downstream 1310 nm upstream"]}
+    - {titulo: "OLT e a rede PON", capa: ["OLT E", "PON"], icone: olt, proximo: "a separar o tráfego com VLAN",
+       tema: "OLT, porta PON, splitters e ONUs: a rede PON (GPON), 1490 nm no download e 1310 nm no upload", buscas: ["GPON architecture OLT ONU splitter", "GPON 1490 nm downstream 1310 nm upstream"]}
     - {titulo: "VLAN na prática", capa: ["VLAN", "NA PRÁTICA"], icone: switch, proximo: "por que o cabo de rede só dá 100 mega",
        tema: "VLAN: porta access e trunk, tag 802.1Q e para que o provedor usa VLAN por serviço", buscas: ["802.1Q VLAN tagging explained", "access port vs trunk port"]}
     - {titulo: "Cabo de rede: 100 ou 1 giga?", capa: ["100 OU", "1 GIGA?"], icone: cable, proximo: "a ler o status da porta do switch",

@@ -767,7 +767,7 @@
     const Tx = (s, x, y, t0, o) => { o = o || {}; const e = add('text', 0, { x, y, fill: o.cor || '#e8ecf2', 'font-size': Math.round((o.tam || 34) * 1.35), 'font-weight': o.peso || 800, 'text-anchor': o.al || 'middle', 'font-family': o.mono ? 'DejaVu Sans Mono, monospace' : 'Figtree, sans-serif' }, t0, 'fade'); e.textContent = s; return e; };
     const Tag = (s, x, y, cor, t0) => { const w = s.length * 25 + 40; add('rect', 0, { x: x - w / 2, y: y - 38, width: w, height: 58, rx: 14, fill: cor }, t0, 'pop'); Tx(s, x, y + 2, t0, { cor: '#0b0d12', tam: 28, peso: 900, mono: true }); };
     const pulsos = [];  // luz percorrendo um caminho (lista de pontos)
-    const Luz = (pts, t0, cor, r) => pulsos.push({ pts, t0, cor: cor || ACC2c, r: r || 12 });
+    const Luz = (pts, t0, cor, r, atraso) => pulsos.push({ pts, t0, cor: cor || ACC2c, r: r || 12, atraso: atraso || 0 });
     const tipo = p.tipo;
     if (tipo === 'dio') {
       // OLT -> cordão -> adaptador do DIO -> pigtail -> fusão na bandeja -> cabo da rua
@@ -1244,6 +1244,147 @@
         add('rect', 0, { x: 40, y: y - 56, width: 920, height: 112, rx: 16, fill: 'rgba(255,255,255,.04)', stroke: 'none' }, t, 'pop');
         add('circle', 0, { cx: 110, cy: y, r: 34, fill: cor, stroke: 'none' }, t, 'pop'); Tx(n, 110, y + 13, t, { tam: 32, peso: 900, cor: '#0b0d12' });
         Tx(b, 175, y + 14, t + 0.1, { tam: 36, peso: 900, al: 'start' }); });
+    } else if (tipo === 'pon_arvore') {
+      // #10: a rede PON de cima para baixo: OLT (porta) → CEO 1:8 (ramos) → 8 CTOs 1:16 → casas
+      Rr(380, 40, 240, 110, ACCc, 0.1, 'rgba(25,195,255,.12)'); Tx('OLT', 500, 92, 0.15, { tam: 34, peso: 900 }); Tx('porta PON', 500, 132, 0.2, { tam: 22, cor: BR, mono: true });
+      Pth('M500 150 L500 330', ACC2c, 12, 0.4); Tx('tronco', 530, 250, 0.5, { tam: 24, cor: ACC2c, al: 'start' });
+      add('circle', 0, { cx: 500, cy: 360, r: 34, fill: ACCc }, 0.7, 'pop'); Tx('1:8', 500, 372, 0.75, { tam: 26, peso: 900, cor: '#0b0d12' }); Tx('CEO', 570, 372, 0.75, { tam: 26, cor: BR, al: 'start' });
+      const xs = Array.from({ length: 8 }, (_, i) => 70 + i * 123);
+      xs.forEach((x, i) => { Pth(`M500 394 C500 480 ${x} 470 ${x} 560`, '#f2c230', 5, 1.0 + i * 0.06); add('rect', 0, { x: x - 30, y: 560, width: 60, height: 50, rx: 10, fill: '#ffb020' }, 1.4 + i * 0.05, 'pop'); Tx('1:16', x, 594, 1.45 + i * 0.05, { tam: 18, peso: 900, cor: '#0b0d12', mono: true });
+        for (let j = 0; j < 16; j++) { const a = (j - 7.5) * 0.11, cx = x + Math.sin(a) * 120 * 0.45, cy = 640 + Math.cos(a) * 150 * (0.4 + 0.6 * (j % 2)); 
+          L(x, 610, cx, cy, 'rgba(242,194,48,.45)', 2, 1.8 + i * 0.05); add('rect', 0, { x: cx - 5, y: cy - 5, width: 10, height: 10, rx: 2, fill: ACC2c }, 2.0 + i * 0.05 + j * 0.01, 'pop'); } });
+      Tx('porta → ramos → clientes', 500, 900, 2.6, { tam: 36, peso: 900 }); Tx('1 porta · 8 CTOs · 128 casas', 500, 960, 2.8, { tam: 28, cor: BR, mono: true });
+      // a luz se divide como no download: 1 pulso no tronco, 8 saem da CEO e 128 das CTOs, no mesmo compasso;
+      // começa em 1,5 para a primeira onda chegar nas casas já desenhadas
+      // (3 pontos = 2 trechos de 0,45 s; cada nível entra quando o anterior chega no splitter)
+      Luz([[500, 150], [500, 272], [500, 394]], 1.5, ACC2c, 13);
+      xs.forEach((x, i) => { Luz([[500, 394], [(2000 + 4 * x) / 8, 475.5], [x, 560]], 1.5, ACC2c, 9, 0.9);
+        for (let j = 0; j < 16; j++) { const a = (j - 7.5) * 0.11, cx = x + Math.sin(a) * 120 * 0.45, cy = 640 + Math.cos(a) * 150 * (0.4 + 0.6 * (j % 2));
+          Luz([[x, 610], [(x + cx) / 2, (610 + cy) / 2], [cx, cy]], 1.5, ACC2c, 5, 1.8); } });
+    } else if (tipo === 'pon_divisao') {
+      // #10: 8 × 16 = 128 clientes; perdas 10,5 + 13,8 = 24,3 dB; com fibra e conectores, só a classe C+ (32 dB) fecha a conta
+      Tx('8', 200, 230, 0.2, { tam: 120, peso: 900, cor: ACCc }); Tx('CEO 1:8', 200, 300, 0.25, { tam: 26, cor: BR });
+      Tx('×', 360, 220, 0.5, { tam: 80, peso: 900, cor: BR });
+      Tx('16', 520, 230, 0.6, { tam: 120, peso: 900, cor: '#ffb020' }); Tx('CTO 1:16', 520, 300, 0.65, { tam: 26, cor: BR });
+      Tx('=', 680, 220, 0.9, { tam: 80, peso: 900, cor: BR }); Tx('128', 840, 230, 1.0, { tam: 120, peso: 900, cor: OK }); Tx('clientes', 840, 300, 1.05, { tam: 26, cor: BR });
+      const x = v => 80 + v * 26;   // dB → px (0 a 32 dB)
+      add('rect', 0, { x: x(0), y: 430, width: x(10.5) - x(0), height: 80, fill: ACCc, opacity: 0.85, stroke: 'none' }, 1.5, 'pop'); Tx('10,5 dB', (x(0) + x(10.5)) / 2, 482, 1.55, { tam: 26, peso: 900, cor: '#0b0d12', mono: true });
+      add('rect', 0, { x: x(10.5), y: 430, width: x(24.3) - x(10.5), height: 80, fill: '#ffb020', opacity: 0.9, stroke: 'none' }, 1.9, 'pop'); Tx('13,8 dB', (x(10.5) + x(24.3)) / 2, 482, 1.95, { tam: 26, peso: 900, cor: '#0b0d12', mono: true });
+      add('rect', 0, { x: x(24.3), y: 430, width: x(28) - x(24.3), height: 80, fill: DIM, opacity: 0.9, stroke: 'none' }, 2.2, 'pop'); Tx('fibra', (x(24.3) + x(28)) / 2, 482, 2.25, { tam: 20, peso: 900, cor: '#e8ecf2' });
+      Tag('splitters: 24,3 dB', x(12.15), 590, '#ffb020', 2.4);
+      [[28, 'B+', RUIM], [32, 'C+', OK]].forEach(([v, n, cor], i) => { L(x(v), 400, x(v), 660, cor, 5, 2.8 + i * 0.4); Tx(n + ' · ' + v + ' dB', x(v), 710, 2.85 + i * 0.4, { tam: 26, peso: 900, cor, mono: true }); });
+      add('rect', 0, { x: 120, y: 810, width: 760, height: 120, rx: 20, fill: 'rgba(61,255,154,.08)', stroke: OK, 'stroke-width': 5 }, 3.6, 'pop');
+      Tx('128 por porta pede óptica C+', 500, 885, 3.7, { tam: 36, peso: 900, cor: OK });
+    } else if (tipo === 'pon_download') {
+      // #10: download 1490 nm: a OLT manda tudo para todos; cada ONU abre só o que é dela (criptografado)
+      Rr(40, 420, 180, 130, ACCc, 0.1, 'rgba(25,195,255,.12)'); Tx('OLT', 130, 478, 0.15, { tam: 32, peso: 900 }); Tx('1490 nm', 130, 522, 0.2, { tam: 22, cor: ACCc, mono: true });
+      Pth('M220 485 L380 485', ACCc, 10, 0.3); add('circle', 0, { cx: 400, cy: 485, r: 22, fill: ACCc }, 0.5, 'pop');
+      const cores = [ACC2c, '#ffb020', '#c58bff', '#ff6b9a'];
+      const ys = [180, 380, 590, 790];
+      ys.forEach((y, k) => { Pth(`M422 485 C520 485 540 ${y} 640 ${y}`, ACCc, 6, 0.7 + k * 0.08);
+        Rr(650, y - 60, 300, 120, k === 0 ? OK : BR, 0.9 + k * 0.1, k === 0 ? 'rgba(61,255,154,.08)' : 'rgba(255,255,255,.03)');
+        Tx('ONU ' + (k + 1), 720, y + 10, 1.0 + k * 0.1, { tam: 26, peso: 900, al: 'start' });
+        Tx(k === 0 ? 'abre ✓' : 'cifrado', 900, y + 12, 1.6 + k * 0.1, { tam: 26, peso: 900, cor: k === 0 ? OK : DIM });
+        Luz([[220, 485], [400, 485], [640, y], [700, y]], 0.6 + k * 0.05, ACCc, 11); });
+      [0, 1, 2, 3].forEach(k => add('rect', 0, { x: 250 + k * 30, y: 445, width: 22, height: 22, rx: 4, fill: cores[k] }, 0.4 + k * 0.05, 'pop'));
+      Tx('todos recebem tudo, criptografado', 500, 960, 2.2, { tam: 32, peso: 900 });
+    } else if (tipo === 'pon_upload') {
+      // #10: upload 1310 nm: TDMA — a OLT dá a vez, cada ONU fala só na sua janela de tempo
+      Rr(40, 420, 180, 130, ACCc, 0.1, 'rgba(25,195,255,.12)'); Tx('OLT', 130, 478, 0.15, { tam: 32, peso: 900 }); Tx('1310 nm', 130, 522, 0.2, { tam: 22, cor: '#ffb020', mono: true });
+      const cores = [ACC2c, '#ffb020', '#c58bff', '#ff6b9a'], ys = [180, 380, 590, 790];
+      ys.forEach((y, k) => { Rr(700, y - 55, 250, 110, BR, 0.3 + k * 0.08); Tx('ONU ' + (k + 1), 825, y + 10, 0.35 + k * 0.08, { tam: 26, peso: 900 });
+        Pth(`M700 ${y} C600 ${y} 560 485 440 485`, 'rgba(242,194,48,.6)', 5, 0.5 + k * 0.08);
+        Luz([[700, y], [560, y], [440, 485], [220, 485]], 1.2 + k * 0.45, cores[k], 12); });
+      L(220, 485, 440, 485, '#ffb020', 10, 0.4);
+      // linha do tempo com as janelas
+      const Y = 660; Tx('tempo →', 900, Y - 20, 1.0, { tam: 22, cor: BR, al: 'end' });
+      for (let k = 0; k < 8; k++) add('rect', 0, { x: 260 + k * 82, y: Y, width: 70, height: 46, rx: 8, fill: cores[k % 4] }, 1.2 + k * 0.12, 'pop');
+      Tx('cada uma na sua vez', 500, 960, 2.4, { tam: 34, peso: 900 });
+    } else if (tipo === 'pon_onu_rogue') {
+      // #10: ONU com defeito falando fora da vez: as janelas colidem e a porta inteira cai
+      const cores = [ACC2c, '#ffb020', '#c58bff'];
+      const Y = 250; Tx('normal', 80, Y - 30, 0.1, { tam: 26, peso: 900, al: 'start', cor: OK });
+      for (let k = 0; k < 9; k++) add('rect', 0, { x: 80 + k * 95, y: Y, width: 80, height: 60, rx: 8, fill: cores[k % 3] }, 0.2 + k * 0.06, 'pop');
+      const Y2 = 470; Tx('ONU com defeito', 80, Y2 - 30, 1.0, { tam: 26, peso: 900, al: 'start', cor: RUIM });
+      for (let k = 0; k < 9; k++) add('rect', 0, { x: 80 + k * 95, y: Y2, width: 80, height: 60, rx: 8, fill: cores[k % 3], opacity: 0.5 }, 1.1 + k * 0.04, 'pop');
+      add('rect', 0, { x: 80, y: Y2 + 18, width: 840, height: 24, rx: 12, fill: RUIM }, 1.6, 'pop');
+      for (let k = 0; k < 4; k++) Tx('✗', 170 + k * 200, Y2 - 2, 1.9 + k * 0.1, { tam: 40, peso: 900, cor: RUIM });
+      add('rect', 0, { x: 120, y: 650, width: 760, height: 130, rx: 20, fill: 'rgba(255,77,77,.10)', stroke: RUIM, 'stroke-width': 5 }, 2.4, 'pop');
+      Tx('a porta inteira cai', 500, 732, 2.5, { tam: 44, peso: 900, cor: RUIM });
+      Tx('sintoma: a PON inteira junto', 500, 880, 2.8, { tam: 30, cor: BR });
+    } else if (tipo === 'pon_resumo') {
+      const linhas = [['1 porta PON', 'onde a PON começa', ACCc], ['1:8 × 1:16', '128 clientes · 24,3 dB · C+', '#ffb020'], ['rede passiva', 'splitter é só vidro', BR], ['↓ 1490 nm', 'para todos, criptografado', ACCc], ['↑ 1310 nm', 'cada ONU na sua vez', '#ffb020'], ['caiu tudo junto?', 'olhe a PON inteira', RUIM]];
+      linhas.forEach(([a, b, cor], k) => { const y = 150 + k * 140, t = 0.4 + k * 0.35;
+        add('rect', 0, { x: 40, y: y - 56, width: 920, height: 112, rx: 16, fill: 'rgba(255,255,255,.04)', stroke: 'none' }, t, 'pop');
+        add('rect', 0, { x: 40, y: y - 56, width: 12, height: 112, rx: 6, fill: cor, stroke: 'none' }, t, 'pop');
+        Tx(a, 80, y + 14, t, { tam: 34, peso: 900, al: 'start', cor }); Tx(b, 520, y + 14, t + 0.1, { tam: 28, al: 'start', cor: '#e8ecf2' }); });
+    } else if (tipo === 'vlan_tag') {
+      // #11: o quadro Ethernet com a tag 802.1Q (4 bytes) entre o MAC de origem e o tipo; dentro, o VLAN ID (12 bits)
+      const campos = [['destino', 6, BR], ['origem', 6, BR], ['802.1Q', 4, '#2f7bff'], ['tipo', 2, BR], ['dados', 10, DIM], ['FCS', 4, BR]];
+      let x = 40; const esc = 920 / 32, Y = 260;
+      campos.forEach(([n, b, cor], k) => { const w = b * esc, tg = n === '802.1Q', t = tg ? 1.4 : 0.2 + k * 0.12;
+        add('rect', 0, { x, y: Y, width: w - 6, height: 120, rx: 10, fill: tg ? 'rgba(47,123,255,.35)' : 'rgba(255,255,255,.05)', stroke: cor, 'stroke-width': tg ? 6 : 3 }, t, 'pop');
+        Tx(n, x + (w - 6) / 2, Y + 72, t + 0.05, { tam: tg ? 24 : 22, peso: 900, cor: tg ? '#e8ecf2' : BR });
+        Tx(b + ' B', x + (w - 6) / 2, Y + 160, t + 0.1, { tam: 20, cor: DIM, mono: true }); x += w; });
+      Tx('quadro Ethernet', 500, 200, 0.1, { tam: 30, cor: BR });
+      const tx0 = 40 + 12 * esc, tx1 = tx0 + 4 * esc - 6;
+      Pth(`M${tx0} ${Y + 120} L120 560 M${tx1} ${Y + 120} L880 560`, '#2f7bff', 4, 1.8);
+      const sub = [['TPID 0x8100', 16, BR], ['PRI', 3, '#ffb020'], ['', 1, DIM], ['VLAN ID', 12, OK]];
+      let x2 = 120; const e2 = 760 / 32;
+      sub.forEach(([n, b, cor], k) => { const w = b * e2, t = 2.1 + k * 0.2;
+        add('rect', 0, { x: x2, y: 560, width: w - 4, height: 110, rx: 8, fill: n === 'VLAN ID' ? 'rgba(61,255,154,.18)' : 'rgba(255,255,255,.04)', stroke: cor, 'stroke-width': n === 'VLAN ID' ? 6 : 3 }, t, 'pop');
+        if (n) Tx(n, x2 + (w - 4) / 2, 625, t + 0.05, { tam: 22, peso: 900, cor }); if (b > 1) Tx(b + ' bits', x2 + (w - 4) / 2, 710, t + 0.1, { tam: 18, cor: DIM, mono: true }); x2 += w; });
+      add('rect', 0, { x: 120, y: 810, width: 760, height: 120, rx: 20, fill: 'rgba(47,123,255,.10)', stroke: '#2f7bff', 'stroke-width': 5 }, 3.0, 'pop');
+      Tx('4 bytes com o número da VLAN', 500, 885, 3.1, { tam: 36, peso: 900 });
+    } else if (tipo === 'vlan_ids') {
+      // #11: 12 bits = 4096 valores; 0 e 4095 reservados → 1 a 4094; exemplo de plano por serviço
+      Tx('1 a 4094', 500, 220, 0.2, { tam: 110, peso: 900, cor: OK });
+      Tx('12 bits = 4096 números · 0 e 4095 reservados', 500, 300, 0.5, { tam: 24, cor: BR, mono: true });
+      [[100, 'internet', '#2f7bff'], [200, 'telefone', '#ff8a1e'], [300, 'TV', '#b06bff']].forEach(([v, n, cor], k) => { const y = 420 + k * 170, t = 1.0 + k * 0.45;
+        add('rect', 0, { x: 120, y, width: 760, height: 130, rx: 20, fill: 'rgba(255,255,255,.04)', stroke: cor, 'stroke-width': 5 }, t, 'pop');
+        add('rect', 0, { x: 150, y: y + 25, width: 200, height: 80, rx: 14, fill: cor }, t + 0.05, 'pop');
+        Tx(String(v), 250, y + 82, t + 0.1, { tam: 50, peso: 900, cor: '#0b0d12', mono: true }); Tx(n, 400, y + 82, t + 0.15, { tam: 40, peso: 900, al: 'start' }); });
+      Tx('exemplo: cada provedor tem o seu plano', 500, 960, 2.4, { tam: 26, cor: BR });
+    } else if (tipo === 'vlan_nativa') {
+      // #11: no trunk, a nativa passa sem etiqueta; nativa diferente nas pontas = tráfego cai na VLAN errada
+      const ponta = (x, n, nat, t, cor) => { Rr(x, 200, 240, 170, cor, t); Tx(n, x + 120, 268, t + 0.05, { tam: 30, peso: 900 }); Tx('nativa ' + nat, x + 120, 330, t + 0.1, { tam: 26, cor: cor === RUIM ? RUIM : BR, mono: true }); };
+      ponta(40, 'switch A', 1, 0.2, BR); ponta(720, 'switch B', 1, 0.3, BR);
+      L(280, 285, 720, 285, '#e8ecf2', 10, 0.5); Tx('trunk', 500, 250, 0.55, { tam: 24, cor: BR });
+      add('rect', 0, { x: 470, y: 262, width: 60, height: 46, rx: 8, fill: '#b98a52' }, 0.9, 'pop'); Tx('sem tag', 500, 350, 1.0, { tam: 22, cor: BR, mono: true });
+      Tx('igual nas duas pontas ✓', 500, 440, 1.3, { tam: 32, peso: 900, cor: OK });
+      Rr(40, 560, 240, 170, BR, 1.9); Tx('switch A', 160, 628, 1.95, { tam: 30, peso: 900 }); Tx('nativa 1', 160, 690, 2.0, { tam: 26, cor: BR, mono: true });
+      Rr(720, 560, 240, 170, RUIM, 2.1); Tx('switch B', 840, 628, 2.15, { tam: 30, peso: 900 }); Tx('nativa 99', 840, 690, 2.2, { tam: 26, cor: RUIM, mono: true });
+      L(280, 645, 720, 645, '#e8ecf2', 10, 2.3); add('rect', 0, { x: 470, y: 622, width: 60, height: 46, rx: 8, fill: '#b98a52' }, 2.5, 'pop');
+      Tx('VLAN 1 vira VLAN 99 ✗', 500, 800, 2.8, { tam: 34, peso: 900, cor: RUIM });
+      Tx('tráfego cai na VLAN errada', 500, 900, 3.1, { tam: 28, cor: BR });
+    } else if (tipo === 'vlan_servicos') {
+      // #11: OLT/switch → trunk → roteador do provedor; cada VLAN segue para o seu servidor
+      Rr(40, 430, 200, 140, BR, 0.1); Tx('OLT', 140, 495, 0.15, { tam: 32, peso: 900 }); Tx('clientes', 140, 540, 0.2, { tam: 22, cor: BR });
+      L(240, 500, 440, 500, '#e8ecf2', 12, 0.4); Tx('trunk', 340, 470, 0.45, { tam: 24, cor: BR });
+      add('circle', 0, { cx: 470, cy: 500, r: 34, fill: ACCc }, 0.6, 'pop'); Tx('SW', 470, 512, 0.65, { tam: 26, peso: 900, cor: '#0b0d12' });
+      [[180, 'concentrador', 'internet · 100', '#2f7bff'], [500, 'central de voz', 'telefone · 200', '#ff8a1e'], [820, 'servidor de vídeo', 'TV · 300', '#b06bff']].forEach(([y, a, b, cor], k) => { const t = 1.0 + k * 0.4;
+        Pth(`M504 500 C600 500 600 ${y} 660 ${y}`, cor, 8, t); Rr(660, y - 70, 300, 140, cor, t + 0.15, 'rgba(255,255,255,.04)');
+        Tx(a, 810, y - 8, t + 0.2, { tam: 26, peso: 900 }); Tx(b, 810, y + 40, t + 0.25, { tam: 22, cor, mono: true });
+        Luz([[240, 500], [440, 500], [504, 500], [660, y]], 0.8 + k * 0.3, cor, 11); });
+      Tx('problema numa não derruba a outra', 500, 1000, 2.4, { tam: 30, peso: 900, cor: OK });
+    } else if (tipo === 'vlan_broadcast') {
+      // #11: broadcast inunda só as portas da mesma VLAN
+      Rr(330, 380, 340, 160, BR, 0.1); Tx('switch', 500, 470, 0.15, { tam: 34, peso: 900 });
+      const ps = [[90, 160, 100], [300, 160, 100], [700, 160, 200], [910, 160, 200], [90, 820, 300], [300, 820, 100], [700, 820, 300], [910, 820, 200]];
+      const cor = { 100: '#2f7bff', 200: '#ff8a1e', 300: '#b06bff' };
+      ps.forEach(([x, y, v], k) => { const t = 0.3 + k * 0.06; Pth(`M${x} ${y < 500 ? y + 50 : y - 50} L${Math.max(350, Math.min(650, x))} ${y < 500 ? 380 : 540}`, cor[v], 5, t);
+        add('rect', 0, { x: x - 60, y: y - 50, width: 120, height: 100, rx: 14, fill: 'rgba(255,255,255,.04)', stroke: cor[v], 'stroke-width': 4 }, t + 0.1, 'pop'); Tx(String(v), x, y + 12, t + 0.15, { tam: 28, peso: 900, cor: cor[v], mono: true }); });
+      Luz([[90, 210], [350, 380]], 1.2, '#ffffff', 14);
+      [[300, 210], [300, 770]].forEach(([x, y], k) => Luz([[500, 460], [x, y]], 1.6 + k * 0.1, '#2f7bff', 14));
+      Tx('broadcast da VLAN 100', 500, 90, 1.0, { tam: 30, peso: 900, cor: '#2f7bff' });
+      add('rect', 0, { x: 120, y: 940, width: 760, height: 90, rx: 20, fill: 'rgba(47,123,255,.10)', stroke: '#2f7bff', 'stroke-width': 4 }, 2.2, 'pop');
+      Tx('só as portas da VLAN 100 recebem', 500, 998, 2.3, { tam: 30, peso: 900 });
+    } else if (tipo === 'vlan_resumo') {
+      const linhas = [['VLAN', 'redes separadas no mesmo cabo', ACCc], ['tag 802.1Q', '4 bytes com o número (1 a 4094)', '#2f7bff'], ['access', 'uma VLAN, sem etiqueta', '#ffb020'], ['trunk', 'várias VLANs, etiquetadas', '#e8ecf2'], ['nativa', 'igual nas duas pontas', '#b06bff'], ['sem IP?', 'confira a VLAN do serviço', RUIM]];
+      linhas.forEach(([a, b, cor], k) => { const y = 150 + k * 140, t = 0.4 + k * 0.35;
+        add('rect', 0, { x: 40, y: y - 56, width: 920, height: 112, rx: 16, fill: 'rgba(255,255,255,.04)', stroke: 'none' }, t, 'pop');
+        add('rect', 0, { x: 40, y: y - 56, width: 12, height: 112, rx: 6, fill: cor, stroke: 'none' }, t, 'pop');
+        Tx(a, 80, y + 14, t, { tam: 34, peso: 900, al: 'start', cor }); Tx(b, 340, y + 14, t + 0.1, { tam: 28, al: 'start', cor: '#e8ecf2' }); });
     }
     // abertura do painel e desenho das linhas
     c.tl.fromTo(painel, { scaleY: 0.02, autoAlpha: 0 }, { scaleY: 1, autoAlpha: 1, duration: 0.5, ease: 'power3.out' }, 0);
@@ -1257,7 +1398,7 @@
     });
     pulsos.forEach(o => {
       const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('r', o.r); dot.setAttribute('fill', o.cor); dot.style.filter = 'drop-shadow(0 0 10px ' + o.cor + ')'; svg.appendChild(dot);
-      const t0 = 0.35 + o.t0 * vel, seg = 0.45, volta = (o.pts.length - 1) * seg + 0.3;
+      const t0 = 0.35 + o.t0 * vel + o.atraso, seg = 0.45, volta = (o.pts.length - 1) * seg + 0.3;
       c.tl.set(dot, { attr: { cx: o.pts[0][0], cy: o.pts[0][1] }, opacity: 0 }, 0);
       for (let v = 0; t0 + v * volta < c.d - 0.3; v++) {
         const b = t0 + v * volta; c.tl.set(dot, { attr: { cx: o.pts[0][0], cy: o.pts[0][1] }, opacity: 1 }, b);

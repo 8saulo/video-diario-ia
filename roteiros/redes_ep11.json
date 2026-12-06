@@ -4,7 +4,7 @@
   "formato": "curto",
   "cena3d": "video:redes11",
   "render_cedo": true,
-  "aprovado": false,
+  "aprovado": true,
   "serie": {
     "id": "redes",
     "nome": "Redes na Prática",
@@ -116,7 +116,7 @@
             "tipo": "vlan_servicos",
             "title": "Uma VLAN por serviço"
           },
-          "text": "No provedor, cada serviço vai numa VLAN: a internet para o concentrador, o telefone para a central de voz, e a gerência para o NOC. Problema numa não derruba a outra."
+          "text": "No provedor, cada serviço vai numa VLAN: a internet segue para o concentrador, o telefone para a central de voz e a TV para o servidor de vídeo. Problema numa não derruba a outra."
         },
         {
           "id": "erro",
@@ -208,7 +208,7 @@
   "publicacao": {
     "youtube": {
       "titulo": "Redes na Prática #11 | VLAN na prática",
-      "abertura": "VLAN na prática para técnico de provedor: a tag 802.1Q (4 bytes, VLAN de 1 a 4094), porta access (uma VLAN, sem etiqueta) e trunk (várias VLANs etiquetadas), a VLAN nativa, uma VLAN por serviço (internet, voz, TV, gerência) e o erro clássico de campo: ONU ou roteador na VLAN errada, PON aceso e cliente sem IP.",
+      "abertura": "VLAN na prática para técnico de provedor: a tag 802.1Q (4 bytes, VLAN de 1 a 4094), porta access (uma VLAN, sem etiqueta) e trunk (várias VLANs etiquetadas), a VLAN nativa, uma VLAN por serviço (internet, voz e TV) e o erro clássico de campo: ONU ou roteador na VLAN errada, PON aceso e cliente sem IP.",
       "topicos": [
         "🏷️ Tag 802.1Q: 4 bytes",
         "🔢 VLAN de 1 a 4094",
