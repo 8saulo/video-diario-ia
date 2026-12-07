@@ -541,9 +541,9 @@
     const fz = 0.023;
     m(RB(0.204, 0.134, 0.004, 0.006), bas(0x040506), -0.032, 0.006, fz + 0.001, g);
     TELA = canvasTex(1600, 1000);
-    const tela = m(new THREE.PlaneGeometry(0.19, 0.119), new THREE.MeshBasicMaterial({ map: TELA.t, toneMapped: false, fog: false }), -0.032, 0.006, fz + 0.0032, g);
+    const tela = m(new THREE.PlaneGeometry(0.19, 0.119), new THREE.MeshBasicMaterial({ map: TELA.t, toneMapped: false, fog: false }), -0.032, 0.006, fz + 0.0045, g);   // 1,5 mm à frente da moldura (frente em fz+0,003): sem briga de profundidade
     tela.material.color.setScalar(1.0);
-    m(new THREE.PlaneGeometry(0.196, 0.125), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.025, roughness: 0.04, clearcoat: 1, depthWrite: false, envMapIntensity: ENV_K }), -0.032, 0.006, fz + 0.0036, g);
+    m(new THREE.PlaneGeometry(0.196, 0.125), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.025, roughness: 0.04, clearcoat: 1, depthWrite: false, envMapIntensity: ENV_K }), -0.032, 0.006, fz + 0.0052, g);
     // coluna de teclas à direita: liga, cursor (direcional) e START (anel azul aceso)
     const cxk = 0.104;
     m(new THREE.CylinderGeometry(0.009, 0.009, 0.006, 20), tecla, cxk, 0.058, fz + 0.002, g).rotation.x = Math.PI / 2;
@@ -555,9 +555,9 @@
     m(new THREE.TorusGeometry(0.0165, 0.0022, 8, 32), anel, cxk, -0.045, fz + 0.004, g);
     // rótulos impressos na carcaça (sem marca)
     const rot = canvasTex(512, 96); rot.g.fillStyle = '#d9e6f5'; rot.g.font = '700 46px Figtree, sans-serif'; rot.g.textBaseline = 'middle'; rot.g.fillText('OTDR  ·  1310 / 1550 nm', 8, 48); rot.t.needsUpdate = true;
-    m(new THREE.PlaneGeometry(0.12, 0.0225), new THREE.MeshBasicMaterial({ map: rot.t, transparent: true }), -0.07, -0.072, fz + 0.0005, g);
+    m(new THREE.PlaneGeometry(0.12, 0.0225), new THREE.MeshBasicMaterial({ map: rot.t, transparent: true }), -0.07, -0.072, fz + 0.0012, g);
     const st = canvasTex(256, 64); st.g.fillStyle = '#d9e6f5'; st.g.font = '800 44px Figtree, sans-serif'; st.g.textAlign = 'center'; st.g.textBaseline = 'middle'; st.g.fillText('START', 128, 34); st.t.needsUpdate = true;
-    m(new THREE.PlaneGeometry(0.032, 0.008), new THREE.MeshBasicMaterial({ map: st.t, transparent: true }), cxk, -0.068, fz + 0.0005, g);
+    m(new THREE.PlaneGeometry(0.032, 0.008), new THREE.MeshBasicMaterial({ map: st.t, transparent: true }), cxk, -0.068, fz + 0.0012, g);
     // portas no topo: OTDR (conector APC verde com o cordão) e VFL (tampa vermelha)
     const porta = std(0x8a9096, { metalness: 0.8, roughness: 0.3 });
     m(new THREE.BoxGeometry(0.02, 0.012, 0.022), porta, -0.075, h + 0.012, 0.0, g);

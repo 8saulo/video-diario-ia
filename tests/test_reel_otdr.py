@@ -99,3 +99,11 @@ def test_cena_noturna_sem_luz_estourada():
     assert "new THREE.PointLight(0xffd7a8, 0.35, 1.6, 2)" in JS and "std(0x6f757c" in JS
     # chão sem os riscos paralelos (fillRect fino e comprido) e capim em tufos de lâminas
     assert "g.fillRect(x, y, 1.2, 3 + 5 * hash(i + 0.9))" not in JS and "7 lâminas por tufo" in JS
+
+
+def test_tela_do_otdr_nao_briga_com_a_moldura():
+    """CRIVO 3D do render (07/12) acusou 'superfícies sobrepostas piscando' no START: a tela ficava 0,2 mm à frente
+    da moldura preta (frente em fz+0,003) e os rótulos a 0,5 mm da carcaça. Agora tela a +1,5 mm e rótulos a 1,2 mm."""
+    assert "-0.032, 0.006, fz + 0.0045, g)" in JS and "-0.032, 0.006, fz + 0.0052, g)" in JS
+    assert "-0.032, 0.006, fz + 0.0032, g)" not in JS
+    assert JS.count("fz + 0.0012, g)") == 2 and "fz + 0.0005, g)" not in JS
