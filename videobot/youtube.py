@@ -71,7 +71,8 @@ def metadados(pub_md: Path | None, ultimo: dict, cfg: dict, agora: dt.datetime |
     tags = [t.strip() for t in bloco("### Tags").split(",") if t.strip()]
     status = {"privacyStatus": ycfg.get("privacidade", "private"), "selfDeclaredMadeForKids": False,
               "containsSyntheticMedia": True}  # narração com voz sintética: o YouTube pede esse rótulo
-    agendar = str(ycfg.get("agendar_hora") or "").strip()
+    # YT_AGENDAR_HORA (input "hora" do workflow Publicar no YouTube) troca o horário do config só nesse envio
+    agendar = str(os.environ.get("YT_AGENDAR_HORA") or ycfg.get("agendar_hora") or "").strip()
     if agendar and status["privacyStatus"] in ("private", "public"):
         # o YouTube só agenda vídeo privado: ele sobe privado com publishAt e vira PÚBLICO sozinho no horário (Brasília)
         h, m = (agendar.split(":") + ["0"])[:2]

@@ -10,6 +10,10 @@ on:
         description: "Tag do Release com o vídeo (vazio = o Release mais recente)"
         type: string
         default: ""
+      hora:
+        description: "Horário de Brasília para ficar público (ex.: 18:00). Vazio = agendar_hora do config.yml"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -58,6 +62,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_AGENDAR_HORA: ${{ inputs.hora }}
         run: python -m videobot publicar-youtube
 
       - name: Salvar o id do YouTube no histórico

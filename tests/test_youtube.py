@@ -106,7 +106,7 @@ def test_workflow_de_envio_avulso_usa_os_secrets_e_monta_o_ultimo_json():
     wf = yaml.safe_load((RAIZ / ".github" / "workflows" / "publicar-youtube.yml").read_text(encoding="utf-8"))
     passos = {p.get("name"): p for p in wf["jobs"]["publicar"]["steps"] if p.get("name")}
     env = passos["Publicar no YouTube"]["env"]
-    assert set(env) == {"YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"}
+    assert set(env) == {"YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "YT_AGENDAR_HORA"}  # + horário opcional do envio
     baixar = passos["Baixar o vídeo do Release"]["run"]
     for campo in ('"video"', '"thumbs"', '"publicacao"', '"titulo"'):
         assert campo in baixar
@@ -230,3 +230,19 @@ def test_canal_do_token_mostra_para_qual_canal_os_envios_vao():
     from pathlib import Path
     src = Path(youtube.__file__).read_text(encoding="utf-8")
     assert "enviando para o canal" in src and "Canal autorizado:" in src
+
+
+def test_hora_do_envio_avulso_troca_o_horario_do_config(cfg, monkeypatch):
+    """Workflow Publicar no YouTube com hora=18:00 (env YT_AGENDAR_HORA): agenda às 18h de Brasília, não às 07:30."""
+    import copy
+    import datetime as dt
+    from pathlib import Path
+    from videobot import youtube
+    c = copy.deepcopy(cfg)
+    c.setdefault("entrega", {})["youtube"] = {"privacidade": "public", "agendar_hora": "07:30"}
+    monkeypatch.setenv("YT_AGENDAR_HORA", "18:00")
+    brt = dt.timezone(dt.timedelta(hours=-3))
+    m = youtube.metadados(None, {"titulo": "t"}, c, agora=dt.datetime(2026, 12, 7, 2, 0, tzinfo=brt))
+    assert m["status"]["privacyStatus"] == "private" and m["status"]["publishAt"] == "2026-12-07T21:00:00Z"
+    wf = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "publicar-youtube.yml").read_text(encoding="utf-8")
+    assert "YT_AGENDAR_HORA: ${{ inputs.hora }}" in wf
