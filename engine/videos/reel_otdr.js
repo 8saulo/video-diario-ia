@@ -414,7 +414,7 @@
   function pontasRompidas() {
     const xa = P_ROMPE * VAO, xb = (P_ROMPE + 1) * VAO;
     const mat = CABO_MAT(); let a = null, b = null, inteiro = null;
-    const luzA = glow(0x7fe8ff, 0.16, 0), luzB = glow(0x7fe8ff, 0.12, 0);
+    const luzA = glow(0x7fe8ff, 0.06, 0), luzB = glow(0x7fe8ff, 0.05, 0);
     const luzP = new THREE.PointLight(0x5fdcff, 0, 0.45, 2); S.add(luzP); S.add(luzA); S.add(luzB);
     const vidro = []; for (let i = 0; i < 14; i++) { const s = glow(0xcff7ff, 0.08, 0); S.add(s); vidro.push(s); }
     // detalhe da ponta (construído uma vez, reposicionado por quadro na direção do último trecho)
@@ -785,7 +785,7 @@
   const mistura = (a, b, k) => cam(a.pos.clone().lerp(b.pos, k), a.alvo.clone().lerp(b.alvo, k));
   const telaCentro = () => OTDR.g.localToWorld(V(-0.032, 0.006, 0.026));
   const telaNormal = () => V(0, Math.sin(-OTDR_INCL), Math.cos(-OTDR_INCL));
-  const telaPos = (dist) => { const c = telaCentro(); return cam(c.clone().addScaledVector(telaNormal(), dist), c.clone().add(V(0.0, 0.07, -0.04))); };   // alvo acima da tela: o aparelho fica abaixo do título
+  const telaPos = (dist) => { const c = telaCentro(); return cam(c.clone().addScaledVector(telaNormal(), dist), c.clone().add(V(0.0, 0.045, -0.025))); };   // alvo acima da tela: o aparelho fica abaixo do título
   const T_ESTALO = 0.95;
   function plano(id, lt, d, seg) {
     const u = clamp(lt / d), s = suave(u);

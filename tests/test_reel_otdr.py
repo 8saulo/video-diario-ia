@@ -95,6 +95,7 @@ def test_cena_noturna_sem_luz_estourada():
     estourava o tampo. Ambiente contido, luz da ponta curta, lanterna fraca e tampo cinza fosco."""
     assert "envMapIntensity: ENV_K" in JS and "const ENV_K = 0.3" in JS
     assert "new THREE.PointLight(0x5fdcff, 0, 0.45, 2)" in JS
+    assert "glow(0x7fe8ff, 0.06, 0)" in JS   # brilho da ponta pequeno: na v4 virava uma bola ciano no close
     assert "new THREE.PointLight(0xffd7a8, 0.35, 1.6, 2)" in JS and "std(0x6f757c" in JS
     # chão sem os riscos paralelos (fillRect fino e comprido) e capim em tufos de lâminas
     assert "g.fillRect(x, y, 1.2, 3 + 5 * hash(i + 0.9))" not in JS and "7 lâminas por tufo" in JS
