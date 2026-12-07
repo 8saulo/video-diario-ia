@@ -548,5 +548,18 @@
     "referencia": "https://www.youtube.com/watch?v=wWZm3f7RGp4",
     "youtube": "R2Um4KB1mkU",
     "titulo": "Wi‑Fi: Posicione o roteador e dobre sua velocidade em casa"
+  },
+  {
+    "data": "2026-12-07",
+    "tema": "VLAN: porta access e trunk, tag 802.1Q e para que o provedor usa VLAN por serviço",
+    "tema_pesquisa": "",
+    "slug": "redes11_vlan",
+    "paleta": "redes",
+    "formato": "curto",
+    "categoria": "",
+    "serie": "redes",
+    "episodio": 11,
+    "gancho": "Internet, TV e telefone na mesma fibra sem se misturar? É a VLAN: cada serviço anda na sua faixa.",
+    "referencia": ""
   }
 ]

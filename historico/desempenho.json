@@ -192,7 +192,7 @@
     "titulo": "Redes na Prática #04 | Conector APC x UPC #shorts",
     "data": "2026-11-30",
     "gancho": "Você sabe qual a diferença do verde pro azul? Não? Fique até o final que eu te explico.",
-    "atualizado": "2026-12-06"
+    "atualizado": "2026-12-07"
   },
   "88cuZxhnBBk": {
     "video": "88cuZxhnBBk",
@@ -205,11 +205,11 @@
     "titulo": "Redes na Prática #05 | Curvatura: o inimigo da fibra #shorts",
     "data": "2026-12-01",
     "gancho": "Fibra sem emenda nova, conector limpo, e o cliente com sinal baixo? Antes de trocar tudo, procure a curva.",
-    "atualizado": "2026-12-06"
+    "atualizado": "2026-12-07"
   },
   "9Z6-y1tMlZI": {
     "video": "9Z6-y1tMlZI",
-    "views": 0,
+    "views": 1,
     "averageViewDuration": 0,
     "averageViewPercentage": 0,
     "likes": 0,
@@ -218,7 +218,7 @@
     "titulo": "Redes na Prática #02 | Atenuação: onde o sinal se perde #shorts",
     "data": "2026-11-26",
     "gancho": "Onde o sinal óptico se perde no caminho?",
-    "atualizado": "2026-12-06"
+    "atualizado": "2026-12-07"
   },
   "AWlqnDfrlDw": {
     "video": "AWlqnDfrlDw",
@@ -231,11 +231,11 @@
     "titulo": "Redes na Prática #07 | OTDR: lendo o gráfico #shorts",
     "data": "2026-12-03",
     "gancho": "A fibra rompeu, e são três quilômetros de cabo nos postes. Onde foi? Com o OTDR, você descobre sem caçar poste por poste",
-    "atualizado": "2026-12-06"
+    "atualizado": "2026-12-07"
   },
   "CL_jBbW308U": {
     "video": "CL_jBbW308U",
-    "views": 0,
+    "views": 1,
     "averageViewDuration": 0,
     "averageViewPercentage": 0,
     "likes": 0,
@@ -244,11 +244,11 @@
     "titulo": "Redes na Prática #06 | Medindo com power meter #shorts",
     "data": "2026-12-02",
     "gancho": "Cliente reclamando de internet lenta? Antes de mexer no roteador, meça a luz. Bora usar o power meter do jeito certo.",
-    "atualizado": "2026-12-06"
+    "atualizado": "2026-12-07"
   },
   "lVItrA5zsp4": {
     "video": "lVItrA5zsp4",
-    "views": 1,
+    "views": 3,
     "averageViewDuration": 0,
     "averageViewPercentage": 0,
     "likes": 0,
@@ -257,7 +257,7 @@
     "titulo": "Redes na Prática #03 | Splitter: 1:8 #shorts",
     "data": "2026-11-28",
     "gancho": "Uma única fibra sai da OLT e chega a até cento e vinte e oito casas.",
-    "atualizado": "2026-12-06"
+    "atualizado": "2026-12-07"
   },
   "vTDaTiglo9M": {
     "video": "vTDaTiglo9M",
@@ -271,5 +271,18 @@
     "data": "2026-12-03",
     "gancho": "A IA alucina. Você notaria?",
     "atualizado": "2026-12-06"
+  },
+  "_cZu4Ki70a8": {
+    "video": "_cZu4Ki70a8",
+    "views": 4,
+    "averageViewDuration": 0,
+    "averageViewPercentage": 0,
+    "likes": 0,
+    "subscribersGained": 0,
+    "tema": "Potência óptica em dBm: significado, valores negativos e relação com mW",
+    "titulo": "Redes na Prática #01 | Potência óptica: o que é dBm #shorts",
+    "data": "2026-11-24",
+    "gancho": "Qual a diferença entre zero e menos dez dBm?",
+    "atualizado": "2026-12-07"
   }
 }
