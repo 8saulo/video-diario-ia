@@ -22,7 +22,8 @@
   const suave = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
   const hash = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
   const lerp = (a, b, k) => a + (b - a) * k;
-  const std = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.7, metalness: 0 }, o || {}));
+  const std = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.7, metalness: 0, envMapIntensity: ENV_K }, o || {}));
+  const ENV_K = 0.3;   // o ambiente é uma sala clara: forte demais lava a cena da hora azul
   const bas = (c, o) => new THREE.MeshBasicMaterial(Object.assign({ color: c }, o || {}));
   const aditivo = (c, op) => bas(c, { transparent: true, opacity: op == null ? 1 : op, blending: THREE.AdditiveBlending, depthWrite: false });
   function RB(w, h, d, r) { return (window.THREEX && THREEX.RoundedBoxGeometry) ? new THREEX.RoundedBoxGeometry(w, h, d, 3, r) : new THREE.BoxGeometry(w, h, d); }
@@ -198,9 +199,15 @@
   // ---------------------------------------------------------------- chão: capim seco, estrada, acostamento
   function chao() {
     const t = tex(512, 512, (g, w, h) => {
-      g.fillStyle = '#25261a'; g.fillRect(0, 0, w, h);
-      for (let i = 0; i < 9000; i++) { const x = hash(i) * w, y = hash(i + 0.37) * h, k = hash(i + 0.71);
-        g.fillStyle = k < 0.35 ? 'rgba(120,96,46,.5)' : k < 0.7 ? 'rgba(52,56,26,.55)' : 'rgba(150,120,62,.35)'; g.fillRect(x, y, 1.2, 3 + 5 * hash(i + 0.9)); }
+      g.fillStyle = '#23241a'; g.fillRect(0, 0, w, h);
+      const mancha = (x, y, r, cor) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, cor); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr;
+        for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) g.fillRect(x + dx - r, y + dy - r, 2 * r, 2 * r); };   // repete nas bordas: sem emenda
+      for (let i = 0; i < 70; i++) mancha(hash(i * 1.7) * w, hash(i * 2.3) * h, 30 + 70 * hash(i * 3.1), hash(i * 4.9) < 0.5 ? 'rgba(70,62,34,.35)' : 'rgba(20,24,14,.4)');
+      for (let i = 0; i < 260; i++) mancha(hash(i * 5.3) * w, hash(i * 6.1) * h, 6 + 14 * hash(i * 7.7), hash(i * 8.3) < 0.5 ? 'rgba(88,76,40,.3)' : 'rgba(16,18,12,.35)');
+      g.lineCap = 'round';
+      for (let i = 0; i < 5000; i++) { const x = hash(i) * w, y = hash(i + 0.37) * h, k = hash(i + 0.71), an = hash(i + 0.53) * Math.PI * 2, l = 1.5 + 3 * hash(i + 0.9);
+        g.strokeStyle = k < 0.4 ? 'rgba(104,88,48,.28)' : k < 0.8 ? 'rgba(40,44,24,.3)' : 'rgba(128,108,64,.18)'; g.lineWidth = 0.8;
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(an) * l, y + Math.sin(an) * l); g.stroke(); }
     }, [600, 160]);
     const geo = new THREE.PlaneGeometry(6000, 1600, 300, 80), ps = geo.attributes.position, cores = new Float32Array(ps.count * 3);
     const n2 = (x, y) => { const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, a = hash(i * 57 + j * 131), b = hash(i * 57 + 57 + j * 131), c = hash(i * 57 + (j + 1) * 131), d = hash(i * 57 + 57 + (j + 1) * 131), sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy); return lerp(lerp(a, b, sx), lerp(c, d, sx), sy); };
@@ -285,8 +292,13 @@
     tronco.castShadow = copa.castShadow = true; tronco.receiveShadow = copa.receiveShadow = true; S.add(tronco); S.add(copa);
   }
   function capim() {   // tufos perto da estrada e dos postes (dão escala nos planos baixos)
-    const g = new THREE.ConeGeometry(0.009, 0.38, 3); g.translate(0, 0.19, 0);
-    const n = 60000, im = new THREE.InstancedMesh(g, std(0x4f4526, { roughness: 1 }), n);
+    const v = [];   // 7 lâminas por tufo: base larga, ponta fina, curvadas para fora
+    for (let b = 0; b < 7; b++) { const an = b / 7 * Math.PI * 2 + hash(b) * 0.6, inc = 0.25 + 0.35 * hash(b + 4), alt = 0.26 + 0.18 * hash(b + 9), lw = 0.007;
+      const dx = Math.cos(an), dz = Math.sin(an), px = -dz * lw, pz = dx * lw, mx = dx * inc * alt * 0.45, mz = dz * inc * alt * 0.45, tx = dx * inc * alt, tz = dz * inc * alt;
+      v.push(-px, 0, -pz, px, 0, pz, mx + px * 0.6, alt * 0.55, mz + pz * 0.6, -px, 0, -pz, mx + px * 0.6, alt * 0.55, mz + pz * 0.6, mx - px * 0.6, alt * 0.55, mz - pz * 0.6,
+             mx - px * 0.6, alt * 0.55, mz - pz * 0.6, mx + px * 0.6, alt * 0.55, mz + pz * 0.6, tx, alt, tz); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.computeVertexNormals();
+    const n = 60000, im = new THREE.InstancedMesh(g, std(0x5a4e2c, { roughness: 1, side: THREE.DoubleSide }), n);
     const mt = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), cor = new THREE.Color();
     for (let i = 0; i < n; i++) {
       const perto = i < 16000, x = perto ? -20 + hash(i * 1.3) * 60 : -40 + hash(i * 1.3) * 1600;
@@ -402,8 +414,8 @@
   function pontasRompidas() {
     const xa = P_ROMPE * VAO, xb = (P_ROMPE + 1) * VAO;
     const mat = CABO_MAT(); let a = null, b = null, inteiro = null;
-    const luzA = glow(0x7fe8ff, 0.5, 0), luzB = glow(0x7fe8ff, 0.35, 0);
-    const luzP = new THREE.PointLight(0x5fdcff, 0, 2.5, 2); S.add(luzP); S.add(luzA); S.add(luzB);
+    const luzA = glow(0x7fe8ff, 0.16, 0), luzB = glow(0x7fe8ff, 0.12, 0);
+    const luzP = new THREE.PointLight(0x5fdcff, 0, 0.45, 2); S.add(luzP); S.add(luzA); S.add(luzB);
     const vidro = []; for (let i = 0; i < 14; i++) { const s = glow(0xcff7ff, 0.08, 0); S.add(s); vidro.push(s); }
     // detalhe da ponta (construído uma vez, reposicionado por quadro na direção do último trecho)
     function detalhe() {
@@ -419,7 +431,7 @@
         const p2 = V(Math.cos(an) * (r0 + 0.01 * hash(i + 2)), len, Math.sin(an) * (r0 + 0.01 * hash(i + 2)));
         tubo([V(Math.cos(an) * r0, 0, Math.sin(an) * r0), V(Math.cos(an) * r0 * 1.3, len * 0.55, Math.sin(an) * r0 * 1.3), p2], 0.0011, fib, 10, g);
         if (i === 0) ponta = p2; }
-      const brilho = glow(0x9ff0ff, 0.06, 0); brilho.position.copy(ponta); brilho.material.fog = false; g.add(brilho);
+      const brilho = glow(0x9ff0ff, 0.035, 0); brilho.position.copy(ponta); brilho.material.fog = false; g.add(brilho);
       return { g, brilho, ponta };
     }
     const DA = detalhe(), DB = detalhe();
@@ -445,7 +457,7 @@
       const pul = 0.75 + 0.25 * Math.sin(tq * 9);
       poe(DA, pa, pul); poe(DB, pb, 0.4 * pul);
       DA.g.updateMatrixWorld(true); const pw = DA.g.localToWorld(DA.ponta.clone());
-      luzA.position.copy(pw); luzB.position.copy(pb[pb.length - 1]); luzP.position.copy(pw); luzP.intensity = 0.8;
+      luzA.position.copy(pw); luzB.position.copy(pb[pb.length - 1]); luzP.position.copy(pw); luzP.intensity = 0.25;
       luzA.material.opacity = 0.6 * pul; luzB.material.opacity = 0.3 * pul;
       M3._pontaA = pw; M3._pontaAdir = pa[pa.length - 1].clone().sub(pa[pa.length - 2]).normalize();
       vidro.forEach((s, i) => { const vida = tq * 1.3 - i * 0.04; if (vida < 0 || vida > 1) { s.material.opacity = 0; return; }
@@ -477,7 +489,7 @@
   let TELA;
   function mesa() {
     const g = new THREE.Group(); g.position.set(MESA.x, 0, MESA.z); S.add(g);
-    const alu = std(0xa7adb3, { metalness: 0.85, roughness: 0.32 }), tampo = std(0xc4c7cb, { roughness: 0.55 }), borr = std(0x15171a, { roughness: 0.9 });
+    const alu = std(0xa7adb3, { metalness: 0.85, roughness: 0.32 }), tampo = std(0x6f757c, { roughness: 0.75 }), borr = std(0x15171a, { roughness: 0.9 });
     m(RB(MESA.larg, 0.022, MESA.prof, 0.006), tampo, 0, MESA.y - 0.011, 0, g);
     // moldura de alumínio sob o tampo (não aparece por cima)
     [[0, MESA.prof / 2 - 0.015, MESA.larg - 0.02, 0.03], [0, -MESA.prof / 2 + 0.015, MESA.larg - 0.02, 0.03]].forEach(([x, z, w]) => m(new THREE.BoxGeometry(w, 0.05, 0.022), alu, x, MESA.y - 0.047, z, g));
@@ -491,7 +503,6 @@
     });
     [-1, 1].forEach(sx => { const x = sx * (MESA.larg / 2 - 0.06); m(new THREE.CylinderGeometry(0.009, 0.009, MESA.prof - 0.12, 10), alu, x, 0.16, 0, g).rotation.x = Math.PI / 2; });
     m(new THREE.CylinderGeometry(0.009, 0.009, MESA.larg - 0.12, 10), alu, 0, 0.16, 0, g).rotation.z = Math.PI / 2;
-    sombra(g, true);
     // bobina de lançamento sobre o tampo, à esquerda do OTDR
     const bx = -0.4, bz = 0.03, bh = 0.045, by = MESA.y + bh / 2;
     m(new THREE.CylinderGeometry(0.075, 0.075, bh, 40), std(0x24282d, { roughness: 0.45 }), bx, by, bz, g);
@@ -502,10 +513,10 @@
     // lanterna de LED no canto direito do tampo (luz quente de trabalho)
     const lx = 0.38, lz = -0.12;
     m(new THREE.CylinderGeometry(0.04, 0.045, 0.11, 24), std(0x1d1f22, { roughness: 0.5 }), lx, MESA.y + 0.055, lz, g);
-    m(new THREE.CylinderGeometry(0.036, 0.036, 0.05, 24), new THREE.MeshStandardMaterial({ color: 0xfff1d6, emissive: 0xffd9a0, emissiveIntensity: 2.2 }), lx, MESA.y + 0.135, lz, g);
+    m(new THREE.CylinderGeometry(0.036, 0.036, 0.05, 24), new THREE.MeshStandardMaterial({ color: 0xfff1d6, emissive: 0xffd9a0, emissiveIntensity: 1.3 }), lx, MESA.y + 0.135, lz, g);
     m(new THREE.CylinderGeometry(0.042, 0.042, 0.012, 24), std(0x1d1f22, { roughness: 0.5 }), lx, MESA.y + 0.166, lz, g);
     const lg = glow(0xffd29a, 0.35, 0.8); lg.position.set(lx, MESA.y + 0.135, lz); g.add(lg);
-    const pl = new THREE.PointLight(0xffd7a8, 1.1, 3.5, 2); pl.position.set(lx, MESA.y + 0.2, lz); g.add(pl);
+    const pl = new THREE.PointLight(0xffd7a8, 0.35, 1.6, 2); pl.position.set(lx, MESA.y + 0.2, lz); g.add(pl);
     sombra(g, true);
     const base = V(MESA.x, 0, MESA.z);
     M3._bobina = { entrada: base.clone().add(V(bx + 0.093, by, bz)), saida: base.clone().add(V(bx - 0.093, by, bz)), centro: base.clone().add(V(bx, by, bz)), raio: 0.075 };
@@ -520,19 +531,19 @@
     forma.moveTo(-w + r, -h); forma.lineTo(w - r, -h); forma.quadraticCurveTo(w, -h, w, -h + r); forma.lineTo(w, h - r); forma.quadraticCurveTo(w, h, w - r, h);
     forma.lineTo(-w + r, h); forma.quadraticCurveTo(-w, h, -w, h - r); forma.lineTo(-w, -h + r); forma.quadraticCurveTo(-w, -h, -w + r, -h);
     const geo = new THREE.ExtrudeGeometry(forma, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 5, curveSegments: 10 }); geo.translate(0, 0, -0.015);
-    const azul = new THREE.MeshPhysicalMaterial({ color: 0x1b58ad, roughness: 0.42, metalness: 0.05, clearcoat: 0.35, clearcoatRoughness: 0.4 });
+    const azul = new THREE.MeshPhysicalMaterial({ color: 0x1b58ad, roughness: 0.42, metalness: 0.05, clearcoat: 0.35, clearcoatRoughness: 0.4, envMapIntensity: 0.6 });
     const borracha = std(0x1b1d21, { roughness: 0.92 }), tecla = std(0x2a2e34, { roughness: 0.55 });
     m(geo, azul, 0, 0, 0, g);
     // moldura emborrachada atrás (faixa lateral) e cantoneiras (passam 6 mm à frente da tela: protegem numa queda)
     m(RB(OTDR_W + 0.022, OTDR_H + 0.022, 0.024, 0.012), borracha, 0, 0, -0.016, g);
-    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => m(RB(0.06, 0.06, 0.062, 0.018), borracha, sx * (w - 0.006), sy * (h - 0.006), 0.0, g));
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => m(RB(0.046, 0.046, 0.054, 0.016), std(0x23272d, { roughness: 0.85 }), sx * (w - 0.004), sy * (h - 0.004), 0.0, g));
     // tela: moldura preta, painel com a interface (canvas) e vidro por cima
     const fz = 0.023;
     m(RB(0.204, 0.134, 0.004, 0.006), bas(0x040506), -0.032, 0.006, fz + 0.001, g);
     TELA = canvasTex(1600, 1000);
     const tela = m(new THREE.PlaneGeometry(0.19, 0.119), new THREE.MeshBasicMaterial({ map: TELA.t, toneMapped: false, fog: false }), -0.032, 0.006, fz + 0.0032, g);
-    tela.material.color.setScalar(0.85);
-    m(new THREE.PlaneGeometry(0.196, 0.125), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.07, roughness: 0.04, clearcoat: 1, depthWrite: false }), -0.032, 0.006, fz + 0.0036, g);
+    tela.material.color.setScalar(1.0);
+    m(new THREE.PlaneGeometry(0.196, 0.125), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.025, roughness: 0.04, clearcoat: 1, depthWrite: false, envMapIntensity: ENV_K }), -0.032, 0.006, fz + 0.0036, g);
     // coluna de teclas à direita: liga, cursor (direcional) e START (anel azul aceso)
     const cxk = 0.104;
     m(new THREE.CylinderGeometry(0.009, 0.009, 0.006, 20), tecla, cxk, 0.058, fz + 0.002, g).rotation.x = Math.PI / 2;
@@ -615,8 +626,8 @@
       g.font = '800 64px Figtree, sans-serif'; g.fillStyle = alvo ? '#ffd0cb' : '#9fd8ff'; g.fillText('POSTE ' + n, 256, 82);
       g.font = '900 92px Figtree, sans-serif'; g.fillStyle = alvo ? '#ffffff' : '#e8ecf2'; g.fillText(dist.toLocaleString('pt-BR') + ' m', 256, 176);
       k.t.needsUpdate = true;
-      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: k.t, transparent: true, depthWrite: false, fog: false })); s.scale.set(3.4, 1.7, 1);
-      s.position.set(i * VAO, 12.6, POSTE_Z); s.visible = false; S.add(s);
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: k.t, transparent: true, depthWrite: false, fog: false })); s.scale.set(6.0, 3.0, 1);
+      s.position.set(i * VAO, 13.6, POSTE_Z); s.visible = false; S.add(s);
       lista.push({ s, i, dist, alvo });
     }
     return lista;
@@ -662,7 +673,7 @@
     const pw = larg * 0.9, ph = pw * 540 / 1500;
     const pl = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshBasicMaterial({ map: k.t, transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false }));
     pl.material.color.setScalar(1.15); pl.renderOrder = 20; C.add(pl);
-    pl.position.set(0, alt * (0.5 - 0.6), -D);   // faixa com centro a 60% da altura: abaixo do título, acima da legenda
+    pl.position.set(0, alt * (0.5 - 0.47), -D);   // faixa com centro a 47% da altura: abaixo do título, acima da marca d'água e da legenda
     pl.visible = false;
     return { k, pl, ult: '' };
   }
@@ -701,6 +712,11 @@
       g.font = '700 50px Figtree, sans-serif'; g.fillStyle = '#e8ecf2'; g.textAlign = 'left'; g.fillText('pela rota dos postes', 60, 440);
       g.font = '900 120px Figtree, sans-serif'; g.fillStyle = '#19c3ff'; g.textAlign = 'right'; g.fillText('1.445 m', w - 60, 440);
       g.globalAlpha = 1;
+    } else if (modo === 'cta') {
+      fundoPainel(g, w, h, 'rgba(61,255,154,.75)');
+      g.textAlign = 'center'; g.font = '900 210px Figtree, sans-serif'; g.fillStyle = '#3dff9a'; g.fillText('SIGA', w / 2, 200);
+      g.font = '800 84px Figtree, sans-serif'; g.fillStyle = '#ffffff'; g.fillText('para aprender', w / 2, 352);
+      g.fillStyle = '#19c3ff'; g.fillText('redes na prática!', w / 2, 452);
     } else {   // poste: contador correndo poste a poste com a distância até o rompimento
       const alvo = o.n === P_ROMPE + 1;
       fundoPainel(g, w, h, alvo ? 'rgba(255,90,77,.9)' : null);
@@ -769,7 +785,7 @@
   const mistura = (a, b, k) => cam(a.pos.clone().lerp(b.pos, k), a.alvo.clone().lerp(b.alvo, k));
   const telaCentro = () => OTDR.g.localToWorld(V(-0.032, 0.006, 0.026));
   const telaNormal = () => V(0, Math.sin(-OTDR_INCL), Math.cos(-OTDR_INCL));
-  const telaPos = (dist) => { const c = telaCentro(); return cam(c.clone().addScaledVector(telaNormal(), dist), c.clone().add(V(0.0, 0.02, -0.01))); };
+  const telaPos = (dist) => { const c = telaCentro(); return cam(c.clone().addScaledVector(telaNormal(), dist), c.clone().add(V(0.0, 0.07, -0.04))); };   // alvo acima da tela: o aparelho fica abaixo do título
   const T_ESTALO = 0.95;
   function plano(id, lt, d, seg) {
     const u = clamp(lt / d), s = suave(u);
@@ -777,7 +793,7 @@
       case 'gancho': {   // close no vão: o galho cai, o cabo estala, a ponta exposta brilha; depois recua e mostra a fileira de postes
         const p = M3._pontaA || pontoCabo(X_ROMPE);
         const perto = cam(V(X_ROMPE - 2.6, 5.5, CABO_Z + 2.6), V(X_ROMPE + 0.4, 5.9, CABO_Z - 0.3));
-        const ponta = cam(p.clone().add(V(-0.75, 0.25, 0.85)), p.clone());
+        const ponta = cam(p.clone().add(V(-0.55, -0.45, 0.8)), p.clone().add(V(0.05, 0.12, -0.05)));
         const longe = cam(V(X_ROMPE - 70, 15, 30), V(X_ROMPE + 90, 3, POSTE_Z - 8));
         if (lt < T_ESTALO + 0.15) return perto;
         if (lt < T_ESTALO + 1.0) return mistura(perto, ponta, ease((lt - T_ESTALO - 0.15) / 0.5));
@@ -785,12 +801,12 @@
       }
       case 'start': {    // do lado da mesa até a tela do OTDR; o dedo aperta START e o resultado aparece
         const c0 = OTDR.g.position, largo = cam(c0.clone().add(V(0.55, 0.42, 0.75)), c0.clone().add(V(-0.05, 0.03, 0)));
-        return mistura(largo, telaPos(0.62), ease(clamp(lt / Math.max(1, d * 0.55))));
+        return mistura(largo, telaPos(0.9), ease(clamp(lt / Math.max(1, d * 0.55))));
       }
       case 'mapa': {     // segue o pulso no cabo, com o céu atrás; a faixa do traço anda junto
         const k = ease(clamp(lt / 0.9)), xp = M3._pPulso ? M3._pPulso.x : 0;
         const voo = cam(V(xp - 11, 4.6, POSTE_Z + 7.5), V(xp + 4, 6.6, POSTE_Z));
-        return mistura(telaPos(0.62), voo, k);
+        return mistura(telaPos(0.9), voo, k);
       }
       case 'conta': {    // plano lateral do vão com o pulso indo e voltando
         return cam(V(700 - 30 + 40 * s, 7.5, POSTE_Z + 26), V(720 + 40 * s, 6.2, POSTE_Z));
@@ -803,7 +819,7 @@
         const xv = lerp(xIni, xFim, kv);
         const voo = cam(V(xv - 26, 13, POSTE_Z + 22), V(xv + 6, 10.5, POSTE_Z));
         const p = M3._pontaA || pontoCabo(X_ROMPE);
-        const ponta = cam(p.clone().add(V(-0.7, 0.3, 0.9)), p.clone());
+        const ponta = cam(p.clone().add(V(-0.55, -0.45, 0.8)), p.clone().add(V(0.05, 0.12, -0.05)));
         if (lt < tVoo) return sobra;
         if (lt < tVoo + 0.5) return mistura(sobra, voo, ease((lt - tVoo) / 0.5));
         if (lt < tTrava + 0.8) return voo;
@@ -861,6 +877,9 @@
         const i = Math.max(POSTE_INI_PLACA, Math.min(P_ROMPE, Math.round(xv / VAO)));
         desenhaPainel('poste', { n: i + 1, dist: X_ROMPE - i * VAO }); PAINEL.pl.visible = true; escurece = 0.15;
       }
+    } else if (id === 'final') {   // CTA escrito quando a fala chega em "segue"
+      const tC = Math.min(d * 0.55, quando(seg, 'segue') - 0.15);
+      if (lt >= tC) { desenhaPainel('cta', {}); PAINEL.pl.visible = true; escurece = 0.3 * clamp((lt - tC) / 0.3); }
     }
     // sobras acendem quando a fala diz "sobras"; placas dos postes só no macete e no final (a do 37)
     const kS = id === 'macete' ? clamp((lt - quando(seg, 'sobras') + 0.3) / 0.4) : 0;

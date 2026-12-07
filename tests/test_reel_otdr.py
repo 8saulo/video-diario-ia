@@ -78,6 +78,23 @@ def test_sem_colisao_cabo_poste_bobina_galho_escada():
     assert "M3.auditoria = function" in JS
 
 
-def test_hud_entre_o_titulo_e_a_legenda():
-    """A faixa (traço / conta / desconto / poste) fica com centro a 60% da altura: abaixo do título e acima da legenda."""
-    assert "alt * (0.5 - 0.6)" in JS and "larg * 0.9" in JS
+def test_hud_entre_o_titulo_e_a_marca_dagua():
+    """A faixa fica com centro a 47% da altura: abaixo do título e ACIMA da marca d'água, que no 3D vertical
+    desce para y≈1170 px (61%); a 60% a marca caía em cima do painel (visto nos prints da v4)."""
+    assert "alt * (0.5 - 0.47)" in JS and "larg * 0.9" in JS
+
+
+def test_final_escreve_siga_para_aprender_redes_na_pratica():
+    """O usuário pediu o CTA escrito no final: faixa 'SIGA / para aprender / redes na prática!' quando a fala diz "segue"."""
+    assert "modo === 'cta'" in JS and "'SIGA'" in JS and "redes na prática!" in JS
+    assert "quando(seg, 'segue')" in JS
+
+
+def test_cena_noturna_sem_luz_estourada():
+    """Prints da v4: o ambiente de sala clara lavava a cena, a luz da ponta pintava o chão de ciano e a lanterna
+    estourava o tampo. Ambiente contido, luz da ponta curta, lanterna fraca e tampo cinza fosco."""
+    assert "envMapIntensity: ENV_K" in JS and "const ENV_K = 0.3" in JS
+    assert "new THREE.PointLight(0x5fdcff, 0, 0.45, 2)" in JS
+    assert "new THREE.PointLight(0xffd7a8, 0.35, 1.6, 2)" in JS and "std(0x6f757c" in JS
+    # chão sem os riscos paralelos (fillRect fino e comprido) e capim em tufos de lâminas
+    assert "g.fillRect(x, y, 1.2, 3 + 5 * hash(i + 0.9))" not in JS and "7 lâminas por tufo" in JS
