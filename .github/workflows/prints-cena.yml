@@ -1,0 +1,67 @@
+name: Prints da cena
+run-name: "Prints: ${{ inputs.roteiro }}"
+
+# Prints de aprovação (quadros escolhidos, sem voz) renderizados no GitHub, para quando o PC está pesado.
+on:
+  workflow_dispatch:
+    inputs:
+      roteiro:
+        description: "Arquivo do roteiro (ex.: roteiros/reel_otdr_teste.json)"
+        type: string
+        required: true
+      quadros:
+        description: "cena=frações;... (ex.: gancho=0.3,0.9;start=0.5)"
+        type: string
+        required: true
+      nicho:
+        description: "Selo do topo (vazio = config.yml)"
+        type: string
+        default: ""
+      redes:
+        description: "Redes do cartão final, separadas por vírgula (vazio = config.yml)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  prints:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Cache do Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+
+      - name: Instalar dependências
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Renderizar os quadros
+        env:
+          ROTEIRO: ${{ inputs.roteiro }}
+          QUADROS: ${{ inputs.quadros }}
+          NICHO: ${{ inputs.nicho }}
+          REDES: ${{ inputs.redes }}
+        run: python -m videobot.prints_cena "$ROTEIRO" saida/prints "$QUADROS" --nicho "$NICHO" --redes "$REDES"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prints
+          path: saida/prints
+          retention-days: 7

@@ -1,0 +1,108 @@
+{
+  "tema": "Reel de teste (só para não seguidores) sobre OTDR, versão de 30 s: o cabo rompe, o OTDR crava a distância, o traço anda junto com o pulso, a conta do tempo e o macete das sobras com a distância de cada poste até o rompimento. Fora da série; sem desafio.",
+  "slug": "reel_otdr_teste",
+  "formato": "curto",
+  "cena3d": "video:reel_otdr",
+  "render_cedo": false,
+  "aprovado": false,
+  "chapters": [
+    {
+      "title": "OTDR",
+      "scenes": [
+        {
+          "id": "gancho",
+          "template": "headline",
+          "emocao": "tenso, intrigante",
+          "params": {
+            "peca": "rompe",
+            "eyebrow": "3 km de cabo",
+            "text": "Rompeu. Qual dos 75 postes?",
+            "highlight": [
+              "75",
+              "postes?"
+            ]
+          },
+          "text": "Rompeu a fibra. Três quilômetros, setenta e cinco postes. Qual deles?"
+        },
+        {
+          "id": "start",
+          "template": "headline",
+          "emocao": "confiante, rápido",
+          "params": {
+            "peca": "otdr",
+            "eyebrow": "OTDR",
+            "text": "1.500 m",
+            "highlight": [
+              "1.500",
+              "m"
+            ]
+          },
+          "text": "Aperta o START no OTDR e, em segundos: mil e quinhentos metros."
+        },
+        {
+          "id": "mapa",
+          "template": "headline",
+          "emocao": "interessado, revelador",
+          "params": {
+            "peca": "pulso",
+            "eyebrow": "Como ele sabe",
+            "text": "Cada ponto = um lugar na rota",
+            "highlight": [
+              "lugar",
+              "na",
+              "rota"
+            ]
+          },
+          "text": "Ele dispara um pulso de luz e escuta a volta. Cada ponto do gráfico é um lugar na rota: onde quebrou, a linha despenca."
+        },
+        {
+          "id": "conta",
+          "template": "headline",
+          "emocao": "firme, rápido",
+          "params": {
+            "peca": "conta",
+            "eyebrow": "A conta",
+            "text": "Ida e volta ÷ 2",
+            "highlight": [
+              "÷",
+              "2"
+            ]
+          },
+          "text": "Voltou em quinze microssegundos? Ida e volta, divide por dois: um quilômetro e meio."
+        },
+        {
+          "id": "macete",
+          "template": "headline",
+          "emocao": "firme, satisfeito",
+          "params": {
+            "peca": "poste",
+            "eyebrow": "O macete",
+            "text": "Desconta as sobras",
+            "highlight": [
+              "sobras"
+            ]
+          },
+          "text": "Agora o macete: desconta a descida e as sobras enroladas nos postes. Dá o poste trinta e sete, a cinco metros do rompimento."
+        },
+        {
+          "id": "final",
+          "template": "headline",
+          "emocao": "acolhedor, animado",
+          "params": {
+            "peca": "final",
+            "eyebrow": "Siga o perfil",
+            "text": "Já subiu no poste errado?",
+            "highlight": [
+              "poste",
+              "errado?"
+            ]
+          },
+          "text": "Já subiu no poste errado? Conta aqui, salva pro campo e segue pra aprender redes na prática!"
+        }
+      ]
+    }
+  ],
+  "publicacao": {
+    "instagram": "Fibra rompeu em 3 km de poste? O OTDR crava a distância e, descontando as sobras, você sobe no poste certo de primeira. Já subiu no poste errado? Conta aqui! #fibraoptica #otdr #ftth #provedor #telecom"
+  }
+}
