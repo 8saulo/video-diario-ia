@@ -110,7 +110,7 @@
       g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 3; [0.33, 0.66].forEach(k => { g.beginPath(); for (let x = 0; x <= W2; x += 16) g.lineTo(x, H2 * k + Math.sin(x * 0.05) * 6); g.stroke(); });
     }, [4, 1]);
     const mt = std(0xffffff, { map: terra, roughness: 1 });
-    const corpo = m(new THREE.BoxGeometry(w, BLOCO.fundo, d), [mt, mt, std(0x3a2a1a), std(0x1b140d), mt, mt], 0, -BLOCO.fundo / 2 - 0.002, 0);
+    const corpo = m(new THREE.BoxGeometry(w, BLOCO.fundo, d), [mt, mt, std(0x3a2a1a), std(0x1b140d), mt, mt], 0, -BLOCO.fundo / 2 - 0.025, 0);
     corpo.receiveShadow = true; M3._bloco = corpo;
     const gt = tex(1024, 1024, (g, W2, H2) => { g.fillStyle = '#3d6b2e'; g.fillRect(0, 0, W2, H2);
       for (let i = 0; i < 160; i++) { const x = hash(i) * W2, y = hash(i + 1) * H2, r = 30 + hash(i + 2) * 90, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, hash(i + 3) > 0.5 ? 'rgba(90,140,60,.35)' : 'rgba(30,60,25,.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
@@ -140,9 +140,9 @@
     // faixas das ruas
     const faixa = std(0xd9b23a, { roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     CID.zs.forEach(z => { for (let x = X0 + 2; x < X1 - 2; x += 4) { if (Math.abs(z - 7.2) < 0.1 && x > BLOCO.x0 - 2 && x < BLOCO.x1 + 2) continue;
-      const o = m(new THREE.PlaneGeometry(1.8, 0.1), faixa, x, y + 0.004, z); o.rotation.x = -Math.PI / 2; } });
+      const o = m(new THREE.PlaneGeometry(1.8, 0.1), faixa, x, y + 0.03, z); o.rotation.x = -Math.PI / 2; } });
     CID.xs.forEach(x => { for (let z = Z0 + 2; z < Z1 - 2; z += 4) { if (Math.abs(x) < 13 && z > BLOCO.z0 - 1 && z < BLOCO.z1 + 1) continue;
-      const o = m(new THREE.PlaneGeometry(0.1, 1.8), faixa, x, y + 0.004, z); o.rotation.x = -Math.PI / 2; } });
+      const o = m(new THREE.PlaneGeometry(0.1, 1.8), faixa, x, y + 0.03, z); o.rotation.x = -Math.PI / 2; } });
     // fachada com janelas (algumas acesas) e laje sem janela no canto (0,0) da textura
     const jan = tex(256, 256, (g) => { g.fillStyle = '#b4b9c2'; g.fillRect(0, 0, 256, 256);
       for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const k = hash(i * 7 + j * 13 + 1); g.fillStyle = k > 0.8 ? '#ffd58a' : (k > 0.74 ? '#7fdcff' : '#1a2230'); g.fillRect(14 + i * 62, 14 + j * 62, 40, 34); } });
@@ -221,12 +221,12 @@
     laje.receiveShadow = true; laje.castShadow = true; peca(laje, 'terreno', 'terreno', 'sobe');
     // piso elevado (placas 60 x 60)
     const pisoT = tex(256, 256, (g) => { g.fillStyle = '#c9ccd1'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#8d939b'; g.lineWidth = 6; g.strokeRect(0, 0, 256, 256); for (let i = 0; i < 400; i++) { g.fillStyle = 'rgba(0,0,0,.04)'; g.fillRect(hash(i) * 256, hash(i + 1) * 256, 2, 2); } }, [(INT.x1 - INT.x0) / 0.6, (INT.z1 - INT.z0) / 0.6]);
-    const piso = m(new THREE.PlaneGeometry(INT.x1 - INT.x0 + 0.2, INT.z1 - INT.z0 + 0.2), std(0xffffff, { map: pisoT, roughness: 0.5, metalness: 0.1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), 0, PISO + 0.001, 0);
+    const piso = m(new THREE.PlaneGeometry(INT.x1 - INT.x0 + 0.2, INT.z1 - INT.z0 + 0.2), std(0xffffff, { map: pisoT, roughness: 0.5, metalness: 0.1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), 0, PISO + 0.008, 0);
     piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; peca(piso, 'predio', 'paredes', 'escala');
     const reboco = std(0xcfcabf, { roughness: 0.9 }), faixa = std(CORES.ciano, { roughness: 0.4, emissive: CORES.ciano, emissiveIntensity: 0.25 });
     const hW = PAREDE.h, y0 = PISO, e = PAREDE.e;
     const parede = (w, d, x, z, nome) => { const g = new THREE.Group(); g.position.set(x, y0, z); S.add(g);
-      m(new THREE.BoxGeometry(w, hW, d), reboco, 0, hW / 2, 0, g); m(new THREE.BoxGeometry(w + 0.004, 0.18, d + 0.004), faixa, 0, hW - 0.35, 0, g);   // faixa ciano da marca
+      m(new THREE.BoxGeometry(w, hW, d), reboco, 0, hW / 2, 0, g); m(new THREE.BoxGeometry(w + 0.02, 0.18, d + 0.02), faixa, 0, hW - 0.35, 0, g);   // faixa ciano da marca
       sombra(g, true); g.userData.nome = nome; return g; };
     const fundoP = parede(LAJE.x1 - LAJE.x0, e, 0, LAJE.z0 + e / 2, 'parede fundo');
     const esq = parede(e, LAJE.z1 - LAJE.z0 - 2 * e, LAJE.x0 + e / 2, 0, 'parede esquerda');
@@ -235,7 +235,7 @@
     const zA = LAJE.z0 + e, zB = LAJE.z1 - e, p0 = 0.5, p1 = 1.5;
     m(new THREE.BoxGeometry(e, hW, p0 - zA), reboco, 0, hW / 2, (zA + p0) / 2, dirG); m(new THREE.BoxGeometry(e, hW, zB - p1), reboco, 0, hW / 2, (p1 + zB) / 2, dirG);
     m(new THREE.BoxGeometry(e, hW - 2.1, p1 - p0), reboco, 0, 2.1 + (hW - 2.1) / 2, (p0 + p1) / 2, dirG);
-    m(new THREE.BoxGeometry(e + 0.004, 0.18, zB - zA + 0.004), faixa, 0, hW - 0.35, 0, dirG); sombra(dirG, true);
+    m(new THREE.BoxGeometry(e + 0.02, 0.18, zB - zA + 0.02), faixa, 0, hW - 0.35, 0, dirG); sombra(dirG, true);
     PAREDE_FRENTE = parede(LAJE.x1 - LAJE.x0, e, 0, LAJE.z1 - e / 2, 'parede frente');
     [fundoP, esq, dirG, PAREDE_FRENTE].forEach(g => peca(g, 'predio', 'paredes', 'sobe'));
     // porta de aço com visor, puxador e placa
@@ -268,9 +268,9 @@
     m(RB(GER.w, GER.h - 0.4, GER.d, 0.06), caren, 0, 0.4 + (GER.h - 0.4) / 2, 0, g);
     m(new THREE.BoxGeometry(GER.w + 0.004, 0.1, GER.d + 0.004), std(CORES.ciano, { emissive: CORES.ciano, emissiveIntensity: 0.25 }), 0, GER.h - 0.18, 0, g);
     const grade = tex(256, 128, (q) => { q.fillStyle = '#1b1f25'; q.fillRect(0, 0, 256, 128); q.fillStyle = '#0a0c10'; for (let x = 10; x < 250; x += 12) q.fillRect(x, 8, 7, 112); });
-    m(new THREE.PlaneGeometry(0.9, 0.6), std(0xffffff, { map: grade, metalness: 0.4 }), GER.w / 2 - 0.55, 0.95, GER.d / 2 + 0.002, g);
+    m(new THREE.PlaneGeometry(0.9, 0.6), std(0xffffff, { map: grade, metalness: 0.4 }), GER.w / 2 - 0.55, 0.95, GER.d / 2 + 0.03, g);
     const rot = canvasTex(512, 128); rot.g.font = '900 72px Figtree, sans-serif'; rot.g.fillStyle = '#1b2533'; rot.g.fillText('GERADOR', 16, 92); rot.t.needsUpdate = true;
-    m(new THREE.PlaneGeometry(0.9, 0.22), bas(0xffffff, { map: rot.t, transparent: true }), -0.5, 1.0, GER.d / 2 + 0.002, g);
+    m(new THREE.PlaneGeometry(0.9, 0.22), bas(0xffffff, { map: rot.t, transparent: true }), -0.5, 1.0, GER.d / 2 + 0.03, g);
     const painelG = m(new THREE.BoxGeometry(0.3, 0.22, 0.02), std(0x101418), -0.5, 0.65, GER.d / 2 + 0.01, g);
     const led = m(new THREE.CircleGeometry(0.025, 16), bas(0x3a0d0d, { toneMapped: false }), -0.42, 0.68, GER.d / 2 + 0.021, g);
     // escapamento
@@ -422,7 +422,7 @@
       m(new THREE.BoxGeometry(0.04, 0.16, 0.04), std(0x1b1f25), 0, 0.08, 0, mon);
       m(new THREE.BoxGeometry(0.54, 0.33, 0.025), std(0x0b0d10), 0, 0.33, 0, mon);
       const geo = new THREE.PlaneGeometry(0.51, 0.3); const uv = geo.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setX(k, (uv.getX(k) + i) / 3);
-      m(geo, new THREE.MeshBasicMaterial({ map: TELAS.t, toneMapped: false }), 0, 0.33, 0.0135, mon); });
+      m(geo, new THREE.MeshBasicMaterial({ map: TELAS.t, toneMapped: false }), 0, 0.33, 0.02, mon); });
     // cadeira (do lado de cá da mesa: o operador olha para os racks)
     const cad = new THREE.Group(); cad.position.set(0.05, 0, 0.75); g.add(cad);
     m(new THREE.CylinderGeometry(0.03, 0.03, 0.42, 10), std(0x8d96a3, { metalness: 0.7 }), 0, 0.21, 0, cad);

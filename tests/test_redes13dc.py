@@ -125,3 +125,13 @@ def test_cidade_escura_e_baixa_atras_do_titulo():
     escuras de fim de tarde, poucas janelas acesas, torres mais baixas e neblina mais perto apagando o horizonte."""
     assert "const tons = [0x5a6372, 0x48515f, 0x66707e, 0x6b665f];" in JS
     assert "else h = 7 + 11 * k * k;" in JS and "new THREE.Fog(0x070b14, 48, 125)" in JS
+
+
+def test_superficies_que_piscavam_no_crivo_3d_tem_folga():
+    """Render de 08/12: o CRIVO 3D pegou superfícies coplanares piscando (piso x laje, grama x terra, faixa ciano x
+    parede, placas do gerador, telas do NOC, faixas da rua x chão). Cada par ganhou folga maior que 4e-4 x distância
+    da câmera."""
+    for trecho in ["0, PISO + 0.008, 0);", "-BLOCO.fundo / 2 - 0.025", "BoxGeometry(w + 0.02, 0.18, d + 0.02), faixa",
+                   "BoxGeometry(e + 0.02, 0.18, zB - zA + 0.02), faixa", "GER.d / 2 + 0.03, g);", "0, 0.33, 0.02, mon);", "faixa, x, y + 0.03, z)"]:
+        assert trecho in JS, trecho
+    assert "GER.d / 2 + 0.002" not in JS and "PISO + 0.001, 0)" not in JS
