@@ -1,247 +1,500 @@
 {
-  "tema": "Status de porta de switch: connected, notconnect, disabled e err-disabled e o que fazer em cada um",
-  "slug": "redes13_porta_switch",
-  "formato": "curto",
-  "cena3d": "video:redes13",
-  "render_cedo": true,
-  "aprovado": false,
-  "serie": {
-    "id": "redes",
-    "nome": "Redes na Prática",
-    "n": 13,
-    "total": 30,
-    "titulo": "Porta do switch não sobe"
-  },
-  "chapters": [
-    {
-      "title": "Porta do switch não sobe",
-      "scenes": [
-        {
-          "id": "gancho",
-          "template": "headline",
-          "emocao": "curioso, intrigante",
-          "params": {
-            "peca": "switch",
-            "eyebrow": "Cabo ligado, aparelho ligado",
-            "text": "A porta não sobe",
-            "highlight": [
-              "não",
-              "sobe"
-            ]
-          },
-          "text": "A porta do switch não sobe? Antes de trocar o cabo, leia o status da porta: ele já diz o motivo."
-        },
-        {
-          "id": "comando",
-          "template": "diagrama",
-          "emocao": "firme, analítico",
-          "params": {
-            "peca": "terminal",
-            "tipo": "porta_show",
-            "title": "show interfaces status"
-          },
-          "text": "O comando é show interfaces status. Ele mostra cada porta com um estado: connected, notconnect, disabled ou err-disabled."
-        },
-        {
-          "id": "connected",
-          "template": "headline",
-          "emocao": "didático, acolhedor",
-          "params": {
-            "peca": "porta",
-            "eyebrow": "connected",
-            "text": "Link no ar",
-            "highlight": [
-              "no",
-              "ar"
-            ]
-          },
-          "text": "Connected é link no ar: o cabo e as duas pontas estão bem. Se mesmo assim não navega, o problema é VLAN ou configuração, não o físico."
-        },
-        {
-          "id": "notconnect",
-          "template": "diagrama",
-          "emocao": "firme, analítico",
-          "params": {
-            "peca": "porta",
-            "tipo": "porta_notconnect",
-            "title": "notconnect"
-          },
-          "text": "Notconnect quer dizer que o switch não enxerga sinal do outro lado: cabo solto ou rompido, aparelho desligado, ou porta queimada na outra ponta."
-        },
-        {
-          "id": "troca",
-          "template": "headline",
-          "emocao": "firme, analítico",
-          "params": {
-            "peca": "cabo",
-            "eyebrow": "Dica de campo",
-            "text": "Troque a ponta, não o switch",
-            "highlight": [
-              "ponta"
-            ]
-          },
-          "text": "O teste é rápido: troque por um cabo bom, conhecido, e ligue um notebook direto. Se subir, o defeito está no cabo ou no aparelho do cliente."
-        },
-        {
-          "id": "disabled",
-          "template": "diagrama",
-          "emocao": "firme, analítico",
-          "params": {
-            "peca": "terminal",
-            "tipo": "porta_disabled",
-            "title": "disabled"
-          },
-          "text": "Disabled é porta desligada de propósito, por alguém, com o comando shutdown. Não é defeito: confirme se pode, e reative com no shutdown."
-        },
-        {
-          "id": "errdis",
-          "template": "headline",
-          "emocao": "interessado, explicativo",
-          "params": {
-            "peca": "porta",
-            "eyebrow": "err-disabled",
-            "text": "O switch derrubou a porta",
-            "highlight": [
-              "derrubou"
-            ]
-          },
-          "text": "Já err-disabled é o switch se protegendo: ele mesmo derrubou a porta porque detectou um problema."
-        },
-        {
-          "id": "causas",
-          "template": "diagrama",
-          "emocao": "firme, analítico",
-          "params": {
-            "peca": "switch",
-            "tipo": "porta_errdisable_causas",
-            "title": "Por que err-disabled"
-          },
-          "text": "As causas mais comuns: violação de segurança, quando entra um aparelho não autorizado; BPDU guard, quando alguém liga um switch onde não devia; e loop detectado."
-        },
-        {
-          "id": "motivo",
-          "template": "diagrama",
-          "emocao": "firme, analítico",
-          "params": {
-            "peca": "terminal",
-            "tipo": "porta_errdisable_ver",
-            "title": "Leia o motivo"
-          },
-          "text": "O motivo aparece no log e no show interfaces status err-disabled. Leia antes de mexer, porque é ele que diz o que corrigir."
-        },
-        {
-          "id": "ordem",
-          "template": "headline",
-          "emocao": "firme, analítico",
-          "params": {
-            "peca": "porta",
-            "eyebrow": "Ordem certa",
-            "text": "Corrija, depois reative",
-            "highlight": [
-              "Corrija"
-            ]
-          },
-          "text": "E a ordem é essa: primeiro remova a causa, depois dê shutdown e no shutdown na porta. Se reativar sem corrigir, ela cai de novo."
-        },
-        {
-          "id": "crc",
-          "template": "diagrama",
-          "emocao": "firme, analítico",
-          "params": {
-            "peca": "terminal",
-            "tipo": "porta_crc",
-            "title": "Sobe, mas com erro"
-          },
-          "text": "E porta connected com erro também conta: no show interfaces, contador de CRC subindo é cabo ruim, conector mal crimpado ou interferência."
-        },
-        {
-          "id": "resumo",
-          "template": "diagrama",
-          "emocao": "firme, analítico",
-          "params": {
-            "peca": "switch",
-            "tipo": "porta_resumo",
-            "title": "Status da porta: resumo"
-          },
-          "text": "Resumindo: connected é link bom, notconnect é físico, disabled é shutdown, e err-disabled é o switch se protegendo: ache a causa antes de reativar. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
-        },
-        {
-          "id": "proximo_ep",
-          "template": "headline",
-          "emocao": "curioso, intrigante",
-          "params": {
-            "peca": "final",
-            "eyebrow": "Próximo · EP 14",
-            "text": "IP e máscara sem mistério",
-            "highlight": [
-              "IP",
-              "máscara"
-            ]
-          },
-          "text": "No próximo vídeo, vamos aprender endereço IP e máscara sem mistério. Segue o canal para não perder."
-        }
-      ]
-    }
+ "tema": "Como nasce um datacenter de provedor: do terreno à internet funcionando, com redundância de link e de energia",
+ "slug": "redes13_datacenter",
+ "formato": "curto",
+ "cena3d": "video:redes13dc",
+ "render_cedo": true,
+ "aprovado": false,
+ "serie": {
+  "id": "redes",
+  "nome": "Redes na Prática",
+  "n": 13,
+  "total": 30,
+  "titulo": "Como nasce um datacenter?"
+ },
+ "thumb": {
+  "lines": [
+   {
+    "text": "COMO NASCE UM"
+   },
+   {
+    "text": "DATACENTER?",
+    "hl": true
+   }
   ],
-  "thumb": {
-    "lines": [
-      {
-        "text": "PORTA"
-      },
-      {
-        "text": "NÃO SOBE",
-        "hl": true
-      }
-    ],
-    "icon": "switch",
-    "serie": {
-      "nome": "Redes na Prática",
-      "ep": 13,
-      "total": 30
-    }
-  },
-  "creditos_fotos": [],
-  "publicacao": {
-    "youtube": {
-      "titulo": "Redes na Prática #13 | Porta do switch não sobe",
-      "abertura": "Como ler o status da porta do switch e o que fazer em cada um: connected (link no ar), notconnect (problema físico: cabo, aparelho ou porta), disabled (shutdown administrativo) e err-disabled (o switch derrubou a porta por segurança, BPDU guard ou loop). Mais: como ver o motivo, a ordem certa para reativar e os erros de CRC.",
-      "topicos": [
-        "🟢 connected = link no ar",
-        "⚫ notconnect = físico",
-        "⛔ disabled = shutdown",
-        "🛡️ err-disabled = switch se protegendo",
-        "🔁 Corrija, depois shutdown / no shutdown",
-        "📈 CRC subindo = cabo ruim"
-      ],
-      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. Qual é a causa de err-disabled que você mais pega? Comenta aí!",
-      "hashtags": [
-        "#redes",
-        "#provedor",
-        "#telecom"
-      ],
-      "tags": [
-        "switch",
-        "porta do switch",
-        "show interfaces status",
-        "err-disabled",
-        "notconnect",
-        "bpdu guard",
-        "port security",
-        "erro crc",
-        "redes",
-        "técnico de redes"
-      ],
-      "comentario_fixado": "Qual é a causa de err-disabled que você mais pega?"
-    },
-    "tiktok": {
-      "legenda": "Porta do switch não sobe? O status já diz o motivo. Comente! Salva e manda pro colega!",
-      "hashtags": [
-        "#redes",
-        "#provedor",
-        "#telecom",
-        "#tecnico"
-      ],
-      "capa": "#13 Porta do switch"
-    }
+  "sub": "Do terreno à internet funcionando!",
+  "icon": "router",
+  "serie": {
+   "nome": "Redes na Prática",
+   "ep": 13,
+   "total": 30
   }
+ },
+ "creditos_fotos": [],
+ "publicacao": {
+  "youtube": {
+   "titulo": "Redes na Prática #13 | Como nasce um datacenter?",
+   "abertura": "Montamos do zero um datacenter de provedor: terreno, prédio, gerador, climatização, dois caminhos de tubulação, rack com nobreak, switches, roteadores, DIO, as fibras chegando, o roteador de borda, duas operadoras, o monitoramento e os testes de redundância (um link cai e a internet continua; a energia cai e nada desliga).",
+   "topicos": [
+    "🏗️ Terreno e prédio",
+    "⚡ Gerador e nobreak",
+    "❄️ Climatização",
+    "🧵 Dois caminhos de fibra",
+    "🧠 Roteador de borda e operadoras",
+    "🔁 Redundância de link e de energia"
+   ],
+   "cta": "Qual desses equipamentos você quer ver por dentro? Comenta aí, salva e manda pro amigo apaixonado por tecnologia!",
+   "hashtags": [
+    "#redes",
+    "#datacenter",
+    "#provedor"
+   ],
+   "tags": [
+    "datacenter",
+    "data center provedor",
+    "como funciona um datacenter",
+    "provedor de internet",
+    "rack",
+    "nobreak",
+    "gerador",
+    "DIO",
+    "fibra óptica",
+    "roteador de borda",
+    "redundância",
+    "NOC"
+   ],
+   "comentario_fixado": "Qual desses equipamentos você quer ver por dentro?"
+  },
+  "tiktok": {
+   "legenda": "Redes na Prática #13 | Como nasce um datacenter? Do terreno à internet funcionando. Qual equipamento você quer ver por dentro? Comenta!",
+   "hashtags": [
+    "#redes",
+    "#datacenter",
+    "#provedor",
+    "#telecom"
+   ],
+   "capa": "#13 Como nasce um datacenter?"
+  }
+ },
+ "chapters": [
+  {
+   "title": "Datacenter do zero",
+   "scenes": [
+    {
+     "id": "gancho",
+     "template": "headline",
+     "emocao": "curioso, empolgado",
+     "params": {
+      "peca": "gancho",
+      "eyebrow": "Redes na Prática",
+      "text": "Do zero ao datacenter completo",
+      "highlight": [
+       "datacenter",
+       "completo"
+      ],
+      "sons": [
+       {
+        "som": "batida",
+        "palavra": "zero"
+       }
+      ]
+     },
+     "text": "O que é preciso pra construir um datacenter que conecta milhares de pessoas? Vamos construir um do zero!"
+    },
+    {
+     "id": "terreno",
+     "template": "headline",
+     "emocao": "animado, construtivo",
+     "params": {
+      "peca": "terreno",
+      "eyebrow": "Passo 1",
+      "text": "Um terreno",
+      "highlight": [
+       "terreno"
+      ],
+      "sons": [
+       {
+        "som": "encaixe",
+        "palavra": "terreno"
+       }
+      ]
+     },
+     "text": "Primeiro, um terreno."
+    },
+    {
+     "id": "predio",
+     "template": "headline",
+     "emocao": "animado, construtivo",
+     "params": {
+      "peca": "predio",
+      "eyebrow": "Passo 2",
+      "text": "Paredes, teto e porta",
+      "highlight": [
+       "teto"
+      ],
+      "sons": [
+       {
+        "som": "encaixe",
+        "palavra": "paredes"
+       },
+       {
+        "som": "encaixe",
+        "palavra": "teto"
+       },
+       {
+        "som": "encaixe",
+        "palavra": "porta"
+       }
+      ]
+     },
+     "text": "Paredes, teto e uma porta."
+    },
+    {
+     "id": "gerador",
+     "template": "headline",
+     "emocao": "animado, construtivo",
+     "params": {
+      "peca": "gerador",
+      "eyebrow": "Energia",
+      "text": "Gerador",
+      "highlight": [
+       "Gerador"
+      ],
+      "sons": [
+       {
+        "som": "encaixe",
+        "palavra": "gerador"
+       },
+       {
+        "som": "liga",
+        "palavra": "parar"
+       }
+      ]
+     },
+     "text": "Um gerador, porque a internet não pode parar."
+    },
+    {
+     "id": "clima",
+     "template": "headline",
+     "emocao": "animado, construtivo",
+     "params": {
+      "peca": "clima",
+      "eyebrow": "Clima",
+      "text": "Climatização",
+      "highlight": [
+       "Climatização"
+      ],
+      "sons": [
+       {
+        "som": "encaixe",
+        "palavra": "climatizacao"
+       },
+       {
+        "som": "liga",
+        "palavra": "refrigerado"
+       }
+      ]
+     },
+     "text": "Climatização, pra manter tudo refrigerado."
+    },
+    {
+     "id": "duto",
+     "template": "headline",
+     "emocao": "animado, construtivo",
+     "params": {
+      "peca": "duto",
+      "eyebrow": "Por baixo da terra",
+      "text": "Dois caminhos",
+      "highlight": [
+       "Dois"
+      ],
+      "sons": [
+       {
+        "som": "encaixe",
+        "palavra": "dois"
+       },
+       {
+        "som": "encaixe",
+        "palavra": "diferentes"
+       }
+      ]
+     },
+     "text": "E dois caminhos diferentes por onde a internet vai chegar."
+    },
+    {
+     "id": "rack",
+     "template": "headline",
+     "emocao": "animado, construtivo",
+     "params": {
+      "peca": "rack",
+      "eyebrow": "Infraestrutura",
+      "text": "Rack + nobreak",
+      "highlight": [
+       "nobreak"
+      ],
+      "sons": [
+       {
+        "som": "encaixe",
+        "palavra": "rack"
+       },
+       {
+        "som": "encaixe",
+        "palavra": "nobreaks"
+       },
+       {
+        "som": "encaixe",
+        "palavra": "baterias"
+       }
+      ]
+     },
+     "text": "Agora o rack, com nobreaks e baterias."
+    },
+    {
+     "id": "equip",
+     "template": "headline",
+     "emocao": "animado, construtivo",
+     "params": {
+      "peca": "equip",
+      "eyebrow": "Equipamentos",
+      "text": "Switches e roteadores",
+      "highlight": [
+       "roteadores"
+      ],
+      "sons": [
+       {
+        "som": "encaixe",
+        "palavra": "switches"
+       },
+       {
+        "som": "encaixe",
+        "palavra": "roteadores"
+       },
+       {
+        "som": "encaixe",
+        "palavra": "transmissao"
+       }
+      ]
+     },
+     "text": "Switches, roteadores e transmissão."
+    },
+    {
+     "id": "dio",
+     "template": "headline",
+     "emocao": "animado, construtivo",
+     "params": {
+      "peca": "dio",
+      "eyebrow": "Fibras",
+      "text": "DIO organiza as fibras",
+      "highlight": [
+       "DIO"
+      ],
+      "sons": [
+       {
+        "som": "encaixe",
+        "palavra": "dios"
+       }
+      ]
+     },
+     "text": "DIOs pra organizar as fibras."
+    },
+    {
+     "id": "fibra",
+     "template": "headline",
+     "emocao": "animado, construtivo",
+     "params": {
+      "peca": "fibra",
+      "eyebrow": "Da rua até o rack",
+      "text": "A fibra chega",
+      "highlight": [
+       "fibra"
+      ],
+      "sons": [
+       {
+        "som": "pulso",
+        "palavra": "rua"
+       },
+       {
+        "som": "tic",
+        "palavra": "rack"
+       }
+      ]
+     },
+     "text": "E as fibras da rua chegam pelos dois caminhos até o rack."
+    },
+    {
+     "id": "espera",
+     "template": "headline",
+     "emocao": "suspense, surpreso",
+     "params": {
+      "peca": "espera",
+      "eyebrow": "Mas espera…",
+      "text": "Ainda não é internet!",
+      "highlight": [
+       "não"
+      ],
+      "sons": [
+       {
+        "som": "batida",
+        "palavra": "espera"
+       }
+      ]
+     },
+     "text": "Mas espera: tudo isso ainda não é internet!"
+    },
+    {
+     "id": "cerebro",
+     "template": "headline",
+     "emocao": "animado, construtivo",
+     "params": {
+      "peca": "cerebro",
+      "eyebrow": "O principal",
+      "text": "O cérebro da rede",
+      "highlight": [
+       "cérebro"
+      ],
+      "sons": [
+       {
+        "som": "encaixe",
+        "palavra": "cerebro"
+       },
+       {
+        "som": "liga",
+        "palavra": "borda"
+       }
+      ]
+     },
+     "text": "Falta o cérebro: o roteador de borda."
+    },
+    {
+     "id": "operadoras",
+     "template": "headline",
+     "emocao": "animado, construtivo",
+     "params": {
+      "peca": "operadoras",
+      "eyebrow": "Links",
+      "text": "Duas operadoras",
+      "highlight": [
+       "Duas"
+      ],
+      "sons": [
+       {
+        "som": "pulso",
+        "palavra": "operadoras"
+       },
+       {
+        "som": "pulso",
+        "palavra": "roteamento"
+       }
+      ]
+     },
+     "text": "Conecte duas operadoras e configure o roteamento."
+    },
+    {
+     "id": "noc",
+     "template": "headline",
+     "emocao": "animado, construtivo",
+     "params": {
+      "peca": "noc",
+      "eyebrow": "NOC",
+      "text": "Monitora tudo",
+      "highlight": [
+       "tudo"
+      ],
+      "sons": [
+       {
+        "som": "liga",
+        "palavra": "monitore"
+       }
+      ]
+     },
+     "text": "E monitore tudo, sem parar."
+    },
+    {
+     "id": "teste_link",
+     "template": "headline",
+     "emocao": "tenso, depois aliviado",
+     "params": {
+      "peca": "teste_link",
+      "eyebrow": "Teste 1 · Redundância",
+      "text": "Um link caiu",
+      "highlight": [
+       "caiu"
+      ],
+      "sons": [
+       {
+        "som": "batida",
+        "palavra": "rompe"
+       },
+       {
+        "som": "pulso",
+        "palavra": "desvia"
+       }
+      ]
+     },
+     "text": "Agora o teste: uma fibra rompe. O tráfego desvia pelo outro caminho e a internet continua!"
+    },
+    {
+     "id": "teste_energia",
+     "template": "headline",
+     "emocao": "tenso, depois aliviado",
+     "params": {
+      "peca": "teste_energia",
+      "eyebrow": "Teste 2 · Energia",
+      "text": "Caiu a energia",
+      "highlight": [
+       "energia"
+      ],
+      "sons": [
+       {
+        "som": "batida",
+        "palavra": "cair"
+       },
+       {
+        "som": "liga",
+        "palavra": "gerador"
+       }
+      ]
+     },
+     "text": "E se a energia da rua cair? O nobreak segura, o gerador liga e nada desliga."
+    },
+    {
+     "id": "revela",
+     "template": "headline",
+     "emocao": "orgulhoso, empolgado",
+     "params": {
+      "peca": "revela",
+      "eyebrow": "Pronto!",
+      "text": "24 horas, 7 dias",
+      "highlight": [
+       "24",
+       "horas"
+      ],
+      "sons": [
+       {
+        "som": "liga",
+        "palavra": "pronto"
+       }
+      ]
+     },
+     "text": "Pronto: um datacenter de provedor. E ele precisa funcionar vinte e quatro horas, sete dias por semana!"
+    },
+    {
+     "id": "final",
+     "template": "headline",
+     "emocao": "acolhedor, animado",
+     "params": {
+      "peca": "final",
+      "eyebrow": "Siga o perfil",
+      "text": "Qual você quer ver por dentro?",
+      "highlight": [
+       "por",
+       "dentro?"
+      ]
+     },
+     "text": "Qual desses equipamentos você quer ver por dentro? Conta aqui, salva e segue pra aprender redes na prática!"
+    }
+   ]
+  }
+ ],
+ "estilo": "construtivo"
 }

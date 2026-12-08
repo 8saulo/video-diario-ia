@@ -344,8 +344,10 @@ serie:
        tema: "VLAN: porta access e trunk, tag 802.1Q e para que o provedor usa VLAN por serviço", buscas: ["802.1Q VLAN tagging explained", "access port vs trunk port"]}
     - {titulo: "Cabo de rede: 100 ou 1 giga?", capa: ["100 OU", "1 GIGA?"], icone: cable, proximo: "a ler o status da porta do switch",
        tema: "Cabo de rede que negocia 100 Mbps em vez de 1 Gbps: 4 pares, pares rompidos, categoria do cabo e crimpagem", buscas: ["gigabit ethernet uses 4 pairs 100BASE-TX 2 pairs", "ethernet negotiates 100 instead of 1000"]}
-    - {titulo: "Porta do switch não sobe", capa: ["PORTA", "NÃO SOBE"], icone: switch, proximo: "endereço IP e máscara sem mistério",
-       tema: "Status de porta de switch: connected, notconnect, disabled e err-disabled e o que fazer em cada um", buscas: ["switch port err-disabled causes", "show interfaces status notconnect"]}
+    # 08/12: o usuário trocou o #13 (porta do switch, rascunho guardado em roteiros/rascunhos/extra_porta_switch.json)
+    # pelo datacenter em estilo construtivo, com roteiro próprio dele
+    - {titulo: "Como nasce um datacenter?", capa: ["COMO NASCE UM", "DATACENTER?"], icone: router, proximo: "endereço IP e máscara sem mistério",
+       tema: "Como nasce um datacenter de provedor: do terreno à internet funcionando, com redundância de link e de energia", buscas: ["isp data center tour", "data center redundancy power generator ups"]}
     - {titulo: "IP e máscara sem mistério", capa: ["IP E", "MÁSCARA"], icone: router, proximo: "como o DHCP entrega o IP",
        tema: "Endereço IPv4, máscara de sub-rede, gateway e por que dois aparelhos na mesma rede precisam da mesma faixa", buscas: ["IPv4 subnet mask explained /24", "default gateway explained"]}
     - {titulo: "DHCP: como o IP chega", capa: ["DHCP", "NA PRÁTICA"], icone: router, proximo: "por que sem DNS parece que a internet caiu",

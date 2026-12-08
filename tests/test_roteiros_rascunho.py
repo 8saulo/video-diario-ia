@@ -28,6 +28,13 @@ def test_episodio_tem_roteiro_completo_e_falavel(n):
     arq, rot = _roteiro(n)
     cenas = [sc for ch in rot["chapters"] for sc in ch["scenes"]]
     txt = " ".join(sc["text"] for sc in cenas)
+    if rot.get("estilo") == "construtivo":
+        # 08/12: o #13 (datacenter) segue o roteiro do próprio usuário, em estilo construtivo: muitas cenas curtas
+        # (uma peça por fala) e texto enxuto. Continua sem números na fala e com o episódio certo da série.
+        assert 14 <= len(cenas) <= 22 and 120 <= len(txt.split()) <= 240, arq.name
+        assert not re.search(r"\d", txt), f"{arq.name}: números por extenso para a voz"
+        assert rot["serie"]["n"] == n and rot["serie"]["titulo"] == EPS[n - 1]["titulo"] and rot["serie"]["total"] == len(EPS)
+        return
     assert 12 <= len(cenas) <= 16, arq
     assert not re.search(r"\d", txt), f"{arq.name}: números por extenso para a voz"
     assert 240 <= len(txt.split()) <= 360, arq.name
@@ -69,6 +76,10 @@ def test_episodio_abre_com_problema_e_fecha_com_salvar_enviar_e_seguir(n):
     - o fim anuncia o próximo episódio e dá o motivo para seguir o canal."""
     arq, rot = _roteiro(n)
     cenas = [sc for ch in rot["chapters"] for sc in ch["scenes"]]
+    if rot.get("estilo") == "construtivo":
+        # roteiro do usuário (08/12): pergunta no gancho, e o fim pede para salvar e seguir o perfil (sem quadro-resumo)
+        assert "?" in cenas[0]["text"] and re.search(r"\bsalva\b", cenas[-1]["text"].lower()) and "segue" in cenas[-1]["text"].lower(), arq.name
+        return
     abertura = cenas[0]["text"].split()
     pergunta = next((i for i, w in enumerate(abertura) if w.endswith("?")), 99)
     assert pergunta < 12, f"{arq.name}: a pergunta do problema tem que vir nas primeiras palavras (~3 s)"

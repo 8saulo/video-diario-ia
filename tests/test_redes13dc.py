@@ -1,0 +1,76 @@
+"""#13 "Como nasce um datacenter?" (08/12): estilo construtivo, cada peça surge quando a narração fala dela, e os dois
+testes de redundância pedidos pelo usuário (um link cai e a internet continua; a energia cai e nada desliga).
+Protege o roteiro, a ligação roteiro <-> cena 3D (palavras que disparam as peças) e os efeitos sonoros novos."""
+import json
+import re
+import unicodedata
+from pathlib import Path
+
+import numpy as np
+
+from videobot import audio
+
+RAIZ = Path(__file__).resolve().parents[1]
+ROT = json.loads(next(p for p in (RAIZ / "roteiros" / "redes_ep13.json", RAIZ / "roteiros" / "rascunhos" / "redes_ep13.json") if p.exists()).read_text(encoding="utf-8"))
+CENAS = ROT["chapters"][0]["scenes"]
+JS = (RAIZ / "engine" / "videos" / "redes13dc.js").read_text(encoding="utf-8")
+
+
+def _n(s):
+    s = unicodedata.normalize("NFD", str(s).lower())
+    return re.sub(r"[^a-z0-9 ]", " ", "".join(c for c in s if unicodedata.category(c) != "Mn"))
+
+
+def test_roteiro_e_episodio_13_da_serie_com_cena_propria():
+    """Episódio 13 da série, cena 3D própria, render cedo, e ainda NÃO aprovado (prints antes de voz e render)."""
+    assert ROT["serie"]["n"] == 13 and ROT["cena3d"] == "video:redes13dc" and ROT["render_cedo"] is True
+    assert ROT["aprovado"] is False
+    assert ROT["publicacao"]["youtube"]["titulo"].startswith("Redes na Prática #13 | ")
+    assert ROT["publicacao"]["tiktok"]["legenda"].startswith("Redes na Prática #13 | ")   # prefixo pedido em 08/12
+
+
+def test_ordem_das_cenas_segue_o_roteiro_do_usuario_com_a_redundancia():
+    """Gancho, construção, infraestrutura, o 'mas espera', o cérebro, os testes de redundância, revelação e CTA."""
+    ids = [c["id"] for c in CENAS]
+    assert ids == ["gancho", "terreno", "predio", "gerador", "clima", "duto", "rack", "equip", "dio", "fibra", "espera",
+                   "cerebro", "operadoras", "noc", "teste_link", "teste_energia", "revela", "final"]
+    m = re.search(r"const ORDEM = \[([^\]]+)\]", JS)
+    assert [x.strip(" '") for x in m.group(1).split(",")] == ids
+
+
+def test_palavras_que_disparam_pecas_estao_na_fala():
+    """Cada peça surge no instante da palavra (quando(seg, palavra)); a palavra tem de existir na fala da cena dela."""
+    falas = {c["id"]: " " + _n(c["text"]) + " " for c in CENAS}
+    for cena, palavra in re.findall(r"peca\([^,]+, '([a-z_]+)', '([a-z]+)'", JS):
+        assert f" {palavra} " in falas[cena], (cena, palavra)
+    for cena, chaves in {"gancho": ["zero"], "teste_link": ["rompe", "desvia", "continua"], "teste_energia": ["cair", "gerador", "desliga"],
+                         "revela": ["precisa"], "final": ["segue"]}.items():
+        for k in chaves:
+            assert f" {k} " in falas[cena], (cena, k)
+
+
+def test_dois_caminhos_de_fibra_e_testes_de_redundancia():
+    """Redundância (pedido de 08/12): dois postes em lados opostos, dois dutos, o caminho A rompe e o B assume;
+    a rua cai, o nobreak segura e o gerador liga."""
+    assert "POSTE_A" in JS and "POSTE_B" in JS and "FIBRAS.dutoA" in JS and "FIBRAS.dutoB" in JS
+    assert "desenhaPainel('link'" in JS and "desenhaPainel('energia'" in JS
+    assert "'ASSUMIU'" in JS and "'NO AR'" in JS and "'SEGURA'" in JS and "'LIGADO'" in JS
+    assert "dois caminhos" in _n(next(c["text"] for c in CENAS if c["id"] == "duto"))
+
+
+def test_cena_em_codigo_sem_sorteio_e_com_auditoria():
+    """3D só em código (sem GLB/GLTF/OBJ), sem Math.random, CTA escrito e auditoria de colisões para o prints_cena."""
+    assert not re.search(r"['\"][^'\"]*\.(glb|gltf|obj)['\"]", JS, re.I) and "Math.random" not in JS
+    assert "M3.auditoria = function" in JS and "'SIGA'" in JS and "redes na prática!" in JS
+    assert "window.VIDEO3D.redes13dc = M3" in JS
+
+
+def test_sons_pedidos_pelas_cenas_existem_e_soam():
+    """Efeitos de construção (encaixe, energia ligando, pulso) existem, não são mudos e não estouram."""
+    for c in CENAS:
+        for so in c["params"].get("sons") or []:
+            assert so["som"] in audio.SONS, so
+            assert f" {_n(so['palavra']).strip()} " in " " + _n(c["text"]) + " ", (c["id"], so)
+    for nome in ("encaixe", "liga", "pulso"):
+        x = audio.SONS[nome]()
+        assert x.dtype == np.float32 and 0.02 < np.abs(x).max() < 0.5, nome

@@ -158,7 +158,37 @@ def batida() -> np.ndarray:
     return ((grave + estalo) * 0.32).astype(np.float32)
 
 
-SONS = {"tic": tic, "pop": pop, "batida": batida}   # efeitos que uma cena pode pedir em params.sons
+def encaixe() -> np.ndarray:
+    """Peça de metal encaixando no lugar (#13, construção do datacenter): clunk grave + estalo metálico curto."""
+    L = int(0.18 * SR)
+    t = np.arange(L) / SR
+    grave = np.sin(2 * np.pi * (90 + 140 * np.exp(-t * 60)) * t) * np.exp(-t * 34)
+    metal = (np.sin(2 * np.pi * 2300 * t) + 0.6 * np.sin(2 * np.pi * 3470 * t)) * np.exp(-t * 90) * 0.35
+    ruido = np.random.default_rng(11).standard_normal(L) * np.exp(-t * 300) * 0.4
+    return ((grave + metal + ruido) * 0.22).astype(np.float32)
+
+
+def liga() -> np.ndarray:
+    """Energia ligando (equipamento acendendo): zumbido que sobe de 80 a 420 Hz e um bip no fim."""
+    L = int(0.6 * SR)
+    t = np.arange(L) / SR
+    fq = 80 + 340 * (t / t[-1]) ** 1.6
+    zum = np.sin(2 * np.pi * np.cumsum(fq) / SR) * np.clip(t / 0.08, 0, 1) * np.exp(-np.clip(t - 0.45, 0, None) * 30)
+    bip = np.sin(2 * np.pi * 1760 * t) * ((t > 0.47) & (t < 0.56)) * 0.5
+    return ((zum * 0.6 + bip) * 0.14).astype(np.float32)
+
+
+def pulso() -> np.ndarray:
+    """Pulso eletrônico (dado correndo na fibra): dois blips curtos e agudos."""
+    L = int(0.16 * SR)
+    t = np.arange(L) / SR
+    b1 = np.sin(2 * np.pi * 2600 * t) * np.exp(-t * 120)
+    t2 = np.clip(t - 0.07, 0, None)
+    b2 = np.sin(2 * np.pi * 3400 * t2) * np.exp(-t2 * 120) * (t >= 0.07)
+    return ((b1 + 0.8 * b2) * 0.1).astype(np.float32)
+
+
+SONS = {"tic": tic, "pop": pop, "batida": batida, "encaixe": encaixe, "liga": liga, "pulso": pulso}   # efeitos que uma cena pode pedir em params.sons
 
 
 def musica_em_loop(wav: Path, n: int, inicio: float = 0.2, xfade: float = 2.0) -> np.ndarray:
