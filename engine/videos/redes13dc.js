@@ -71,8 +71,8 @@
     R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
     const cv = R.domElement; cv.id = 'gl3d'; Object.assign(cv.style, { position: 'absolute', left: '0', top: '0', width: W + 'px', height: H + 'px' }); stage.appendChild(cv);
     S = new THREE.Scene();
-    S.fog = new THREE.Fog(0x070b14, 28, 70);
-    C = new THREE.PerspectiveCamera(PORT ? 44 : 34, W / H, 0.05, 200); S.add(C);
+    S.fog = new THREE.Fog(0x070b14, 70, 160);
+    C = new THREE.PerspectiveCamera(PORT ? 52 : 36, W / H, 0.05, 260);   // vertical: largura útil pequena, lente mais aberta S.add(C);
     if (PORT) C.setViewOffset(W, H, 0, -H * 0.08, W, H);   // o assunto fica um pouco abaixo do centro (título em cima)
     if (window.THREEX && THREEX.RoomEnvironment) { const pm = new THREE.PMREMGenerator(R); S.environment = pm.fromScene(new THREEX.RoomEnvironment(R), 0.04).texture; pm.dispose(); }
     fundo(); luzes(); bloco(); rua(); postes(); predio(); gerador(); clima(); dutos(); racks(); bandeja(); fibras(); noc(); operadoras(); energiaRua();
@@ -119,7 +119,6 @@
     GRAMA = m(new THREE.PlaneGeometry(w, d), std(0xffffff, { map: gt, roughness: 0.95, transparent: true, opacity: 1 }), 0, 0, 0);
     GRAMA.rotation.x = -Math.PI / 2; GRAMA.receiveShadow = true;
     // borda: grama dobrando na quina (faixa fina)
-    rotulo('TERRENO', V(0, 0.6, 7.2), 'terreno', CORES.verde);
   }
   function rua() {   // rua na frente do terreno e calçada
     const asf = tex(256, 256, (g) => { g.fillStyle = '#2a2c30'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 1500; i++) { g.fillStyle = hash(i) > 0.5 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.2)'; g.fillRect(hash(i + 1) * 256, hash(i + 2) * 256, 2, 2); }
@@ -153,7 +152,7 @@
     const pisoT = tex(256, 256, (g) => { g.fillStyle = '#c9ccd1'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#8d939b'; g.lineWidth = 6; g.strokeRect(0, 0, 256, 256); for (let i = 0; i < 400; i++) { g.fillStyle = 'rgba(0,0,0,.04)'; g.fillRect(hash(i) * 256, hash(i + 1) * 256, 2, 2); } }, [(INT.x1 - INT.x0) / 0.6, (INT.z1 - INT.z0) / 0.6]);
     const piso = m(new THREE.PlaneGeometry(INT.x1 - INT.x0 + 0.2, INT.z1 - INT.z0 + 0.2), std(0xffffff, { map: pisoT, roughness: 0.5, metalness: 0.1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), 0, PISO + 0.001, 0);
     piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; peca(piso, 'predio', 'paredes', 'escala');
-    const reboco = std(0xe9e6df, { roughness: 0.9 }), faixa = std(CORES.ciano, { roughness: 0.4, emissive: CORES.ciano, emissiveIntensity: 0.25 });
+    const reboco = std(0xcfcabf, { roughness: 0.9 }), faixa = std(CORES.ciano, { roughness: 0.4, emissive: CORES.ciano, emissiveIntensity: 0.25 });
     const hW = PAREDE.h, y0 = PISO, e = PAREDE.e;
     const parede = (w, d, x, z, nome) => { const g = new THREE.Group(); g.position.set(x, y0, z); S.add(g);
       m(new THREE.BoxGeometry(w, hW, d), reboco, 0, hW / 2, 0, g); m(new THREE.BoxGeometry(w + 0.004, 0.18, d + 0.004), faixa, 0, hW - 0.35, 0, g);   // faixa ciano da marca
@@ -183,7 +182,6 @@
     [[0, LAJE.z0 - 0.0, LAJE.x1 - LAJE.x0 + 0.1, 0.12], [0, LAJE.z1, LAJE.x1 - LAJE.x0 + 0.1, 0.12]].forEach(([x, z, w, d]) => m(new THREE.BoxGeometry(w, 0.3, d), reboco, x, 0.33, z, TETO));
     [LAJE.x0, LAJE.x1].forEach(x => m(new THREE.BoxGeometry(0.12, 0.3, LAJE.z1 - LAJE.z0), reboco, x, 0.33, 0, TETO));
     sombra(TETO, true); peca(TETO, 'predio', 'teto', 'cai');
-    rotulo('PAREDES · TETO · PORTA', V(0, 4.3, 3.4), 'predio', CORES.ciano);
     // luminárias do teto (acendem com a sala)
     for (let i = 0; i < 3; i++) { const l = new THREE.PointLight(0xe8f1ff, 0, 7, 1.6); l.position.set(-2.6 + i * 2.6, 2.75, 0.2); S.add(l); LUZES_SALA.push(l);
       const pl = m(new THREE.BoxGeometry(1.2, 0.03, 0.3), bas(0xe8f1ff), -2.6 + i * 2.6, PISO + hW - 0.02, 0.2); peca(pl, 'predio', 'teto', 'escala'); pl.userData.lampada = true; LUZES_SALA.push(pl); }
@@ -212,7 +210,6 @@
     const cab = tubo([V(GER.x + GER.w / 2, 0.2, GER.z), V(GER.x + GER.w / 2 + 0.4, 0.04, GER.z), V(LAJE.x0 - 0.05, 0.04, GER.z - 0.4), V(LAJE.x0 - 0.01, 0.5, GER.z - 0.4)], 0.035, std(0x15171b), null, 40);
     peca(cab, 'gerador', 'gerador', 'escala');
     M3._ger = { g, led, escape: V(GER.x + GER.w / 2 - 0.35, GER.h + 0.6, GER.z - 0.3) };
-    rotulo('GERADOR', V(GER.x, GER.h + 1.0, GER.z), 'gerador', CORES.ambar);
   }
   // ---------------------------------------------------------------- climatização: condensadoras atrás, evaporadoras na parede esquerda
   function clima() {
@@ -234,7 +231,6 @@
       peca(e, 'clima', 'climatizacao', 'cai');
       for (let k = 0; k < 14; k++) { const s = glow(0x9fe6ff, 0.12, 0); S.add(s); AR.push({ s, z, f: hash(k * 7.7 + z) }); }
     });
-    rotulo('CLIMATIZAÇÃO', V(-0.9, 1.9, LAJE.z0 - 0.8), 'clima', CORES.ciano);
   }
   // ---------------------------------------------------------------- dois dutos enterrados (laranja, PEAD) de lados opostos
   function dutos() {
@@ -246,7 +242,7 @@
     peca(ta, 'duto', 'dois', 'escala'); peca(tb, 'duto', 'diferentes', 'escala');
     // caixas de passagem no piso (tampa com borda ciano)
     [CX_A, CX_B].forEach((p, i) => { const c = m(new THREE.BoxGeometry(0.5, 0.012, 0.5), std(0x2a2f37, { metalness: 0.5 }), p.x, PISO + 0.007, p.z); peca(c, 'duto', i ? 'diferentes' : 'dois', 'escala'); });
-    rotulo('CAMINHO A', V(5.9, 1.2, 4.0), 'duto', CORES.ambar); rotulo('CAMINHO B', V(-7.0, 1.2, -4.4), 'duto', CORES.ambar);
+    rotulo('CAMINHO A', V(6.2, 1.6, 4.2), 'duto', CORES.ambar, 1.6); rotulo('CAMINHO B', V(-7.2, 1.6, -4.4), 'duto', CORES.ambar, 1.6);
     M3._dutos = { a, b };
   }
 
@@ -314,10 +310,6 @@
     ledsEm(r2, 0.86, 1.6, 60, 'rede', 'equip'); ledsEm(r3, 1.26, 1.52, 24, 'dio', 'fibra'); ledsEm(r4, 0.97, 1.4, 50, 'borda', 'cerebro');
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(LEDS.pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(LEDS.cor, 3));
     LEDS.obj = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.028, map: GLOW, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); S.add(LEDS.obj);
-    rotulo('RACK + NOBREAK', V(RACK.xs[0], 2.55, RACK.zf + 0.2), 'rack', CORES.verde);
-    rotulo('SWITCHES · ROTEADORES', V(RACK.xs[1], 2.55, RACK.zf + 0.2), 'equip', CORES.ciano);
-    rotulo('DIO', V(RACK.xs[2], 2.55, RACK.zf + 0.2), 'dio', CORES.ambar);
-    rotulo('ROTEADOR DE BORDA', V(RACK.xs[3], 2.55, RACK.zf + 0.2), 'cerebro', CORES.ciano);
   }
   function bandeja() {   // eletrocalha aramada sobre os racks, até as duas paredes
     const arame = std(0x8d96a3, { metalness: 0.8, roughness: 0.35 }), g = new THREE.Group(); S.add(g);
@@ -366,7 +358,6 @@
     m(RB(0.48, 0.08, 0.46, 0.03), std(0x1b2533), 0, 0.46, 0, cad); m(RB(0.46, 0.55, 0.07, 0.03), std(0x1b2533), 0, 0.78, 0.2, cad);
     sombra(g, true); peca(g, 'noc', 'monitore', 'cai');
     M3._noc = g;
-    rotulo('NOC · MONITORAMENTO', V(NOC.x, 1.75, NOC.z), 'noc', CORES.verde);
   }
   function desenhaTelas(t, estado) {   // estado: { linkA, linkB, rua, ok }
     const g = TELAS.g, w = 1536, h = 512, P = 512;
@@ -402,7 +393,7 @@
   // ---------------------------------------------------------------- operadoras (etiquetas na ponta dos cabos aéreos)
   function operadoras() {
     [['OPERADORA A', FIBRAS.aereaA.getPointAt(0).clone().add(V(-0.6, 1.4, 0))], ['OPERADORA B', FIBRAS.aereaB.getPointAt(0).clone().add(V(0.8, 1.4, 0))]].forEach(([n, p], i) => {
-      const s = rotulo(n, p, 'operadoras', i ? CORES.verde : CORES.ciano, 1.25); s.userData.fica = true; OPER.push(s); });
+      const s = rotulo(n, p, 'operadoras', i ? CORES.verde : CORES.ciano, 1.9); s.userData.fica = true; OPER.push(s); });
   }
   // energia da rua: cabo do poste da frente ao prédio (quadro de medição na parede direita)
   function energiaRua() {
@@ -522,41 +513,43 @@
   // ---------------------------------------------------------------- câmera: um plano por cena
   const cam = (pos, alvo) => ({ pos, alvo });
   const mist = (a, b, k) => cam(a.pos.clone().lerp(b.pos, k), a.alvo.clone().lerp(b.alvo, k));
-  const frenteRack = (i, dist, dy) => cam(V(RACK.xs[i] + 0.15, PISO + 1.35 + (dy || 0), RACK.zf + dist), V(RACK.xs[i], PISO + 1.15 + (dy || 0) * 0.5, RACK.zf - 0.3));
-  const SALA = cam(V(0.6, 3.1, 6.6), V(0, 1.1, -1.2));
-  const ALTO = cam(V(9.5, 11.5, 14.5), V(0, -0.2, 0.2));
+  const frenteRack = (i, dist, dy) => cam(V(RACK.xs[i] + 0.2, PISO + 1.45 + (dy || 0), RACK.zf + dist), V(RACK.xs[i], PISO + 1.05 + (dy || 0) * 0.5, RACK.zf - 0.3));
+  const SALA = cam(V(0.4, 4.4, 9.8), V(0, 0.9, -1.0));          // sala inteira em corte (racks + NOC)
+  const SALA_LONGE = cam(V(0.8, 6.2, 13.5), V(0, 0.8, -0.6));
+  const ALTO = cam(V(15, 24, 27), V(-1, -0.6, 0));             // bloco inteiro com os dois postes
+  const MUITO_ALTO = cam(V(3, 29, 36), V(-1, 0, -0.5));        // bloco + cabos das operadoras
   function plano(id, lt, d) {
     const u = clamp(lt / d), s = ease(u);
     switch (id) {
       case 'gancho': {
-        if (lt >= M3._tCorte) { const a = 0.6 + 0.25 * clamp((lt - M3._tCorte) / 2); return cam(V(Math.sin(a) * 19, 9.5, Math.cos(a) * 19), V(0, -0.4, 0)); }
-        const k = ease(clamp((lt - 0.6) / Math.max(0.6, M3._tCorte - 0.9)));
-        return mist(SALA, frenteRack(3, 0.75, 0.05), k);
+        if (lt >= M3._tCorte) { const a = 0.6 + 0.2 * clamp((lt - M3._tCorte) / 2); return cam(V(Math.sin(a) * 33, 21, Math.cos(a) * 33), V(0, -1.2, 0)); }
+        const k = ease(clamp((lt - 0.5) / Math.max(0.6, M3._tCorte - 0.8)));
+        return mist(SALA, frenteRack(3, 1.25, 0.05), k);
       }
-      case 'terreno': { const a = 0.85 - 0.35 * s; return cam(V(Math.sin(a) * 18, 9, Math.cos(a) * 18), V(0, -0.5, 0)); }
-      case 'predio': return cam(V(10.5 - 2 * s, 6.5, 12 - 1.5 * s), V(0, 1.4, 0));
-      case 'gerador': return cam(V(GER.x - 3.6 + 1.2 * s, 2.9, GER.z + 5.4 - 0.8 * s), V(GER.x + 0.4, 0.9, GER.z));
-      case 'clima': return cam(V(-5.5 + 2 * s, 3.6, LAJE.z0 - 6.6), V(-0.9, 1.0, LAJE.z0 - 0.4));
-      case 'duto': return mist(ALTO, cam(V(4, 13.5, 13), V(-0.5, -0.4, -0.5)), s);
-      case 'rack': return mist(SALA, frenteRack(0, 1.9), s);
-      case 'equip': return mist(frenteRack(0, 1.9), frenteRack(1, 1.55), ease(clamp(lt / 0.8)));
-      case 'dio': return mist(frenteRack(1, 1.55), frenteRack(2, 1.1, 0.12), ease(clamp(lt / 0.8)));
-      case 'fibra': return mist(cam(V(9, 6.5, 9.5), V(1.2, 0.3, -0.6)), cam(V(7.5, 5.5, 8), V(1.5, 0.6, -0.8)), s);
-      case 'espera': return mist(frenteRack(2, 1.6), SALA, s);
-      case 'cerebro': return mist(SALA, frenteRack(3, 1.05, 0.0), ease(clamp(lt / 1.0)));
-      case 'operadoras': return mist(cam(V(0, 15, 17), V(0, 0, -0.6)), cam(V(-2, 14, 16.5), V(-0.5, 0, -0.8)), s);
-      case 'noc': return cam(V(NOC.x + 0.2 - 0.3 * s, PISO + 1.5, NOC.z + 1.9 - 0.4 * s), V(NOC.x, PISO + 1.05, NOC.z - 0.2));
-      case 'teste_link': return mist(cam(V(2, 15, 17.5), V(0, 0, -0.5)), cam(V(4, 13, 15), V(1, 0, 0)), s);
+      case 'terreno': { const a = 0.8 - 0.3 * s; return cam(V(Math.sin(a) * 32, 20, Math.cos(a) * 32), V(0, -1.2, 0)); }
+      case 'predio': return cam(V(14 - 2 * s, 9, 17 - 2 * s), V(0, 1.2, 0));
+      case 'gerador': return cam(V(GER.x - 5 + 1.5 * s, 3.6, GER.z + 9.5 - 1.5 * s), V(GER.x + 0.6, 0.9, GER.z));
+      case 'clima': return cam(V(-4.5 + 2 * s, 5, LAJE.z0 - 11.5), V(-0.9, 0.9, LAJE.z0 - 0.4));
+      case 'duto': return mist(ALTO, cam(V(9, 26, 26), V(-1, -0.8, -0.5)), s);
+      case 'rack': return mist(SALA, frenteRack(0, 2.5), s);
+      case 'equip': return mist(frenteRack(0, 2.5), frenteRack(1, 2.2), ease(clamp(lt / 0.8)));
+      case 'dio': return mist(frenteRack(1, 2.2), frenteRack(2, 1.7, 0.1), ease(clamp(lt / 0.8)));
+      case 'fibra': return mist(cam(V(14, 12, 17), V(1.5, 0.2, 0)), cam(V(12, 10, 15), V(1.2, 0.4, -0.4)), s);
+      case 'espera': return mist(frenteRack(2, 2.2), SALA, s);
+      case 'cerebro': return mist(SALA, frenteRack(3, 1.8), ease(clamp(lt / 1.0)));
+      case 'operadoras': return mist(MUITO_ALTO, cam(V(-1, 27, 33), V(-1, 0, -0.6)), s);
+      case 'noc': return cam(V(NOC.x + 0.3 - 0.3 * s, PISO + 2.0, NOC.z + 4.2 - 0.6 * s), V(NOC.x, PISO + 0.95, NOC.z - 0.2));
+      case 'teste_link': return mist(MUITO_ALTO, cam(V(6, 26, 32), V(0, 0, 0)), s);
       case 'teste_energia': {   // primeiro o nobreak segurando (sala na penumbra), depois o gerador ligando lá fora
-        const tg = quando(M3._seg, 'gerador') - 0.3, ger = cam(V(GER.x - 3.2, 2.7, GER.z + 5.0), V(GER.x + 0.5, 0.9, GER.z));
-        return lt < tg ? frenteRack(0, 1.8) : mist(frenteRack(0, 1.8), ger, ease((lt - tg) / 0.6));
+        const tg = quando(M3._seg, 'gerador') - 0.3, ger = cam(V(GER.x - 4.5, 3.4, GER.z + 9), V(GER.x + 0.6, 0.9, GER.z));
+        return lt < tg ? frenteRack(0, 2.5) : mist(frenteRack(0, 2.5), ger, ease((lt - tg) / 0.6));
       }
       case 'revela': {
         const kf = M3._tFora;
-        if (lt < kf) return mist(frenteRack(1, 1.4), cam(V(0.5, 3.6, 8.8), V(0, 1.0, -1.0)), ease(lt / kf));
-        return cam(V(11.5 - 1.5 * clamp((lt - kf) / 3), 5.2, 13), V(-0.5, 1.4, 0));
+        if (lt < kf) return mist(frenteRack(1, 2.2), SALA_LONGE, ease(lt / kf));
+        return cam(V(17 - 2 * clamp((lt - kf) / 3), 9, 21), V(-0.8, 1.0, 0));
       }
-      case 'final': return mist(SALA, frenteRack(3, 1.25), ease(clamp(lt / (d * 0.7))));
+      case 'final': return mist(SALA, frenteRack(3, 1.9), ease(clamp(lt / (d * 0.7))));
       default: return SALA;
     }
   }

@@ -74,3 +74,12 @@ def test_sons_pedidos_pelas_cenas_existem_e_soam():
     for nome in ("encaixe", "liga", "pulso"):
         x = audio.SONS[nome]()
         assert x.dtype == np.float32 and 0.02 < np.abs(x).max() < 0.5, nome
+
+
+def test_enquadramento_vertical_e_sem_etiquetas_sobre_o_titulo():
+    """Prints de 08/12: na tela vertical a largura útil é pequena e as câmeras cortavam o terreno e o prédio; as
+    etiquetas 3D brigavam com o título. Lente 52° no vertical, planos abertos longe e só as etiquetas dos caminhos
+    e das operadoras (o título já nomeia as outras peças)."""
+    assert "PerspectiveCamera(PORT ? 52 : 36" in JS
+    assert "const MUITO_ALTO = cam(V(3, 29, 36)" in JS and "const SALA = cam(V(0.4, 4.4, 9.8)" in JS
+    assert re.findall(r"rotulo\('([^']+)'", JS) == ["CAMINHO A", "CAMINHO B"]
