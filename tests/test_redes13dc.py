@@ -83,3 +83,12 @@ def test_enquadramento_vertical_e_sem_etiquetas_sobre_o_titulo():
     assert "PerspectiveCamera(PORT ? 52 : 36" in JS
     assert "const MUITO_ALTO = cam(V(3, 29, 36)" in JS and "const SALA = cam(V(0.4, 4.4, 9.8)" in JS
     assert re.findall(r"rotulo\('([^']+)'", JS) == ["CAMINHO A", "CAMINHO B"]
+
+
+def test_close_do_rack_cabe_abaixo_do_titulo_e_x_do_rompimento_visivel():
+    """Prints 2 (08/12): no close o rack de 2 m enchia a tela e o topo (onde ficam switches e DIO) sumia atrás do
+    título; o X do rompimento ficava minúsculo no plano alto. Câmera do rack recuada (+1,3 m) e mirando acima do
+    meio; X com o dobro do tamanho e o teste do link mais perto."""
+    assert "RACK.zf + dist + 1.3), V(RACK.xs[i], PISO + 1.6" in JS
+    assert "CORTE.scale.set(2.6, 2.6, 1)" in JS
+    assert "case 'teste_link': return mist(MUITO_ALTO, cam(V(5, 21, 26)" in JS

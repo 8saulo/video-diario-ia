@@ -338,7 +338,7 @@
     for (let i = 0; i < 90; i++) { const s = glow(0x7fe8ff, 0.16, 0); s.material.fog = false; S.add(s); PULSOS.push(s); }
     // marca do corte (X vermelho) no caminho A, no poste da frente
     const k = canvasTex(256, 256); k.g.strokeStyle = '#ff5a4d'; k.g.lineWidth = 34; k.g.lineCap = 'round'; k.g.beginPath(); k.g.moveTo(60, 60); k.g.lineTo(196, 196); k.g.moveTo(196, 60); k.g.lineTo(60, 196); k.g.stroke(); k.t.needsUpdate = true;
-    CORTE = new THREE.Sprite(new THREE.SpriteMaterial({ map: k.t, transparent: true, opacity: 0, depthTest: false, fog: false })); CORTE.scale.set(1.3, 1.3, 1); CORTE.renderOrder = 25;
+    CORTE = new THREE.Sprite(new THREE.SpriteMaterial({ map: k.t, transparent: true, opacity: 0, depthTest: false, fog: false })); CORTE.scale.set(2.6, 2.6, 1); CORTE.renderOrder = 25;
     CORTE.position.copy(FIBRAS.aereaA.getPointAt(0.25)); S.add(CORTE);
   }
   // ---------------------------------------------------------------- NOC: mesa com 3 monitores (painel de monitoramento) e cadeira
@@ -392,7 +392,7 @@
   }
   // ---------------------------------------------------------------- operadoras (etiquetas na ponta dos cabos aéreos)
   function operadoras() {
-    [['OPERADORA A', FIBRAS.aereaA.getPointAt(0).clone().add(V(-0.6, 1.4, 0))], ['OPERADORA B', FIBRAS.aereaB.getPointAt(0).clone().add(V(0.8, 1.4, 0))]].forEach(([n, p], i) => {
+    [['OPERADORA A', FIBRAS.aereaA.getPointAt(0).clone().add(V(-2.2, 1.4, -1.0))], ['OPERADORA B', FIBRAS.aereaB.getPointAt(0).clone().add(V(2.4, 1.4, 1.0))]].forEach(([n, p], i) => {
       const s = rotulo(n, p, 'operadoras', i ? CORES.verde : CORES.ciano, 1.9); s.userData.fica = true; OPER.push(s); });
   }
   // energia da rua: cabo do poste da frente ao prédio (quadro de medição na parede direita)
@@ -513,7 +513,8 @@
   // ---------------------------------------------------------------- câmera: um plano por cena
   const cam = (pos, alvo) => ({ pos, alvo });
   const mist = (a, b, k) => cam(a.pos.clone().lerp(b.pos, k), a.alvo.clone().lerp(b.alvo, k));
-  const frenteRack = (i, dist, dy) => cam(V(RACK.xs[i] + 0.2, PISO + 1.45 + (dy || 0), RACK.zf + dist), V(RACK.xs[i], PISO + 1.05 + (dy || 0) * 0.5, RACK.zf - 0.3));
+  // rack inteiro abaixo do título (~40% a ~95% da altura): câmera recuada e mirando acima do meio do rack
+  const frenteRack = (i, dist, dy) => cam(V(RACK.xs[i] + 0.25, PISO + 1.55 + (dy || 0), RACK.zf + dist + 1.3), V(RACK.xs[i], PISO + 1.6 + (dy || 0) * 0.5, RACK.zf - 0.3));
   const SALA = cam(V(0.4, 4.4, 9.8), V(0, 0.9, -1.0));          // sala inteira em corte (racks + NOC)
   const SALA_LONGE = cam(V(0.8, 6.2, 13.5), V(0, 0.8, -0.6));
   const ALTO = cam(V(15, 24, 27), V(-1, -0.6, 0));             // bloco inteiro com os dois postes
@@ -539,7 +540,7 @@
       case 'cerebro': return mist(SALA, frenteRack(3, 1.8), ease(clamp(lt / 1.0)));
       case 'operadoras': return mist(MUITO_ALTO, cam(V(-1, 27, 33), V(-1, 0, -0.6)), s);
       case 'noc': return cam(V(NOC.x + 0.3 - 0.3 * s, PISO + 2.0, NOC.z + 4.2 - 0.6 * s), V(NOC.x, PISO + 0.95, NOC.z - 0.2));
-      case 'teste_link': return mist(MUITO_ALTO, cam(V(6, 26, 32), V(0, 0, 0)), s);
+      case 'teste_link': return mist(MUITO_ALTO, cam(V(5, 21, 26), V(1.2, -0.4, 0.6)), s);
       case 'teste_energia': {   // primeiro o nobreak segurando (sala na penumbra), depois o gerador ligando lá fora
         const tg = quando(M3._seg, 'gerador') - 0.3, ger = cam(V(GER.x - 4.5, 3.4, GER.z + 9), V(GER.x + 0.6, 0.9, GER.z));
         return lt < tg ? frenteRack(0, 2.5) : mist(frenteRack(0, 2.5), ger, ease((lt - tg) / 0.6));
