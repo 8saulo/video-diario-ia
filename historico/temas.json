@@ -563,5 +563,18 @@
     "referencia": "",
     "youtube": "LDPaVdZCwfM",
     "titulo": "Redes na Prática #11 | VLAN na prática #shorts"
+  },
+  {
+    "data": "2026-12-08",
+    "tema": "Cabo de rede que negocia 100 Mbps em vez de 1 Gbps: 4 pares, pares rompidos, categoria do cabo e crimpagem",
+    "tema_pesquisa": "",
+    "slug": "redes12_cabo_100_1000",
+    "paleta": "redes",
+    "formato": "curto",
+    "categoria": "",
+    "serie": "redes",
+    "episodio": 12,
+    "gancho": "Plano de quinhentos mega e o cabo trava em noventa e quatro? O culpado quase sempre é o próprio cabo de rede.",
+    "referencia": ""
   }
 ]

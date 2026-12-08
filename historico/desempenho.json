@@ -218,11 +218,11 @@
     "titulo": "Redes na Prática #02 | Atenuação: onde o sinal se perde #shorts",
     "data": "2026-11-26",
     "gancho": "Onde o sinal óptico se perde no caminho?",
-    "atualizado": "2026-12-07"
+    "atualizado": "2026-12-08"
   },
   "AWlqnDfrlDw": {
     "video": "AWlqnDfrlDw",
-    "views": 2,
+    "views": 3,
     "averageViewDuration": 178,
     "averageViewPercentage": 126.92000000000002,
     "likes": 0,
@@ -231,20 +231,20 @@
     "titulo": "Redes na Prática #07 | OTDR: lendo o gráfico #shorts",
     "data": "2026-12-03",
     "gancho": "A fibra rompeu, e são três quilômetros de cabo nos postes. Onde foi? Com o OTDR, você descobre sem caçar poste por poste",
-    "atualizado": "2026-12-07"
+    "atualizado": "2026-12-08"
   },
   "CL_jBbW308U": {
     "video": "CL_jBbW308U",
-    "views": 1,
-    "averageViewDuration": 0,
-    "averageViewPercentage": 0,
+    "views": 2,
+    "averageViewDuration": 40,
+    "averageViewPercentage": 27.97,
     "likes": 0,
     "subscribersGained": 0,
     "tema": "Como medir potência óptica com power meter: comprimento de onda certo, conector limpo e valores de RX na ONU",
     "titulo": "Redes na Prática #06 | Medindo com power meter #shorts",
     "data": "2026-12-02",
     "gancho": "Cliente reclamando de internet lenta? Antes de mexer no roteador, meça a luz. Bora usar o power meter do jeito certo.",
-    "atualizado": "2026-12-07"
+    "atualizado": "2026-12-08"
   },
   "lVItrA5zsp4": {
     "video": "lVItrA5zsp4",
@@ -257,11 +257,11 @@
     "titulo": "Redes na Prática #03 | Splitter: 1:8 #shorts",
     "data": "2026-11-28",
     "gancho": "Uma única fibra sai da OLT e chega a até cento e vinte e oito casas.",
-    "atualizado": "2026-12-07"
+    "atualizado": "2026-12-08"
   },
   "vTDaTiglo9M": {
     "video": "vTDaTiglo9M",
-    "views": 1,
+    "views": 0,
     "averageViewDuration": 0,
     "averageViewPercentage": 0,
     "likes": 0,
@@ -270,19 +270,45 @@
     "titulo": "Alucinações na IA: 94% duvidam e erros chocantes #shorts",
     "data": "2026-12-03",
     "gancho": "A IA alucina. Você notaria?",
-    "atualizado": "2026-12-06"
+    "atualizado": "2026-12-08"
   },
   "_cZu4Ki70a8": {
     "video": "_cZu4Ki70a8",
-    "views": 4,
-    "averageViewDuration": 0,
-    "averageViewPercentage": 0,
+    "views": 6,
+    "averageViewDuration": 8,
+    "averageViewPercentage": 9.28,
     "likes": 0,
     "subscribersGained": 0,
     "tema": "Potência óptica em dBm: significado, valores negativos e relação com mW",
     "titulo": "Redes na Prática #01 | Potência óptica: o que é dBm #shorts",
     "data": "2026-11-24",
     "gancho": "Qual a diferença entre zero e menos dez dBm?",
-    "atualizado": "2026-12-07"
+    "atualizado": "2026-12-08"
+  },
+  "VTtQjtsjaH4": {
+    "video": "VTtQjtsjaH4",
+    "views": 1,
+    "averageViewDuration": 58,
+    "averageViewPercentage": 86.62,
+    "likes": 0,
+    "subscribersGained": 0,
+    "tema": "Wi-Fi em casa: do problema à solução com rede mesh",
+    "titulo": "Wi-Fi fraco no quarto? Veja o sinal atravessando a casa #shorts",
+    "data": "2026-11-23",
+    "gancho": "Você já passou por isso? O Wi-Fi funciona perfeitamente na sala...",
+    "atualizado": "2026-12-08"
+  },
+  "fnNV6eB7Hlw": {
+    "video": "fnNV6eB7Hlw",
+    "views": 1,
+    "averageViewDuration": 107,
+    "averageViewPercentage": 81.99,
+    "likes": 0,
+    "subscribersGained": 0,
+    "tema": "LEDs da ONU: PON piscando, PON aceso e LOS vermelho, o que cada estado indica e o primeiro teste",
+    "titulo": "Redes na Prática #08 | ONU: LED PON e LOS #shorts",
+    "data": "2026-12-04",
+    "gancho": "Cliente sem internet e a ONU cheia de luzinha. Antes de trocar qualquer coisa, leia os LEDs: eles já dizem onde está o p",
+    "atualizado": "2026-12-08"
   }
 }
