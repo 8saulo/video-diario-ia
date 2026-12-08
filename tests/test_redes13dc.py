@@ -107,3 +107,14 @@ def test_tela_do_noc_e_painel_concordam_e_rompimento_fica_abaixo_do_painel():
     teste mira acima do bloco, que desce para baixo do painel."""
     assert "const tc = quando(seg, 'cair')," in JS
     assert "cam(V(8, 21, 26), V(3.2, 3.6, 1.4))" in JS
+
+
+def test_datacenter_fica_numa_cidade_e_nao_num_terreno_flutuante():
+    """Pedido de 08/12 ("quero a cidade inteira, não um terreno flutuante"): quarteirões em grade em volta do bloco,
+    ruas alinhadas com a rua da frente, casas baixas perto (câmeras passam por cima) e torres ao fundo; postes
+    levando os cabos das operadoras para longe; auditoria garante que nenhuma câmera fica dentro de prédio ou com
+    prédio na frente do alvo e que nenhum prédio invade a quadra do datacenter."""
+    assert "rua(); cidade(); postes();" in JS and "function cidade()" in JS
+    assert "out.predios_x_terreno" in JS and "out.cameras_livres_da_cidade" in JS
+    assert "if (anel < 1) h = 1.8 + 1.8 * k;" in JS   # vizinhas baixas
+    assert "linha([V(11, 0, 6.2)" in JS and "linha([V(-12.6, 0, -6.6)" in JS

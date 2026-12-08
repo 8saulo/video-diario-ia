@@ -71,11 +71,11 @@
     R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
     const cv = R.domElement; cv.id = 'gl3d'; Object.assign(cv.style, { position: 'absolute', left: '0', top: '0', width: W + 'px', height: H + 'px' }); stage.appendChild(cv);
     S = new THREE.Scene();
-    S.fog = new THREE.Fog(0x070b14, 70, 160);
+    S.fog = new THREE.Fog(0x070b14, 60, 150);   // a cidade some no horizonte
     C = new THREE.PerspectiveCamera(PORT ? 52 : 36, W / H, 0.05, 260); S.add(C);   // vertical: largura útil pequena, lente mais aberta (a câmera vai na cena: o painel HUD é filho dela)
     if (PORT) C.setViewOffset(W, H, 0, -H * 0.08, W, H);   // o assunto fica um pouco abaixo do centro (título em cima)
     if (window.THREEX && THREEX.RoomEnvironment) { const pm = new THREE.PMREMGenerator(R); S.environment = pm.fromScene(new THREEX.RoomEnvironment(R), 0.04).texture; pm.dispose(); }
-    fundo(); luzes(); bloco(); rua(); postes(); predio(); gerador(); clima(); dutos(); racks(); bandeja(); fibras(); noc(); operadoras(); energiaRua();
+    fundo(); luzes(); bloco(); rua(); cidade(); postes(); predio(); gerador(); clima(); dutos(); racks(); bandeja(); fibras(); noc(); operadoras(); energiaRua();
     PAINEL = painel(); POS = posProcesso();
     M3.on = true; return cv;
   };
@@ -89,7 +89,7 @@
     const s = m(new THREE.SphereGeometry(150, 32, 16), mat); s.renderOrder = -10; s.frustumCulled = false; M3._fundo = s;
     // pontos de "dados" ao longe (identidade: rede)
     const n = 500, pos = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) { const a = hash(i) * 6.283, r = 40 + hash(i + 3) * 60; pos[i * 3] = Math.cos(a) * r; pos[i * 3 + 1] = -8 + hash(i + 7) * 40; pos[i * 3 + 2] = Math.sin(a) * r; }
+    for (let i = 0; i < n; i++) { const a = hash(i) * 6.283, r = 40 + hash(i + 3) * 60; pos[i * 3] = Math.cos(a) * r; pos[i * 3 + 1] = 24 + hash(i + 7) * 30; /* no céu, acima dos prédios */ pos[i * 3 + 2] = Math.sin(a) * r; }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     S.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 0.5, map: GLOW, color: 0x19c3ff, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })));
   }
@@ -126,6 +126,77 @@
     const r = m(new THREE.PlaneGeometry(20, 1.6), std(0xffffff, { map: asf, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), 0, 0.012, 7.2); r.rotation.x = -Math.PI / 2; r.receiveShadow = true;
     const calc = m(new THREE.BoxGeometry(20, 0.08, 0.6), std(0x8b8f95, { roughness: 0.8 }), 0, 0.04, 6.1); calc.receiveShadow = true;
   }
+  // ---------------------------------------------------------------- cidade em volta (pedido de 08/12: "quero a cidade inteira, não um terreno flutuante")
+  // Quarteirões em grade com as ruas alinhadas à rua da frente (z 7,2) e às laterais (x ±12). Perto do datacenter só
+  // casas baixas (as câmeras passam por cima); prédios médios no segundo anel e torres ao fundo. A quadra da frente é
+  // uma praça e a de trás um estacionamento (as câmeras da sala e da climatização ficam nelas).
+  const CID = { xs: [-84, -66, -48, -30, -12, 12, 30, 48, 66, 84], zs: [-82.8, -64.8, -46.8, -28.8, -10.8, 7.2, 25.2, 43.2, 61.2, 79.2], meia: 1.2 };
+  function cidade() {
+    const chao = std(0x26292e, { roughness: 0.95 });
+    const X0 = -90, X1 = 90, Z0 = -88, Z1 = 85, y = -0.02;
+    // anel de chão em volta do bloco (sem cobrir o bloco: os dutos aparecem no raio X)
+    [[X0, X1, Z0, BLOCO.z0], [X0, X1, BLOCO.z1, Z1], [X0, BLOCO.x0, BLOCO.z0, BLOCO.z1], [BLOCO.x1, X1, BLOCO.z0, BLOCO.z1]].forEach(([a, b, c, d]) => {
+      const o = m(new THREE.PlaneGeometry(b - a, d - c), chao, (a + b) / 2, y, (c + d) / 2); o.rotation.x = -Math.PI / 2; o.receiveShadow = true; });
+    // faixas das ruas
+    const faixa = std(0xd9b23a, { roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    CID.zs.forEach(z => { for (let x = X0 + 2; x < X1 - 2; x += 4) { if (Math.abs(z - 7.2) < 0.1 && x > BLOCO.x0 - 2 && x < BLOCO.x1 + 2) continue;
+      const o = m(new THREE.PlaneGeometry(1.8, 0.1), faixa, x, y + 0.004, z); o.rotation.x = -Math.PI / 2; } });
+    CID.xs.forEach(x => { for (let z = Z0 + 2; z < Z1 - 2; z += 4) { if (Math.abs(x) < 13 && z > BLOCO.z0 - 1 && z < BLOCO.z1 + 1) continue;
+      const o = m(new THREE.PlaneGeometry(0.1, 1.8), faixa, x, y + 0.004, z); o.rotation.x = -Math.PI / 2; } });
+    // fachada com janelas (algumas acesas) e laje sem janela no canto (0,0) da textura
+    const jan = tex(256, 256, (g) => { g.fillStyle = '#c9ccd2'; g.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const k = hash(i * 7 + j * 13 + 1); g.fillStyle = k > 0.72 ? '#ffd58a' : (k > 0.6 ? '#7fdcff' : '#2b3442'); g.fillRect(14 + i * 62, 14 + j * 62, 40, 34); } });
+    const brilho = tex(256, 256, (g) => { g.fillStyle = '#000'; g.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const k = hash(i * 7 + j * 13 + 1); if (k > 0.6) { g.fillStyle = k > 0.72 ? '#ffb24a' : '#19c3ff'; g.fillRect(14 + i * 62, 14 + j * 62, 40, 34); } } });
+    [jan, brilho].forEach(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; });
+    const tons = [0xe6e8ec, 0xb9c3cf, 0x9aa8b8, 0xd8d2c6];
+    const mats = tons.map(c => std(c, { map: jan, emissive: 0xffffff, emissiveMap: brilho, emissiveIntensity: 0.55, roughness: 0.75 }));
+    const lotes = std(0x8b8f95, { roughness: 0.85 }), grama = std(0x3d6b2e, { roughness: 0.95 });
+    const geos = tons.map(() => ({ p: [], n: [], u: [] }));
+    const caixa = (x, z, w, d, h, k) => {   // prédio: caixa mesclada por material (poucas chamadas de desenho)
+      const g = new THREE.BoxGeometry(w, h, d).toNonIndexed(), P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, out = geos[k];
+      for (let i = 0; i < P.count; i++) {
+        const nx = N.getX(i), ny = N.getY(i), nz = N.getZ(i);
+        out.p.push(P.getX(i) + x, P.getY(i) + h / 2 + 0.1, P.getZ(i) + z); out.n.push(nx, ny, nz);
+        if (Math.abs(ny) > 0.5) out.u.push(0.01, 0.01); else out.u.push(U.getX(i) * Math.max(1, Math.round((Math.abs(nx) > 0.5 ? d : w) / 2.6)), U.getY(i) * Math.max(1, Math.round(h / 2.6)));
+      }
+      M3._predios.push(new THREE.Box3(new THREE.Vector3(x - w / 2, 0, z - d / 2), new THREE.Vector3(x + w / 2, h + 0.1, z + d / 2)));
+    };
+    M3._predios = [];
+    const arv = [];
+    for (let i = 0; i < CID.xs.length - 1; i++) for (let j = 0; j < CID.zs.length - 1; j++) {
+      const ax = CID.xs[i] + CID.meia, bx = CID.xs[i + 1] - CID.meia, az = CID.zs[j] + CID.meia, bz = CID.zs[j + 1] - CID.meia;
+      const cx = (ax + bx) / 2, cz = (az + bz) / 2;
+      if (cx === 0 && cz > -10 && cz < 7) continue;                       // a quadra do datacenter
+      const anel = Math.max(Math.abs(i - 4), Math.abs(j - 4.5) - 0.5);      // 0 = vizinhas do datacenter
+      const frente = cx === 0 && cz > 7, tras = cx === 0 && cz < -10 && cz > -29;
+      const lote = m(new THREE.BoxGeometry(bx - ax, 0.12, bz - az), frente ? grama : lotes, cx, 0.04, cz); lote.receiveShadow = true;
+      if (frente) { for (let t = 0; t < 14; t++) { const x = ax + 1 + hash(t + 40) * (bx - ax - 2), z = az + 1 + hash(t + 60) * (bz - az - 2); if (Math.abs(x) < 7 && z < 17) continue; arv.push([x, z]); } continue; }
+      if (tras) { for (let t = 0; t < 10; t++) arv.push([ax + 1 + t * (bx - ax - 2) / 9, az + 0.8]); continue; }
+      const passo = anel < 1 ? 4.2 : 5.6;
+      for (let x = ax + passo / 2; x < bx - passo / 2 + 0.01; x += passo) for (let z = az + passo / 2; z < bz - passo / 2 + 0.01; z += passo) {
+        const k = hash(x * 3.1 + z * 7.7), w = passo * (0.62 + 0.25 * hash(x + z * 1.3)), d = passo * (0.62 + 0.25 * hash(x * 1.7 - z));
+        let h;
+        if (anel < 1) h = 1.8 + 1.8 * k; else if (anel < 2) h = 4 + 6 * k; else h = 9 + 22 * k * k;
+        caixa(x, z, w, d, h, Math.floor(hash(x * 0.37 + z * 0.91) * tons.length) % tons.length);
+      }
+    }
+    geos.forEach((gg, k) => { if (!gg.p.length) return; const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(gg.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(gg.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(gg.u, 2));
+      const o = m(g, mats[k]); o.receiveShadow = true; o.frustumCulled = false; });
+    // árvores (praça da frente e beira do estacionamento)
+    const copa = new THREE.InstancedMesh(new THREE.ConeGeometry(0.75, 1.9, 10), std(0x2f5a2a, { roughness: 0.9 }), arv.length);
+    const tronco = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08, 0.1, 0.7, 6), std(0x4a3524), arv.length);
+    const mx = new THREE.Matrix4();
+    arv.forEach(([x, z], i) => { mx.makeTranslation(x, 1.6, z); copa.setMatrixAt(i, mx); mx.makeTranslation(x, 0.45, z); tronco.setMatrixAt(i, mx); });
+    S.add(copa); S.add(tronco);
+    // postes da rua levando os cabos das operadoras para longe (os cabos não terminam no ar)
+    const conc = std(0x8a8986, { roughness: 0.85 }), cabo = std(0x15171b, { roughness: 0.5 });
+    const linha = (pts) => { pts.forEach(p => { m(new THREE.CylinderGeometry(0.08, 0.13, 7.2, 10), conc, p.x, 3.6, p.z); m(new THREE.BoxGeometry(1.2, 0.09, 0.09), conc, p.x, 6.7, p.z); });
+      for (let i = 1; i < pts.length; i++) { const a = V(pts[i - 1].x, 6.2, pts[i - 1].z), b = V(pts[i].x, 6.2, pts[i].z); tubo([a, a.clone().lerp(b, 0.5).add(V(0, -0.45, 0)), b], 0.022, cabo, null, 24); } };
+    linha([V(11, 0, 6.2), V(23, 0, 6.2), V(35, 0, 6.2), V(47, 0, 6.2), V(59, 0, 6.2)]);              // operadora A pela rua da frente
+    linha([V(-12.6, 0, -6.6), V(-12.6, 0, -18.6), V(-12.6, 0, -30.6), V(-12.6, 0, -42.6)]);          // operadora B pela rua lateral
+  }
   function postes() {
     const conc = std(0x8a8986, { roughness: 0.85 });
     [POSTE_A, POSTE_B].forEach((p, i) => {
@@ -136,7 +207,7 @@
       sombra(g);
       // cabo de fibra aéreo saindo do bloco (vem da rua) e descendo pelo poste até o pé
       const lado = i ? -1 : 1;
-      const ext = i ? V(-13.5, 6.2, -6.6) : V(11, 6.2, 6.2);
+      const ext = i ? V(-12.6, 6.2, -6.6) : V(11, 6.2, 6.2);
       const cabo = tubo([ext, V(p.x + lado * 1.5, 5.9, p.z), V(p.x, 5.75, p.z + 0.14 * lado), V(p.x + 0.12 * lado, 4, p.z + 0.12 * lado), V(p.x + 0.13 * lado, 0.2, p.z + 0.13 * lado)], 0.025, std(0x15171b, { roughness: 0.5 }), null, 80);
       cabo.castShadow = true;
       FIBRAS[i ? 'aereaB' : 'aereaA'] = cabo.userData.curva;
@@ -670,6 +741,14 @@
     out.bandeja_x_topo_rack = P(BANDEJA_Y - 0.03 - (PISO + RACK.h));
     // equipamentos dentro do rack (entre as laterais)
     let eq = 9; M3._racks.forEach(g => g.children.forEach(o => { if (o.userData.nome) { const b = caixa(o), r = caixa(g); eq = Math.min(eq, b.min.x - (r.min.x + 0.02), (r.max.x - 0.02) - b.max.x); } })); out.equip_dentro_do_rack = P(eq);
+    // cidade: nenhum prédio na quadra do datacenter e nenhuma câmera dentro de prédio ou com prédio na frente do alvo
+    let folga = 99; M3._predios.forEach(bx => { folga = Math.min(folga, Math.max(BLOCO.x0 - bx.max.x, bx.min.x - BLOCO.x1, BLOCO.z0 - bx.max.z, bx.min.z - BLOCO.z1)); });
+    out.predios_x_terreno = P(folga);
+    let bate = 0; const ray = new THREE.Ray(), alvo = new THREE.Vector3();
+    ORDEM.forEach(id => { for (let k = 0; k <= 8; k++) { const c = plano(id, k * 0.5, 4); if (!c || !isFinite(c.pos.x)) continue;
+      const dist = c.pos.distanceTo(c.alvo); ray.set(c.pos, c.alvo.clone().sub(c.pos).normalize());
+      M3._predios.forEach(bx => { const e = bx.clone().expandByScalar(0.3); if (e.containsPoint(c.pos) || (ray.intersectBox(e, alvo) && alvo.distanceTo(c.pos) < dist)) bate++; }); } });
+    out.cameras_livres_da_cidade = bate === 0 ? 1 : -bate;
     return out;
   };
   window.VIDEO3D = window.VIDEO3D || {};
