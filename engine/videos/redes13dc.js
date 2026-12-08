@@ -226,7 +226,7 @@
     const reboco = std(0xcfcabf, { roughness: 0.9 }), faixa = std(CORES.ciano, { roughness: 0.4, emissive: CORES.ciano, emissiveIntensity: 0.25 });
     const hW = PAREDE.h, y0 = PISO, e = PAREDE.e;
     const parede = (w, d, x, z, nome) => { const g = new THREE.Group(); g.position.set(x, y0, z); S.add(g);
-      m(new THREE.BoxGeometry(w, hW, d), reboco, 0, hW / 2, 0, g); m(new THREE.BoxGeometry(w + 0.02, 0.18, d + 0.02), faixa, 0, hW - 0.35, 0, g);   // faixa ciano da marca
+      m(new THREE.BoxGeometry(w, hW, d), reboco, 0, hW / 2, 0, g); m(new THREE.BoxGeometry(w + 0.05, 0.18, d + 0.05), faixa, 0, hW - 0.35, 0, g);   // faixa ciano da marca
       sombra(g, true); g.userData.nome = nome; return g; };
     const fundoP = parede(LAJE.x1 - LAJE.x0, e, 0, LAJE.z0 + e / 2, 'parede fundo');
     const esq = parede(e, LAJE.z1 - LAJE.z0 - 2 * e, LAJE.x0 + e / 2, 0, 'parede esquerda');
@@ -235,7 +235,7 @@
     const zA = LAJE.z0 + e, zB = LAJE.z1 - e, p0 = 0.5, p1 = 1.5;
     m(new THREE.BoxGeometry(e, hW, p0 - zA), reboco, 0, hW / 2, (zA + p0) / 2, dirG); m(new THREE.BoxGeometry(e, hW, zB - p1), reboco, 0, hW / 2, (p1 + zB) / 2, dirG);
     m(new THREE.BoxGeometry(e, hW - 2.1, p1 - p0), reboco, 0, 2.1 + (hW - 2.1) / 2, (p0 + p1) / 2, dirG);
-    m(new THREE.BoxGeometry(e + 0.02, 0.18, zB - zA + 0.02), faixa, 0, hW - 0.35, 0, dirG); sombra(dirG, true);
+    m(new THREE.BoxGeometry(e + 0.05, 0.18, zB - zA + 0.05), faixa, 0, hW - 0.35, 0, dirG); sombra(dirG, true);
     PAREDE_FRENTE = parede(LAJE.x1 - LAJE.x0, e, 0, LAJE.z1 - e / 2, 'parede frente');
     [fundoP, esq, dirG, PAREDE_FRENTE].forEach(g => peca(g, 'predio', 'paredes', 'sobe'));
     // porta de aço com visor, puxador e placa
@@ -266,7 +266,7 @@
     m(RB(GER.w, 0.28, GER.d, 0.03), std(0x2c3138, { metalness: 0.5, roughness: 0.45 }), 0, 0.26, 0, g);           // tanque
     const caren = std(0xd8dcdf, { metalness: 0.35, roughness: 0.4 });
     m(RB(GER.w, GER.h - 0.4, GER.d, 0.06), caren, 0, 0.4 + (GER.h - 0.4) / 2, 0, g);
-    m(new THREE.BoxGeometry(GER.w + 0.004, 0.1, GER.d + 0.004), std(CORES.ciano, { emissive: CORES.ciano, emissiveIntensity: 0.25 }), 0, GER.h - 0.18, 0, g);
+    m(new THREE.BoxGeometry(GER.w + 0.05, 0.1, GER.d + 0.05), std(CORES.ciano, { emissive: CORES.ciano, emissiveIntensity: 0.25 }), 0, GER.h - 0.18, 0, g);
     const grade = tex(256, 128, (q) => { q.fillStyle = '#1b1f25'; q.fillRect(0, 0, 256, 128); q.fillStyle = '#0a0c10'; for (let x = 10; x < 250; x += 12) q.fillRect(x, 8, 7, 112); });
     m(new THREE.PlaneGeometry(0.9, 0.6), std(0xffffff, { map: grade, metalness: 0.4 }), GER.w / 2 - 0.55, 0.95, GER.d / 2 + 0.03, g);
     const rot = canvasTex(512, 128); rot.g.font = '900 72px Figtree, sans-serif'; rot.g.fillStyle = '#1b2533'; rot.g.fillText('GERADOR', 16, 92); rot.t.needsUpdate = true;
