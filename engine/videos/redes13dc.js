@@ -71,7 +71,7 @@
     R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
     const cv = R.domElement; cv.id = 'gl3d'; Object.assign(cv.style, { position: 'absolute', left: '0', top: '0', width: W + 'px', height: H + 'px' }); stage.appendChild(cv);
     S = new THREE.Scene();
-    S.fog = new THREE.Fog(0x070b14, 60, 150);   // a cidade some no horizonte
+    S.fog = new THREE.Fog(0x070b14, 48, 125);   // a cidade some no horizonte
     C = new THREE.PerspectiveCamera(PORT ? 52 : 36, W / H, 0.05, 260); S.add(C);   // vertical: largura útil pequena, lente mais aberta (a câmera vai na cena: o painel HUD é filho dela)
     if (PORT) C.setViewOffset(W, H, 0, -H * 0.08, W, H);   // o assunto fica um pouco abaixo do centro (título em cima)
     if (window.THREEX && THREEX.RoomEnvironment) { const pm = new THREE.PMREMGenerator(R); S.environment = pm.fromScene(new THREEX.RoomEnvironment(R), 0.04).texture; pm.dispose(); }
@@ -144,12 +144,12 @@
     CID.xs.forEach(x => { for (let z = Z0 + 2; z < Z1 - 2; z += 4) { if (Math.abs(x) < 13 && z > BLOCO.z0 - 1 && z < BLOCO.z1 + 1) continue;
       const o = m(new THREE.PlaneGeometry(0.1, 1.8), faixa, x, y + 0.004, z); o.rotation.x = -Math.PI / 2; } });
     // fachada com janelas (algumas acesas) e laje sem janela no canto (0,0) da textura
-    const jan = tex(256, 256, (g) => { g.fillStyle = '#c9ccd2'; g.fillRect(0, 0, 256, 256);
-      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const k = hash(i * 7 + j * 13 + 1); g.fillStyle = k > 0.72 ? '#ffd58a' : (k > 0.6 ? '#7fdcff' : '#2b3442'); g.fillRect(14 + i * 62, 14 + j * 62, 40, 34); } });
+    const jan = tex(256, 256, (g) => { g.fillStyle = '#b4b9c2'; g.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const k = hash(i * 7 + j * 13 + 1); g.fillStyle = k > 0.8 ? '#ffd58a' : (k > 0.74 ? '#7fdcff' : '#1a2230'); g.fillRect(14 + i * 62, 14 + j * 62, 40, 34); } });
     const brilho = tex(256, 256, (g) => { g.fillStyle = '#000'; g.fillRect(0, 0, 256, 256);
-      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const k = hash(i * 7 + j * 13 + 1); if (k > 0.6) { g.fillStyle = k > 0.72 ? '#ffb24a' : '#19c3ff'; g.fillRect(14 + i * 62, 14 + j * 62, 40, 34); } } });
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const k = hash(i * 7 + j * 13 + 1); if (k > 0.74) { g.fillStyle = k > 0.8 ? '#ffb24a' : '#19c3ff'; g.fillRect(14 + i * 62, 14 + j * 62, 40, 34); } } });
     [jan, brilho].forEach(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; });
-    const tons = [0xe6e8ec, 0xb9c3cf, 0x9aa8b8, 0xd8d2c6];
+    const tons = [0x5a6372, 0x48515f, 0x66707e, 0x6b665f];   // fim de tarde: fachadas escuras, o título lê por cima
     const mats = tons.map(c => std(c, { map: jan, emissive: 0xffffff, emissiveMap: brilho, emissiveIntensity: 0.55, roughness: 0.75 }));
     const lotes = std(0x8b8f95, { roughness: 0.85 }), grama = std(0x3d6b2e, { roughness: 0.95 });
     const geos = tons.map(() => ({ p: [], n: [], u: [] }));
@@ -177,7 +177,7 @@
       for (let x = ax + passo / 2; x < bx - passo / 2 + 0.01; x += passo) for (let z = az + passo / 2; z < bz - passo / 2 + 0.01; z += passo) {
         const k = hash(x * 3.1 + z * 7.7), w = passo * (0.62 + 0.25 * hash(x + z * 1.3)), d = passo * (0.62 + 0.25 * hash(x * 1.7 - z));
         let h;
-        if (anel < 1) h = 1.8 + 1.8 * k; else if (anel < 2) h = 4 + 6 * k; else h = 9 + 22 * k * k;
+        if (anel < 1) h = 1.8 + 1.8 * k; else if (anel < 2) h = 3.5 + 5 * k; else h = 7 + 11 * k * k;
         caixa(x, z, w, d, h, Math.floor(hash(x * 0.37 + z * 0.91) * tons.length) % tons.length);
       }
     }

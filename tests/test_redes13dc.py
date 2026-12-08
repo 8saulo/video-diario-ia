@@ -118,3 +118,10 @@ def test_datacenter_fica_numa_cidade_e_nao_num_terreno_flutuante():
     assert "out.predios_x_terreno" in JS and "out.cameras_livres_da_cidade" in JS
     assert "if (anel < 1) h = 1.8 + 1.8 * k;" in JS   # vizinhas baixas
     assert "linha([V(11, 0, 6.2)" in JS and "linha([V(-12.6, 0, -6.6)" in JS
+
+
+def test_cidade_escura_e_baixa_atras_do_titulo():
+    """Prints 6 (08/12): torres claras e altas com janelas acesas atrás do título deixavam o texto ilegível. Fachadas
+    escuras de fim de tarde, poucas janelas acesas, torres mais baixas e neblina mais perto apagando o horizonte."""
+    assert "const tons = [0x5a6372, 0x48515f, 0x66707e, 0x6b665f];" in JS
+    assert "else h = 7 + 11 * k * k;" in JS and "new THREE.Fog(0x070b14, 48, 125)" in JS
