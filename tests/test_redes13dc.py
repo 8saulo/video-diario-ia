@@ -91,4 +91,11 @@ def test_close_do_rack_cabe_abaixo_do_titulo_e_x_do_rompimento_visivel():
     meio; X com o dobro do tamanho e o teste do link mais perto."""
     assert "RACK.zf + dist + 1.3), V(RACK.xs[i], PISO + 1.6" in JS
     assert "CORTE.scale.set(2.6, 2.6, 1)" in JS
-    assert "case 'teste_link': return mist(MUITO_ALTO, cam(V(5, 21, 26)" in JS
+    assert "case 'teste_link': return mist(MUITO_ALTO, cam(V(8, 21, 26), V(3.2" in JS
+
+
+def test_camera_entra_na_cena_para_o_painel_hud_aparecer():
+    """Prints 3 (08/12): um comentário engoliu o S.add(C) e os painéis dos testes de redundância e do CTA (filhos da
+    câmera) sumiram. A câmera tem de ser adicionada à cena em código, não dentro de comentário."""
+    linha = next(l for l in JS.splitlines() if "C = new THREE.PerspectiveCamera" in l)
+    assert "S.add(C)" in linha.split("//")[0]

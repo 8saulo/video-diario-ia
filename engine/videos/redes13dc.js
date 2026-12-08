@@ -72,7 +72,7 @@
     const cv = R.domElement; cv.id = 'gl3d'; Object.assign(cv.style, { position: 'absolute', left: '0', top: '0', width: W + 'px', height: H + 'px' }); stage.appendChild(cv);
     S = new THREE.Scene();
     S.fog = new THREE.Fog(0x070b14, 70, 160);
-    C = new THREE.PerspectiveCamera(PORT ? 52 : 36, W / H, 0.05, 260);   // vertical: largura útil pequena, lente mais aberta S.add(C);
+    C = new THREE.PerspectiveCamera(PORT ? 52 : 36, W / H, 0.05, 260); S.add(C);   // vertical: largura útil pequena, lente mais aberta (a câmera vai na cena: o painel HUD é filho dela)
     if (PORT) C.setViewOffset(W, H, 0, -H * 0.08, W, H);   // o assunto fica um pouco abaixo do centro (título em cima)
     if (window.THREEX && THREEX.RoomEnvironment) { const pm = new THREE.PMREMGenerator(R); S.environment = pm.fromScene(new THREEX.RoomEnvironment(R), 0.04).texture; pm.dispose(); }
     fundo(); luzes(); bloco(); rua(); postes(); predio(); gerador(); clima(); dutos(); racks(); bandeja(); fibras(); noc(); operadoras(); energiaRua();
@@ -540,7 +540,7 @@
       case 'cerebro': return mist(SALA, frenteRack(3, 1.8), ease(clamp(lt / 1.0)));
       case 'operadoras': return mist(MUITO_ALTO, cam(V(-1, 27, 33), V(-1, 0, -0.6)), s);
       case 'noc': return cam(V(NOC.x + 0.3 - 0.3 * s, PISO + 2.0, NOC.z + 4.2 - 0.6 * s), V(NOC.x, PISO + 0.95, NOC.z - 0.2));
-      case 'teste_link': return mist(MUITO_ALTO, cam(V(5, 21, 26), V(1.2, -0.4, 0.6)), s);
+      case 'teste_link': return mist(MUITO_ALTO, cam(V(8, 21, 26), V(3.2, -0.4, 1.4)), s);
       case 'teste_energia': {   // primeiro o nobreak segurando (sala na penumbra), depois o gerador ligando lá fora
         const tg = quando(M3._seg, 'gerador') - 0.3, ger = cam(V(GER.x - 4.5, 3.4, GER.z + 9), V(GER.x + 0.6, 0.9, GER.z));
         return lt < tg ? frenteRack(0, 2.5) : mist(frenteRack(0, 2.5), ger, ease((lt - tg) / 0.6));
