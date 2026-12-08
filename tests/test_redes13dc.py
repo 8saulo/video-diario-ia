@@ -99,3 +99,11 @@ def test_camera_entra_na_cena_para_o_painel_hud_aparecer():
     câmera) sumiram. A câmera tem de ser adicionada à cena em código, não dentro de comentário."""
     linha = next(l for l in JS.splitlines() if "C = new THREE.PerspectiveCamera" in l)
     assert "S.add(C)" in linha.split("//")[0]
+
+
+def test_tela_do_noc_e_painel_concordam_e_rompimento_fica_abaixo_do_painel():
+    """Prints 4 (08/12): a tela do NOC dizia 'Rua OK' enquanto o painel já dizia 'CAIU' (estado atrasado 0,15 s), e no
+    teste do link o painel tapava o X do rompimento. O estado da rua muda na mesma palavra do painel e a câmera do
+    teste mira acima do bloco, que desce para baixo do painel."""
+    assert "const tc = quando(seg, 'cair')," in JS
+    assert "cam(V(8, 21, 26), V(3.2, 3.6, 1.4))" in JS

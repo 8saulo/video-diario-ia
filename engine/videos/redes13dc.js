@@ -540,7 +540,7 @@
       case 'cerebro': return mist(SALA, frenteRack(3, 1.8), ease(clamp(lt / 1.0)));
       case 'operadoras': return mist(MUITO_ALTO, cam(V(-1, 27, 33), V(-1, 0, -0.6)), s);
       case 'noc': return cam(V(NOC.x + 0.3 - 0.3 * s, PISO + 2.0, NOC.z + 4.2 - 0.6 * s), V(NOC.x, PISO + 0.95, NOC.z - 0.2));
-      case 'teste_link': return mist(MUITO_ALTO, cam(V(8, 21, 26), V(3.2, -0.4, 1.4)), s);
+      case 'teste_link': return mist(MUITO_ALTO, cam(V(8, 21, 26), V(3.2, 3.6, 1.4)), s);
       case 'teste_energia': {   // primeiro o nobreak segurando (sala na penumbra), depois o gerador ligando lá fora
         const tg = quando(M3._seg, 'gerador') - 0.3, ger = cam(V(GER.x - 4.5, 3.4, GER.z + 9), V(GER.x + 0.6, 0.9, GER.z));
         return lt < tg ? frenteRack(0, 2.5) : mist(frenteRack(0, 2.5), ger, ease((lt - tg) / 0.6));
@@ -573,7 +573,7 @@
     GRAMA.material.opacity = rx ? 0.28 : 1; GRAMA.material.depthWrite = !rx; M3._bloco.material.forEach && M3._bloco.material.forEach(mm => { mm.transparent = rx; mm.opacity = rx ? 0.55 : 1; });
     // energia: o teste derruba a rua, o nobreak segura (LEDs âmbar) e o gerador liga
     let rua = true, bateria = false, geradorOn = false;
-    if (id === 'teste_energia') { const tc = quando(seg, 'cair') + 0.15, tg = quando(seg, 'gerador'); rua = lt < tc; bateria = lt >= tc && lt < tg + 0.8; geradorOn = lt >= tg; }
+    if (id === 'teste_energia') { const tc = quando(seg, 'cair'), tg = quando(seg, 'gerador'); rua = lt < tc; bateria = lt >= tc && lt < tg + 0.8; geradorOn = lt >= tg; }
     else if (completo && id !== 'gancho') geradorOn = false;
     // links: o teste rompe o caminho A
     let linkA = true, linkB = true, desvio = false;
