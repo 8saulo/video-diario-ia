@@ -100,12 +100,12 @@ def test_14_gancho_curto_com_pausas_encurtadas_emocao_e_trilha_animada():
 def test_14_cabos_em_raias_sem_cruzar_e_auditados():
     """Prévia 1 (09/12): cabos atravessavam switch, monitor e gabinete, e se cruzavam na frente do switch. Agora:
     portas na ordem dos destinos (impressora e notebook à esquerda, computador e roteador à direita), a porta mais de
-    fora na raia de dentro, cantos de 90° arredondados, gabinete em cima da mesa (antes pendurado fora dela) e
+    fora na raia de dentro, cantos de 90° arredondados, gabinete no chão debaixo da mesa (antes pendurado fora dela) e
     auditoria medindo cabo x peça, cabo x cabo e cabo x tampo para o prints_cena."""
     assert "const P_IMP = 0, P_NB = 1, P_PC = 6, P_RT = 7;" in JS
     assert "sai(P_IMP, -0.105)" in JS and "sai(P_NB, -0.085)" in JS and "sai(P_RT, -0.105)" in JS and "sai(P_PC, -0.085)" in JS
     assert "function rota(pts, raio)" in JS and "CatmullRomCurve3" not in JS.split("function cabos()")[1].split("M3.auditoria")[0]
-    assert "const GAB = { c: V(0.72, TAMPO + 0.18, -0.24)" in JS and "MON = V(0.32, TAMPO, -0.2)" in JS
+    assert "const GAB = { c: V(0.6, 0.2, -0.2)" in JS and "MON = V(0.45, TAMPO, -0.2)" in JS   # prints 5: monitor de volta, longe do título
     assert "M3.auditoria = function" in JS and "cabo_x_peca" in JS and "cabo_x_cabo_mm" in JS and "cabo_abaixo_do_tampo" in JS
 
 

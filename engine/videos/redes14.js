@@ -43,10 +43,11 @@
 
   // ---------------------------------------------------------------- posições (metros)
   const TAMPO = 0.75, PAREDE_Z = -0.5;
-  const SWP = V(0.0, TAMPO, -0.2), NB = V(-0.45, TAMPO, 0.02), MON = V(0.32, TAMPO, -0.2), IMP = V(-0.62, TAMPO, -0.32), RT = V(0.0, 1.42, PAREDE_Z + 0.11);
+  const SWP = V(0.0, TAMPO, -0.2), NB = V(-0.45, TAMPO, 0.02), MON = V(0.45, TAMPO, -0.2), IMP = V(-0.62, TAMPO, -0.32), RT = V(0.0, 1.42, PAREDE_Z + 0.11);
   const PORTA_SW = (i) => V(SWP.x - 0.0875 + i * 0.025, SWP.y + 0.012, SWP.z + 0.066);
-  // gabinete fora do grupo girado do monitor (antes ficava pendurado fora da mesa, em x = 1 m)
-  const GAB = { c: V(0.72, TAMPO + 0.18, -0.24), w: 0.18, h: 0.36, d: 0.36 };
+  // gabinete no chão, debaixo da mesa (antes ficava pendurado fora da mesa, em x = 1 m; em cima dela empurrava o
+  // monitor para trás do título)
+  const GAB = { c: V(0.6, 0.2, -0.2), w: 0.18, h: 0.4, d: 0.4 };
   const CAIXA_NET = V(-0.32, 1.95, PAREDE_Z + 0.017);
   // portas do switch (da esquerda para a direita): 0 impressora, 1 notebook, 6 computador, 7 roteador
   const P_IMP = 0, P_NB = 1, P_PC = 6, P_RT = 7;
@@ -142,7 +143,7 @@
     const t = tela(1280, 760);
     m(new THREE.PlaneGeometry(0.55, 0.325), bas(0xffffff, { map: t.k.t, toneMapped: false }), 0, 0.33, -0.0005, g);   // 2 mm à frente da moldura
     M3._solidos.push(g);
-    const gb = new THREE.Group(); MESA.add(gb); gb.position.copy(GAB.c); gb.userData.nome = 'gabinete';   // gabinete à direita, em cima da mesa
+    const gb = new THREE.Group(); MESA.add(gb); gb.position.copy(GAB.c); gb.userData.nome = 'gabinete';   // gabinete no chão, debaixo da mesa
     m(RB(GAB.w, GAB.h, GAB.d, 0.01), std(0x1d2026, { metalness: 0.3, roughness: 0.4 }), 0, 0, 0, gb);
     m(new THREE.BoxGeometry(0.02, 0.006, 0.004), bas(0x3dff9a, { toneMapped: false }), 0, 0.12, GAB.d / 2 + 0.002, gb);
     M3._solidos.push(gb);
@@ -202,10 +203,12 @@
     // esquerda: impressora na raia de dentro (z -0,105), notebook na de fora (z -0,085)
     const im = tub([...sai(P_IMP, -0.105), V(-0.2, yD, -0.105), V(-0.2, yD, -0.38), V(-0.44, yD, -0.38), V(-0.4705, TAMPO + 0.02, -0.38)].reverse(), 0.02, cz);
     const nb = tub([...sai(P_NB, -0.085), V(-0.24, yD, -0.085), NB_PORTA.clone().addScaledVector(NB_DIR, 0.035).setY(NB_PORTA.y - 0.002), NB_PORTA].reverse(), 0.02, az);
-    // direita: roteador na raia de dentro (sobe pela parede), computador na de fora (vai por trás do gabinete)
+    // direita: roteador na raia de dentro (sobe pela parede), computador na de fora (desce atrás da mesa até o gabinete)
     const up = tub([...sai(P_RT, -0.105), V(0.165, yD, -0.105), V(0.165, yD, -0.46), V(0.165, TAMPO + 0.016, zW), V(0.165, 1.3, zW), V(0.235, 1.34, zW),
       V(0.235, 1.4, zW), V(0.15, 1.41, PAREDE_Z + 0.011), V(0.08, 1.41, PAREDE_Z + 0.011), V(0.08, 1.41, RT.z - 0.0795)], 0.025, am);
-    const pc = tub([...sai(P_PC, -0.085), V(0.58, yD, -0.085), V(0.58, yD, -0.45), V(0.7, yD, -0.45), V(0.7, TAMPO + 0.05, -0.45), V(0.7, TAMPO + 0.05, GAB.c.z - GAB.d / 2 - 0.0005)].reverse(), 0.02, az);
+    const zT = PAREDE_Z + 0.01;   // entre o fundo da mesa (z -0,48) e a parede
+    const pc = tub([...sai(P_PC, -0.085), V(0.7, yD, -0.085), V(0.7, yD, -0.46), V(0.7, TAMPO + 0.012, zT), V(0.7, 0.3, zT), V(0.62, 0.3, zT),
+      V(0.62, 0.3, GAB.c.z - GAB.d / 2 - 0.0005)].reverse(), 0.025, az);
     // internet: da porta WAN atrás do roteador até a caixa da operadora, contornando a prateleira
     const wan = tub([V(-0.08, 1.41, RT.z - 0.0795), V(-0.08, 1.41, PAREDE_Z + 0.011), V(-0.25, 1.41, zW), V(-0.25, 1.86, zW), V(CAIXA_NET.x, 1.86, zW), V(CAIXA_NET.x, 1.8995, zW)], 0.025, pr, 0.0032);
     return { nb, pc, im, up, wan };
@@ -219,7 +222,7 @@
       for (let i = 0; i <= 400; i++) { const u = i / 400, d = Math.min(u, 1 - u) * L; pts.push({ p: k.c.getPointAt(u), ponta: d < 0.03 }); } return pts; });
     amostras.forEach((pts, ci) => { const r = M3._cabos[ci].r;
       pts.forEach(({ p, ponta }) => {
-        if (Math.abs(p.x) < 0.85 && p.z > -0.48 && p.z < 0.36 && p.y < TAMPO + r - 1e-4) out.cabo_abaixo_do_tampo++;
+        if (Math.abs(p.x) < 0.85 && p.z > -0.48 && p.z < 0.36 && p.y < TAMPO + r - 1e-4 && p.y > TAMPO - 0.06) out.cabo_abaixo_do_tampo++;   // dentro do tampo
         if (ponta) return;
         pecas.forEach(k => { const q = k.worldToLocal(p.clone()), bb = k.geometry.boundingBox.clone().expandByScalar(r * 0.9);
           if (bb.containsPoint(q)) { const n = ci + ':' + (k.parent.userData.nome || k.geometry.type); if (!out.cabo_x_peca.includes(n)) out.cabo_x_peca.push(n); } }); }); });
