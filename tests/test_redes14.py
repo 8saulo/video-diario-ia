@@ -73,3 +73,15 @@ def test_14_linhas_do_ipconfig_acima_da_legenda():
     """Prints 2 (09/12): a legenda cobria a linha da máscara no monitor (barra e dica). A mira sobe para a tela ficar
     entre o título e a legenda."""
     assert "alvo: MON_TELA.clone().add(V(0, -0.065, 0)) });" in JS and "alvo: NB_TELA.clone().add(V(0, -0.02, 0)) });" in JS
+
+
+def test_14_gancho_dramatico_promete_e_a_dica_cumpre():
+    """Pedido de 09/12: gancho mais dramático e com promessa para ficar até o final ("Computador sem ping?! E agora?").
+    A promessa só cita o que o episódio entrega (IP, máscara, gateway e o comando) e a dica cumpre: o ipconfig."""
+    g = next(sc for sc in CENAS if sc["id"] == "gancho")
+    d = next(sc for sc in CENAS if sc["id"] == "dica")
+    assert g["text"].startswith("Computador sem ping?! E agora?") and "fica até o final" in g["text"].lower()
+    assert "dns" not in g["text"].lower() and "comando" in g["text"] and "dez segundos" in g["text"]
+    assert g["params"]["text"] == "Sem ping?! E agora?"
+    assert "comando prometido" in d["text"] and "ipconfig" in d["text"] and "dez segundos" in d["text"]
+    assert ROT["publicacao"]["tiktok"]["legenda"].startswith("Redes na Prática #14 | Computador sem ping?!")

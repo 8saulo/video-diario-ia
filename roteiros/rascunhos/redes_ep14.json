@@ -1,246 +1,246 @@
 {
-  "tema": "Endereço IPv4, máscara de sub-rede, gateway e por que dois aparelhos na mesma rede precisam da mesma faixa",
-  "slug": "redes14_ip_mascara",
-  "formato": "curto",
-  "cena3d": "video:redes14",
-  "render_cedo": true,
-  "aprovado": false,
-  "serie": {
-    "id": "redes",
-    "nome": "Redes na Prática",
-    "n": 14,
-    "total": 30,
-    "titulo": "IP e máscara sem mistério"
-  },
-  "chapters": [
+ "tema": "Endereço IPv4, máscara de sub-rede, gateway e por que dois aparelhos na mesma rede precisam da mesma faixa",
+ "slug": "redes14_ip_mascara",
+ "formato": "curto",
+ "cena3d": "video:redes14",
+ "render_cedo": true,
+ "aprovado": false,
+ "serie": {
+  "id": "redes",
+  "nome": "Redes na Prática",
+  "n": 14,
+  "total": 30,
+  "titulo": "IP e máscara sem mistério"
+ },
+ "chapters": [
+  {
+   "title": "IP e máscara sem mistério",
+   "scenes": [
     {
-      "title": "IP e máscara sem mistério",
-      "scenes": [
-        {
-          "id": "gancho",
-          "template": "headline",
-          "emocao": "curioso, intrigante",
-          "params": {
-            "peca": "switch",
-            "eyebrow": "Mesmo switch, cabo bom",
-            "text": "Um não enxerga o outro",
-            "highlight": [
-              "não",
-              "enxerga"
-            ]
-          },
-          "text": "Mesmo switch, cabo bom, e um aparelho não pinga o outro? Quase sempre o problema é o IP e a máscara."
-        },
-        {
-          "id": "ip",
-          "template": "diagrama",
-          "emocao": "firme, analítico",
-          "params": {
-            "peca": "pc",
-            "tipo": "ip_octetos",
-            "title": "O endereço IPv4"
-          },
-          "text": "O endereço IP versão quatro tem quatro números, de zero a duzentos e cinquenta e cinco, separados por ponto. Por exemplo: cento e noventa e dois, cento e sessenta e oito, um, dez."
-        },
-        {
-          "id": "mascara",
-          "template": "diagrama",
-          "emocao": "firme, analítico",
-          "params": {
-            "peca": "pc",
-            "tipo": "ip_mascara",
-            "title": "A máscara"
-          },
-          "text": "A máscara diz que parte é a rede e que parte é o aparelho. Com duzentos e cinquenta e cinco, três vezes, e um zero no final, os três primeiros números são a rede."
-        },
-        {
-          "id": "barra",
-          "template": "headline",
-          "emocao": "didático, acolhedor",
-          "params": {
-            "peca": "pc",
-            "eyebrow": "Barra 24",
-            "text": "/24 = 255.255.255.0",
-            "highlight": [
-              "/24"
-            ]
-          },
-          "text": "Essa mesma máscara aparece escrita como barra vinte e quatro: são vinte e quatro bits de rede, os três primeiros números."
-        },
-        {
-          "id": "hosts",
-          "template": "diagrama",
-          "emocao": "firme, analítico",
-          "params": {
-            "peca": "pc",
-            "tipo": "ip_hosts",
-            "title": "Quantos aparelhos cabem"
-          },
-          "text": "Sobra o último número para os aparelhos, de um a duzentos e cinquenta e quatro. O zero é a própria rede, e o duzentos e cinquenta e cinco é o broadcast."
-        },
-        {
-          "id": "regra",
-          "template": "headline",
-          "emocao": "firme, analítico",
-          "params": {
-            "peca": "switch",
-            "eyebrow": "Regra de ouro",
-            "text": "Mesma rede, mesma faixa",
-            "highlight": [
-              "mesma",
-              "faixa"
-            ]
-          },
-          "text": "Para conversar direto, os dois precisam estar na mesma rede: a parte da rede igual e a máscara igual."
-        },
-        {
-          "id": "faixas",
-          "template": "diagrama",
-          "emocao": "firme, analítico",
-          "params": {
-            "peca": "switch",
-            "tipo": "ip_faixas",
-            "title": "Redes diferentes"
-          },
-          "text": "Um aparelho em cento e noventa e dois, cento e sessenta e oito, zero, e outro em cento e noventa e dois, cento e sessenta e oito, um: com barra vinte e quatro, o terceiro número muda, então são redes diferentes. Lado a lado, um não fala com o outro."
-        },
-        {
-          "id": "gateway",
-          "template": "headline",
-          "emocao": "interessado, explicativo",
-          "params": {
-            "peca": "roteador",
-            "eyebrow": "Gateway",
-            "text": "A porta de saída da rede",
-            "highlight": [
-              "saída"
-            ]
-          },
-          "text": "Para sair da rede local, por exemplo para a internet, o aparelho manda tudo para o gateway: o endereço do roteador nessa rede, geralmente o final ponto um."
-        },
-        {
-          "id": "gw_errado",
-          "template": "diagrama",
-          "emocao": "firme, analítico",
-          "params": {
-            "peca": "roteador",
-            "tipo": "ip_gateway_errado",
-            "title": "Gateway errado"
-          },
-          "text": "Gateway errado dá um sintoma bem típico: a impressora e os aparelhos da casa funcionam, mas a internet não."
-        },
-        {
-          "id": "duplicado",
-          "template": "diagrama",
-          "emocao": "surpresa contida",
-          "params": {
-            "peca": "pc",
-            "tipo": "ip_duplicado",
-            "title": "IP duplicado"
-          },
-          "text": "E dois aparelhos com o mesmo IP brigam pelo endereço: a conexão cai e volta, ora num, ora no outro."
-        },
-        {
-          "id": "dica",
-          "template": "headline",
-          "emocao": "firme, analítico",
-          "params": {
-            "peca": "pc",
-            "eyebrow": "Dica de campo",
-            "text": "Confira os três juntos",
-            "highlight": [
-              "três"
-            ]
-          },
-          "text": "Na visita, confira sempre os três juntos: IP, máscara e gateway. No Windows, o comando ipconfig mostra tudo de uma vez."
-        },
-        {
-          "id": "resumo",
-          "template": "diagrama",
-          "emocao": "firme, analítico",
-          "params": {
-            "peca": "pc",
-            "tipo": "ip_resumo",
-            "title": "IP e máscara: resumo"
-          },
-          "text": "Resumindo: o IP identifica o aparelho, a máscara separa rede e aparelho, mesma rede exige mesma faixa, e o gateway é a saída para fora. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
-        },
-        {
-          "id": "proximo_ep",
-          "template": "headline",
-          "emocao": "curioso, intrigante",
-          "params": {
-            "peca": "final",
-            "eyebrow": "Próximo · EP 15",
-            "text": "DHCP: como o IP chega",
-            "highlight": [
-              "DHCP"
-            ]
-          },
-          "text": "No próximo vídeo, vamos aprender como o DHCP entrega o IP. Segue o canal para não perder."
-        }
+     "id": "gancho",
+     "template": "headline",
+     "emocao": "tenso, dramático, urgente",
+     "params": {
+      "peca": "switch",
+      "eyebrow": "Mesmo switch, cabo bom",
+      "text": "Sem ping?! E agora?",
+      "highlight": [
+       "ping",
+       "agora"
       ]
-    }
-  ],
-  "thumb": {
-    "lines": [
-      {
-        "text": "IP E"
-      },
-      {
-        "text": "MÁSCARA",
-        "hl": true
-      }
-    ],
-    "icon": "router",
-    "serie": {
-      "nome": "Redes na Prática",
-      "ep": 14,
-      "total": 30
-    }
-  },
-  "creditos_fotos": [],
-  "publicacao": {
-    "youtube": {
-      "titulo": "Redes na Prática #14 | IP e máscara sem mistério",
-      "abertura": "Endereço IPv4 e máscara sem mistério: os 4 números de 0 a 255, a máscara 255.255.255.0 (/24) separando rede e aparelho, os 254 endereços úteis, por que dois aparelhos precisam da mesma faixa para conversar, o gateway como saída da rede e os sintomas de gateway errado e IP duplicado.",
-      "topicos": [
-        "🔢 IPv4: 4 números de 0 a 255",
-        "🎭 Máscara separa rede e aparelho",
-        "/️⃣ /24 = 255.255.255.0",
-        "🤝 Mesma rede, mesma faixa",
-        "🚪 Gateway = saída da rede",
-        "⚠️ IP duplicado: cai e volta"
-      ],
-      "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. Qual erro de IP você mais encontra no cliente? Comenta aí!",
-      "hashtags": [
-        "#redes",
-        "#provedor",
-        "#telecom"
-      ],
-      "tags": [
-        "endereço ip",
-        "máscara de sub-rede",
-        "ipv4",
-        "/24",
-        "gateway",
-        "ip duplicado",
-        "ipconfig",
-        "redes",
-        "técnico de redes",
-        "provedor de internet"
-      ],
-      "comentario_fixado": "Qual erro de IP você mais encontra no cliente?"
+     },
+     "text": "Computador sem ping?! E agora? Mesmo switch, cabo bom, e um não pinga o outro. Fica até o final: você entende de vez IP, máscara e gateway, e ganha o comando que acha esse erro em dez segundos."
     },
-    "tiktok": {
-      "legenda": "Redes na Prática #14 | Mesmo switch e um não enxerga o outro? É IP e máscara. Comente! Salva e manda pro colega!",
-      "hashtags": [
-        "#redes",
-        "#provedor",
-        "#telecom",
-        "#tecnico"
-      ],
-      "capa": "#14 IP e máscara"
+    {
+     "id": "ip",
+     "template": "diagrama",
+     "emocao": "firme, analítico",
+     "params": {
+      "peca": "pc",
+      "tipo": "ip_octetos",
+      "title": "O endereço IPv4"
+     },
+     "text": "O endereço IP versão quatro tem quatro números, de zero a duzentos e cinquenta e cinco, separados por ponto. Por exemplo: cento e noventa e dois, cento e sessenta e oito, um, dez."
+    },
+    {
+     "id": "mascara",
+     "template": "diagrama",
+     "emocao": "firme, analítico",
+     "params": {
+      "peca": "pc",
+      "tipo": "ip_mascara",
+      "title": "A máscara"
+     },
+     "text": "A máscara diz que parte é a rede e que parte é o aparelho. Com duzentos e cinquenta e cinco, três vezes, e um zero no final, os três primeiros números são a rede."
+    },
+    {
+     "id": "barra",
+     "template": "headline",
+     "emocao": "didático, acolhedor",
+     "params": {
+      "peca": "pc",
+      "eyebrow": "Barra 24",
+      "text": "/24 = 255.255.255.0",
+      "highlight": [
+       "/24"
+      ]
+     },
+     "text": "Essa mesma máscara aparece escrita como barra vinte e quatro: são vinte e quatro bits de rede, os três primeiros números."
+    },
+    {
+     "id": "hosts",
+     "template": "diagrama",
+     "emocao": "firme, analítico",
+     "params": {
+      "peca": "pc",
+      "tipo": "ip_hosts",
+      "title": "Quantos aparelhos cabem"
+     },
+     "text": "Sobra o último número para os aparelhos, de um a duzentos e cinquenta e quatro. O zero é a própria rede, e o duzentos e cinquenta e cinco é o broadcast."
+    },
+    {
+     "id": "regra",
+     "template": "headline",
+     "emocao": "firme, analítico",
+     "params": {
+      "peca": "switch",
+      "eyebrow": "Regra de ouro",
+      "text": "Mesma rede, mesma faixa",
+      "highlight": [
+       "mesma",
+       "faixa"
+      ]
+     },
+     "text": "Para conversar direto, os dois precisam estar na mesma rede: a parte da rede igual e a máscara igual."
+    },
+    {
+     "id": "faixas",
+     "template": "diagrama",
+     "emocao": "firme, analítico",
+     "params": {
+      "peca": "switch",
+      "tipo": "ip_faixas",
+      "title": "Redes diferentes"
+     },
+     "text": "Um aparelho em cento e noventa e dois, cento e sessenta e oito, zero, e outro em cento e noventa e dois, cento e sessenta e oito, um: com barra vinte e quatro, o terceiro número muda, então são redes diferentes. Lado a lado, um não fala com o outro."
+    },
+    {
+     "id": "gateway",
+     "template": "headline",
+     "emocao": "interessado, explicativo",
+     "params": {
+      "peca": "roteador",
+      "eyebrow": "Gateway",
+      "text": "A porta de saída da rede",
+      "highlight": [
+       "saída"
+      ]
+     },
+     "text": "Para sair da rede local, por exemplo para a internet, o aparelho manda tudo para o gateway: o endereço do roteador nessa rede, geralmente o final ponto um."
+    },
+    {
+     "id": "gw_errado",
+     "template": "diagrama",
+     "emocao": "firme, analítico",
+     "params": {
+      "peca": "roteador",
+      "tipo": "ip_gateway_errado",
+      "title": "Gateway errado"
+     },
+     "text": "Gateway errado dá um sintoma bem típico: a impressora e os aparelhos da casa funcionam, mas a internet não."
+    },
+    {
+     "id": "duplicado",
+     "template": "diagrama",
+     "emocao": "surpresa contida",
+     "params": {
+      "peca": "pc",
+      "tipo": "ip_duplicado",
+      "title": "IP duplicado"
+     },
+     "text": "E dois aparelhos com o mesmo IP brigam pelo endereço: a conexão cai e volta, ora num, ora no outro."
+    },
+    {
+     "id": "dica",
+     "template": "headline",
+     "emocao": "firme, revelador",
+     "params": {
+      "peca": "pc",
+      "eyebrow": "O comando prometido",
+      "text": "ipconfig mostra os três",
+      "highlight": [
+       "ipconfig"
+      ]
+     },
+     "text": "O comando prometido: no Windows, ipconfig. Em dez segundos mostra IP, máscara e gateway juntos."
+    },
+    {
+     "id": "resumo",
+     "template": "diagrama",
+     "emocao": "firme, analítico",
+     "params": {
+      "peca": "pc",
+      "tipo": "ip_resumo",
+      "title": "IP e máscara: resumo"
+     },
+     "text": "Resumindo: o IP identifica o aparelho, a máscara separa rede e aparelho, mesma rede exige mesma faixa, e o gateway é a saída. Salva para consultar e manda para o colega que está aprendendo."
+    },
+    {
+     "id": "proximo_ep",
+     "template": "headline",
+     "emocao": "curioso, intrigante",
+     "params": {
+      "peca": "final",
+      "eyebrow": "Próximo · EP 15",
+      "text": "DHCP: como o IP chega",
+      "highlight": [
+       "DHCP"
+      ]
+     },
+     "text": "No próximo vídeo, vamos aprender como o DHCP entrega o IP. Segue o canal para não perder."
     }
+   ]
   }
+ ],
+ "thumb": {
+  "lines": [
+   {
+    "text": "IP E"
+   },
+   {
+    "text": "MÁSCARA",
+    "hl": true
+   }
+  ],
+  "icon": "router",
+  "serie": {
+   "nome": "Redes na Prática",
+   "ep": 14,
+   "total": 30
+  }
+ },
+ "creditos_fotos": [],
+ "publicacao": {
+  "youtube": {
+   "titulo": "Redes na Prática #14 | IP e máscara sem mistério",
+   "abertura": "Endereço IPv4 e máscara sem mistério: os 4 números de 0 a 255, a máscara 255.255.255.0 (/24) separando rede e aparelho, os 254 endereços úteis, por que dois aparelhos precisam da mesma faixa para conversar, o gateway como saída da rede e os sintomas de gateway errado e IP duplicado.",
+   "topicos": [
+    "🔢 IPv4: 4 números de 0 a 255",
+    "🎭 Máscara separa rede e aparelho",
+    "/️⃣ /24 = 255.255.255.0",
+    "🤝 Mesma rede, mesma faixa",
+    "🚪 Gateway = saída da rede",
+    "⚠️ IP duplicado: cai e volta"
+   ],
+   "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. Qual erro de IP você mais encontra no cliente? Comenta aí!",
+   "hashtags": [
+    "#redes",
+    "#provedor",
+    "#telecom"
+   ],
+   "tags": [
+    "endereço ip",
+    "máscara de sub-rede",
+    "ipv4",
+    "/24",
+    "gateway",
+    "ip duplicado",
+    "ipconfig",
+    "redes",
+    "técnico de redes",
+    "provedor de internet"
+   ],
+   "comentario_fixado": "Qual erro de IP você mais encontra no cliente?"
+  },
+  "tiktok": {
+   "legenda": "Redes na Prática #14 | Computador sem ping?! E agora? 😱😰 Fica até o final: IP, máscara, gateway e o comando que acha o erro em 10 segundos. Salva e manda pro colega!",
+   "hashtags": [
+    "#redes",
+    "#provedor",
+    "#telecom",
+    "#tecnico"
+   ],
+   "capa": "#14 Sem ping?! E agora?"
+  }
+ }
 }
