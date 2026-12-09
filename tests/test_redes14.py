@@ -67,3 +67,9 @@ def test_14_telas_inteiras_no_vertical_e_rotulo_do_gateway_abaixo_do_titulo():
     assert "case 'barra': return MON_FRENTE(" in JS and "case 'dica': return MON_FRENTE(" in JS
     assert "case 'ip': return NB_FRENTE(" in JS and "case 'mascara': return NB_FRENTE(" in JS
     assert "ac(ET.gw, V(RT.x, RT.y - 0.1, RT.z + 0.16));" in JS
+
+
+def test_14_linhas_do_ipconfig_acima_da_legenda():
+    """Prints 2 (09/12): a legenda cobria a linha da máscara no monitor (barra e dica). A mira sobe para a tela ficar
+    entre o título e a legenda."""
+    assert "alvo: MON_TELA.clone().add(V(0, -0.065, 0)) });" in JS and "alvo: NB_TELA.clone().add(V(0, -0.02, 0)) });" in JS

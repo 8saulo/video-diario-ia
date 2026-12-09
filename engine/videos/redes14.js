@@ -197,8 +197,8 @@
   const NB_TELA = V(NB.x - 0.03, NB.y + 0.12, NB.z - 0.12), MON_TELA = V(MON.x - 0.01, MON.y + 0.33, MON.z - 0.01);
   // de frente para cada tela (na direção para onde ela aponta), longe o bastante para a largura inteira caber no vertical
   const NB_N = V(Math.sin(0.28), 0.1, Math.cos(0.28)).normalize(), MON_N = V(Math.sin(-0.22), 0.06, Math.cos(-0.22)).normalize();
-  const NB_FRENTE = (dist) => ({ pos: NB_TELA.clone().addScaledVector(NB_N, dist), alvo: NB_TELA.clone().add(V(0, 0.05, 0)) });
-  const MON_FRENTE = (dist) => ({ pos: MON_TELA.clone().addScaledVector(MON_N, dist), alvo: MON_TELA.clone().add(V(0, 0.08, 0)) });
+  const NB_FRENTE = (dist) => ({ pos: NB_TELA.clone().addScaledVector(NB_N, dist), alvo: NB_TELA.clone().add(V(0, -0.02, 0)) });   // tela entre o título e a legenda
+  const MON_FRENTE = (dist) => ({ pos: MON_TELA.clone().addScaledVector(MON_N, dist), alvo: MON_TELA.clone().add(V(0, -0.065, 0)) });   // linhas do ipconfig acima da legenda (antes a legenda cobria a máscara)
   function plano(id, lt, d) {
     const u = clamp(lt / d), s = ease(u);
     switch (id) {
