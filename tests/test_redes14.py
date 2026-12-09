@@ -1,0 +1,61 @@
+"""Episódio #14 (IP e máscara sem mistério): mesa do escritório em 3D e os diagramas ip_* (09/12)."""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+ARQ = next(p for p in (RAIZ / "roteiros" / "redes_ep14.json", RAIZ / "roteiros" / "rascunhos" / "redes_ep14.json") if p.exists())
+ROT = json.loads(ARQ.read_text(encoding="utf-8"))
+JS = (RAIZ / "engine" / "videos" / "redes14.js").read_text(encoding="utf-8")
+ENG = (RAIZ / "engine" / "engine.js").read_text(encoding="utf-8")
+CENAS = [sc for ch in ROT["chapters"] for sc in ch["scenes"]]
+
+
+def test_14_cena_propria_em_codigo_e_sem_sorteio():
+    assert ROT["cena3d"] == "video:redes14" and "window.VIDEO3D.redes14 = M3" in JS
+    pecas = set(re.findall(r"'([a-z_]+)'", re.search(r"M3\.PECAS = \[([^\]]+)\]", JS).group(1)))
+    assert {sc["params"]["peca"] for sc in CENAS} <= pecas
+    assert "Math.random" not in JS and not re.search(r"['\"][^'\"]*\.(glb|gltf|obj)['\"]", JS, re.I)
+    assert "M3.colisao = { solidos: M3._solidos, moveis: M3._moveis }" in JS and "M3.cena = function" in JS
+
+
+def test_14_cada_cena_tem_plano_de_camera_e_diagrama_no_motor():
+    for cena in CENAS:
+        assert f"case '{cena['id']}'" in JS, f"cena {cena['id']} sem plano de câmera"
+    tipos = {sc["params"]["tipo"] for sc in CENAS if sc["template"] == "diagrama"}
+    assert tipos == {"ip_octetos", "ip_mascara", "ip_hosts", "ip_faixas", "ip_gateway_errado", "ip_duplicado", "ip_resumo"}
+    for t in tipos:
+        assert f"tipo === '{t}'" in ENG, t
+
+
+def test_14_ips_coerentes_entre_fala_3d_e_diagramas():
+    """Exemplo da fala (192.168.1.10), /24 = 255.255.255.0, 254 aparelhos, .0 rede e .255 broadcast; na mesa e no
+    diagrama de faixas o notebook está em 192.168.1.10 e o computador na faixa errada 192.168.0.20; gateway .1."""
+    fala = " ".join(sc["text"] for sc in CENAS).lower()
+    for f in ("cento e noventa e dois, cento e sessenta e oito, um, dez", "barra vinte e quatro", "duzentos e cinquenta e quatro", "broadcast", "ipconfig", "gateway"):
+        assert f in fala, f
+    assert "disp(60, 'notebook', '192.168.1.10'" in ENG and "disp(540, 'computador', '192.168.0.20'" in ENG
+    assert "etiqueta('192.168.1.10'" in JS and "etiqueta('192.168.0.20'" in JS and "'gateway 192.168.1.1'" in JS
+    assert "Tx('254', 500, 640" in ENG and "'.255', 'broadcast'" in ENG
+
+
+def test_14_ping_morre_no_switch_e_gateway_leva_para_fora():
+    """No gancho o ping sai do notebook e para no switch (X vermelho); no gateway os pacotes sobem para o roteador e
+    saem pelo cabo da internet; o computador só aparece com o IP corrigido a partir da dica."""
+    assert "quando(seg, 'pinga')" in JS and "XIS.material.opacity = Math.sin(t * 9)" in JS
+    assert "correr(CABOS.up, t, 0.6, 4, LUZ); correr(CABOS.wan" in JS
+    assert "const corrigido = ['dica', 'resumo', 'proximo_ep'].includes(id);" in JS
+    assert re.search(r"pinga", next(sc["text"] for sc in CENAS if sc["id"] == "gancho"))
+
+
+def test_14_telas_a_frente_da_moldura_sem_piscar():
+    """Telas e placas a pelo menos 0,5 mm do corpo (CRIVO 3D): tela do monitor 2 mm à frente da moldura."""
+    assert "bas(0xffffff, { map: t.k.t, toneMapped: false }), 0, 0.33, -0.0005, g)" in JS
+    assert "RB(0.58, 0.35, 0.025, 0.008), std(0x111318, { roughness: 0.4 }), 0, 0.33, -0.015, g)" in JS
+
+
+def test_14_legenda_com_prefixo_da_serie():
+    assert ROT["publicacao"]["tiktok"]["legenda"].startswith("Redes na Prática #14 | ")
+    assert ROT["publicacao"]["youtube"]["titulo"] == "Redes na Prática #14 | IP e máscara sem mistério"

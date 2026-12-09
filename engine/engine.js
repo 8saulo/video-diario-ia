@@ -1457,6 +1457,71 @@
         add('rect', 0, { x: 40, y: y - 56, width: 920, height: 112, rx: 16, fill: 'rgba(255,255,255,.04)', stroke: 'none' }, t, 'pop');
         add('rect', 0, { x: 40, y: y - 56, width: 12, height: 112, rx: 6, fill: cor, stroke: 'none' }, t, 'pop');
         Tx(a, 80, y + 14, t, { tam: 34, peso: 900, al: 'start', cor }); Tx(b, 340, y + 14, t + 0.1, { tam: 28, al: 'start', cor: '#e8ecf2' }); });
+    } else if (tipo === 'ip_octetos') {
+      // #14: IPv4 = 4 números (octetos) de 0 a 255 separados por ponto; 8 bits cada, 32 no total
+      Tx('192.168.1.10', 500, 190, 0.2, { tam: 86, peso: 900, mono: true, cor: '#e8ecf2' });
+      ['192', '168', '1', '10'].forEach((n, k) => { const x = 140 + k * 240, t = 0.8 + k * 0.3;
+        add('rect', 0, { x: x - 95, y: 320, width: 190, height: 150, rx: 18, fill: 'rgba(25,195,255,.08)', stroke: ACCc, 'stroke-width': 5 }, t, 'pop');
+        Tx(n, x, 420, t + 0.05, { tam: 56, peso: 900, mono: true, cor: ACCc });
+        Tx('0 a 255', x, 530, t + 0.1, { tam: 26, peso: 900, cor: BR }); Tx('8 bits', x, 580, t + 0.15, { tam: 22, cor: DIM });
+        if (k < 3) Tx('.', x + 120, 430, t + 0.1, { tam: 70, peso: 900, cor: BR }); });
+      add('rect', 0, { x: 120, y: 700, width: 760, height: 140, rx: 20, fill: 'rgba(61,255,154,.08)', stroke: OK, 'stroke-width': 5 }, 2.2, 'pop');
+      Tx('4 números · separados por ponto', 500, 787, 2.3, { tam: 34, peso: 900, cor: OK });
+    } else if (tipo === 'ip_mascara') {
+      // #14: a máscara 255.255.255.0 marca os 3 primeiros números como rede e o último como aparelho
+      const col = (k) => 150 + k * 233;
+      Tx('IP', 60, 230, 0.2, { tam: 28, peso: 900, al: 'start', cor: DIM }); Tx('máscara', 60, 420, 0.3, { tam: 28, peso: 900, al: 'start', cor: DIM });
+      ['192', '168', '1', '10'].forEach((n, k) => Tx(n, col(k) + 90, 230, 0.4 + k * 0.1, { tam: 52, peso: 900, mono: true, cor: k < 3 ? ACCc : OK }));
+      ['255', '255', '255', '0'].forEach((n, k) => Tx(n, col(k) + 90, 420, 0.9 + k * 0.1, { tam: 52, peso: 900, mono: true, cor: k < 3 ? ACCc : OK }));
+      add('rect', 0, { x: col(0) - 10, y: 140, width: 3 * 233 - 20, height: 330, rx: 22, fill: 'rgba(25,195,255,.07)', stroke: ACCc, 'stroke-width': 4 }, 1.5, 'pop');
+      add('rect', 0, { x: col(3) - 10, y: 140, width: 210, height: 330, rx: 22, fill: 'rgba(61,255,154,.07)', stroke: OK, 'stroke-width': 4 }, 1.9, 'pop');
+      Tag('rede', col(0) + 340, 560, ACCc, 1.7); Tag('aparelho', col(3) + 95, 560, OK, 2.1);
+      Tx('255 = parte da rede', 500, 720, 2.5, { tam: 32, peso: 900, cor: ACCc }); Tx('0 = parte do aparelho', 500, 790, 2.7, { tam: 32, peso: 900, cor: OK });
+    } else if (tipo === 'ip_hosts') {
+      // #14: numa /24, o último número vai de 0 a 255: .0 é a rede, .255 o broadcast, sobram 254 aparelhos (.1 a .254)
+      const caixa = (x, w, top, sub, cor, t) => { add('rect', 0, { x, y: 200, width: w, height: 230, rx: 18, fill: 'rgba(255,255,255,.04)', stroke: cor, 'stroke-width': 5 }, t, 'pop');
+        Tx(top, x + w / 2, 300, t + 0.05, { tam: 40, peso: 900, mono: true, cor }); Tx(sub, x + w / 2, 380, t + 0.1, { tam: 26, peso: 900, cor: BR }); };
+      Tx('192.168.1.___', 500, 130, 0.2, { tam: 44, peso: 900, mono: true, cor: ACCc });
+      caixa(40, 200, '.0', 'a rede', DIM, 0.5); caixa(270, 460, '.1 … .254', 'aparelhos', OK, 1.0); caixa(760, 200, '.255', 'broadcast', '#ffb020', 1.6);
+      Tx('254', 500, 640, 2.2, { tam: 170, peso: 900, cor: OK }); Tx('aparelhos cabem numa /24', 500, 740, 2.4, { tam: 34, peso: 900 });
+      for (let i = 0; i < 12; i++) add('circle', 0, { cx: 300 + i * 36, cy: 860, r: 11, fill: OK, stroke: 'none' }, 2.6 + i * 0.05, 'pop');
+    } else if (tipo === 'ip_faixas') {
+      // #14: 192.168.1.10/24 e 192.168.0.20/24: o terceiro número muda, então são redes diferentes (sem ping direto)
+      const disp = (x, nome, ip, t, ruim) => { Rr(x, 150, 400, 300, ruim ? RUIM : ACCc, t);
+        Tx(nome, x + 200, 220, t + 0.05, { tam: 30, peso: 900 });
+        Tx(ip, x + 200, 320, t + 0.1, { tam: 36, peso: 900, mono: true, cor: ruim ? RUIM : ACCc }); Tx('/24', x + 200, 395, t + 0.15, { tam: 28, peso: 900, mono: true, cor: BR }); };
+      disp(60, 'notebook', '192.168.1.10', 0.3, false); disp(540, 'computador', '192.168.0.20', 0.7, true);   // os mesmos IPs da mesa em 3D
+      add('rect', 0, { x: 255, y: 280, width: 40, height: 62, rx: 8, fill: 'rgba(255,77,77,.25)', stroke: RUIM, 'stroke-width': 4 }, 1.4, 'pop');
+      add('rect', 0, { x: 735, y: 280, width: 40, height: 62, rx: 8, fill: 'rgba(255,77,77,.25)', stroke: RUIM, 'stroke-width': 4 }, 1.4, 'pop');
+      Tx('o terceiro número muda', 500, 540, 1.6, { tam: 34, peso: 900, cor: RUIM });
+      Pth('M260 640 L740 640', DIM, 8, 2.0); Tx('✗', 500, 660, 2.3, { tam: 80, peso: 900, cor: RUIM }); Luz([[260, 640], [470, 640]], 2.0, RUIM, 12);
+      add('rect', 0, { x: 120, y: 780, width: 760, height: 140, rx: 20, fill: 'rgba(255,77,77,.08)', stroke: RUIM, 'stroke-width': 5 }, 2.6, 'pop');
+      Tx('redes diferentes: um não pinga o outro', 500, 867, 2.7, { tam: 32, peso: 900, cor: RUIM });
+    } else if (tipo === 'ip_gateway_errado') {
+      // #14: gateway errado: dentro de casa tudo funciona (mesma rede), mas a saída para a internet não
+      Rr(60, 110, 880, 150, BR, 0.2); Tx('computador', 230, 175, 0.3, { tam: 28, peso: 900 }); Tx('gateway: 192.168.1.254', 230, 225, 0.4, { tam: 22, mono: true, cor: RUIM });
+      Tx('roteador', 720, 175, 0.5, { tam: 28, peso: 900 }); Tx('192.168.1.1', 720, 225, 0.6, { tam: 22, mono: true, cor: OK });
+      Rr(80, 400, 300, 150, OK, 1.0); Tx('impressora', 230, 485, 1.1, { tam: 30, peso: 900, cor: OK });
+      Pth('M230 260 L230 400', OK, 7, 1.0); Luz([[230, 262], [230, 398]], 1.2, OK, 11); Tx('✓', 300, 340, 1.4, { tam: 50, peso: 900, cor: OK });
+      Rr(620, 400, 300, 150, RUIM, 1.6); Tx('internet', 770, 485, 1.7, { tam: 32, peso: 900, cor: RUIM });
+      Pth('M330 230 C500 320 600 330 720 400', DIM, 7, 1.8); Luz([[330, 232], [520, 316]], 2.0, RUIM, 11); Tx('✗', 560, 330, 2.3, { tam: 60, peso: 900, cor: RUIM });
+      add('rect', 0, { x: 80, y: 680, width: 840, height: 230, rx: 20, fill: 'rgba(255,176,32,.08)', stroke: '#ffb020', 'stroke-width': 5 }, 2.7, 'pop');
+      Tx('casa funciona, internet não', 500, 770, 2.8, { tam: 36, peso: 900, cor: '#ffb020' }); Tx('confira o gateway: o IP do roteador', 500, 850, 3.0, { tam: 28, peso: 900, cor: BR });
+    } else if (tipo === 'ip_duplicado') {
+      // #14: dois aparelhos com o mesmo IP brigam pelo endereço: a conexão cai e volta, ora num, ora no outro
+      [[70, 'celular', 0.3], [560, 'notebook', 0.7]].forEach(([x, n, t]) => { Rr(x, 160, 370, 260, '#ffb020', t);
+        Tx(n, x + 185, 240, t + 0.05, { tam: 30, peso: 900 }); Tx('192.168.1.50', x + 185, 330, t + 0.1, { tam: 36, peso: 900, mono: true, cor: '#ffb020' }); });
+      Tx('=', 500, 320, 1.2, { tam: 80, peso: 900, cor: RUIM });
+      [['conectado', 'caiu', 1.6], ['caiu', 'conectado', 2.2], ['conectado', 'caiu', 2.8]].forEach(([a, b, t], k) => { const y = 520 + k * 80;
+        Tx(a, 255, y, t, { tam: 28, peso: 900, cor: a === 'caiu' ? RUIM : OK }); Tx(b, 745, y, t, { tam: 28, peso: 900, cor: b === 'caiu' ? RUIM : OK }); });
+      add('rect', 0, { x: 120, y: 790, width: 760, height: 140, rx: 20, fill: 'rgba(255,77,77,.08)', stroke: RUIM, 'stroke-width': 5 }, 3.2, 'pop');
+      Tx('um IP para cada aparelho', 500, 877, 3.3, { tam: 34, peso: 900, cor: RUIM });
+    } else if (tipo === 'ip_resumo') {
+      const linhas = [['IP', 'identifica o aparelho', ACCc], ['máscara', 'separa rede e aparelho', OK], ['/24', '255.255.255.0', '#e8ecf2'], ['mesma rede', 'mesma faixa e máscara', '#ffb020'], ['gateway', 'a saída: o roteador (.1)', '#b06bff'], ['ipconfig', 'mostra os três', RUIM]];
+      linhas.forEach(([a, b, cor], k) => { const y = 150 + k * 140, t = 0.4 + k * 0.35;
+        add('rect', 0, { x: 40, y: y - 56, width: 920, height: 112, rx: 16, fill: 'rgba(255,255,255,.04)', stroke: 'none' }, t, 'pop');
+        add('rect', 0, { x: 40, y: y - 56, width: 12, height: 112, rx: 6, fill: cor, stroke: 'none' }, t, 'pop');
+        Tx(a, 80, y + 14, t, { tam: 34, peso: 900, al: 'start', cor }); Tx(b, 370, y + 14, t + 0.1, { tam: 28, al: 'start', cor: '#e8ecf2' }); });
     }
     // abertura do painel e desenho das linhas
     c.tl.fromTo(painel, { scaleY: 0.02, autoAlpha: 0 }, { scaleY: 1, autoAlpha: 1, duration: 0.5, ease: 'power3.out' }, 0);
