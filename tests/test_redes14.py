@@ -115,3 +115,10 @@ def test_14_destaque_do_terceiro_numero_em_cima_dele():
     bloco = ENG.split("tipo === 'ip_faixas'")[1].split("tipo === 'ip_gateway_errado'")[0]
     assert "CW = 0.602 * Math.round(TAM * 1.35)" in bloco and "xo = x0 + (a.length + b.length + 2) * CW" in bloco
     assert "x: 255, y: 280" not in bloco and "x: 735, y: 280" not in bloco
+
+
+def test_14_cabo_da_parede_dentro_de_canaleta_ao_lado_do_titulo():
+    """Prints 6 (09/12): o cabo amarelo subindo a parede no meio do quadro cortava o título. Ele sobe em x 0,235
+    (ao lado da prateleira) dentro de uma canaleta da cor da parede."""
+    assert "V(0.235, yD, -0.46), V(0.235, TAMPO + 0.016, zW)" in JS and "V(0.165, 1.3, zW)" not in JS
+    assert "BoxGeometry(0.026, 1.385 - TAMPO, 0.018), std(0x2c3441" in JS
