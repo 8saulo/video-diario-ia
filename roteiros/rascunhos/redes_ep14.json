@@ -19,7 +19,7 @@
     {
      "id": "gancho",
      "template": "headline",
-     "emocao": "tenso, dramático, urgente",
+     "emocao": "espantado e urgente; depois animado, prometendo",
      "params": {
       "peca": "switch",
       "eyebrow": "Mesmo switch, cabo bom",
@@ -29,7 +29,8 @@
        "agora"
       ]
      },
-     "text": "Computador sem ping?! E agora? Mesmo switch, cabo bom, e um não pinga o outro. Fica até o final: você entende de vez IP, máscara e gateway, e ganha o comando que acha esse erro em dez segundos."
+     "text": "Computador sem ping?! E agora?! Fica até o final: IP, máscara, gateway e o comando que acha esse erro em um segundo.",
+     "pausa_max": 0.18
     },
     {
      "id": "ip",
@@ -152,7 +153,7 @@
        "ipconfig"
       ]
      },
-     "text": "O comando prometido: no Windows, ipconfig. Em dez segundos mostra IP, máscara e gateway juntos."
+     "text": "O comando prometido: no Windows, ipconfig. Em menos de um segundo ele mostra IP, máscara e gateway juntos."
     },
     {
      "id": "resumo",
@@ -233,7 +234,7 @@
    "comentario_fixado": "Qual erro de IP você mais encontra no cliente?"
   },
   "tiktok": {
-   "legenda": "Redes na Prática #14 | Computador sem ping?! E agora? 😱😰 Fica até o final: IP, máscara, gateway e o comando que acha o erro em 10 segundos. Salva e manda pro colega!",
+   "legenda": "Redes na Prática #14 | Computador sem ping?! E agora? 😱😰 Fica até o final: IP, máscara, gateway e o comando que acha o erro em 1 segundo. Salva e manda pro colega!",
    "hashtags": [
     "#redes",
     "#provedor",
@@ -242,5 +243,13 @@
    ],
    "capa": "#14 Sem ping?! E agora?"
   }
+ },
+ "trilha": {
+  "url": "https://prod-1.storage.jamendo.com/?trackid=1693123&format=mp32",
+  "titulo": "Ruslan Latypov - Corporate Music",
+  "autor": "Ruslan Latypov",
+  "licenca": "CC BY 3.0",
+  "pagina": "https://www.jamendo.com/track/1693123",
+  "fonte": "jamendo"
  }
 }

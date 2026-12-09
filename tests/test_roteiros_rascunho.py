@@ -81,7 +81,7 @@ def test_episodio_abre_com_problema_e_fecha_com_salvar_enviar_e_seguir(n):
         assert "?" in cenas[0]["text"] and re.search(r"\bsalva\b", cenas[-1]["text"].lower()) and "segue" in cenas[-1]["text"].lower(), arq.name
         return
     abertura = cenas[0]["text"].split()
-    pergunta = next((i for i, w in enumerate(abertura) if w.endswith("?")), 99)
+    pergunta = next((i for i, w in enumerate(abertura) if w.rstrip("!").endswith("?")), 99)   # "?!" também é pergunta (#14)
     assert pergunta < 12, f"{arq.name}: a pergunta do problema tem que vir nas primeiras palavras (~3 s)"
     ultima = n == len(EPS)
     resumo = cenas[-2]

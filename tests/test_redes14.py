@@ -44,10 +44,10 @@ def test_14_ips_coerentes_entre_fala_3d_e_diagramas():
 def test_14_ping_morre_no_switch_e_gateway_leva_para_fora():
     """No gancho o ping sai do notebook e para no switch (X vermelho); no gateway os pacotes sobem para o roteador e
     saem pelo cabo da internet; o computador só aparece com o IP corrigido a partir da dica."""
-    assert "quando(seg, 'pinga')" in JS and "XIS.material.opacity = Math.sin(t * 9)" in JS
+    assert "quando(seg, 'ping')" in JS and "XIS.material.opacity = Math.sin(t * 9)" in JS
     assert "correr(CABOS.up, t, 0.6, 4, LUZ); correr(CABOS.wan" in JS
     assert "const corrigido = ['dica', 'resumo', 'proximo_ep'].includes(id);" in JS
-    assert re.search(r"pinga", next(sc["text"] for sc in CENAS if sc["id"] == "gancho"))
+    assert " ping?! " in " " + next(sc["text"] for sc in CENAS if sc["id"] == "gancho") + " "
 
 
 def test_14_telas_a_frente_da_moldura_sem_piscar():
@@ -77,11 +77,41 @@ def test_14_linhas_do_ipconfig_acima_da_legenda():
 
 def test_14_gancho_dramatico_promete_e_a_dica_cumpre():
     """Pedido de 09/12: gancho mais dramático e com promessa para ficar até o final ("Computador sem ping?! E agora?").
-    A promessa só cita o que o episódio entrega (IP, máscara, gateway e o comando) e a dica cumpre: o ipconfig."""
+    A promessa só cita o que o episódio entrega (IP, máscara, gateway e o comando) e a dica cumpre: o ipconfig.
+    Prévia 1 (09/12): gancho de 15 s inaceitável; o comando responde em menos de 1 s, então a promessa é "um segundo"."""
     g = next(sc for sc in CENAS if sc["id"] == "gancho")
     d = next(sc for sc in CENAS if sc["id"] == "dica")
     assert g["text"].startswith("Computador sem ping?! E agora?") and "fica até o final" in g["text"].lower()
-    assert "dns" not in g["text"].lower() and "comando" in g["text"] and "dez segundos" in g["text"]
+    assert "dns" not in g["text"].lower() and "comando" in g["text"] and "um segundo" in g["text"]
     assert g["params"]["text"] == "Sem ping?! E agora?"
-    assert "comando prometido" in d["text"] and "ipconfig" in d["text"] and "dez segundos" in d["text"]
+    assert "comando prometido" in d["text"] and "ipconfig" in d["text"] and "menos de um segundo" in d["text"]
     assert ROT["publicacao"]["tiktok"]["legenda"].startswith("Redes na Prática #14 | Computador sem ping?!")
+
+
+def test_14_gancho_curto_com_pausas_encurtadas_emocao_e_trilha_animada():
+    """Prévia 1 (09/12): gancho lento (15 s), narração sem emoção e música triste. Gancho com no máximo 22 palavras e
+    pausas internas cortadas (pausa_max), emoção forte no começo e trilha fixada em faixa corporativa animada."""
+    g = next(sc for sc in CENAS if sc["id"] == "gancho")
+    assert len(g["text"].split()) <= 22 and g["pausa_max"] <= 0.2
+    assert "espantado" in g["emocao"] and "animado" in g["emocao"] and len(g["emocao"]) <= 60
+    assert "Corporate" in ROT["trilha"]["titulo"] and ROT["trilha"]["licenca"] in ("CC BY 3.0", "CC0")
+
+
+def test_14_cabos_em_raias_sem_cruzar_e_auditados():
+    """Prévia 1 (09/12): cabos atravessavam switch, monitor e gabinete, e se cruzavam na frente do switch. Agora:
+    portas na ordem dos destinos (impressora e notebook à esquerda, computador e roteador à direita), a porta mais de
+    fora na raia de dentro, cantos de 90° arredondados, gabinete em cima da mesa (antes pendurado fora dela) e
+    auditoria medindo cabo x peça, cabo x cabo e cabo x tampo para o prints_cena."""
+    assert "const P_IMP = 0, P_NB = 1, P_PC = 6, P_RT = 7;" in JS
+    assert "sai(P_IMP, -0.105)" in JS and "sai(P_NB, -0.085)" in JS and "sai(P_RT, -0.105)" in JS and "sai(P_PC, -0.085)" in JS
+    assert "function rota(pts, raio)" in JS and "CatmullRomCurve3" not in JS.split("function cabos()")[1].split("M3.auditoria")[0]
+    assert "const GAB = { c: V(0.72, TAMPO + 0.18, -0.24)" in JS and "MON = V(0.32, TAMPO, -0.2)" in JS
+    assert "M3.auditoria = function" in JS and "cabo_x_peca" in JS and "cabo_x_cabo_mm" in JS and "cabo_abaixo_do_tampo" in JS
+
+
+def test_14_destaque_do_terceiro_numero_em_cima_dele():
+    """Prévia 1 (09/12): no diagrama ip_faixas o quadro do destaque estava fora do terceiro número. O IP é escrito em
+    pedaços em fonte mono e o quadro usa o mesmo avanço (0,602 em), então fica em cima do número."""
+    bloco = ENG.split("tipo === 'ip_faixas'")[1].split("tipo === 'ip_gateway_errado'")[0]
+    assert "CW = 0.602 * Math.round(TAM * 1.35)" in bloco and "xo = x0 + (a.length + b.length + 2) * CW" in bloco
+    assert "x: 255, y: 280" not in bloco and "x: 735, y: 280" not in bloco

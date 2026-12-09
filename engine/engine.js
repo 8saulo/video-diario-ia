@@ -1486,17 +1486,23 @@
       Tx('254', 500, 640, 2.2, { tam: 170, peso: 900, cor: OK }); Tx('aparelhos cabem numa /24', 500, 740, 2.4, { tam: 34, peso: 900 });
       for (let i = 0; i < 12; i++) add('circle', 0, { cx: 300 + i * 36, cy: 860, r: 11, fill: OK, stroke: 'none' }, 2.6 + i * 0.05, 'pop');
     } else if (tipo === 'ip_faixas') {
-      // #14: 192.168.1.10/24 e 192.168.0.20/24: o terceiro número muda, então são redes diferentes (sem ping direto)
+      // #14: 192.168.1.10/24 e 192.168.0.20/24: o terceiro número muda, então são redes diferentes (sem ping direto).
+      // Prévia 1 (09/12): o destaque estava fora do terceiro número. O IP é escrito em 3 pedaços em fonte mono
+      // (avanço de 0,602 em por caractere) e o quadro do destaque usa a mesma conta, então cai em cima do número.
+      const TAM = 32, CW = 0.602 * Math.round(TAM * 1.35);
       const disp = (x, nome, ip, t, ruim) => { Rr(x, 150, 400, 300, ruim ? RUIM : ACCc, t);
         Tx(nome, x + 200, 220, t + 0.05, { tam: 30, peso: 900 });
-        Tx(ip, x + 200, 320, t + 0.1, { tam: 36, peso: 900, mono: true, cor: ruim ? RUIM : ACCc }); Tx('/24', x + 200, 395, t + 0.15, { tam: 28, peso: 900, mono: true, cor: BR }); };
+        const [a, b, c, d] = ip.split('.'), cor = ruim ? RUIM : ACCc, x0 = x + 200 - ip.length * CW / 2, xo = x0 + (a.length + b.length + 2) * CW;
+        add('rect', 0, { x: xo - 8, y: 274, width: c.length * CW + 16, height: 66, rx: 10, fill: 'rgba(255,176,32,.22)', stroke: '#ffb020', 'stroke-width': 4 }, 1.4, 'pop');
+        Tx(`${a}.${b}.`, x0, 320, t + 0.1, { tam: TAM, peso: 900, mono: true, al: 'start', cor });
+        Tx(c, xo, 320, t + 0.1, { tam: TAM, peso: 900, mono: true, al: 'start', cor: '#ffb020' });
+        Tx(`.${d}`, xo + c.length * CW, 320, t + 0.1, { tam: TAM, peso: 900, mono: true, al: 'start', cor });
+        Tx('/24', x + 200, 395, t + 0.15, { tam: 28, peso: 900, mono: true, cor: BR }); };
       disp(60, 'notebook', '192.168.1.10', 0.3, false); disp(540, 'computador', '192.168.0.20', 0.7, true);   // os mesmos IPs da mesa em 3D
-      add('rect', 0, { x: 255, y: 280, width: 40, height: 62, rx: 8, fill: 'rgba(255,77,77,.25)', stroke: RUIM, 'stroke-width': 4 }, 1.4, 'pop');
-      add('rect', 0, { x: 735, y: 280, width: 40, height: 62, rx: 8, fill: 'rgba(255,77,77,.25)', stroke: RUIM, 'stroke-width': 4 }, 1.4, 'pop');
-      Tx('o terceiro número muda', 500, 540, 1.6, { tam: 34, peso: 900, cor: RUIM });
+      Tx('o terceiro número muda: 1 ≠ 0', 500, 540, 1.6, { tam: 34, peso: 900, cor: '#ffb020' });
       Pth('M260 640 L740 640', DIM, 8, 2.0); Tx('✗', 500, 660, 2.3, { tam: 80, peso: 900, cor: RUIM }); Luz([[260, 640], [470, 640]], 2.0, RUIM, 12);
       add('rect', 0, { x: 120, y: 780, width: 760, height: 140, rx: 20, fill: 'rgba(255,77,77,.08)', stroke: RUIM, 'stroke-width': 5 }, 2.6, 'pop');
-      Tx('redes diferentes: um não pinga o outro', 500, 867, 2.7, { tam: 32, peso: 900, cor: RUIM });
+      Tx('redes diferentes: sem ping', 500, 867, 2.7, { tam: 34, peso: 900, cor: RUIM });
     } else if (tipo === 'ip_gateway_errado') {
       // #14: gateway errado: dentro de casa tudo funciona (mesma rede), mas a saída para a internet não
       Rr(60, 110, 880, 150, BR, 0.2); Tx('computador', 230, 175, 0.3, { tam: 28, peso: 900 }); Tx('gateway: 192.168.1.254', 230, 225, 0.4, { tam: 22, mono: true, cor: RUIM });

@@ -252,6 +252,60 @@ def _rms_frames(wav: Path, passo: float = 0.01):
     return rms, passo
 
 
+def encurtar_pausas(wav: Path, max_pausa: float, words: list[dict], limiar_db: float = -38.0) -> list[dict]:
+    """09/12 (gancho do #14 lento demais): pausas internas mais longas que max_pausa ficam com max_pausa (o meio da
+    pausa sai, as bordas ficam para não cortar respiração e consoante final). Reescreve o wav e devolve as palavras
+    com os tempos deslocados. O silêncio do começo e do fim (ponto de corte entre cenas) não muda."""
+    import numpy as np
+    with wave.open(str(wav)) as w:
+        sr, params = w.getframerate(), w.getparams()
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16).copy()
+    passo = 0.01
+    n = max(1, int(sr * passo))
+    m = len(x) // n
+    if m < 3:
+        return words
+    rms = np.sqrt(((x[: m * n].astype(np.float32) / 32768).reshape(m, n) ** 2).mean(1) + 1e-12)
+    voz = rms > 10 ** (limiar_db / 20)
+    idx = np.flatnonzero(voz)
+    if len(idx) < 2:
+        return words
+    cortes = []   # (início, fim) em segundos do trecho removido
+    k, ult = idx[0], idx[-1]
+    while k < ult:
+        if voz[k]:
+            k += 1
+            continue
+        j = k
+        while j < ult and not voz[j]:
+            j += 1
+        dur = (j - k) * passo
+        if dur > max_pausa:
+            sobra = (dur - max_pausa) / 2
+            cortes.append((k * passo + max_pausa / 2, k * passo + max_pausa / 2 + 2 * sobra))
+        k = j
+    if not cortes:
+        return words
+    partes, a = [], 0
+    for c0, c1 in cortes:
+        partes.append(x[a:int(c0 * sr)])
+        a = int(c1 * sr)
+    partes.append(x[a:])
+    with wave.open(str(wav), "wb") as w:
+        w.setparams(params)
+        w.writeframes(np.concatenate(partes).astype(np.int16).tobytes())
+
+    def mapa(t: float) -> float:
+        tira = 0.0
+        for c0, c1 in cortes:
+            if t >= c1:
+                tira += c1 - c0
+            elif t > c0:
+                tira += t - c0
+        return max(0.0, t - tira)
+    return [dict(wd, s=mapa(wd["s"]), e=mapa(wd["e"])) for wd in words]
+
+
 def _no_silencio(rms, passo: float, alvo: float, lo: float, hi: float) -> float:
     """Ponto mais silencioso entre lo e hi (empate: o mais perto do alvo). Evita cortar no meio da fala."""
     import numpy as np
@@ -441,6 +495,8 @@ def narrar(roteiro: dict, cfg: dict, pasta: Path) -> dict:
             if len(rms_c) and float(rms_c.max()) < 10 ** (-45 / 20):
                 raise RuntimeError(f"a cena {sc['id']} ficou muda depois do corte ({c0:.2f}s a {c1:.2f}s do trecho {i})")
             words = [{"w": todas[q], "s": max(0.0, tempos[q][0] - c0), "e": max(0.0, tempos[q][1] - c0)} for q in range(a, b + 1)]
+            if sc.get("pausa_max"):   # o roteiro pode encurtar as pausas de uma cena (ex.: gancho rápido)
+                words = encurtar_pausas(wav, float(sc["pausa_max"]), words)
             cenas[sc["id"]] = {"wav": str(wav), "dur": duracao(wav), "words": words}
     if usado["provedor"] == "gemini" and total_rot and total_asr / total_rot > 1.3:
         if direcao:

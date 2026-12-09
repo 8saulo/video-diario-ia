@@ -43,8 +43,13 @@
 
   // ---------------------------------------------------------------- posições (metros)
   const TAMPO = 0.75, PAREDE_Z = -0.5;
-  const SWP = V(0.0, TAMPO, -0.2), NB = V(-0.45, TAMPO, 0.02), MON = V(0.45, TAMPO, -0.2), IMP = V(-0.62, TAMPO, -0.32), RT = V(0.0, 1.42, PAREDE_Z + 0.11);
+  const SWP = V(0.0, TAMPO, -0.2), NB = V(-0.45, TAMPO, 0.02), MON = V(0.32, TAMPO, -0.2), IMP = V(-0.62, TAMPO, -0.32), RT = V(0.0, 1.42, PAREDE_Z + 0.11);
   const PORTA_SW = (i) => V(SWP.x - 0.0875 + i * 0.025, SWP.y + 0.012, SWP.z + 0.066);
+  // gabinete fora do grupo girado do monitor (antes ficava pendurado fora da mesa, em x = 1 m)
+  const GAB = { c: V(0.72, TAMPO + 0.18, -0.24), w: 0.18, h: 0.36, d: 0.36 };
+  const CAIXA_NET = V(-0.32, 1.95, PAREDE_Z + 0.017);
+  // portas do switch (da esquerda para a direita): 0 impressora, 1 notebook, 6 computador, 7 roteador
+  const P_IMP = 0, P_NB = 1, P_PC = 6, P_RT = 7;
 
   // ---------------------------------------------------------------- ciclo
   const M3 = { on: false };
@@ -82,10 +87,10 @@
     m(RB(1.7, 0.04, 0.84, 0.01), std(0xffffff, { map: tampo, roughness: 0.55 }), 0, TAMPO - 0.02, -0.06, P);   // fundo a 2 cm da parede
     [[-0.8, -0.44], [0.8, -0.44], [-0.8, 0.32], [0.8, 0.32]].forEach(([x, z]) => m(new THREE.BoxGeometry(0.04, TAMPO - 0.04, 0.04), std(0x2a2d33, { metalness: 0.4 }), x, (TAMPO - 0.04) / 2, z, P));
     // prateleira do roteador e a caixa de onde sai o cabo da internet (operadora) na parede
-    m(RB(0.42, 0.025, 0.2, 0.005), std(0xd9d4cb, { roughness: 0.6 }), RT.x, RT.y - 0.04, PAREDE_Z + 0.105, P);
-    m(new THREE.BoxGeometry(0.1, 0.1, 0.03), std(0xe8e6e1, { roughness: 0.5 }), 0.32, 1.95, PAREDE_Z + 0.017, P);
+    M3._extras = [m(RB(0.42, 0.025, 0.2, 0.005), std(0xd9d4cb, { roughness: 0.6 }), RT.x, RT.y - 0.04, PAREDE_Z + 0.105, P),
+      m(new THREE.BoxGeometry(0.1, 0.1, 0.03), std(0xe8e6e1, { roughness: 0.5 }), CAIXA_NET.x, CAIXA_NET.y, CAIXA_NET.z, P)];
     const pl = tex(256, 96, (q) => { q.fillStyle = '#e8e6e1'; q.fillRect(0, 0, 256, 96); q.fillStyle = '#3a4250'; q.font = 'bold 40px "DejaVu Sans", sans-serif'; q.textAlign = 'center'; q.fillText('INTERNET', 128, 62); });
-    m(new THREE.PlaneGeometry(0.09, 0.034), bas(0xffffff, { map: pl }), 0.32, 1.88, PAREDE_Z + 0.004, P);
+    m(new THREE.PlaneGeometry(0.09, 0.034), bas(0xffffff, { map: pl }), CAIXA_NET.x, CAIXA_NET.y, CAIXA_NET.z + 0.0155, P);   // placa na frente da caixa
   }
   function switchOito() {
     const g = new THREE.Group(); MESA.add(g); g.position.copy(SWP); g.position.y += 0.018; g.userData.nome = 'switch';
@@ -136,9 +141,11 @@
     m(RB(0.58, 0.35, 0.025, 0.008), std(0x111318, { roughness: 0.4 }), 0, 0.33, -0.015, g);
     const t = tela(1280, 760);
     m(new THREE.PlaneGeometry(0.55, 0.325), bas(0xffffff, { map: t.k.t, toneMapped: false }), 0, 0.33, -0.0005, g);   // 2 mm à frente da moldura
-    m(RB(0.18, 0.36, 0.4, 0.01), std(0x1d2026, { metalness: 0.3, roughness: 0.4 }), 0.42, 0.18, -0.06, g);   // gabinete ao lado do monitor
-    m(new THREE.BoxGeometry(0.004, 0.006, 0.02), bas(0x3dff9a, { toneMapped: false }), 0.3315, 0.33, 0.1, g);
     M3._solidos.push(g);
+    const gb = new THREE.Group(); MESA.add(gb); gb.position.copy(GAB.c); gb.userData.nome = 'gabinete';   // gabinete à direita, em cima da mesa
+    m(RB(GAB.w, GAB.h, GAB.d, 0.01), std(0x1d2026, { metalness: 0.3, roughness: 0.4 }), 0, 0, 0, gb);
+    m(new THREE.BoxGeometry(0.02, 0.006, 0.004), bas(0x3dff9a, { toneMapped: false }), 0, 0.12, GAB.d / 2 + 0.002, gb);
+    M3._solidos.push(gb);
     return function (modo) {
       t.desenha(modo, (q) => {
         q.fillStyle = '#0b0f16'; q.fillRect(0, 0, 1280, 760); q.fillStyle = '#1c2a40'; q.fillRect(0, 0, 1280, 80);
@@ -169,16 +176,58 @@
     m(new THREE.PlaneGeometry(0.16, 0.03), bas(0xffffff, { map: pl }), 0, -0.008, 0.0812, g);
     M3._solidos.push(g); return leds;
   }
+  // caminho de cabo com cantos arredondados (como cabo de verdade dobrado em 90°, não uma curva solta que atravessa as coisas)
+  function rota(pts, raio) {
+    const cp = new THREE.CurvePath(); let ini = pts[0].clone();
+    for (let i = 1; i < pts.length - 1; i++) {
+      const a = pts[i - 1], b = pts[i], c = pts[i + 1], d1 = b.clone().sub(a), d2 = c.clone().sub(b);
+      const r = Math.min(raio, d1.length() / 2, d2.length() / 2), p1 = b.clone().addScaledVector(d1.normalize(), -r), p2 = b.clone().addScaledVector(d2.normalize(), r);
+      if (p1.distanceTo(ini) > 1e-6) cp.add(new THREE.LineCurve3(ini, p1));
+      cp.add(new THREE.QuadraticBezierCurve3(p1, b.clone(), p2)); ini = p2;
+    }
+    cp.add(new THREE.LineCurve3(ini, pts[pts.length - 1].clone()));
+    return cp;
+  }
+  // Prévia 1 (09/12): cabos atravessavam o switch, o monitor e o gabinete. Agora cada cabo sai reto da porta, desce
+  // para a mesa e corre numa raia própria: quem vai para a esquerda sai pela esquerda (porta mais à esquerda na raia de
+  // dentro), quem vai para a direita pela direita; atrás dos aparelhos e, na parede, preso rente a ela. Nenhum cruza.
+  const R_CABO = 0.0028;
   function cabos() {
     const az = std(0x2f6fe0, { roughness: 0.45 }), am = std(0xf2c230, { roughness: 0.45 }), cz = std(0x9aa3ad, { roughness: 0.5 }), pr = std(0x15171b, { roughness: 0.5 });
-    const y = TAMPO + 0.004;
-    const nb = tubo([V(NB.x + 0.16, y + 0.006, NB.z - 0.02), V(NB.x + 0.24, y, NB.z - 0.02), V(-0.12, y, -0.08), PORTA_SW(0).setY(y), PORTA_SW(0)], 0.0028, az);
-    const pc = tubo([V(MON.x + 0.28, y + 0.05, MON.z - 0.08), V(MON.x + 0.1, y, MON.z + 0.12), V(0.14, y, -0.07), PORTA_SW(7).setY(y), PORTA_SW(7)], 0.0028, az);
-    const im = tubo([V(IMP.x + 0.15, y + 0.03, IMP.z), V(-0.35, y, -0.3), V(-0.15, y, -0.16), PORTA_SW(1).setY(y), PORTA_SW(1)], 0.0028, cz);
-    const up = tubo([PORTA_SW(4), V(SWP.x + 0.012, y, SWP.z + 0.1), V(0.04, y, -0.42), V(0.05, TAMPO + 0.02, PAREDE_Z + 0.006), V(0.05, RT.y - 0.06, PAREDE_Z + 0.006), V(0.03, RT.y - 0.01, RT.z - 0.04)], 0.0028, am);
-    const wan = tubo([V(0.11, RT.y, RT.z - 0.05), V(0.2, RT.y + 0.06, PAREDE_Z + 0.006), V(0.32, 1.9, PAREDE_Z + 0.006)], 0.0032, pr);
-    return { nb: nb.userData.curva, pc: pc.userData.curva, im: im.userData.curva, up: up.userData.curva, wan: wan.userData.curva };
+    const yD = TAMPO + R_CABO + 0.0002, yP = SWP.y + 0.012, zW = PAREDE_Z + R_CABO + 0.0007;
+    const sai = (i, raia) => { const p = PORTA_SW(i); return [p, V(p.x, yP, p.z + 0.016), V(p.x, yD, raia)]; };
+    const NB_PORTA = NB.clone().add(V(0.161, 0.008, -0.05).applyAxisAngle(V(0, 1, 0), 0.28)), NB_DIR = V(1, 0, 0).applyAxisAngle(V(0, 1, 0), 0.28);
+    const tub = (pts, raio, mat, r) => { const c = rota(pts, raio); m(new THREE.TubeGeometry(c, 260, r || R_CABO, 8, false), mat); M3._cabos.push({ c, r: r || R_CABO }); return c; };
+    M3._cabos = [];
+    // esquerda: impressora na raia de dentro (z -0,105), notebook na de fora (z -0,085)
+    const im = tub([...sai(P_IMP, -0.105), V(-0.2, yD, -0.105), V(-0.2, yD, -0.38), V(-0.44, yD, -0.38), V(-0.4705, TAMPO + 0.02, -0.38)].reverse(), 0.02, cz);
+    const nb = tub([...sai(P_NB, -0.085), V(-0.24, yD, -0.085), NB_PORTA.clone().addScaledVector(NB_DIR, 0.035).setY(NB_PORTA.y - 0.002), NB_PORTA].reverse(), 0.02, az);
+    // direita: roteador na raia de dentro (sobe pela parede), computador na de fora (vai por trás do gabinete)
+    const up = tub([...sai(P_RT, -0.105), V(0.165, yD, -0.105), V(0.165, yD, -0.46), V(0.165, TAMPO + 0.016, zW), V(0.165, 1.3, zW), V(0.235, 1.34, zW),
+      V(0.235, 1.4, zW), V(0.15, 1.41, PAREDE_Z + 0.011), V(0.08, 1.41, PAREDE_Z + 0.011), V(0.08, 1.41, RT.z - 0.0795)], 0.025, am);
+    const pc = tub([...sai(P_PC, -0.085), V(0.58, yD, -0.085), V(0.58, yD, -0.45), V(0.7, yD, -0.45), V(0.7, TAMPO + 0.05, -0.45), V(0.7, TAMPO + 0.05, GAB.c.z - GAB.d / 2 - 0.0005)].reverse(), 0.02, az);
+    // internet: da porta WAN atrás do roteador até a caixa da operadora, contornando a prateleira
+    const wan = tub([V(-0.08, 1.41, RT.z - 0.0795), V(-0.08, 1.41, PAREDE_Z + 0.011), V(-0.25, 1.41, zW), V(-0.25, 1.86, zW), V(CAIXA_NET.x, 1.86, zW), V(CAIXA_NET.x, 1.8995, zW)], 0.025, pr, 0.0032);
+    return { nb, pc, im, up, wan };
   }
+  // auditoria (prints_cena): cada cabo amostrado contra cada peça sólida (na caixa da própria peça, no espaço dela),
+  // contra os outros cabos e contra o tampo. As pontas (3 cm) encostam no aparelho de propósito.
+  M3.auditoria = function () {
+    const pecas = []; M3._solidos.concat(M3._extras).forEach(o => o.traverse(k => { if (k.isMesh) { k.geometry.computeBoundingBox(); pecas.push(k); } }));
+    MESA.updateMatrixWorld(true);
+    const out = { cabo_x_peca: [], cabo_x_cabo_mm: 1e9, cabo_abaixo_do_tampo: 0 }, amostras = M3._cabos.map(k => { const pts = [], L = k.c.getLength();
+      for (let i = 0; i <= 400; i++) { const u = i / 400, d = Math.min(u, 1 - u) * L; pts.push({ p: k.c.getPointAt(u), ponta: d < 0.03 }); } return pts; });
+    amostras.forEach((pts, ci) => { const r = M3._cabos[ci].r;
+      pts.forEach(({ p, ponta }) => {
+        if (Math.abs(p.x) < 0.85 && p.z > -0.48 && p.z < 0.36 && p.y < TAMPO + r - 1e-4) out.cabo_abaixo_do_tampo++;
+        if (ponta) return;
+        pecas.forEach(k => { const q = k.worldToLocal(p.clone()), bb = k.geometry.boundingBox.clone().expandByScalar(r * 0.9);
+          if (bb.containsPoint(q)) { const n = ci + ':' + (k.parent.userData.nome || k.geometry.type); if (!out.cabo_x_peca.includes(n)) out.cabo_x_peca.push(n); } }); }); });
+    for (let a = 0; a < amostras.length; a++) for (let b = a + 1; b < amostras.length; b++)
+      amostras[a].forEach(({ p, ponta }) => { if (ponta) return; amostras[b].forEach(o => { if (!o.ponta) out.cabo_x_cabo_mm = Math.min(out.cabo_x_cabo_mm, 1000 * (p.distanceTo(o.p) - M3._cabos[a].r - M3._cabos[b].r)); }); });
+    out.cabo_x_cabo_mm = Math.round(out.cabo_x_cabo_mm * 10) / 10;
+    return out;
+  };
   function xis() {
     const t = tex(128, 128, (q) => { q.strokeStyle = '#ff3a3a'; q.lineWidth = 22; q.lineCap = 'round'; q.beginPath(); q.moveTo(24, 24); q.lineTo(104, 104); q.moveTo(104, 24); q.lineTo(24, 104); q.stroke(); });
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, opacity: 0, depthTest: false })); s.scale.set(0.06, 0.06, 1); s.renderOrder = 22;
@@ -202,7 +251,7 @@
   function plano(id, lt, d) {
     const u = clamp(lt / d), s = ease(u);
     switch (id) {
-      case 'gancho': return mistura({ pos: V(0.03, 1.02, 0.45), alvo: V(0.02, 0.79, -0.2) }, NB_FRENTE(0.66), ease(clamp((lt - quando(seg_, 'pinga')) / 1.2)));   // abre no switch com os cabos; no 'pinga' vai para a tela do ping
+      case 'gancho': return mistura({ pos: V(0.03, 1.02, 0.45), alvo: V(0.02, 0.79, -0.2) }, NB_FRENTE(0.66), ease(clamp((lt - quando(seg_, 'ping')) / 1.2)));   // abre no switch com os cabos; no 'pinga' vai para a tela do ping
       case 'ip': return NB_FRENTE(0.74 + 0.04 * s);
       case 'mascara': return NB_FRENTE(0.78 - 0.04 * s);
       case 'barra': return MON_FRENTE(1.12 - 0.08 * s);
@@ -237,15 +286,15 @@
     // pacotes: o ping sai do notebook e morre no switch (redes diferentes); a impressora conversa normal; o gateway leva para fora
     XIS.material.opacity = 0;
     if (id === 'gancho' || id === 'regra' || id === 'faixas') {
-      const tp = id === 'gancho' ? quando(seg, 'pinga') - 0.4 : 0.3;
+      const tp = id === 'gancho' ? quando(seg, 'ping') - 0.4 : 0.3;
       if (lt > tp) { correr(CABOS.nb, t, 0.7, 3, LUZ); XIS.material.opacity = Math.sin(t * 9) > -0.3 ? 0.95 : 0.4; }
     }
     if (id === 'gw_errado') correr(CABOS.im, t, 0.6, 3, VERDE);
     if (id === 'gateway') { const tg = quando(seg, 'gateway') - 0.2; correr(CABOS.nb, t, 0.8, 3, LUZ); if (lt > tg) { correr(CABOS.up, t, 0.6, 4, LUZ); correr(CABOS.wan, t, 0.9, 3, CIANO); } }
     if (['hosts', 'resumo', 'proximo_ep', 'dica'].includes(id)) { correr(CABOS.nb, t, 0.5, 2, LUZ); correr(CABOS.pc, t, 0.45, 2, LUZ); correr(CABOS.up, t, 0.5, 3, LUZ); }
     if (id === 'duplicado') correr(Math.floor(t * 1.2) % 2 ? CABOS.nb : CABOS.pc, t, 0.8, 3, AMBAR);
-    // LEDs do switch: porta 0 notebook, 1 impressora, 4 roteador, 7 computador
-    SWLEDS.forEach((l, i) => { const usa = [0, 1, 4, 7].includes(i); l.material.color.setHex(usa && Math.floor(t * 7 + hash(i) * 9) % 4 ? VERDE : usa ? 0x1a5a30 : 0x0a1a10); });
+    // LEDs do switch: só as portas com cabo
+    SWLEDS.forEach((l, i) => { const usa = [P_IMP, P_NB, P_PC, P_RT].includes(i); l.material.color.setHex(usa && Math.floor(t * 7 + hash(i) * 9) % 4 ? VERDE : usa ? 0x1a5a30 : 0x0a1a10); });
     RTLEDS.forEach((l, i) => l.material.color.setHex(i === 0 ? VERDE : (Math.floor(t * 5 + i) % 3 ? VERDE : 0x1a5a30)));
     // rótulos com o IP de cada aparelho (só nos planos abertos da mesa)
     const ac = (e, p) => { e.position.copy(p); };
