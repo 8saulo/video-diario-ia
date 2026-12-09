@@ -195,20 +195,24 @@
   function mistura(a, b, k) { return { pos: a.pos.clone().lerp(b.pos, k), alvo: a.alvo.clone().lerp(b.alvo, k) }; }
   const MESA_TODA = { pos: V(0.15, 1.45, 1.25), alvo: V(0, 0.95, -0.2) };
   const NB_TELA = V(NB.x - 0.03, NB.y + 0.12, NB.z - 0.12), MON_TELA = V(MON.x - 0.01, MON.y + 0.33, MON.z - 0.01);
+  // de frente para cada tela (na direção para onde ela aponta), longe o bastante para a largura inteira caber no vertical
+  const NB_N = V(Math.sin(0.28), 0.1, Math.cos(0.28)).normalize(), MON_N = V(Math.sin(-0.22), 0.06, Math.cos(-0.22)).normalize();
+  const NB_FRENTE = (dist) => ({ pos: NB_TELA.clone().addScaledVector(NB_N, dist), alvo: NB_TELA.clone().add(V(0, 0.05, 0)) });
+  const MON_FRENTE = (dist) => ({ pos: MON_TELA.clone().addScaledVector(MON_N, dist), alvo: MON_TELA.clone().add(V(0, 0.08, 0)) });
   function plano(id, lt, d) {
     const u = clamp(lt / d), s = ease(u);
     switch (id) {
-      case 'gancho': return mistura({ pos: V(0.05, 1.35, 1.05), alvo: V(0, 0.95, -0.2) }, { pos: V(-0.25, 1.0, 0.42), alvo: NB_TELA }, ease(clamp(lt / (d * 0.55))));
-      case 'ip': return { pos: V(-0.28 - 0.02 * s, 0.97, 0.36), alvo: NB_TELA };
-      case 'mascara': return { pos: V(-0.3, 0.97, 0.36 - 0.03 * s), alvo: NB_TELA };
-      case 'barra': return mistura({ pos: V(0.3, 1.12, 0.45), alvo: MON_TELA }, { pos: V(0.33, 1.1, 0.33), alvo: MON_TELA }, s);
+      case 'gancho': return mistura({ pos: V(0.03, 1.02, 0.45), alvo: V(0.02, 0.79, -0.2) }, NB_FRENTE(0.66), ease(clamp((lt - quando(seg_, 'pinga')) / 1.2)));   // abre no switch com os cabos; no 'pinga' vai para a tela do ping
+      case 'ip': return NB_FRENTE(0.74 + 0.04 * s);
+      case 'mascara': return NB_FRENTE(0.78 - 0.04 * s);
+      case 'barra': return MON_FRENTE(1.12 - 0.08 * s);
       case 'hosts': { const a = -0.5 + 0.8 * s; return { pos: V(1.3 * Math.sin(a), 1.5, 1.3 * Math.cos(a) - 0.2), alvo: V(0, 0.85, -0.2) }; }
       case 'regra': return mistura({ pos: V(-0.1, 1.2, 0.75), alvo: V(0, 0.8, -0.2) }, { pos: V(0.05, 1.05, 0.45), alvo: V(0, 0.78, -0.2) }, s);
       case 'faixas': return mistura(MESA_TODA, { pos: V(-0.1, 1.4, 1.15), alvo: V(0, 0.95, -0.2) }, s);
-      case 'gateway': return mistura({ pos: V(0.2, 1.15, 0.8), alvo: V(0, 0.85, -0.25) }, { pos: V(0.15, 1.5, 0.75), alvo: V(0.08, 1.35, -0.4) }, ease(clamp((lt - quando(seg_, 'gateway') + 0.3) / 1.2)));
+      case 'gateway': return mistura({ pos: V(0.05, 1.08, 0.6), alvo: V(0.02, 0.8, -0.22) }, { pos: V(0.08, 1.42, 0.72), alvo: V(0.03, 1.32, -0.39) }, ease(clamp((lt - quando(seg_, 'gateway') + 0.3) / 1.2)));   // do switch sobe com o cabo até o roteador
       case 'gw_errado': return mistura({ pos: V(-0.6, 1.5, 1.0), alvo: V(-0.2, 0.95, -0.3) }, { pos: V(-0.4, 1.5, 1.05), alvo: V(-0.1, 1.0, -0.3) }, s);
       case 'duplicado': { const a = 0.4 - 0.6 * s; return { pos: V(1.2 * Math.sin(a), 1.45, 1.2 * Math.cos(a) - 0.2), alvo: V(0, 0.85, -0.2) }; }
-      case 'dica': return mistura({ pos: V(0.25, 1.14, 0.5), alvo: MON_TELA }, { pos: V(0.32, 1.1, 0.34), alvo: MON_TELA }, s);
+      case 'dica': return MON_FRENTE(1.15 - 0.08 * s);
       case 'resumo': { const a = -0.6 + 1.0 * s; return { pos: V(1.25 * Math.sin(a), 1.5, 1.25 * Math.cos(a) - 0.2), alvo: V(0, 0.85, -0.2) }; }
       case 'proximo_ep': return mistura({ pos: V(0.2, 1.4, 0.9), alvo: V(0, 1.1, -0.3) }, { pos: V(0.05, 1.5, 0.35), alvo: V(0, 1.4, -0.4) }, s);
       default: return MESA_TODA;
@@ -245,7 +249,7 @@
     RTLEDS.forEach((l, i) => l.material.color.setHex(i === 0 ? VERDE : (Math.floor(t * 5 + i) % 3 ? VERDE : 0x1a5a30)));
     // rótulos com o IP de cada aparelho (só nos planos abertos da mesa)
     const ac = (e, p) => { e.position.copy(p); };
-    ac(ET.nb, V(NB.x, NB.y + 0.33, NB.z)); ac(ET.pc, V(MON.x, MON.y + 0.6, MON.z)); ac(ET.pcOk, V(MON.x, MON.y + 0.6, MON.z)); ac(ET.gw, V(RT.x, RT.y + 0.22, RT.z));
+    ac(ET.nb, V(NB.x, NB.y + 0.33, NB.z)); ac(ET.pc, V(MON.x, MON.y + 0.6, MON.z)); ac(ET.pcOk, V(MON.x, MON.y + 0.6, MON.z)); ac(ET.gw, V(RT.x, RT.y - 0.1, RT.z + 0.16));   // abaixo do roteador: em cima batia no título
     if (id === 'regra' || id === 'faixas') { ap(ET.nb, 0.5); ap(ET.pc, 0.8); }
     if (id === 'gateway') ap(ET.gw, quando(seg, 'gateway'));
     if (id === 'resumo') { ap(ET.nb, 0.4); ap(ET.pcOk, 0.6); ap(ET.gw, 0.8); }

@@ -59,3 +59,11 @@ def test_14_telas_a_frente_da_moldura_sem_piscar():
 def test_14_legenda_com_prefixo_da_serie():
     assert ROT["publicacao"]["tiktok"]["legenda"].startswith("Redes na Prática #14 | ")
     assert ROT["publicacao"]["youtube"]["titulo"] == "Redes na Prática #14 | IP e máscara sem mistério"
+
+
+def test_14_telas_inteiras_no_vertical_e_rotulo_do_gateway_abaixo_do_titulo():
+    """Prints 1 (09/12): a câmera colada no monitor e no notebook cortava o ipconfig no vertical; o rótulo do gateway
+    batia no título. Câmeras de frente para cada tela (na normal dela) e longe o bastante; rótulo abaixo do roteador."""
+    assert "case 'barra': return MON_FRENTE(" in JS and "case 'dica': return MON_FRENTE(" in JS
+    assert "case 'ip': return NB_FRENTE(" in JS and "case 'mascara': return NB_FRENTE(" in JS
+    assert "ac(ET.gw, V(RT.x, RT.y - 0.1, RT.z + 0.16));" in JS
