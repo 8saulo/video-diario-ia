@@ -78,6 +78,14 @@ def metadados(pub_md: Path | None, ultimo: dict, cfg: dict, agora: dt.datetime |
         h, m = (agendar.split(":") + ["0"])[:2]
         agora = agora or dt.datetime.now(dt.timezone(dt.timedelta(hours=-3)))
         quando = agora.astimezone(dt.timezone(dt.timedelta(hours=-3))).replace(hour=int(h), minute=int(m), second=0, microsecond=0)
+        # 09/12: YT_AGENDAR_DATA (input "data" do workflow, AAAA-MM-DD) fixa o dia. Sem isso, agendar depois do horário
+        # de hoje num canal "public" publicava na hora (o #14 aprovado às 20h iria ao ar em vez de esperar o dia seguinte)
+        dia = str(os.environ.get("YT_AGENDAR_DATA") or "").strip()
+        if dia:
+            d = dt.date.fromisoformat(dia)
+            quando = quando.replace(year=d.year, month=d.month, day=d.day)
+            if quando < agora + dt.timedelta(minutes=20):
+                raise SystemExit(f"YouTube: a data pedida ({dia} {agendar}) já passou; nada foi enviado")
         if quando < agora + dt.timedelta(minutes=20):
             if status["privacyStatus"] == "public":
                 quando = None  # a rotina atrasou e o horário já passou: publica na hora, sem esperar o dia seguinte

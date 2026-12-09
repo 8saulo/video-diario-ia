@@ -14,6 +14,10 @@ on:
         description: "Horário de Brasília para ficar público (ex.: 18:00). Vazio = agendar_hora do config.yml"
         type: string
         default: ""
+      data:
+        description: "Dia para ficar público (AAAA-MM-DD). Vazio = hoje, ou amanhã se o horário já passou"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -63,6 +67,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_AGENDAR_HORA: ${{ inputs.hora }}
+          YT_AGENDAR_DATA: ${{ inputs.data }}
         run: python -m videobot publicar-youtube
 
       - name: Salvar o id do YouTube no histórico
