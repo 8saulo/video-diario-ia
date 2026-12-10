@@ -77,6 +77,10 @@ jobs:
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
 
+      - name: CRIVO 3D antes da voz e do render
+        if: matrix.item.acao == 'render'
+        run: python -m videobot.fila --crivo "$SERIE_EPISODIO"
+
       - name: Gerar vídeo
         if: matrix.item.acao == 'render'
         env:

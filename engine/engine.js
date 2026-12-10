@@ -2897,7 +2897,7 @@
       if (!window.MUNDO) await carrega('mundo');
       await carrega(ST.scene3d.slice(6));
     }
-    if (ST.scene3d && modulo3d() && window.THREE) { STAGE.classList.add('mode3d'); await modulo3d().init(STAGE, ST); }
+    if (ST.scene3d && modulo3d() && window.THREE) { STAGE.classList.add('mode3d'); await modulo3d().init(STAGE, ST); decalques(modulo3d()); }
     if ((ST.segments || []).some(s => s.params && s.params._quadro)) STAGE.classList.add('mode-quadro');
     const fotos = [...new Set((ST.segments || []).map(s => s.params && s.params._photo).filter(Boolean))];
     if (fotos.length) {
@@ -2961,6 +2961,23 @@
     return out;
   };
 
+  // 10/12: decalque (tela, placa, etiqueta, piso de cômodo) é um plano a milímetros de outra superfície; com polygonOffset
+  // a placa de vídeo resolve a profundidade e ele não pisca. Vale para todo plano pequeno das cenas próprias.
+  function decalques(m3) {
+    const c = m3 && typeof m3.cena === 'function' ? m3.cena() : null;
+    if (!c || !c.S || !window.THREE) return 0;
+    let n = 0;
+    c.S.traverse(o => {
+      const gp = o.isMesh && o.geometry && o.geometry.parameters;
+      if (!gp || !['PlaneGeometry', 'CircleGeometry'].includes(o.geometry.type)) return;
+      if (Math.max(gp.width || 0, gp.height || 0, 2 * (gp.radius || 0)) > 4) return;   // chão e paredes grandes ficam como estão
+      [].concat(o.material || []).forEach(mt => { if (mt && !mt.polygonOffset) { mt.polygonOffset = true; mt.polygonOffsetFactor = -1; mt.polygonOffsetUnits = -4; mt.needsUpdate = true; n++; } });
+    });
+    return n;
+  }
+  window.decalques3d = () => decalques(modulo3d());
+  const comOffset = o => [].concat(o.material || []).some(mt => mt && mt.polygonOffset && (mt.polygonOffsetFactor < 0 || mt.polygonOffsetUnits < 0));
+
   window.crivo3d = function (passo, so) {
     const m3 = modulo3d(), out = [];
     if (!m3 || !m3.on || typeof m3.cena !== 'function' || !window.THREE) return out;
@@ -2969,6 +2986,7 @@
     const cvs = document.createElement('canvas'); cvs.width = 36; cvs.height = 64; const g2 = cvs.getContext('2d', { willReadFrequently: true });
     const opaco = o => { const ms = [].concat(o.material || []); return ms.some(mt => mt && mt.visible !== false && !(mt.transparent && (mt.opacity == null ? 1 : mt.opacity) < 0.3)); };
     const visivel = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+    decalques(m3);   // peças criadas depois do init também
     ST.segments.forEach(s => {
       if (s.kind !== 'scene' || (so && so.length && !so.includes(s.id))) return;
       for (let lt = 0.25; lt < s.dur - 0.1; lt += (passo || 0.5)) {
@@ -2984,7 +3002,8 @@
           const hs = rc.intersectObjects(alvos, false), h = hs[0]; dist.push(h ? h.distance : Infinity); quem.push(h ? h.object : null);
           // duas superfícies no mesmo lugar (ex.: teto e laje em y=2,7) brigam na profundidade e piscam
           if (h && h.distance > C.far) alem++;
-          if (h && hs[1] && hs[1].object !== h.object && hs[1].distance - h.distance < 4e-4 * h.distance && h.face && hs[1].face) {
+          // com polygonOffset numa das duas (decalque, asfalto, faixa) a profundidade é resolvida e não pisca
+          if (h && hs[1] && hs[1].object !== h.object && hs[1].distance - h.distance < 4e-4 * h.distance && h.face && hs[1].face && !comOffset(h.object) && !comOffset(hs[1].object)) {
             // só conta se as duas faces estão viradas para o mesmo lado (coplanares); quina de peça encaixada não pisca
             const n0 = h.face.normal.clone().transformDirection(h.object.matrixWorld), n1 = hs[1].face.normal.clone().transformDirection(hs[1].object.matrixWorld);
             if (n0.dot(n1) > 0.98) briga++; } }

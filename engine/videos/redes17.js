@@ -95,7 +95,7 @@
     const nb = new THREE.PointLight(0xffd6a6, 2.5, 3, 1.6); nb.position.set(0.4, 1.6, 1.4); CENA.add(nb);
     const grade = tex(512, 512, (g) => { g.fillStyle = '#0c1220'; g.fillRect(0, 0, 512, 512); g.strokeStyle = 'rgba(25,195,255,.3)'; g.lineWidth = 2;
       for (let i = 0; i <= 8; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, 512); g.stroke(); g.beginPath(); g.moveTo(0, i * 64); g.lineTo(512, i * 64); g.stroke(); } }, [12, 12]);
-    const p = m(new THREE.PlaneGeometry(24, 24), std(0xffffff, { map: grade, roughness: 0.9 }), 0, 0, -6); p.rotation.x = -Math.PI / 2; M3._grade = p;
+    const p = m(new THREE.PlaneGeometry(24, 24), std(0xffffff, { map: grade, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 }), 0, 0, -6); p.rotation.x = -Math.PI / 2; M3._grade = p;   // sobre o chão da cidade: com offset não briga com ele
   }
   function bancada() {
     const g = new THREE.Group(); CENA.add(g); g.userData.nome = 'bancada';
@@ -309,10 +309,11 @@
     // posição dos saltos: na cidade (em cima do prédio) ou na fila; os prédios somem na transição
     const kc = id === 'trace' ? 0 : id === 'saltos' ? ease(clamp((lt - 0.2) / (d * 0.75))) : 1;
     EST.forEach((e, i) => { e.g.position.copy(V(CP[i].x, HB[i], CP[i].z)).lerp(HOPS[i].p, kc); e.g.scale.setScalar(2.0 + (1 - 2.0) * kc); });
-    CID.visible = kc < 1; CID.scale.y = Math.max(0.001, 1 - kc); CID.userData.chao.material.opacity = 1 - kc; CID.userData.mats.forEach(o => { o.opacity = clamp(1 - kc * 1.4); });
+    CID.visible = kc < 0.6; CID.scale.y = Math.max(0.001, 1 - kc); CID.userData.chao.material.opacity = 1 - kc; CID.userData.mats.forEach(o => { o.opacity = clamp(1 - kc * 1.4); });
     if (kc < 1) CLINHA.visible = true; else { CLINHA.visible = false; }
     FITA.material.opacity = kc; FITA.material.transparent = true;
     S.fog.near = 9 + 60 * (1 - kc); S.fog.far = 26 + 120 * (1 - kc); M3._grade.visible = kc > 0.6;   // a grade da fila só aparece quando a cidade já afundou
+    // a cidade some quando já está achatada e quase transparente (achatada, as ruas e o chão ficavam no mesmo plano e piscavam)
     M3._solidos.forEach(o => { if (o.userData.nome === 'bancada' || o.userData.nome === 'notebook') o.visible = kc > 0.85; });
     NBT(nb);
     EST.forEach((e, i) => { e.anel.material.color.setHex(aneis[i]); e.leds.forEach((l, j) => l.material.color.setHex(Math.floor(t * 7 + hash(i * 13 + j) * 9) % 3 ? VERDE : 0x10301a)); });

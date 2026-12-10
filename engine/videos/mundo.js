@@ -131,8 +131,9 @@
     if (op.faixa !== false) { const fm = bas(0xe8c23a, { polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }); for (let p = -comp / 2 + 2; p < comp / 2 - 2; p += 6) { const f = m(new (T().PlaneGeometry)(2.6, 0.14), fm, p + 1.3, 0.012, 0, g); f.rotation.x = -Math.PI / 2; } }
     if (op.calcada !== false) {
       const tc = X.calcada.clone(); tc.needsUpdate = true; tc.repeat.set(comp / 2.2, 1);
-      [-1, 1].forEach(sd => { const c = m(new (T().BoxGeometry)(comp, 0.16, 2.2), std(0xffffff, { map: tc, roughness: 0.95 }), 0, 0.08, sd * (larg / 2 + 1.1), g); c.receiveShadow = true;
-        m(new (T().BoxGeometry)(comp, 0.18, 0.14), std(0xc9c4ba, { roughness: 0.8 }), 0, 0.09, sd * (larg / 2 + 0.07), g); });
+      // calçada começa atrás do meio-fio (antes os dois dividiam a face do lado da rua e piscavam)
+      [-1, 1].forEach(sd => { const c = m(new (T().BoxGeometry)(comp, 0.16, 2.06), std(0xffffff, { map: tc, roughness: 0.95 }), 0, 0.08, sd * (larg / 2 + 0.14 + 1.03), g); c.receiveShadow = true;
+        m(new (T().BoxGeometry)(comp - 0.004, 0.18, 0.14), std(0xc9c4ba, { roughness: 0.8 }), 0, 0.09, sd * (larg / 2 + 0.07), g); });
     }
     g.userData = { nome: 'rua', larg, comp }; return g;
   }
@@ -163,7 +164,8 @@
     const pm = std(cor, { map: X.reboco, roughness: 0.92 }), E = 0.15;
     const P = { paredes: [], frente: [], telhado: null, laje: null, muro: null };
     const par = (x, z, ww, dd, lista) => { const o = m(new (T().BoxGeometry)(ww, h, dd), pm, x, h / 2, z, g); o.castShadow = true; o.receiveShadow = true; (lista || P.paredes).push(o); return o; };
-    par(-w / 2 + E / 2, 0, E, d); par(w / 2 - E / 2, 0, E, d); par(0, -d / 2 + E / 2, w, E);
+    // laterais entre a frente e o fundo (inteiras, as quinas dividiam faces com elas e piscavam no CRIVO 3D)
+    par(-w / 2 + E / 2, 0, E, d - 2 * E); par(w / 2 - E / 2, 0, E, d - 2 * E); par(0, -d / 2 + E / 2, w, E);
     // frente: com o vão da porta (x = +w*0.22) e o da janela (x = -w*0.22)
     const fz = d / 2 - E / 2, px = w * 0.22, jx = -w * 0.22;
     const fr = (x0, x1, y0, y1) => { if (x1 - x0 < 0.02 || y1 - y0 < 0.02) return; const o = m(new (T().BoxGeometry)(x1 - x0, y1 - y0, E), pm, (x0 + x1) / 2, (y0 + y1) / 2, fz, g); o.castShadow = true; o.receiveShadow = true; P.frente.push(o); };
@@ -174,7 +176,7 @@
     m(new (T().SphereGeometry)(0.035, 8, 6), std(0xd8c070, { metalness: 0.8, roughness: 0.3 }), px + 0.38, 1.05, d / 2 + 0.03, porta.parent);
     if (and > 1) { P.frente.push(janela(g, jx, pd + 1.4, d / 2, 1.3, 1.0, 0, hash(k + 5) > 0.5)); P.frente.push(janela(g, px, pd + 1.4, d / 2, 1.3, 1.0, 0, false)); }
     janela(g, w / 2, 1.55, -d * 0.15, 1.1, 1.0, Math.PI / 2, hash(k + 6) > 0.6); janela(g, -w / 2, 1.55, -d * 0.15, 1.1, 1.0, -Math.PI / 2, false);
-    m(new (T().BoxGeometry)(w + 0.06, 0.35, d + 0.06), std(0x6b6660, { roughness: 1 }), 0, 0.17, 0, g);   // rodapé
+    m(new (T().BoxGeometry)(w + 0.16, 0.35, d + 0.16), std(0x6b6660, { roughness: 1 }), 0, 0.17, 0, g);   // rodapé (8 cm para fora: rente, piscava na maquete)
     P.laje = m(new (T().BoxGeometry)(w, 0.12, d), std(0xe9e4da, { roughness: 1 }), 0, h + 0.06, 0, g); P.laje.castShadow = true;
     P.telhado = telhado(g, w, d, 1.5, h + 0.12, std(0xffffff, { map: X.telha, roughness: 0.8 }));
     // calçada da casa até o portão e o muro com portão

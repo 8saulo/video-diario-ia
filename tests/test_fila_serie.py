@@ -126,3 +126,14 @@ def test_nome_da_pasta_sem_caractere_proibido_no_windows():
 
 def test_rotina_do_pc_baixa_a_fila():
     assert "videobot.baixar_fila" in (RAIZ / "rodar_diario.ps1").read_text(encoding="utf-8")
+
+
+def test_fila_roda_o_crivo_3d_antes_de_narrar_e_renderizar():
+    """10/12: o #15 foi renderizado e só então barrado no YouTube pelo CRIVO 3D (TV piscando). O CRIVO vem antes."""
+    wf = (RAIZ / ".github" / "workflows" / "fila-serie.yml").read_text(encoding="utf-8")
+    assert wf.index("python -m videobot.fila --crivo") < wf.index("python -m videobot run")
+
+
+def test_tela_da_tv_do_15_longe_da_moldura():
+    js = (RAIZ / "engine" / "videos" / "redes15.js").read_text(encoding="utf-8")
+    assert "0, 0, 0.0215, g);" not in js and "toneMapped: false }), 0, 0, 0.025, g);" in js

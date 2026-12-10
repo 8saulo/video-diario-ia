@@ -62,7 +62,25 @@ def _assets_gh(tag: str):
     return json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else None
 
 
+def crivo(n: int) -> list:
+    """CRIVO 3D do episódio com a narração estimada, antes de narrar: episódio com defeito de câmera/cena falha em
+    minutos, sem gastar a cota da voz nem horas de render (o #15 foi barrado no YouTube só depois do render)."""
+    import datetime as dt2
+    from . import render, util
+    from .pipeline import escolher_paleta
+    from .prints_cena import narracao_estimada
+    cfg = util.carregar_config(); cfg["formato"] = "curto"; cfg["visual"]["paleta"] = "redes"
+    escolher_paleta(cfg, [], dt2.date.today())
+    r = json.loads((RAIZ / "roteiros" / f"redes_ep{n:02d}.json").read_text(encoding="utf-8"))
+    return render.crivo_3d(render.montar_timeline(r, narracao_estimada(r), cfg))
+
+
 def main() -> int:
+    if len(sys.argv) > 2 and sys.argv[1] == "--crivo":
+        al = crivo(int(sys.argv[2]))
+        for a in al:
+            print(f"::error::CRIVO 3D #{sys.argv[2]}: {a['seg']} {a['de']:.1f}–{a['ate']:.1f}s: {a['tipo'][4:]}")
+        return 1 if al else 0
     import yaml
     cfg = yaml.safe_load((RAIZ / "config.yml").read_text(encoding="utf-8"))
     fila, avisos = pendentes(agenda(cfg), _assets_gh)

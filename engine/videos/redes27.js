@@ -140,7 +140,7 @@
     const aco = std(0x1b1f25, { metalness: 0.55, roughness: 0.4 });
     [[-0.27, -0.27], [0.27, -0.27], [-0.27, 0.27], [0.27, 0.27]].forEach(([x, z]) => m(new THREE.BoxGeometry(0.04, 1.6, 0.04), aco, x, 0.8, z, g));
     m(new THREE.BoxGeometry(0.58, 0.04, 0.58), aco, 0, 1.6, 0, g); m(new THREE.BoxGeometry(0.58, 0.06, 0.58), aco, 0, 0.03, 0, g);
-    m(new THREE.BoxGeometry(0.02, 1.56, 0.56), std(0x262b33, { metalness: 0.4 }), -0.28, 0.8, 0, g); m(new THREE.BoxGeometry(0.02, 1.56, 0.56), std(0x262b33, { metalness: 0.4 }), 0.28, 0.8, 0, g);
+    m(new THREE.BoxGeometry(0.02, 1.56, 0.56), std(0x262b33, { metalness: 0.4 }), -0.2915, 0.8, 0, g); m(new THREE.BoxGeometry(0.02, 1.56, 0.56), std(0x262b33, { metalness: 0.4 }), 0.2915, 0.8, 0, g);   // laterais por fora das colunas (na mesma face piscavam)
     const ch = frente(n, 512, 1100);
     m(new THREE.BoxGeometry(0.48, 1.03, 0.45), std(0x20252c, { metalness: 0.4 }), 0, 0.85, -0.02, g);
     m(new THREE.PlaneGeometry(0.48, 1.03), std(0xffffff, { map: ch, roughness: 0.5, emissive: 0xffffff, emissiveMap: ch, emissiveIntensity: 0.25 }), 0, 0.85, 0.206, g);

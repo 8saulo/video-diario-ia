@@ -177,7 +177,9 @@
     // as paredes são as barreiras do Wi-Fi: cortadas a 1,1 m para a câmera ver dentro, com o topo escuro
     const par = std(0xf4f0e8, { roughness: 0.9 }), topo = bas(0x5a6270);
     PAREDES.forEach(([x1, z1, x2, z2]) => { const L = Math.hypot(x2 - x1, z2 - z1), g = new THREE.Group(); g.position.set((x1 + x2) / 2, 0.1, (z1 + z2) / 2); g.rotation.y = -Math.atan2(z2 - z1, x2 - x1); CASA.add(g);
-      m(new THREE.BoxGeometry(L + 0.12, HM, 0.12), par, 0, HM / 2, 0, g); m(new THREE.BoxGeometry(L + 0.12, 0.02, 0.125), topo, 0, HM + 0.01, 0, g); });
+      // a parede em x cobre a quina; a em z para na face dela (inteiras as duas, as faces da quina piscavam)
+      const Lc = Math.abs(x2 - x1) >= Math.abs(z2 - z1) ? L + 0.12 : Math.max(0.12, L - 0.122);
+      m(new THREE.BoxGeometry(Lc, HM, 0.12), par, 0, HM / 2, 0, g); m(new THREE.BoxGeometry(Lc, 0.02, 0.125), topo, 0, HM + 0.01, 0, g); });
   }
   function rotulo(txt, cor, w) { const t = tex(512, 110, (q) => { q.fillStyle = '#0b0f16'; q.beginPath(); q.roundRect(0, 0, 512, 110, 22); q.fill(); q.strokeStyle = cor; q.lineWidth = 6; q.stroke(); q.fillStyle = cor; q.font = 'bold 54px "DejaVu Sans", sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(txt, 256, 58); }); const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthTest: false })); s.scale.set(w || 0.9, (w || 0.9) * 110 / 512, 1); s.renderOrder = 18; CENA.add(s); return s; }
   function roteador() {

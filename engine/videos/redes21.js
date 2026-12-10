@@ -151,7 +151,7 @@
     // no grupo: +z local = frente do rack (virada para o corredor)
     const preto = std(0x1b1f25, { metalness: 0.4, roughness: 0.55 }), trilho = std(0x9aa1ab, { metalness: 0.7, roughness: 0.35 });
     m(new THREE.BoxGeometry(RACK.w, RACK.h, RACK.d), preto, 0, RACK.h / 2, 0, g);
-    m(new THREE.BoxGeometry(RACK.w, 0.06, RACK.d + 0.02), std(0x2a2f37, { metalness: 0.5 }), 0, RACK.h - 0.03, 0, g);   // teto do rack
+    m(new THREE.BoxGeometry(RACK.w + 0.02, 0.06, RACK.d + 0.02), std(0x2a2f37, { metalness: 0.5 }), 0, RACK.h - 0.03 + 0.001, 0, g);   // teto do rack (1 cm além das laterais: na mesma largura as faces piscavam)
     [-1, 1].forEach(sx => m(new THREE.BoxGeometry(0.03, RACK.h - 0.1, 0.02), trilho, sx * (LARG / 2 + 0.012), RACK.h / 2, FR - 0.004, g));   // trilhos com furação
     const leds = [], cabos = {}, add = (cor, geo) => { (cabos[cor] = cabos[cor] || []).push(geo); };
     const cord = (pts, r, cor) => add(cor, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.5), 18, r, 5, false));
@@ -169,7 +169,7 @@
         const px = -LARG / 2 + u * LARG, py = y + hh - v * hh, sx = px < 0 ? -1 : 1, fibra = k !== 'rj';
         const cor = fibra ? (k === 'sc' || tipoE === 'olt' ? 0xf0c419 : 0x6fd6e0) : [0x2f6fe0, 0x8e959e, 0xf0c419, 0x2f6fe0][Math.floor(hash(i + s0) * 4)];
         const r = fibra ? 0.0012 : 0.0022, dz = 0.03 + hash(i * 1.3) * 0.012;
-        cord([V(px, py, FR + 0.004), V(px, py, FR + dz), V(px * 0.96, (py + yOrg) / 2, FR + dz + 0.008), V(px * 0.9, yOrg, FR + 0.045), V(sx * (LARG / 2 - 0.01), yOrg, FR + 0.045), V(sx * (LARG / 2 + 0.012), yOrg - 0.06, FR + 0.03)], r, cor);
+        cord([V(px, py, FR + 0.004), V(px, py, FR + dz), V(px * 0.96, (py + yOrg) / 2, FR + dz + 0.008), V(px * 0.9, yOrg, FR + 0.045), V(sx * (LARG / 2 - 0.01), yOrg, FR + 0.045), V(sx * (LARG / 2 + 0.012), yOrg - 0.06, FR + 0.055)], r, cor);   // termina na frente do feixe lateral, sem entrar nele
       });
       return hh;
     };
@@ -190,7 +190,8 @@
     });
     pos.forEach(p => { if (p.k !== 'org') equip(p.y, p.k, p.n, p.viz ? p.viz.y + U / 2 : (p.k === 'servidor' ? p.y - 0.01 : null), p.k === 'servidor' ? 0.5 : p.k === 'olt' ? 0.8 : 0.72); });
     // feixes que descem pelas laterais até o piso
-    [-1, 1].forEach(sx => { for (let k = 0; k < 5; k++) cord([V(sx * (LARG / 2 + 0.012 + k * 0.003), y, FR + 0.02 + k * 0.004), V(sx * (LARG / 2 + 0.012 + k * 0.003), 0.02, FR + 0.02 + k * 0.004)], 0.0025, [0x2f6fe0, 0x8e959e, 0xf0c419, 0x2f6fe0, 0x6fd6e0][k]); });
+    [-1, 1].forEach(sx => { for (let k = 0; k < 5; k++) cord([V(sx * (LARG / 2 + 0.012 + k * 0.006), y, FR + 0.02 + k * 0.006), V(sx * (LARG / 2 + 0.012 + k * 0.006), 0.02, FR + 0.02 + k * 0.006)], 0.0025,   // 6 mm entre os cabos: a 3 mm eles se atravessavam
+ [0x2f6fe0, 0x8e959e, 0xf0c419, 0x2f6fe0, 0x6fd6e0][k]); });
     Object.keys(cabos).forEach(c => m(juntaGeo(cabos[c]), std(+c, { roughness: 0.55 }), 0, 0, 0, g));
     if (tipo) { const p = m(new THREE.PlaneGeometry(RACK.w - 0.04, 0.15), bas(0xffffff, { map: placaTopo(tipo === 'autenticacao' ? 'AUTENTICAÇÃO' : tipo.toUpperCase(), tipo === 'OLT' ? '#ffd400' : tipo === 'concentrador' ? '#19c3ff' : '#3dff9a'), toneMapped: false }), 0, RACK.h - 0.1, RACK.d / 2 + 0.006, g); }
     M3._solidos.push(g); M3._fundo.push(g);

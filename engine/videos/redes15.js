@@ -161,7 +161,7 @@
     const g = new THREE.Group(); SALA.add(g); g.position.copy(TV); g.userData.nome = 'tv';
     m(RB(1.24, 0.72, 0.04, 0.008), std(0x0c0d10, { roughness: 0.3 }), 0, 0, 0, g);
     const t = tela(1280, 720);
-    m(new THREE.PlaneGeometry(1.21, 0.68), bas(0xffffff, { map: t.k.t, toneMapped: false }), 0, 0, 0.0215, g);
+    m(new THREE.PlaneGeometry(1.21, 0.68), bas(0xffffff, { map: t.k.t, toneMapped: false }), 0, 0, 0.025, g);   // 5 mm à frente da moldura: a 1,5 mm o CRIVO via as duas piscando (#15 barrado no YouTube, 10/12)
     M3._solidos.push(g);
     return function (modo) {
       t.desenha(modo, (q) => {

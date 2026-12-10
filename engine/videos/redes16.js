@@ -184,9 +184,9 @@
     const g = new THREE.Group(); CENA.add(g); g.position.copy(PROV.c); g.userData.nome = 'provedor';
     const P = PROV, par = std(0x8d939c, { roughness: 0.85 }), zf = P.d / 2;
     m(new THREE.BoxGeometry(P.w, P.h, 0.12), par, 0, P.h / 2, -zf + 0.06, g);
-    [-1, 1].forEach(k => m(new THREE.BoxGeometry(0.12, P.h, P.d), par, k * (P.w / 2 - 0.06), P.h / 2, 0, g));
+    [-1, 1].forEach(k => m(new THREE.BoxGeometry(0.12, P.h - 0.12, P.d), par, k * (P.w / 2 - 0.06), (P.h - 0.12) / 2, 0, g));   // sob a laje
     m(new THREE.BoxGeometry(P.w, 0.12, P.d), par, 0, P.h - 0.06, 0, g);
-    m(new THREE.BoxGeometry(P.w, P.h - 2.2, 0.12), par, 0, 2.2 + (P.h - 2.2) / 2, zf - 0.06, g);   // fachada acima da vitrine
+    m(new THREE.BoxGeometry(P.w - 0.24, P.h - 2.32, 0.12), par, 0, 2.2 + (P.h - 2.32) / 2, zf - 0.06, g);   // fachada acima da vitrine, entre as paredes e sob a laje (sem face dividida com elas: o CRIVO via piscando)
     m(new THREE.BoxGeometry(P.w, 0.1, P.d), std(0x8f9aa8), 0, 0.05, 0, g);   // piso
     const pl = tex(1024, 192, (q) => { q.fillStyle = '#10223a'; q.fillRect(0, 0, 1024, 192); q.fillStyle = '#19c3ff'; q.font = 'bold 110px "DejaVu Sans", sans-serif'; q.textAlign = 'center'; q.fillText('PROVEDOR', 512, 140); });
     // placa num totem ao lado do prédio (na fachada ela ficava atrás do título no close do rack)
@@ -203,7 +203,7 @@
     const dp = tela(512, 192); dp.desenha('ok', (q) => { q.fillStyle = '#0c1a2c'; q.fillRect(0, 0, 512, 192); q.fillStyle = '#3dff9a'; q.font = 'bold 120px "DejaVu Sans", sans-serif'; q.textAlign = 'center'; q.fillText('DNS', 256, 145); });
     const placa = m(new THREE.PlaneGeometry(0.5, 0.19), bas(0xffffff, { map: dp.k.t, toneMapped: false }), 0, 1.4, 0.418, rk);   // abaixo do título e acima da legenda (prints 5 e 6)
     M3._solidos.push(g); DNSLEDS = leds; DNSPLACA = dp;
-    m(new THREE.CylinderGeometry(3.4, 3.4, 0.04, 48), std(0x262b33, { roughness: 1 }), PROV.c.x, -0.02, PROV.c.z, CENA);   // chão em volta
+    m(new THREE.CylinderGeometry(3.4, 3.4, 0.04, 48), std(0x262b33, { roughness: 1 }), PROV.c.x, -0.035, PROV.c.z, CENA);   // chão em volta
   }
   // globo da internet com as três torres da consulta
   function globo() {

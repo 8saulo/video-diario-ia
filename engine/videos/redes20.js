@@ -114,8 +114,8 @@
     const conc = std(0x8a8f98, { roughness: 0.9 }), larg = COLX.length * CW + 2 * 0.1 + (COLX.length - 1) * 0.1;
     const g = new THREE.Group(); CENA.add(g); g.userData.nome = 'estrutura';
     for (let k = 0; k <= CANAIS.length; k++) m(new THREE.BoxGeometry(larg, LAJE, CD + 0.2), conc, 0, yAndar(k) - LAJE / 2, -CD / 2 + 0.1, g);   // lajes
-    [-3.15, -1.05, 1.05, 3.15].forEach(x => m(new THREE.BoxGeometry(0.1, yAndar(CANAIS.length) - BASE, CD + 0.2), conc, x, BASE + (yAndar(CANAIS.length) - BASE) / 2, -CD / 2 + 0.1, g));
-    m(new THREE.BoxGeometry(larg, BASE, CD + 0.2), std(0x5a5f68), 0, BASE / 2, -CD / 2 + 0.1, g);   // térreo
+    [-3.14, -1.05, 1.05, 3.14].forEach(x => m(new THREE.BoxGeometry(0.1, yAndar(CANAIS.length) - BASE, CD + 0.18), conc, x, BASE + (yAndar(CANAIS.length) - BASE) / 2, -CD / 2 + 0.1, g));   // pilares 1 cm para dentro da borda das lajes
+    m(new THREE.BoxGeometry(larg - 0.02, BASE - LAJE, CD + 0.18), std(0x5a5f68), 0, (BASE - LAJE) / 2, -CD / 2 + 0.1, g);   // térreo: sob a primeira laje e 1 cm para dentro (antes dividia o topo e as laterais com ela e piscava)
     m(new THREE.BoxGeometry(larg + 0.2, 0.2, CD + 0.4), conc, 0, yAndar(CANAIS.length) + 0.1, -CD / 2 + 0.1, g);   // platibanda
     M3._solidos.push(g);
     const cores = [0x3a4a6a, 0x5a4a3a, 0x3a5a4a, 0x4a3a5a, 0x5a5a3a, 0x3a5a5a];

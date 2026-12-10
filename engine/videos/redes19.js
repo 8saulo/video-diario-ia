@@ -101,7 +101,8 @@
     const mat = std(0xeae6df, { roughness: 0.9 }), corte = bas(0x3a3f48);
     PAREDES.forEach(([x1, z1, x2, z2]) => {
       const L = Math.hypot(x2 - x1, z2 - z1), cx = (x1 + x2) / 2, cz = (z1 + z2) / 2, vert = Math.abs(x2 - x1) < 1e-6;
-      const w = vert ? ESP : L + ESP, d = vert ? L + ESP : ESP;
+      // a horizontal passa por cima da quina; a vertical para na face dela (nas duas inteiras os topos se sobrepunham e piscavam)
+      const w = vert ? ESP : L + ESP, d = vert ? Math.max(ESP, L - ESP - 0.002) : ESP;
       m(new THREE.BoxGeometry(w, MURO, d), mat, cx, MURO / 2, cz, g);
       m(new THREE.BoxGeometry(w, 0.01, d), corte, cx, MURO + 0.005, cz, g);   // topo do corte escuro (maquete)
     });
@@ -225,7 +226,7 @@
           [['sala', '5G  -42 dBm', '#3dff9a'], ['escritório', '5G  -63 dBm', '#ffb020'], ['quarto', '2.4  -58 dBm', '#3dff9a']].forEach(([a, b, c], i) => { linhaMono(q, a, 30, 240 + i * 150, '#e8ecf2', 32); linhaMono(q, b, 30, 290 + i * 150, c, 32); }); }
       });
     };
-    M3._solidos.push(g); M3._moveis.push(g);
+    M3._moveis.push(g);   // só móvel: como sólido também, o CRIVO via o suporte e o corpo do próprio celular se atravessando
     return g;
   }
   function notebook() {
