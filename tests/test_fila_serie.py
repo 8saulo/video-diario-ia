@@ -1,0 +1,98 @@
+"""10/12: fila dos episódios aprovados no GitHub (videobot/fila.py, .github/workflows/fila-serie.yml).
+
+Pedido do usuário: renderizar os aprovados em fila no GitHub (sem o PC), narração conforme a cota diária e agendamento
+no YouTube às 18h, um por dia.
+"""
+import datetime as dt
+import json
+from pathlib import Path
+
+import pytest
+import yaml
+
+from videobot import fila, pauta, serie
+
+RAIZ = Path(__file__).resolve().parents[1]
+CFG = yaml.safe_load((RAIZ / "config.yml").read_text(encoding="utf-8"))
+BRT = dt.timezone(dt.timedelta(hours=-3))
+
+
+def test_fila_agenda_um_episodio_por_dia_as_18h_com_a_tag_do_pipeline():
+    """Do #15 ao #30, um por dia a partir de 11/12, às 18h; a tag é a que o pipeline cria com VIDEO_DATA."""
+    itens = fila.agenda(CFG)
+    assert [i["ep"] for i in itens] == list(range(15, 31))
+    assert itens[0]["data"] == "2026-12-11" and itens[-1]["data"] == "2026-12-26"
+    assert all(i["hora"] == "18:00" for i in itens)
+    assert itens[0]["tag"] == "video-2026-12-11-redes15_dhcp-curto"
+
+
+def test_fila_so_traz_o_que_falta_e_nao_publica_fora_de_ordem():
+    """Release com youtube.txt: pronto. Release sem youtube.txt: só agenda. Sem Release: renderiza. Horário passado:
+    fica de fora com aviso."""
+    itens = [{"ep": 15, "data": "2026-12-11", "hora": "18:00", "slug": "a", "tag": "t15"},
+             {"ep": 16, "data": "2026-12-12", "hora": "18:00", "slug": "b", "tag": "t16"},
+             {"ep": 17, "data": "2026-12-13", "hora": "18:00", "slug": "c", "tag": "t17"},
+             {"ep": 14, "data": "2026-12-10", "hora": "18:00", "slug": "d", "tag": "t14"}]
+    rel = {"t15": ["v.mp4", "youtube.txt"], "t16": ["v.mp4"]}
+    agora = dt.datetime(2026, 12, 10, 21, 0, tzinfo=BRT)
+    pend, avisos = fila.pendentes(itens, rel.get, agora)
+    assert [(p["ep"], p["acao"]) for p in pend] == [(16, "youtube"), (17, "render")]
+    assert len(avisos) == 1 and "#14" in avisos[0]
+
+
+def test_episodio_forcado_pela_fila(monkeypatch):
+    """SERIE_EPISODIO escolhe o episódio (o histórico parou no #12 porque o #13 e o #14 saíram pelo PC)."""
+    monkeypatch.setenv("SERIE_EPISODIO", "22")
+    assert serie.numero_episodio(CFG, [], dt.date(2026, 12, 18)) == 22
+    assert pauta._arquivo_do_episodio(CFG, dt.date(2026, 12, 18), RAIZ).name == "redes_ep22.json"
+
+
+def test_video_data_troca_o_dia_do_video(monkeypatch):
+    """VIDEO_DATA: o vídeo (tag do Release e histórico) fica com o dia em que vai ao ar."""
+    from videobot import pipeline
+    monkeypatch.setenv("VIDEO_DATA", "2026-12-20")
+    assert pipeline.hoje() == dt.date(2026, 12, 20) and pauta.hoje_brasilia() == dt.date(2026, 12, 20)
+
+
+def test_rotina_diaria_nao_gera_episodio_que_esta_na_fila(monkeypatch, tmp_path):
+    """Roteiro com "fila": true: a rotina diária não faz o curto do episódio (a fila faz)."""
+    monkeypatch.delenv("SERIE_EPISODIO", raising=False)
+    (tmp_path / "roteiros").mkdir(); (tmp_path / "historico").mkdir()
+    (tmp_path / "historico" / "temas.json").write_text(json.dumps([{"data": "2026-12-11", "serie": "redes", "episodio": 15}]))
+    (tmp_path / "roteiros" / "redes_ep16.json").write_text(json.dumps({"slug": "x", "fila": True}))
+    assert pauta.episodio_na_fila(CFG, dt.date(2026, 12, 12), tmp_path)
+    (tmp_path / "roteiros" / "redes_ep16.json").write_text(json.dumps({"slug": "x"}))
+    assert not pauta.episodio_na_fila(CFG, dt.date(2026, 12, 12), tmp_path)
+
+
+@pytest.mark.parametrize("n", range(15, 31))
+def test_episodios_da_fila_aprovados_com_roteiro_e_cena(n):
+    r = json.loads((RAIZ / "roteiros" / f"redes_ep{n:02d}.json").read_text(encoding="utf-8"))
+    assert r["aprovado"] and r["fila"] and r["serie"]["n"] == n
+    assert (RAIZ / "engine" / "videos" / f"redes{n}.js").exists()
+
+
+def test_narracao_da_fila_nao_troca_de_voz_sem_cota(monkeypatch, tmp_path):
+    """NARRACAO_SO_GEMINI=1: sem voz do Gemini, para (marca saida/_sem_cota_tts) em vez de narrar no edge-tts."""
+    from videobot import tts
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("NARRACAO_SO_GEMINI", "1")
+    monkeypatch.setenv("GEMINI_API_KEY", "falsa")
+    monkeypatch.setattr(tts, "modelos_tts", lambda k, p: ["models/m"])
+    def sem_cota(*a, **k):
+        raise tts.PularModelo("cota diária esgotada")
+    monkeypatch.setattr(tts, "gemini_trecho", sem_cota)
+    monkeypatch.setattr(tts, "voz_aprovada", lambda *a, **k: None)
+    monkeypatch.setattr(tts, "edge_trecho", lambda *a, **k: pytest.fail("não pode cair no edge-tts"))
+    rot = {"formato": "curto", "chapters": [{"scenes": [{"id": "a", "text": "Olá técnico", "emocao": "calmo"}]}]}
+    cfg = {"narracao": {"provedor": "gemini", "gemini_voz": "Charon", "direcao": "", "gemini_modelos_preferidos": []}}
+    with pytest.raises(tts.SemCotaTTS):
+        tts.narrar(rot, cfg, tmp_path / "v")
+    assert (tmp_path / "saida" / "_sem_cota_tts").exists()
+
+
+def test_workflow_da_fila_um_de_cada_vez_sem_pc_e_agenda_no_dia():
+    wf = (RAIZ / ".github" / "workflows" / "fila-serie.yml").read_text(encoding="utf-8")
+    assert "max-parallel: 1" in wf and "python -m videobot.fila" in wf
+    assert 'NARRACAO_SO_GEMINI: "1"' in wf and "--narracao gemini" in wf
+    assert "YT_AGENDAR_DATA: ${{ matrix.item.data }}" in wf and "gh release upload \"$TAG\" youtube.txt" in wf

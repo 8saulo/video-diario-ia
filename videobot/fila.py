@@ -1,0 +1,76 @@
+"""10/12: fila dos episódios aprovados da série (config.yml → serie.fila; .github/workflows/fila-serie.yml).
+
+Cada episódio vai ao ar no seu dia (inicio + posição na fila) no horário da fila. Imprime, em JSON, o que falta:
+  acao "render"  → sem Release: gera o vídeo, cria o Release e agenda no YouTube;
+  acao "youtube" → Release pronto mas sem youtube.txt (ex.: cota de envio do YouTube no dia): só agenda.
+Episódio cujo horário já passou fica fora (vai no aviso) para não publicar fora de ordem.
+Só PyYAML e o gh aqui: o job "plano" roda antes de instalar o projeto.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+BRT = dt.timezone(dt.timedelta(hours=-3))
+
+
+def agenda(cfg: dict) -> list[dict]:
+    """Episódios da fila com o dia, a hora e a tag do Release (a mesma que o pipeline cria com VIDEO_DATA)."""
+    f = (cfg.get("serie") or {}).get("fila") or {}
+    if not f.get("episodios"):
+        return []
+    ini = dt.date.fromisoformat(str(f["inicio"]))
+    hora = str(f.get("hora") or "18:00")
+    passo = max(1, int((cfg.get("serie") or {}).get("intervalo_dias", 1)))
+    itens = []
+    for i, n in enumerate(f["episodios"]):
+        arq = RAIZ / "roteiros" / f"redes_ep{int(n):02d}.json"
+        slug = json.loads(arq.read_text(encoding="utf-8"))["slug"] if arq.exists() else ""
+        data = ini + dt.timedelta(days=i * passo)
+        itens.append({"ep": int(n), "data": data.isoformat(), "hora": hora, "slug": slug,
+                      "tag": f"video-{data.isoformat()}-{slug}-curto"[:90]})
+    return itens
+
+
+def pendentes(itens: list[dict], assets_do_release, agora: dt.datetime | None = None) -> tuple[list[dict], list[str]]:
+    """assets_do_release(tag) -> lista de nomes dos anexos, ou None se o Release não existe."""
+    agora = agora or dt.datetime.now(BRT)
+    fila, avisos = [], []
+    for it in itens:
+        if not it["slug"]:
+            avisos.append(f"#{it['ep']}: sem roteiros/redes_ep{it['ep']:02d}.json")
+            continue
+        h, m = (it["hora"].split(":") + ["0"])[:2]
+        quando = dt.datetime.fromisoformat(it["data"]).replace(hour=int(h), minute=int(m), tzinfo=BRT)
+        nomes = assets_do_release(it["tag"])
+        if nomes is not None and "youtube.txt" in nomes:
+            continue  # pronto e agendado
+        if quando < agora + dt.timedelta(minutes=30):
+            avisos.append(f"#{it['ep']}: o horário ({it['data']} {it['hora']}) já passou sem o vídeo agendado")
+            continue
+        fila.append({**it, "acao": "render" if nomes is None else "youtube"})
+    return fila, avisos
+
+
+def _assets_gh(tag: str):
+    r = subprocess.run(["gh", "release", "view", tag, "--json", "assets", "-q", "[.assets[].name]"],
+                       capture_output=True, text=True, cwd=RAIZ)
+    return json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else None
+
+
+def main() -> int:
+    import yaml
+    cfg = yaml.safe_load((RAIZ / "config.yml").read_text(encoding="utf-8"))
+    fila, avisos = pendentes(agenda(cfg), _assets_gh)
+    for a in avisos:
+        print(f"::warning::{a}", file=sys.stderr)
+    print(json.dumps(fila, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

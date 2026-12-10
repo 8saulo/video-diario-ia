@@ -4,7 +4,8 @@
   "formato": "curto",
   "cena3d": "video:redes24",
   "render_cedo": true,
-  "aprovado": false,
+  "aprovado": true,
+  "fila": true,
   "serie": {
     "id": "redes",
     "nome": "Redes na Prática",
@@ -19,24 +20,25 @@
         {
           "id": "gancho",
           "template": "headline",
-          "emocao": "curioso, intrigante",
+          "emocao": "espantado e urgente; depois animado, prometendo",
           "params": {
-            "peca": "pc",
-            "eyebrow": "Ping funciona, site não abre",
-            "text": "O pacote não passa",
+            "peca": "esteira",
+            "eyebrow": "Ping ok, site travado",
+            "text": "Site não abre?! E agora?",
             "highlight": [
               "não",
-              "passa"
+              "agora"
             ]
           },
-          "text": "O ping funciona, mas alguns sites ficam carregando para sempre? Esse sintoma costuma ser o MTU."
+          "text": "Ping funciona e o site não abre?! E agora?! Fica até o final: o teste de ping que acha o tamanho certo.",
+          "pausa_max": 0.18
         },
         {
           "id": "o_que",
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "quadro",
+            "peca": "arco",
             "tipo": "mtu_tamanho",
             "title": "MTU"
           },
@@ -47,7 +49,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "rota",
+            "peca": "esteira",
             "tipo": "mtu_maior",
             "title": "Pacote maior que o MTU"
           },
@@ -58,7 +60,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "quadro",
+            "peca": "caixa",
             "tipo": "mtu_df",
             "title": "Não fragmentar"
           },
@@ -69,7 +71,7 @@
           "template": "headline",
           "emocao": "surpresa contida",
           "params": {
-            "peca": "rota",
+            "peca": "esteira",
             "eyebrow": "O buraco negro",
             "text": "Quando o aviso não volta",
             "highlight": [
@@ -94,18 +96,18 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "terminal",
+            "peca": "pc",
             "tipo": "mtu_teste_ping",
-            "title": "O teste com ping"
+            "title": "O teste prometido"
           },
-          "text": "O teste é um ping com tamanho fixo e não fragmentar. No Windows: ping, o destino, traço f, traço l e o tamanho."
+          "text": "O teste prometido: um ping com tamanho fixo e não fragmentar. No Windows: ping, o destino, traço f, traço l e o tamanho."
         },
         {
           "id": "conta",
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "terminal",
+            "peca": "caixa",
             "tipo": "mtu_28",
             "title": "Por que 1472"
           },
@@ -116,7 +118,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "terminal",
+            "peca": "arco",
             "tipo": "mtu_desce",
             "title": "Vá descendo"
           },
@@ -127,7 +129,7 @@
           "template": "headline",
           "emocao": "interessado, explicativo",
           "params": {
-            "peca": "roteador",
+            "peca": "arco",
             "eyebrow": "No PPPoE",
             "text": "O máximo é 1464",
             "highlight": [
@@ -141,7 +143,7 @@
           "template": "headline",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "roteador",
+            "peca": "pc",
             "eyebrow": "Dica de campo",
             "text": "Acerte o MTU do roteador",
             "highlight": [
@@ -155,7 +157,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "quadro",
+            "peca": "esteira",
             "tipo": "mtu_resumo",
             "title": "MTU: resumo"
           },
@@ -199,7 +201,7 @@
   "publicacao": {
     "youtube": {
       "titulo": "Redes na Prática #24 | MTU: o pacote que não passa",
-      "abertura": "MTU: o pacote que não passa. O tamanho máximo de 1500 bytes, a fragmentação e o bit 'não fragmentar' (DF), o buraco negro quando o aviso de pacote grande é bloqueado, e o teste com ping de tamanho fixo: ping -f -l 1472 (1472 + 28 = 1500), descendo até passar. No PPPoE, o máximo é 1464 (MTU 1492).",
+      "abertura": "Ping funciona e o site não abre?! MTU: o pacote que não passa. O tamanho máximo de 1500 bytes, a fragmentação e o bit 'não fragmentar' (DF), o buraco negro quando o aviso de pacote grande é bloqueado, e o teste com ping de tamanho fixo: ping -f -l 1472 (1472 + 28 = 1500), descendo até passar. No PPPoE, o máximo é 1464 (MTU 1492).",
       "topicos": [
         "📦 MTU = 1500 bytes",
         "✂️ Fragmentação",
@@ -224,19 +226,32 @@
         "site não abre",
         "path mtu",
         "redes",
-        "provedor de internet"
+        "provedor de internet",
+        "site não carrega",
+        "black hole mtu",
+        "icmp bloqueado",
+        "mtu roteador",
+        "mtu 1500"
       ],
       "comentario_fixado": "Já resolveu site que não abria acertando o MTU?"
     },
     "tiktok": {
-      "legenda": "Ping funciona e o site não abre? Pode ser o MTU. Comente! Salva e manda pro colega!",
+      "legenda": "Redes na Prática #24 | Ping funciona e o site não abre?! E agora? O teste de ping que acha o MTU certo. Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",
         "#telecom",
         "#tecnico"
       ],
-      "capa": "#24 MTU"
+      "capa": "#24 Site não abre?! E agora?"
     }
+  },
+  "trilha": {
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1693123&format=mp32",
+    "titulo": "Ruslan Latypov - Corporate Music",
+    "autor": "Ruslan Latypov",
+    "licenca": "CC BY 3.0",
+    "pagina": "https://www.jamendo.com/track/1693123",
+    "fonte": "jamendo"
   }
 }

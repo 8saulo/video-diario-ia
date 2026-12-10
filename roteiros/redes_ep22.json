@@ -4,7 +4,8 @@
   "formato": "curto",
   "cena3d": "video:redes22",
   "render_cedo": true,
-  "aprovado": false,
+  "aprovado": true,
+  "fila": true,
   "serie": {
     "id": "redes",
     "nome": "Redes na Prática",
@@ -19,16 +20,18 @@
         {
           "id": "gancho",
           "template": "headline",
-          "emocao": "curioso, intrigante",
+          "emocao": "espantado e urgente; depois animado, prometendo",
           "params": {
             "peca": "casa",
-            "eyebrow": "Câmera, servidor de jogo...",
-            "text": "Por que a porta não abre?",
+            "eyebrow": "Fora de casa",
+            "text": "A câmera não abre?! E agora?",
             "highlight": [
-              "porta"
+              "câmera",
+              "agora"
             ]
           },
-          "text": "Abriu a porta e a câmera não acessa de fora? Quase sempre o motivo tem nome: CGNAT."
+          "text": "A câmera não abre fora de casa?! E agora?! Fica até o final: o teste de cinco segundos que acusa o CGNAT.",
+          "pausa_max": 0.18
         },
         {
           "id": "privado",
@@ -105,13 +108,13 @@
           "emocao": "firme, analítico",
           "params": {
             "peca": "roteador",
-            "eyebrow": "Dica de campo",
+            "eyebrow": "O teste prometido",
             "text": "Olhe o IP da WAN",
             "highlight": [
               "WAN"
             ]
           },
-          "text": "O teste é simples: veja o IP da WAN no roteador. Começa com cem ponto sessenta e quatro a cento e vinte e sete? É CGNAT."
+          "text": "O teste prometido: veja o IP da WAN no roteador. Começa com cem ponto sessenta e quatro a cento e vinte e sete? É CGNAT."
         },
         {
           "id": "comparar",
@@ -195,7 +198,7 @@
   "publicacao": {
     "youtube": {
       "titulo": "Redes na Prática #22 | NAT e CGNAT",
-      "abertura": "NAT e CGNAT: IP privado e público, como o roteador faz NAT e o que é abrir porta, por que o IPv4 público acabou e o provedor usa CGNAT (clientes dividindo o mesmo IP público), a faixa 100.64.0.0/10 na WAN e por que, com CGNAT, abrir porta no roteador não funciona. Com as saídas: IP público, IPv6 ou acesso remoto de dentro para fora.",
+      "abertura": "A câmera não abre fora de casa?! NAT e CGNAT: IP privado e público, como o roteador faz NAT e o que é abrir porta, por que o IPv4 público acabou e o provedor usa CGNAT (clientes dividindo o mesmo IP público), a faixa 100.64.0.0/10 na WAN e por que, com CGNAT, abrir porta no roteador não funciona. Com as saídas: IP público, IPv6 ou acesso remoto de dentro para fora.",
       "topicos": [
         "🏠 IP privado só existe em casa",
         "🔄 NAT: vários aparelhos, um IP",
@@ -220,19 +223,33 @@
         "redirecionamento de porta",
         "ip da wan",
         "redes",
-        "provedor de internet"
+        "provedor de internet",
+        "abrir porta roteador",
+        "port forwarding",
+        "câmera acesso remoto",
+        "ip 100.64",
+        "nat roteador",
+        "ipv4 esgotado"
       ],
       "comentario_fixado": "Quantos clientes já te pediram para abrir porta com CGNAT?"
     },
     "tiktok": {
-      "legenda": "Abriu a porta e nada? Pode ser CGNAT. Comente! Salva e manda pro colega!",
+      "legenda": "Redes na Prática #22 | A câmera não abre fora de casa?! E agora? O teste de cinco segundos que mostra se é CGNAT. Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",
         "#telecom",
         "#tecnico"
       ],
-      "capa": "#22 NAT e CGNAT"
+      "capa": "#22 A câmera não abre?! E agora?"
     }
+  },
+  "trilha": {
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1693123&format=mp32",
+    "titulo": "Ruslan Latypov - Corporate Music",
+    "autor": "Ruslan Latypov",
+    "licenca": "CC BY 3.0",
+    "pagina": "https://www.jamendo.com/track/1693123",
+    "fonte": "jamendo"
   }
 }

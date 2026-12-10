@@ -4,7 +4,8 @@
   "formato": "curto",
   "cena3d": "video:redes18",
   "render_cedo": true,
-  "aprovado": false,
+  "aprovado": true,
+  "fila": true,
   "serie": {
     "id": "redes",
     "nome": "Redes na Prática",
@@ -19,16 +20,18 @@
         {
           "id": "gancho",
           "template": "headline",
-          "emocao": "curioso, intrigante",
+          "emocao": "espantado e urgente; depois animado, prometendo",
           "params": {
             "peca": "pc",
             "eyebrow": "Velocidade ótima, mas...",
-            "text": "O jogo trava e a chamada picota",
+            "text": "Jogo travando?! E agora?",
             "highlight": [
-              "trava"
+              "travando",
+              "agora"
             ]
           },
-          "text": "Velocidade ótima e o jogo trava? O problema não é velocidade: é latência, jitter ou perda."
+          "text": "Internet rápida e o jogo travando?! E agora?! Fica até o final: os três números que importam mais que a velocidade.",
+          "pausa_max": 0.18
         },
         {
           "id": "latencia",
@@ -155,7 +158,7 @@
             "tipo": "lat_resumo",
             "title": "Latência, jitter e perda: resumo"
           },
-          "text": "Resumindo: latência é o tempo, jitter é a variação, perda é o pacote que some. Para jogo e chamada, esses três importam mais que a velocidade. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
+          "text": "Resumindo os três números prometidos: latência é o tempo, jitter é a variação, perda é o pacote que some. Para jogo e chamada, esses três importam mais que a velocidade. Salva este vídeo para consultar no campo e manda para o colega que está aprendendo também."
         },
         {
           "id": "proximo_ep",
@@ -196,7 +199,7 @@
   "publicacao": {
     "youtube": {
       "titulo": "Redes na Prática #18 | Latência, jitter e perda",
-      "abertura": "Por que o teste de velocidade dá ótimo e mesmo assim o jogo trava e a chamada picota: latência (tempo de ida e volta), jitter (variação) e perda de pacotes, com os valores bons para jogo e chamada de vídeo. Mais: o Wi-Fi como suspeito número um, a comparação cabo × Wi-Fi e a latência que explode com a rede ocupada.",
+      "abertura": "Internet rápida e o jogo travando?! Por que o teste de velocidade dá ótimo e mesmo assim o jogo trava e a chamada picota: latência (tempo de ida e volta), jitter (variação) e perda de pacotes, com os valores bons para jogo e chamada de vídeo. Mais: o Wi-Fi como suspeito número um, a comparação cabo × Wi-Fi e a latência que explode com a rede ocupada.",
       "topicos": [
         "⏱️ Latência: < 50 ms excelente",
         "〰️ Jitter: < 30 ms para chamada",
@@ -221,19 +224,34 @@
         "bufferbloat",
         "wi-fi",
         "redes",
-        "provedor de internet"
+        "provedor de internet",
+        "lag no jogo",
+        "ping alto no jogo",
+        "jitter alto",
+        "perda de pacote",
+        "latência boa para jogo",
+        "wi-fi ou cabo",
+        "internet travando"
       ],
       "comentario_fixado": "O que mais trava o jogo dos seus clientes?"
     },
     "tiktok": {
-      "legenda": "Velocidade boa e jogo travando? É latência, jitter ou perda. Comente! Salva e manda pro colega!",
+      "legenda": "Redes na Prática #18 | Internet rápida e o jogo travando?! E agora? Os três números que importam mais que a velocidade. Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",
         "#telecom",
         "#tecnico"
       ],
-      "capa": "#18 Latência e jitter"
+      "capa": "#18 Jogo travando?! E agora?"
     }
+  },
+  "trilha": {
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1693123&format=mp32",
+    "titulo": "Ruslan Latypov - Corporate Music",
+    "autor": "Ruslan Latypov",
+    "licenca": "CC BY 3.0",
+    "pagina": "https://www.jamendo.com/track/1693123",
+    "fonte": "jamendo"
   }
 }

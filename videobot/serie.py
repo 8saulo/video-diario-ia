@@ -23,6 +23,7 @@ falhou não é pulado; ele sai no próximo dia da série.
 from __future__ import annotations
 
 import copy
+import os
 import datetime as dt
 import re
 
@@ -55,6 +56,8 @@ def dia_da_serie(cfg: dict, data: dt.date) -> bool:
 def numero_episodio(cfg: dict, hist: list, data: dt.date) -> int:
     """Próximo episódio = episódios já publicados antes de hoje + 1 (refazer no mesmo dia mantém o número)."""
     s = _cfg_serie(cfg) or {}
+    if str(os.environ.get("SERIE_EPISODIO") or "").strip():  # 10/12: fila de episódios aprovados (fila-serie.yml)
+        return int(os.environ["SERIE_EPISODIO"])
     hoje_iso = data.isoformat()
     de_hoje = [h for h in hist if h.get("serie") == s.get("id") and h.get("data") == hoje_iso and h.get("episodio")]
     if de_hoje:

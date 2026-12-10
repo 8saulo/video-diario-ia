@@ -20,6 +20,8 @@ def _hist_alvo() -> Path:
 
 
 def hoje() -> dt.date:
+    if str(os.environ.get("VIDEO_DATA") or "").strip():  # 10/12: fila da série (fila-serie.yml): o dia em que vai ao ar
+        return dt.date.fromisoformat(os.environ["VIDEO_DATA"].strip())
     return dt.datetime.now(ZoneInfo("America/Sao_Paulo")).date()
 
 

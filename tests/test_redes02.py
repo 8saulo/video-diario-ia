@@ -16,7 +16,8 @@ CENAS = [sc for ch in ROT["chapters"] for sc in ch["scenes"]]
 
 
 def test_motor_carrega_a_cena_propria_do_video():
-    assert "startsWith('video:')" in ENG and "'videos/' + ST.scene3d.slice(6) + '.js'" in ENG
+    # 10/12: o motor carrega a biblioteca MUNDO (cidade, casas, postes) antes do módulo do vídeo
+    assert "startsWith('video:')" in ENG and "s.src = 'videos/' + nome + '.js'" in ENG and "await carrega(ST.scene3d.slice(6));" in ENG
     assert "window.VIDEO3D.redes02 = M3" in JS
     assert not re.search(r"GLTFLoader|OBJLoader|\.glb|\.gltf", JS), "só geometria em código"
 

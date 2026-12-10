@@ -4,7 +4,8 @@
   "formato": "curto",
   "cena3d": "video:redes26",
   "render_cedo": true,
-  "aprovado": false,
+  "aprovado": true,
+  "fila": true,
   "serie": {
     "id": "redes",
     "nome": "Redes na Prática",
@@ -19,24 +20,25 @@
         {
           "id": "gancho",
           "template": "headline",
-          "emocao": "curioso, intrigante",
+          "emocao": "espantado e urgente; depois animado, prometendo",
           "params": {
-            "peca": "roteador",
-            "eyebrow": "O pacote chegou no roteador",
-            "text": "Para onde ele vai?",
+            "peca": "vale",
+            "eyebrow": "O link caiu",
+            "text": "Não desviou?! E agora?",
             "highlight": [
-              "Para",
-              "onde"
+              "desviou",
+              "agora"
             ]
           },
-          "text": "Como o roteador sabe para onde mandar cada pacote? Ele olha a tabela de rotas, e você também pode ler."
+          "text": "O link caiu e o tráfego não desviou?! E agora?! Fica até o final: o tipo de rota que desvia sozinho.",
+          "pausa_max": 0.18
         },
         {
           "id": "tabela",
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "terminal",
+            "peca": "placa",
             "tipo": "rota_tabela",
             "title": "A tabela de rotas"
           },
@@ -47,7 +49,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "terminal",
+            "peca": "placa",
             "tipo": "rota_mais_especifica",
             "title": "A rota mais específica"
           },
@@ -58,7 +60,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "roteador",
+            "peca": "vale",
             "tipo": "rota_padrao",
             "title": "A rota padrão"
           },
@@ -69,7 +71,7 @@
           "template": "headline",
           "emocao": "interessado, explicativo",
           "params": {
-            "peca": "roteador",
+            "peca": "placa",
             "eyebrow": "Rota estática",
             "text": "Escrita à mão",
             "highlight": [
@@ -84,7 +86,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "rota",
+            "peca": "vale",
             "tipo": "rota_estatica_falha",
             "title": "O limite da estática"
           },
@@ -95,7 +97,7 @@
           "template": "headline",
           "emocao": "didático, acolhedor",
           "params": {
-            "peca": "rota",
+            "peca": "vale",
             "eyebrow": "Rota dinâmica",
             "text": "Os roteadores conversam",
             "highlight": [
@@ -109,18 +111,18 @@
           "template": "diagrama",
           "emocao": "surpresa contida",
           "params": {
-            "peca": "rota",
+            "peca": "vale",
             "tipo": "rota_dinamica_desvio",
-            "title": "Quando um enlace cai"
+            "title": "O desvio prometido"
           },
-          "text": "Se um enlace cai, eles avisam uns aos outros e recalculam: o tráfego desvia pelo caminho reserva sem ninguém mexer."
+          "text": "O desvio prometido: se um enlace cai, os roteadores avisam uns aos outros e recalculam. O tráfego vai pelo caminho reserva sem ninguém mexer."
         },
         {
           "id": "quando",
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "rota",
+            "peca": "vale",
             "tipo": "rota_quando",
             "title": "Quando usar cada uma"
           },
@@ -131,7 +133,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "provedor",
+            "peca": "vale",
             "tipo": "rota_misto",
             "title": "No provedor, as duas"
           },
@@ -142,7 +144,7 @@
           "template": "headline",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "terminal",
+            "peca": "notebook",
             "eyebrow": "Dica de campo",
             "text": "show ip route",
             "highlight": [
@@ -158,7 +160,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "roteador",
+            "peca": "vale",
             "tipo": "rota_resumo",
             "title": "Rotas: resumo"
           },
@@ -202,7 +204,7 @@
   "publicacao": {
     "youtube": {
       "titulo": "Redes na Prática #26 | Rota estática ou dinâmica?",
-      "abertura": "Roteamento estático e dinâmico: como o roteador usa a tabela de rotas, por que a rota mais específica vence, a rota padrão 0.0.0.0/0, a rota estática (simples, mas não percebe falha) e a dinâmica (OSPF, BGP: os roteadores recalculam e desviam sozinhos). Quando usar cada uma e o show ip route.",
+      "abertura": "O link caiu e o tráfego não desviou?! Roteamento estático e dinâmico: como o roteador usa a tabela de rotas, por que a rota mais específica vence, a rota padrão 0.0.0.0/0, a rota estática (simples, mas não percebe falha) e a dinâmica (OSPF, BGP: os roteadores recalculam e desviam sozinhos). Quando usar cada uma e o show ip route.",
       "topicos": [
         "🗺️ Tabela de rotas decide",
         "🎯 Rota mais específica vence",
@@ -227,19 +229,33 @@
         "roteamento",
         "ospf",
         "redes",
-        "provedor de internet"
+        "provedor de internet",
+        "bgp",
+        "rota mais específica",
+        "prefixo",
+        "gateway padrão",
+        "redundância de rede",
+        "roteador"
       ],
       "comentario_fixado": "No seu provedor, o núcleo roda OSPF?"
     },
     "tiktok": {
-      "legenda": "Rota estática ou dinâmica? Cada uma tem a sua hora. Comente! Salva e manda pro colega!",
+      "legenda": "Redes na Prática #26 | O link caiu e o tráfego não desviou?! E agora? O tipo de rota que desvia sozinho. Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",
         "#telecom",
         "#tecnico"
       ],
-      "capa": "#26 Rotas"
+      "capa": "#26 Não desviou?! E agora?"
     }
+  },
+  "trilha": {
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1693123&format=mp32",
+    "titulo": "Ruslan Latypov - Corporate Music",
+    "autor": "Ruslan Latypov",
+    "licenca": "CC BY 3.0",
+    "pagina": "https://www.jamendo.com/track/1693123",
+    "fonte": "jamendo"
   }
 }

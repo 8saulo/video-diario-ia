@@ -4,7 +4,8 @@
   "formato": "curto",
   "cena3d": "video:redes28",
   "render_cedo": true,
-  "aprovado": false,
+  "aprovado": true,
+  "fila": true,
   "serie": {
     "id": "redes",
     "nome": "Redes na Prática",
@@ -19,23 +20,25 @@
         {
           "id": "gancho",
           "template": "headline",
-          "emocao": "curioso, intrigante",
+          "emocao": "espantado e urgente; depois animado, prometendo",
           "params": {
-            "peca": "globo",
-            "eyebrow": "Como o mundo acha o provedor?",
-            "text": "BGP",
+            "peca": "mar",
+            "eyebrow": "Ninguém chega no cliente",
+            "text": "Invisível na internet?! E agora?",
             "highlight": [
-              "BGP"
+              "Invisível",
+              "agora"
             ]
           },
-          "text": "Como a internet inteira acha o caminho até o seu cliente? Quem conta isso é o BGP."
+          "text": "Rede nova invisível na internet?! E agora?! Fica até o final: o teste que mostra se o mundo te vê.",
+          "pausa_max": 0.18
         },
         {
           "id": "as",
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "globo",
+            "peca": "mar",
             "tipo": "bgp_as",
             "title": "Sistemas autônomos"
           },
@@ -46,7 +49,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "provedor",
+            "peca": "mar",
             "tipo": "bgp_asn",
             "title": "O número do AS"
           },
@@ -57,7 +60,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "provedor",
+            "peca": "mar",
             "tipo": "bgp_anuncio",
             "title": "O anúncio"
           },
@@ -68,7 +71,7 @@
           "template": "diagrama",
           "emocao": "interessado, explicativo",
           "params": {
-            "peca": "globo",
+            "peca": "mar",
             "tipo": "bgp_as_path",
             "title": "O caminho de AS"
           },
@@ -79,7 +82,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "provedor",
+            "peca": "mar",
             "tipo": "bgp_transito",
             "title": "Trânsito"
           },
@@ -90,7 +93,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "provedor",
+            "peca": "mar",
             "tipo": "bgp_ptt",
             "title": "Ponto de troca de tráfego"
           },
@@ -101,7 +104,7 @@
           "template": "headline",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "provedor",
+            "peca": "mar",
             "eyebrow": "Duas saídas",
             "text": "Se uma cair, a outra assume",
             "highlight": [
@@ -115,7 +118,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "provedor",
+            "peca": "mar",
             "tipo": "bgp_prefixo_minimo",
             "title": "Tamanho mínimo"
           },
@@ -126,7 +129,7 @@
           "template": "headline",
           "emocao": "surpresa contida",
           "params": {
-            "peca": "globo",
+            "peca": "mar",
             "eyebrow": "Cuidado",
             "text": "Anúncio errado vaza para o mundo",
             "highlight": [
@@ -140,21 +143,22 @@
           "template": "headline",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "terminal",
-            "eyebrow": "Dica de campo",
-            "text": "Confira o que você anuncia",
+            "peca": "notebook",
+            "eyebrow": "O teste prometido",
+            "text": "Looking glass externo",
             "highlight": [
-              "anuncia"
+              "Looking",
+              "glass"
             ]
           },
-          "text": "Na dúvida, consulte um looking glass externo: ele mostra se o seu prefixo está sendo visto lá fora, e por qual caminho."
+          "text": "O teste prometido: consulte um looking glass externo. Ele mostra se o seu prefixo está sendo visto lá fora, e por qual caminho."
         },
         {
           "id": "resumo",
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "globo",
+            "peca": "mar",
             "tipo": "bgp_resumo",
             "title": "BGP: resumo"
           },
@@ -198,7 +202,7 @@
   "publicacao": {
     "youtube": {
       "titulo": "Redes na Prática #28 | BGP: como o provedor anuncia",
-      "abertura": "BGP para técnico de provedor: a internet como milhares de sistemas autônomos (AS), o ASN e os blocos de IP, como o provedor anuncia seus prefixos e o mundo aprende o caminho, o AS-path, trânsito e ponto de troca de tráfego, a redundância com duas saídas, o tamanho mínimo aceito (/24 IPv4, /48 IPv6) e por que filtrar anúncios.",
+      "abertura": "Rede nova invisível na internet?! BGP para técnico de provedor: a internet como milhares de sistemas autônomos (AS), o ASN e os blocos de IP, como o provedor anuncia seus prefixos e o mundo aprende o caminho, o AS-path, trânsito e ponto de troca de tráfego, a redundância com duas saídas, o tamanho mínimo aceito (/24 IPv4, /48 IPv6) e por que filtrar anúncios.",
       "topicos": [
         "🌐 Internet = sistemas autônomos",
         "🔢 ASN e blocos de IP",
@@ -223,19 +227,33 @@
         "ponto de troca de tráfego",
         "looking glass",
         "redes",
-        "provedor de internet"
+        "provedor de internet",
+        "ptt",
+        "ix.br",
+        "prefixo",
+        "anúncio bgp",
+        "roteamento na internet",
+        "multihoming"
       ],
       "comentario_fixado": "Seu provedor já tem duas saídas com BGP?"
     },
     "tiktok": {
-      "legenda": "Como o mundo acha o seu provedor? BGP. Comente! Salva e manda pro colega!",
+      "legenda": "Redes na Prática #28 | Rede nova invisível na internet?! E agora? O teste que mostra se o mundo vê o seu prefixo no BGP. Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",
         "#telecom",
         "#tecnico"
       ],
-      "capa": "#28 BGP"
+      "capa": "#28 Invisível na internet?! E agora?"
     }
+  },
+  "trilha": {
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1693123&format=mp32",
+    "titulo": "Ruslan Latypov - Corporate Music",
+    "autor": "Ruslan Latypov",
+    "licenca": "CC BY 3.0",
+    "pagina": "https://www.jamendo.com/track/1693123",
+    "fonte": "jamendo"
   }
 }

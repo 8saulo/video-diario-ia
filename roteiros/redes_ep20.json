@@ -4,7 +4,8 @@
   "formato": "curto",
   "cena3d": "video:redes20",
   "render_cedo": true,
-  "aprovado": false,
+  "aprovado": true,
+  "fila": true,
   "serie": {
     "id": "redes",
     "nome": "Redes na Prática",
@@ -19,16 +20,18 @@
         {
           "id": "gancho",
           "template": "headline",
-          "emocao": "curioso, intrigante",
+          "emocao": "espantado e urgente; depois animado, prometendo",
           "params": {
             "peca": "predio",
             "eyebrow": "Sinal forte, internet lenta",
-            "text": "O canal está lotado",
+            "text": "Wi-Fi lento?! E agora?",
             "highlight": [
-              "lotado"
+              "lento",
+              "agora"
             ]
           },
-          "text": "Sinal cheio e Wi-Fi lento? No prédio, o culpado costuma ser o canal congestionado."
+          "text": "Sinal cheio e Wi-Fi lento?! E agora?! Fica até o final: o canal certo e o vizinho que atrapalha mais.",
+          "pausa_max": 0.18
         },
         {
           "id": "faixa",
@@ -133,7 +136,7 @@
             "tipo": "canal_escolha",
             "title": "Como escolher"
           },
-          "text": "Escolha, entre um, seis e onze, o canal com menos redes fortes. No cinco, o canal mais vazio com a largura que couber."
+          "text": "A resposta prometida: escolha, entre um, seis e onze, o canal com menos redes fortes. No cinco, o canal mais vazio com a largura que couber."
         },
         {
           "id": "auto",
@@ -199,7 +202,7 @@
   "publicacao": {
     "youtube": {
       "titulo": "Redes na Prática #20 | Canal de Wi-Fi congestionado",
-      "abertura": "Como escolher o canal do Wi-Fi: no 2,4 GHz só os canais 1, 6 e 11 não se sobrepõem, e por que o vizinho no canal 3 atrapalha mais do que o vizinho no mesmo canal. Mais: largura de 20 MHz no 2,4 e 80 MHz no 5 GHz, os canais com radar (DFS), o analisador de Wi-Fi no celular e quando fixar o canal na mão.",
+      "abertura": "Sinal cheio e Wi-Fi lento?! Como escolher o canal do Wi-Fi: no 2,4 GHz só os canais 1, 6 e 11 não se sobrepõem, e por que o vizinho no canal 3 atrapalha mais do que o vizinho no mesmo canal. Mais: largura de 20 MHz no 2,4 e 80 MHz no 5 GHz, os canais com radar (DFS), o analisador de Wi-Fi no celular e quando fixar o canal na mão.",
       "topicos": [
         "📻 2,4 GHz: só 1, 6 e 11",
         "😬 Canal sobreposto é pior que igual",
@@ -224,19 +227,32 @@
         "analisador de wi-fi",
         "roteador",
         "redes",
-        "provedor de internet"
+        "provedor de internet",
+        "canal 1 6 11",
+        "wi-fi congestionado",
+        "wi-fi em prédio",
+        "dfs wi-fi",
+        "melhor canal do roteador"
       ],
       "comentario_fixado": "Em que canal você deixa o Wi-Fi do cliente?"
     },
     "tiktok": {
-      "legenda": "Sinal cheio e Wi-Fi lento? O canal está lotado. Comente! Salva e manda pro colega!",
+      "legenda": "Redes na Prática #20 | Sinal cheio e Wi-Fi lento?! E agora? O canal certo e o vizinho que atrapalha mais do que parece. Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",
         "#telecom",
         "#tecnico"
       ],
-      "capa": "#20 Canal de Wi-Fi"
+      "capa": "#20 Wi-Fi lento?! E agora?"
     }
+  },
+  "trilha": {
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1693123&format=mp32",
+    "titulo": "Ruslan Latypov - Corporate Music",
+    "autor": "Ruslan Latypov",
+    "licenca": "CC BY 3.0",
+    "pagina": "https://www.jamendo.com/track/1693123",
+    "fonte": "jamendo"
   }
 }

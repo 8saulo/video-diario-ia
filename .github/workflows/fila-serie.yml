@@ -1,0 +1,172 @@
+name: Fila da série
+run-name: "Fila da série Redes na Prática"
+
+# 10/12: os episódios aprovados (config.yml → serie.fila) saem daqui, sem o PC: cada um é renderizado num job (um de
+# cada vez), vira Release e é agendado no YouTube para o seu dia, às 18h. A narração é só a voz aprovada do Gemini
+# (Charon): sem cota no dia, o episódio fica para a próxima rodada (agendada todo dia depois que a cota renova).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 9 * * *"     # 06:23 de Brasília, depois da renovação diária da cota do Gemini (00h do Pacífico)
+
+permissions:
+  contents: write
+  actions: read
+  models: read
+
+concurrency:
+  group: fila-serie
+  cancel-in-progress: false
+
+jobs:
+  plano:
+    runs-on: ubuntu-latest
+    outputs:
+      itens: ${{ steps.p.outputs.itens }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q pyyaml
+          itens=$(python -m videobot.fila)
+          echo "pendentes: $itens"
+          echo "itens=$itens" >> "$GITHUB_OUTPUT"
+
+  episodio:
+    needs: plano
+    if: needs.plano.outputs.itens != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        item: ${{ fromJson(needs.plano.outputs.itens) }}
+    name: "#${{ matrix.item.ep }} (${{ matrix.item.data }}, ${{ matrix.item.acao }})"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      SERIE_EPISODIO: ${{ matrix.item.ep }}
+      VIDEO_DATA: ${{ matrix.item.data }}
+      TAG: ${{ matrix.item.tag }}
+      NARRACAO_SO_GEMINI: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Cache de modelos (Playwright e Whisper)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/.cache/huggingface
+          key: modelos-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+
+      - name: Instalar dependências
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Gerar vídeo
+        if: matrix.item.acao == 'render'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m videobot run --modo completo --formato curto --narracao gemini
+
+      - name: Guardar arquivos da execução
+        if: always() && matrix.item.acao == 'render'
+        uses: actions/upload-artifact@v4
+        with:
+          name: episodio-${{ matrix.item.ep }}
+          path: saida/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Publicar Release
+        if: matrix.item.acao == 'render'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import glob, json, os, subprocess
+          s = json.load(open("saida/ultimo.json", encoding="utf-8"))
+          assert s["tag"] == os.environ["TAG"], (s["tag"], os.environ["TAG"])
+          pasta = s["pasta"]
+          arquivos = [s["video"]] + ([s["previa"]] if s["previa"] else []) + s["thumbs"] + [s["publicacao"]]
+          for extra in ("pesquisa.md", "fatos.md", "previa_crivo5.png", "folha_crivo6.png", "roteiro.json"):
+              p = os.path.join(pasta, extra)
+              if os.path.exists(p):
+                  arquivos.append(p)
+          subprocess.run(["gh", "release", "delete", s["tag"], "--yes", "--cleanup-tag"], check=False)
+          subprocess.run(["gh", "release", "create", s["tag"], *arquivos, "--title", s["titulo"], "--notes-file", s["relatorio"]], check=True)
+          PY
+
+      - name: Baixar o vídeo do Release
+        if: matrix.item.acao == 'youtube'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p saida/pub
+          gh release download "$TAG" -D saida/pub -p '*.mp4' -p '*.jpg' -p 'publicacao.md'
+          gh release view "$TAG" --json name -q .name > saida/pub/_titulo.txt
+          python - <<'PY'
+          import glob, json
+          p = "saida/pub"
+          json.dump({"pasta": p, "video": [v for v in glob.glob(f"{p}/*.mp4") if "previa" not in v][0], "previa": "",
+                     "thumbs": sorted(glob.glob(f"{p}/*.jpg")), "publicacao": f"{p}/publicacao.md",
+                     "titulo": open(f"{p}/_titulo.txt", encoding="utf-8").read().strip(), "modo": "completo",
+                     "tag": __import__("os").environ["TAG"]}, open("saida/ultimo.json", "w", encoding="utf-8"), ensure_ascii=False)
+          PY
+
+      - name: Agendar no YouTube
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_AGENDAR_HORA: ${{ matrix.item.hora }}
+          YT_AGENDAR_DATA: ${{ matrix.item.data }}
+        run: |
+          python - <<'PY'
+          from videobot.util import carregar_config
+          from videobot import youtube
+          vid = youtube.publicar(carregar_config())
+          assert vid, "YouTube não devolveu o id do vídeo"
+          open("youtube.txt", "w").write(f"https://youtu.be/{vid}\n")
+          PY
+          gh release upload "$TAG" youtube.txt --clobber
+
+      - name: Salvar histórico
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp historico/temas.json "$RUNNER_TEMP/temas.json"
+          echo '{}' > "$RUNNER_TEMP/desempenho.json"
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python -m videobot.pauta --mesclar "$RUNNER_TEMP/temas.json" "$RUNNER_TEMP/desempenho.json"
+            git add historico/temas.json
+            git diff --cached --quiet && break
+            git commit -q -m "Histórico: Redes na Prática #$SERIE_EPISODIO ($VIDEO_DATA)" && git push -q && break
+            sleep $((i * 7))
+          done
+
+      - name: Sem cota da voz hoje
+        if: failure() && hashFiles('saida/_sem_cota_tts') != ''
+        run: echo "::warning::#$SERIE_EPISODIO sem cota do Gemini TTS hoje; volta na próxima rodada da fila (06:23)."

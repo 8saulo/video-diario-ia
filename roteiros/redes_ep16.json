@@ -4,7 +4,8 @@
   "formato": "curto",
   "cena3d": "video:redes16",
   "render_cedo": true,
-  "aprovado": false,
+  "aprovado": true,
+  "fila": true,
   "serie": {
     "id": "redes",
     "nome": "Redes na Prática",
@@ -19,16 +20,18 @@
         {
           "id": "gancho",
           "template": "headline",
-          "emocao": "curioso, intrigante",
+          "emocao": "espantado e urgente; depois animado, prometendo",
           "params": {
             "peca": "pc",
-            "eyebrow": "Cliente: caiu a internet",
-            "text": "Mas o ping responde",
+            "eyebrow": "Internet funcionando",
+            "text": "Nenhum site abre?! E agora?",
             "highlight": [
-              "ping"
+              "Nenhum",
+              "agora"
             ]
           },
-          "text": "Nenhum site abre, mas o ping responde? Não é a internet que caiu: é o DNS."
+          "text": "A internet está funcionando mas nenhum site abre?! E agora?! Fica até o final: dois comandos acham o culpado.",
+          "pausa_max": 0.18
         },
         {
           "id": "o_que",
@@ -42,7 +45,32 @@
               "agenda"
             ]
           },
-          "text": "O DNS é a agenda da internet: transforma o nome do site, que a gente decora, no endereço IP, que a rede usa."
+          "text": "O DNS é a agenda da internet: transforma o nome do site no endereço IP, que a rede usa."
+        },
+        {
+          "id": "varios",
+          "template": "headline",
+          "emocao": "didático, acolhedor",
+          "params": {
+            "peca": "globo",
+            "eyebrow": "Não é um só",
+            "text": "Vários servidores DNS",
+            "highlight": [
+              "Vários"
+            ]
+          },
+          "text": "E não existe um DNS só: são milhares pelo mundo. O do provedor, os públicos, e cada um com várias cópias."
+        },
+        {
+          "id": "perto",
+          "template": "diagrama",
+          "emocao": "firme, analítico",
+          "params": {
+            "peca": "globo",
+            "tipo": "dns_mais_perto",
+            "title": "O mais perto responde"
+          },
+          "text": "Sem DNS fixado, o aparelho usa o que o roteador entrega, normalmente o do provedor, o mais perto. E o público responde pela cópia mais próxima."
         },
         {
           "id": "pergunta",
@@ -75,7 +103,7 @@
             "tipo": "dns_cache",
             "title": "Cache"
           },
-          "text": "A resposta fica guardada um tempo, no cache. Por isso a segunda visita ao mesmo site é mais rápida."
+          "text": "Ela fica guardada no cache. Por isso a segunda visita ao mesmo site é mais rápida."
         },
         {
           "id": "sintoma",
@@ -94,13 +122,13 @@
         {
           "id": "teste",
           "template": "diagrama",
-          "emocao": "firme, analítico",
+          "emocao": "firme, revelador",
           "params": {
             "peca": "terminal",
             "tipo": "dns_teste_ping",
             "title": "O teste que separa"
           },
-          "text": "O teste que separa as duas coisas: pingue um IP fixo, como oito ponto oito ponto oito ponto oito, e depois um nome. O IP responde e o nome não? É DNS."
+          "text": "O teste prometido, em dois comandos: pingue um IP fixo, como oito ponto oito ponto oito ponto oito, e depois um nome. O IP responde e o nome não? É DNS."
         },
         {
           "id": "nslookup",
@@ -125,7 +153,7 @@
               "DHCP"
             ]
           },
-          "text": "O endereço do DNS normalmente chega pelo DHCP, junto com o IP. Ou está fixo na configuração do roteador ou do aparelho."
+          "text": "Na dúvida, veja de onde vem o DNS: do DHCP, junto com o IP, ou fixo no roteador ou no aparelho."
         },
         {
           "id": "dica",
@@ -139,7 +167,7 @@
               "DNS"
             ]
           },
-          "text": "Na visita, veja que DNS está configurado. Um DNS antigo, fixo à mão, ou um servidor fora do ar explicam muito chamado de internet lenta ou caindo."
+          "text": "Na visita, confira o DNS configurado. Um DNS antigo fixo à mão, ou fora do ar, explica muito chamado de internet lenta."
         },
         {
           "id": "flush",
@@ -202,7 +230,7 @@
   "publicacao": {
     "youtube": {
       "titulo": "Redes na Prática #16 | Sem DNS, sem internet",
-      "abertura": "Por que um DNS fora do ar parece queda de internet: como o nome do site vira IP, a consulta da raiz até o servidor do domínio, o cache, o teste que separa conexão de DNS (pingar um IP e depois um nome), o nslookup, de onde vem o DNS (DHCP ou configuração fixa) e o ipconfig /flushdns.",
+      "abertura": "A internet está funcionando mas nenhum site abre?! Por que um DNS fora do ar parece queda de internet: como o nome do site vira IP, a consulta da raiz até o servidor do domínio, o cache, o teste que separa conexão de DNS (pingar um IP e depois um nome), o nslookup, de onde vem o DNS (DHCP ou configuração fixa) e o ipconfig /flushdns.",
       "topicos": [
         "📒 DNS = agenda da internet",
         "❓ Nome vira IP antes de conectar",
@@ -227,19 +255,34 @@
         "internet não abre site",
         "redes",
         "técnico de redes",
-        "provedor de internet"
+        "provedor de internet",
+        "site não abre",
+        "ping funciona mas site não",
+        "dns 8.8.8.8",
+        "limpar cache dns",
+        "dns lento",
+        "como funciona o dns",
+        "dns provedor"
       ],
       "comentario_fixado": "Quantos chamados de 'internet caiu' eram DNS?"
     },
     "tiktok": {
-      "legenda": "O ping responde e o site não abre? É DNS. Comente! Salva e manda pro colega!",
+      "legenda": "Redes na Prática #16 | A internet está funcionando mas nenhum site abre?! E agora? Dois comandos acham o culpado. Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",
         "#telecom",
         "#tecnico"
       ],
-      "capa": "#16 DNS"
+      "capa": "#16 Nenhum site abre?! E agora?"
     }
+  },
+  "trilha": {
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1693123&format=mp32",
+    "titulo": "Ruslan Latypov - Corporate Music",
+    "autor": "Ruslan Latypov",
+    "licenca": "CC BY 3.0",
+    "pagina": "https://www.jamendo.com/track/1693123",
+    "fonte": "jamendo"
   }
 }

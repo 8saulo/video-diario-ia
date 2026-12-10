@@ -19,6 +19,7 @@ import argparse
 import copy
 import datetime as dt
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -74,9 +75,18 @@ def formatos(cfg: dict, data: dt.date, evento: str = "schedule", formato_in: str
     """Formatos que a rotina do dia gera. Com pauta (e sem tema/refazer pedidos na execução): os da pauta. Dia da série
     com o episódio sem roteiro: sem curto (nada de tema sorteado no lugar do episódio)."""
     fs = _formatos(cfg, data, evento, formato_in, tema_in, refazer)
-    if not (refazer.strip() or tema_in.strip()) and episodio_sem_roteiro(cfg, data, raiz):
+    if not (refazer.strip() or tema_in.strip()) and (episodio_sem_roteiro(cfg, data, raiz) or episodio_na_fila(cfg, data, raiz)):
         fs = [f for f in fs if f != "curto"]
     return fs
+
+
+def episodio_na_fila(cfg: dict, data: dt.date, raiz: Path | None = None) -> bool:
+    """10/12: episódio aprovado que está na fila do GitHub (roteiro com "fila": true, fila-serie.yml). A fila renderiza,
+    agenda no YouTube e grava o histórico; a rotina diária não gera o mesmo episódio de novo."""
+    if str(os.environ.get("SERIE_EPISODIO") or "").strip():
+        return False
+    r = roteiro_do_episodio(cfg, data, raiz)
+    return bool(r and r.get("fila"))
 
 
 def _formatos(cfg: dict, data: dt.date, evento: str, formato_in: str, tema_in: str, refazer: str) -> list[str]:
@@ -115,6 +125,8 @@ def _arquivo_do_episodio(cfg: dict, data: dt.date, raiz: Path | None = None) -> 
     de_hoje = [int(h["episodio"]) for h in hist if h.get("serie") == s.get("id") and h.get("episodio") and h.get("data") == data.isoformat()]
     feitos = [int(h["episodio"]) for h in hist if h.get("serie") == s.get("id") and h.get("episodio") and h.get("data", "") < data.isoformat()]
     n = de_hoje[-1] if de_hoje else (max(feitos) if feitos else 0) + 1
+    if str(os.environ.get("SERIE_EPISODIO") or "").strip():  # 10/12: fila de episódios aprovados (fila-serie.yml)
+        n = int(os.environ["SERIE_EPISODIO"])
     if n > len(s["episodios"]):
         return None  # série acabou: volta o curto normal
     return raiz / str(s["roteiro_fixo"]).format(n=n)
@@ -167,6 +179,8 @@ def mesclar_arquivos(raiz: Path, temas_nosso: Path, desempenho_nosso: Path | Non
 
 
 def hoje_brasilia() -> dt.date:
+    if str(os.environ.get("VIDEO_DATA") or "").strip():  # 10/12: a fila grava o episódio no dia em que ele vai ao ar
+        return dt.date.fromisoformat(os.environ["VIDEO_DATA"].strip())
     from zoneinfo import ZoneInfo
     return dt.datetime.now(ZoneInfo("America/Sao_Paulo")).date()
 

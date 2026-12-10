@@ -5,6 +5,7 @@
   "cena3d": "video:redes15",
   "render_cedo": true,
   "aprovado": true,
+  "fila": true,
   "serie": {
     "id": "redes",
     "nome": "Redes na Prática",

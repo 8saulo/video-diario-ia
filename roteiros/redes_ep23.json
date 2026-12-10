@@ -4,7 +4,8 @@
   "formato": "curto",
   "cena3d": "video:redes23",
   "render_cedo": true,
-  "aprovado": false,
+  "aprovado": true,
+  "fila": true,
   "serie": {
     "id": "redes",
     "nome": "Redes na Prática",
@@ -19,16 +20,18 @@
         {
           "id": "gancho",
           "template": "headline",
-          "emocao": "curioso, intrigante",
+          "emocao": "espantado e urgente; depois animado, prometendo",
           "params": {
-            "peca": "globo",
-            "eyebrow": "Endereços IPv4",
-            "text": "Acabaram",
+            "peca": "portico",
+            "eyebrow": "WAN com letras",
+            "text": "Endereço gigante?! E agora?",
             "highlight": [
-              "Acabaram"
+              "gigante",
+              "agora"
             ]
           },
-          "text": "Endereço gigante, cheio de letras, no roteador do cliente? É IPv seis, e ler ele é mais fácil do que parece."
+          "text": "Endereço gigante, cheio de letras, no roteador?! E agora?! Fica até o final: o truque que encurta qualquer IPv seis.",
+          "pausa_max": 0.18
         },
         {
           "id": "tamanho",
@@ -59,9 +62,9 @@
           "params": {
             "peca": "pc",
             "tipo": "v6_escrita",
-            "title": "Como se escreve"
+            "title": "O truque prometido"
           },
-          "text": "Ele é escrito em oito blocos de números hexadecimais, separados por dois-pontos. E uma sequência de blocos de zeros pode virar dois-pontos duplo, para encurtar."
+          "text": "O truque prometido: ele é escrito em oito blocos hexadecimais, separados por dois-pontos. Zeros à esquerda somem, e uma sequência de blocos de zeros vira dois-pontos duplo."
         },
         {
           "id": "prefixo",
@@ -199,7 +202,7 @@
   "publicacao": {
     "youtube": {
       "titulo": "Redes na Prática #23 | IPv6 sem medo",
-      "abertura": "IPv6 sem medo: por que o IPv4 acabou, o endereço de 128 bits contra 32, como se escreve (8 blocos em hexadecimal e o ::), prefixo /64 na casa do cliente, a delegação de prefixo pelo provedor, por que não precisa de NAT (mas o firewall continua) e a pilha dupla IPv4 + IPv6. Com o que conferir no roteador na visita.",
+      "abertura": "Endereço gigante, cheio de letras, no roteador?! IPv6 sem medo: por que o IPv4 acabou, o endereço de 128 bits contra 32, como se escreve (8 blocos em hexadecimal e o ::), prefixo /64 na casa do cliente, a delegação de prefixo pelo provedor, por que não precisa de NAT (mas o firewall continua) e a pilha dupla IPv4 + IPv6. Com o que conferir no roteador na visita.",
       "topicos": [
         "🌍 IPv4 acabou",
         "🔢 32 × 128 bits",
@@ -224,19 +227,32 @@
         "pilha dupla",
         "roteador",
         "redes",
-        "provedor de internet"
+        "provedor de internet",
+        "ipv6 roteador",
+        "prefixo /64",
+        "delegação de prefixo",
+        "firewall ipv6",
+        "ipv6 hexadecimal"
       ],
       "comentario_fixado": "Os clientes do seu provedor já recebem IPv6?"
     },
     "tiktok": {
-      "legenda": "128 bits e endereço que não acaba: IPv6 sem medo. Comente! Salva e manda pro colega!",
+      "legenda": "Redes na Prática #23 | Endereço gigante, cheio de letras, no roteador?! E agora? O truque que encurta qualquer IPv6. Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",
         "#telecom",
         "#tecnico"
       ],
-      "capa": "#23 IPv6"
+      "capa": "#23 Endereço gigante?! E agora?"
     }
+  },
+  "trilha": {
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1693123&format=mp32",
+    "titulo": "Ruslan Latypov - Corporate Music",
+    "autor": "Ruslan Latypov",
+    "licenca": "CC BY 3.0",
+    "pagina": "https://www.jamendo.com/track/1693123",
+    "fonte": "jamendo"
   }
 }

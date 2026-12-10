@@ -4,7 +4,8 @@
   "formato": "curto",
   "cena3d": "video:redes29",
   "render_cedo": true,
-  "aprovado": false,
+  "aprovado": true,
+  "fila": true,
   "serie": {
     "id": "redes",
     "nome": "Redes na Prática",
@@ -19,23 +20,25 @@
         {
           "id": "gancho",
           "template": "headline",
-          "emocao": "curioso, intrigante",
+          "emocao": "espantado e urgente; depois animado, prometendo",
           "params": {
-            "peca": "celular",
+            "peca": "bancada",
             "eyebrow": "Plano de 500 mega",
-            "text": "O teste deu 80",
+            "text": "O teste deu 80?! E agora?",
             "highlight": [
-              "80"
+              "80?!",
+              "agora"
             ]
           },
-          "text": "Teste deu oitenta num plano de quinhentos mega? Antes de abrir chamado, veja se o teste mede a internet ou o celular."
+          "text": "Plano de quinhentos e o teste deu oitenta?! E agora?! Fica até o final: o teste que prova onde está o gargalo.",
+          "pausa_max": 0.18
         },
         {
           "id": "wifi",
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "casa",
+            "peca": "bancada",
             "tipo": "vel_wifi",
             "title": "Wi-Fi limita"
           },
@@ -46,7 +49,7 @@
           "template": "headline",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "pc",
+            "peca": "bancada",
             "eyebrow": "Teste certo",
             "text": "No cabo, direto no roteador",
             "highlight": [
@@ -60,7 +63,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "pc",
+            "peca": "bancada",
             "tipo": "vel_porta_100",
             "title": "Porta de cem"
           },
@@ -71,7 +74,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "celular",
+            "peca": "bancada",
             "tipo": "vel_aparelho",
             "title": "O aparelho do cliente"
           },
@@ -82,7 +85,7 @@
           "template": "diagrama",
           "emocao": "interessado, explicativo",
           "params": {
-            "peca": "globo",
+            "peca": "bancada",
             "tipo": "vel_servidor",
             "title": "O servidor do teste"
           },
@@ -93,7 +96,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "casa",
+            "peca": "bancada",
             "tipo": "vel_uso",
             "title": "Quem mais está usando"
           },
@@ -104,7 +107,7 @@
           "template": "diagrama",
           "emocao": "surpresa contida",
           "params": {
-            "peca": "pc",
+            "peca": "bancada",
             "tipo": "vel_cabecalho",
             "title": "O que é normal"
           },
@@ -115,7 +118,7 @@
           "template": "headline",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "pc",
+            "peca": "bancada",
             "eyebrow": "Dica de campo",
             "text": "Teste mais de uma vez",
             "highlight": [
@@ -131,18 +134,18 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "casa",
+            "peca": "bancada",
             "tipo": "vel_cabo_wifi",
-            "title": "Cabo e Wi-Fi, lado a lado"
+            "title": "O teste prometido"
           },
-          "text": "Depois mostre ao cliente os dois números lado a lado: cabo e Wi-Fi. Ele entende na hora que a internet chega, e que o gargalo está dentro de casa."
+          "text": "O teste prometido: mostre ao cliente os dois números lado a lado, cabo e Wi-Fi. Ele entende na hora que a internet chega, e que o gargalo está dentro de casa."
         },
         {
           "id": "latencia",
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "pc",
+            "peca": "bancada",
             "tipo": "vel_latencia",
             "title": "Não é só velocidade"
           },
@@ -153,7 +156,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "pc",
+            "peca": "bancada",
             "tipo": "vel_resumo",
             "title": "Teste de velocidade: resumo"
           },
@@ -197,7 +200,7 @@
   "publicacao": {
     "youtube": {
       "titulo": "Redes na Prática #29 | Teste de velocidade correto",
-      "abertura": "Como fazer um teste de velocidade correto e por que o resultado engana: o Wi-Fi e o celular como gargalo, o teste no cabo direto no roteador, a porta de 100 Mbps (94 no teste), o aparelho do cliente, a escolha do servidor, outros aparelhos usando a rede e o que é normal (500 contratados ≈ 470 medidos). Com a comparação cabo × Wi-Fi para mostrar ao cliente.",
+      "abertura": "Plano de quinhentos e o teste deu oitenta?! Como fazer um teste de velocidade correto e por que o resultado engana: o Wi-Fi e o celular como gargalo, o teste no cabo direto no roteador, a porta de 100 Mbps (94 no teste), o aparelho do cliente, a escolha do servidor, outros aparelhos usando a rede e o que é normal (500 contratados ≈ 470 medidos). Com a comparação cabo × Wi-Fi para mostrar ao cliente.",
       "topicos": [
         "📶 Wi-Fi e celular limitam",
         "🔌 Teste no cabo, direto no roteador",
@@ -214,7 +217,6 @@
       ],
       "tags": [
         "teste de velocidade",
-        "speedtest",
         "velocidade da internet",
         "internet lenta",
         "wi-fi x cabo",
@@ -222,19 +224,35 @@
         "servidor do teste",
         "provedor de internet",
         "redes",
-        "técnico de redes"
+        "técnico de redes",
+        "wi-fi lento",
+        "porta 100 mbps",
+        "gigabit",
+        "latência",
+        "bufferbloat",
+        "técnico de internet",
+        "fibra óptica",
+        "medir internet"
       ],
       "comentario_fixado": "Qual a desculpa mais comum do teste de velocidade baixo?"
     },
     "tiktok": {
-      "legenda": "Plano de 500 e o teste deu 80? O teste estava errado. Comente! Salva e manda pro colega!",
+      "legenda": "Redes na Prática #29 | Plano de quinhentos e o teste deu oitenta?! E agora? O teste que prova onde está o gargalo. Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",
         "#telecom",
         "#tecnico"
       ],
-      "capa": "#29 Teste de velocidade"
+      "capa": "#29 O teste deu 80?! E agora?"
     }
+  },
+  "trilha": {
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1693123&format=mp32",
+    "titulo": "Ruslan Latypov - Corporate Music",
+    "autor": "Ruslan Latypov",
+    "licenca": "CC BY 3.0",
+    "pagina": "https://www.jamendo.com/track/1693123",
+    "fonte": "jamendo"
   }
 }

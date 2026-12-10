@@ -4,7 +4,8 @@
   "formato": "curto",
   "cena3d": "video:redes21",
   "render_cedo": true,
-  "aprovado": false,
+  "aprovado": true,
+  "fila": true,
   "serie": {
     "id": "redes",
     "nome": "Redes na Prática",
@@ -19,17 +20,18 @@
         {
           "id": "gancho",
           "template": "headline",
-          "emocao": "curioso, intrigante",
+          "emocao": "espantado e urgente; depois animado, prometendo",
           "params": {
             "peca": "roteador",
             "eyebrow": "Fibra boa, PON aceso",
-            "text": "E o roteador não conecta",
+            "text": "Não conecta?! E agora?",
             "highlight": [
-              "não",
-              "conecta"
+              "Não",
+              "agora"
             ]
           },
-          "text": "PON aceso e o roteador não conecta? Hora de olhar o PPPoE, o login do cliente no provedor."
+          "text": "Fibra boa e o roteador não conecta?! E agora?! Fica até o final: os três itens que resolvem quase todo PPPoE.",
+          "pausa_max": 0.18
         },
         {
           "id": "o_que",
@@ -143,7 +145,7 @@
           "emocao": "firme, analítico",
           "params": {
             "peca": "roteador",
-            "eyebrow": "Dica de campo",
+            "eyebrow": "Os três itens prometidos",
             "text": "Confira usuário, VLAN e MTU",
             "highlight": [
               "usuário",
@@ -151,7 +153,7 @@
               "MTU"
             ]
           },
-          "text": "Na visita, confira nessa ordem: o usuário e a senha, a VLAN da internet e o MTU. Isso resolve a maior parte dos roteadores que não conectam."
+          "text": "Os três itens prometidos, nessa ordem: o usuário e a senha, a VLAN da internet e o MTU. Isso resolve a maior parte dos roteadores que não conectam."
         },
         {
           "id": "resumo",
@@ -202,7 +204,7 @@
   "publicacao": {
     "youtube": {
       "titulo": "Redes na Prática #21 | PPPoE: o login do cliente",
-      "abertura": "Como o PPPoE autentica o cliente no provedor: a descoberta do concentrador, a autenticação com usuário e senha, a entrega do IP e como ler as falhas (autenticação = cadastro; sem resposta = VLAN ou ONU não liberada). Mais: por que o MTU do PPPoE é 1492 (1500 menos 8 bytes de cabeçalho) e o sintoma de MTU errado.",
+      "abertura": "Fibra boa e o roteador não conecta?! Como o PPPoE autentica o cliente no provedor: a descoberta do concentrador, a autenticação com usuário e senha, a entrega do IP e como ler as falhas (autenticação = cadastro; sem resposta = VLAN ou ONU não liberada). Mais: por que o MTU do PPPoE é 1492 (1500 menos 8 bytes de cabeçalho) e o sintoma de MTU errado.",
       "topicos": [
         "🔑 PPPoE = login do cliente",
         "🔍 Descoberta do concentrador",
@@ -227,19 +229,32 @@
         "roteador não conecta",
         "redes",
         "técnico de redes",
-        "provedor de internet"
+        "provedor de internet",
+        "pppoe não conecta",
+        "vlan internet",
+        "concentrador bng",
+        "radius provedor",
+        "login pppoe"
       ],
       "comentario_fixado": "Qual erro de PPPoE você mais pega?"
     },
     "tiktok": {
-      "legenda": "PON aceso e o roteador não conecta? Confira o PPPoE. Comente! Salva e manda pro colega!",
+      "legenda": "Redes na Prática #21 | Fibra boa e o roteador não conecta?! E agora? Os três itens que resolvem quase todo PPPoE. Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",
         "#telecom",
         "#tecnico"
       ],
-      "capa": "#21 PPPoE"
+      "capa": "#21 Não conecta?! E agora?"
     }
+  },
+  "trilha": {
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1693123&format=mp32",
+    "titulo": "Ruslan Latypov - Corporate Music",
+    "autor": "Ruslan Latypov",
+    "licenca": "CC BY 3.0",
+    "pagina": "https://www.jamendo.com/track/1693123",
+    "fonte": "jamendo"
   }
 }

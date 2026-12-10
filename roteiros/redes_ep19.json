@@ -4,7 +4,8 @@
   "formato": "curto",
   "cena3d": "video:redes19",
   "render_cedo": true,
-  "aprovado": false,
+  "aprovado": true,
+  "fila": true,
   "serie": {
     "id": "redes",
     "nome": "Redes na Prática",
@@ -19,16 +20,18 @@
         {
           "id": "gancho",
           "template": "headline",
-          "emocao": "curioso, intrigante",
+          "emocao": "espantado e urgente; depois animado, prometendo",
           "params": {
             "peca": "casa",
             "eyebrow": "Duas redes no roteador",
-            "text": "Qual conectar?",
+            "text": "Qual conectar?! E agora?",
             "highlight": [
-              "Qual"
+              "Qual",
+              "agora"
             ]
           },
-          "text": "Dois vírgula quatro ou cinco gigahertz: qual o cliente deve usar? Depende de onde ele está, e dá para decidir na hora."
+          "text": "Duas redes Wi-Fi no roteador?! E agora?! Fica até o final: a regra simples que decide entre dois vírgula quatro e cinco.",
+          "pausa_max": 0.18
         },
         {
           "id": "alcance",
@@ -94,14 +97,14 @@
           "emocao": "firme, analítico",
           "params": {
             "peca": "casa",
-            "eyebrow": "Regra prática",
+            "eyebrow": "A regra prometida",
             "text": "Perto: 5. Longe: 2,4",
             "highlight": [
               "Perto:",
               "Longe:"
             ]
           },
-          "text": "A regra prática é simples: perto do roteador, cinco gigahertz; longe, ou atrás de muita parede, dois vírgula quatro."
+          "text": "A regra prometida é simples: perto do roteador, cinco gigahertz; longe, ou atrás de muita parede, dois vírgula quatro."
         },
         {
           "id": "aparelhos",
@@ -199,7 +202,7 @@
   "publicacao": {
     "youtube": {
       "titulo": "Redes na Prática #19 | Wi-Fi 2,4 GHz ou 5 GHz?",
-      "abertura": "Wi-Fi 2,4 GHz ou 5 GHz: qual o cliente deve usar. O 2,4 tem mais alcance e atravessa melhor as paredes, mas é mais lento e lotado (vizinhos, Bluetooth, micro-ondas e só 3 canais sem sobreposição); o 5 GHz é mais rápido e tem menos interferência, mas alcança menos. A regra prática, os aparelhos que só falam 2,4 e como medir na visita.",
+      "abertura": "Duas redes Wi-Fi no roteador?! Wi-Fi 2,4 GHz ou 5 GHz: qual o cliente deve usar. O 2,4 tem mais alcance e atravessa melhor as paredes, mas é mais lento e lotado (vizinhos, Bluetooth, micro-ondas e só 3 canais sem sobreposição); o 5 GHz é mais rápido e tem menos interferência, mas alcança menos. A regra prática, os aparelhos que só falam 2,4 e como medir na visita.",
       "topicos": [
         "📡 2,4 GHz: alcance e parede",
         "⚡ 5 GHz: velocidade",
@@ -224,19 +227,33 @@
         "band steering",
         "roteador",
         "redes",
-        "provedor de internet"
+        "provedor de internet",
+        "2.4 ghz ou 5 ghz",
+        "wi-fi 5g",
+        "wi-fi dual band",
+        "alcance do wi-fi",
+        "wi-fi lento",
+        "qual rede conectar"
       ],
       "comentario_fixado": "Seus clientes usam mais o 2,4 ou o 5?"
     },
     "tiktok": {
-      "legenda": "2,4 ou 5 GHz? Depende de onde o cliente está. Comente! Salva e manda pro colega!",
+      "legenda": "Redes na Prática #19 | Duas redes Wi-Fi no roteador?! E agora? A regra simples que decide entre 2,4 e 5 GHz. Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",
         "#telecom",
         "#tecnico"
       ],
-      "capa": "#19 2,4 ou 5 GHz"
+      "capa": "#19 Qual conectar?! E agora?"
     }
+  },
+  "trilha": {
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1693123&format=mp32",
+    "titulo": "Ruslan Latypov - Corporate Music",
+    "autor": "Ruslan Latypov",
+    "licenca": "CC BY 3.0",
+    "pagina": "https://www.jamendo.com/track/1693123",
+    "fonte": "jamendo"
   }
 }

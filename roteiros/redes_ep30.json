@@ -4,7 +4,8 @@
   "formato": "curto",
   "cena3d": "video:redes30",
   "render_cedo": true,
-  "aprovado": false,
+  "aprovado": true,
+  "fila": true,
   "serie": {
     "id": "redes",
     "nome": "Redes na Prática",
@@ -19,16 +20,18 @@
         {
           "id": "gancho",
           "template": "headline",
-          "emocao": "curioso, intrigante",
+          "emocao": "espantado e urgente; depois animado, prometendo",
           "params": {
             "peca": "casa",
             "eyebrow": "Último episódio",
-            "text": "O checklist da visita",
+            "text": "Cliente ligou de novo?! E agora?",
             "highlight": [
-              "checklist"
+              "novo?!",
+              "agora?"
             ]
           },
-          "text": "Saiu da visita e o cliente ligou de novo? Este checklist evita a volta. Último episódio, juntando tudo da série."
+          "text": "Saiu da visita e o cliente ligou de novo?! E agora?! Fica até o final: o checklist que evita a volta.",
+          "pausa_max": 0.18
         },
         {
           "id": "potencia",
@@ -141,7 +144,7 @@
             "tipo": "check_resumo",
             "title": "Checklist: resumo"
           },
-          "text": "Resumindo: potência, conectores, drop, ONU, roteador, Wi-Fi, teste e registro. Oito passos, e a visita não volta."
+          "text": "O checklist prometido: potência, conectores, drop, ONU, roteador, Wi-Fi, teste e registro. Oito passos, e a visita não volta."
         },
         {
           "id": "fim",
@@ -181,7 +184,7 @@
   "publicacao": {
     "youtube": {
       "titulo": "Redes na Prática #30 | Checklist da visita técnica",
-      "abertura": "O checklist da visita técnica em fibra, para sair sem precisar voltar: potência na CTO e na ONU (ideal de −15 a −24 dBm em 1490 nm), conectores limpos e APC com APC, drop sem curva fechada, LEDs da ONU, roteador (PPPoE, VLAN, IPv4 e IPv6), Wi-Fi nos cômodos, teste no cabo e no Wi-Fi com o cliente e o registro no sistema. Último episódio da série Redes na Prática.",
+      "abertura": "Saiu da visita e o cliente ligou de novo?! O checklist da visita técnica em fibra, para sair sem precisar voltar: potência na CTO e na ONU (ideal de −15 a −24 dBm em 1490 nm), conectores limpos e APC com APC, drop sem curva fechada, LEDs da ONU, roteador (PPPoE, VLAN, IPv4 e IPv6), Wi-Fi nos cômodos, teste no cabo e no Wi-Fi com o cliente e o registro no sistema. Último episódio da série Redes na Prática.",
       "topicos": [
         "📏 Potência: −15 a −24 dBm",
         "🧽 Conectores limpos, APC com APC",
@@ -192,9 +195,9 @@
       ],
       "cta": "Salva pra consultar no campo e manda pro colega que está aprendendo. O que mais você colocaria nesse checklist? Comenta aí!",
       "hashtags": [
-        "#gpon",
-        "#ftth",
-        "#fibraoptica"
+        "#redes",
+        "#provedor",
+        "#telecom"
       ],
       "tags": [
         "checklist visita técnica",
@@ -206,19 +209,36 @@
         "teste de velocidade",
         "técnico de fibra",
         "provedor de internet",
-        "redes"
+        "redes",
+        "visita técnica",
+        "chamado de cliente",
+        "fibra óptica",
+        "cto",
+        "drop óptico",
+        "leds da onu",
+        "pppoe",
+        "wi-fi",
+        "técnico de internet"
       ],
       "comentario_fixado": "O que mais você colocaria nesse checklist?"
     },
     "tiktok": {
-      "legenda": "8 passos para a visita técnica não voltar. Comente! Salva e manda pro colega!",
+      "legenda": "Redes na Prática #30 | Saiu da visita e o cliente ligou de novo?! E agora? O checklist que evita a volta. Salva e manda pro colega!",
       "hashtags": [
-        "#gpon",
-        "#ftth",
-        "#fibraoptica",
-        "#redes"
+        "#redes",
+        "#provedor",
+        "#telecom",
+        "#ftth"
       ],
-      "capa": "#30 Checklist"
+      "capa": "#30 Ligou de novo?! E agora?"
     }
+  },
+  "trilha": {
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1693123&format=mp32",
+    "titulo": "Ruslan Latypov - Corporate Music",
+    "autor": "Ruslan Latypov",
+    "licenca": "CC BY 3.0",
+    "pagina": "https://www.jamendo.com/track/1693123",
+    "fonte": "jamendo"
   }
 }

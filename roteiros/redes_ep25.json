@@ -4,7 +4,8 @@
   "formato": "curto",
   "cena3d": "video:redes25",
   "render_cedo": true,
-  "aprovado": false,
+  "aprovado": true,
+  "fila": true,
   "serie": {
     "id": "redes",
     "nome": "Redes na Prática",
@@ -19,23 +20,25 @@
         {
           "id": "gancho",
           "template": "headline",
-          "emocao": "curioso, intrigante",
+          "emocao": "espantado e urgente; depois animado, prometendo",
           "params": {
-            "peca": "switch",
+            "peca": "maquete",
             "eyebrow": "Todos os LEDs piscando",
-            "text": "A rede inteira parou",
+            "text": "Rede parou?! E agora?",
             "highlight": [
-              "parou"
+              "parou",
+              "agora"
             ]
           },
-          "text": "Todos os LEDs do switch piscando e a rede inteira parou? Alguém acabou de fechar um loop."
+          "text": "Todos os LEDs piscando e a rede parou?! E agora?! Fica até o final: o jeito rápido de achar o cabo culpado.",
+          "pausa_max": 0.18
         },
         {
           "id": "o_que",
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "switch",
+            "peca": "maquete",
             "tipo": "loop_cabo",
             "title": "O loop"
           },
@@ -46,7 +49,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "switch",
+            "peca": "maquete",
             "tipo": "loop_broadcast",
             "title": "O broadcast que não morre"
           },
@@ -57,7 +60,7 @@
           "template": "diagrama",
           "emocao": "surpresa contida",
           "params": {
-            "peca": "quadro",
+            "peca": "maquete",
             "tipo": "loop_sem_ttl",
             "title": "Sem prazo de validade"
           },
@@ -68,7 +71,7 @@
           "template": "headline",
           "emocao": "interessado, explicativo",
           "params": {
-            "peca": "switch",
+            "peca": "maquete",
             "eyebrow": "Tempestade de broadcast",
             "text": "Em segundos, a rede trava",
             "highlight": [
@@ -82,7 +85,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "switch",
+            "peca": "monitor",
             "tipo": "loop_tabela_mac",
             "title": "A tabela fica louca"
           },
@@ -93,7 +96,7 @@
           "template": "headline",
           "emocao": "didático, acolhedor",
           "params": {
-            "peca": "switch",
+            "peca": "maquete",
             "eyebrow": "Spanning Tree",
             "text": "O protocolo que evita o loop",
             "highlight": [
@@ -107,7 +110,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "switch",
+            "peca": "maquete",
             "tipo": "stp_raiz",
             "title": "A ponte raiz"
           },
@@ -118,7 +121,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "switch",
+            "peca": "maquete",
             "tipo": "stp_reserva",
             "title": "A porta reserva"
           },
@@ -129,22 +132,22 @@
           "template": "headline",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "casa",
-            "eyebrow": "Dica de campo",
+            "peca": "cliente",
+            "eyebrow": "O jeito prometido",
             "text": "Desligue um cabo por vez",
             "highlight": [
               "um",
               "cabo"
             ]
           },
-          "text": "No campo, o loop costuma estar num switch barato do cliente, sem STP, com um cabo ligado nas duas pontas. Desligue um cabo por vez até a rede voltar."
+          "text": "O jeito prometido: o loop costuma estar num switch barato do cliente, sem STP, com um cabo ligado nas duas pontas. Desligue um cabo por vez até a rede voltar."
         },
         {
           "id": "protecao",
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "switch",
+            "peca": "cliente",
             "tipo": "stp_bpdu_guard",
             "title": "Proteja as portas"
           },
@@ -155,7 +158,7 @@
           "template": "diagrama",
           "emocao": "firme, analítico",
           "params": {
-            "peca": "switch",
+            "peca": "maquete",
             "tipo": "loop_resumo",
             "title": "Loop e STP: resumo"
           },
@@ -200,7 +203,7 @@
   "publicacao": {
     "youtube": {
       "titulo": "Redes na Prática #25 | Loop de rede e STP",
-      "abertura": "Loop de rede na camada 2: o caminho duplicado entre switches, o broadcast que não morre (o quadro não tem TTL), a tempestade de broadcast que trava a rede em segundos e a tabela MAC enlouquecida. E como o Spanning Tree (STP) elege o switch raiz e bloqueia a porta redundante, que fica de reserva. Com a dica de campo e as proteções (detecção de loop, BPDU guard).",
+      "abertura": "Todos os LEDs piscando e a rede parou?! Loop de rede na camada 2: o caminho duplicado entre switches, o broadcast que não morre (o quadro não tem TTL), a tempestade de broadcast que trava a rede em segundos e a tabela MAC enlouquecida. E como o Spanning Tree (STP) elege o switch raiz e bloqueia a porta redundante, que fica de reserva. Com a dica de campo e as proteções (detecção de loop, BPDU guard).",
       "topicos": [
         "🔁 Loop = caminho duplicado",
         "📢 Broadcast que não morre",
@@ -225,19 +228,32 @@
         "loop detection",
         "switch",
         "redes",
-        "provedor de internet"
+        "provedor de internet",
+        "switch travando",
+        "rede parou",
+        "loop no switch",
+        "ponte raiz",
+        "tabela mac"
       ],
       "comentario_fixado": "Qual foi o loop mais difícil de achar que você já pegou?"
     },
     "tiktok": {
-      "legenda": "Todos os LEDs piscando e a rede parada? É loop. Comente! Salva e manda pro colega!",
+      "legenda": "Redes na Prática #25 | Todos os LEDs piscando e a rede parou?! E agora? O jeito rápido de achar o cabo do loop. Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",
         "#telecom",
         "#tecnico"
       ],
-      "capa": "#25 Loop e STP"
+      "capa": "#25 Rede parou?! E agora?"
     }
+  },
+  "trilha": {
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1693123&format=mp32",
+    "titulo": "Ruslan Latypov - Corporate Music",
+    "autor": "Ruslan Latypov",
+    "licenca": "CC BY 3.0",
+    "pagina": "https://www.jamendo.com/track/1693123",
+    "fonte": "jamendo"
   }
 }

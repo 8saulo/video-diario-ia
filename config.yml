@@ -300,6 +300,13 @@ serie:
   nome: "Redes na Prática"
   inicio: "2026-11-24"
   intervalo_dias: 1                 # 01/12: um episódio por dia (antes: um dia sim, outro não)
+  # 10/12: episódios aprovados em fila no GitHub (.github/workflows/fila-serie.yml): renderiza um de cada vez, narra só
+  # com o Gemini (Charon; sem cota no dia, espera a rodada seguinte), cria o Release e agenda no YouTube, um por dia
+  # a partir de "inicio" no horário "hora". A rotina diária não gera episódio cujo roteiro tem "fila": true.
+  fila:
+    inicio: "2026-12-11"
+    hora: "18:00"
+    episodios: [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
   publico: "técnicos de telecom internos (NOC, suporte) e externos (instalação e manutenção em campo)"
   config:                           # vale só nos episódios
     visual:

@@ -2223,7 +2223,7 @@
       // #26: cada linha: para esta rede, por este próximo salto
       add('rect', 0, { x: 60, y: 160, width: 880, height: 90, rx: 14, fill: 'rgba(255,255,255,.06)', stroke: 'none' }, 0.2, 'pop');
       Tx('destino', 120, 218, 0.25, { tam: 28, peso: 900, al: 'start', cor: DIM }); Tx('saída', 640, 218, 0.3, { tam: 28, peso: 900, al: 'start', cor: DIM });
-      [['10.20.30.0/24', 'ponte 1', ACCc], ['10.20.0.0/16', 'ponte 2', OK], ['0.0.0.0/0', 'provedor', '#ffb020']].forEach(([a, b, c], k) => { const y = 330 + k * 120, t = 0.5 + k * 0.4;
+      [['10.20.30.0/24', 'link 1', ACCc], ['10.20.0.0/16', 'link 2', OK], ['0.0.0.0/0', 'provedor', '#ffb020']].forEach(([a, b, c], k) => { const y = 330 + k * 120, t = 0.5 + k * 0.4;
         add('rect', 0, { x: 60, y: y - 50, width: 880, height: 100, rx: 14, fill: 'rgba(255,255,255,.03)', stroke: c, 'stroke-width': 3 }, t, 'pop');
         Tx(a, 120, y + 12, t + 0.05, { tam: 32, peso: 900, mono: true, al: 'start', cor: BR }); Tx('→ ' + b, 640, y + 12, t + 0.1, { tam: 32, peso: 900, al: 'start', cor: c }); });
       Tx('próximo salto ou interface', 500, 760, 1.9, { tam: 28, peso: 900, cor: DIM });
@@ -2245,7 +2245,7 @@
       Pth('M300 255 L470 255', RUIM, 6, 0.5); Tx('✕', 520, 275, 0.8, { tam: 60, peso: 900, cor: RUIM }); Pth('M570 255 L700 255', RUIM, 6, 0.6); Rr(700, 200, 240, 110, BR, 0.4); Tx('filial', 820, 268, 0.45, { tam: 30, peso: 900 });
       Pth('M180 310 C180 420 820 420 820 310', DIM, 4, 0.9); Tx('reserva: ninguém usa', 500, 440, 1.1, { tam: 26, peso: 900, cor: DIM });
       add('rect', 0, { x: 100, y: 540, width: 800, height: 220, rx: 22, fill: 'rgba(255,77,77,.07)', stroke: RUIM, 'stroke-width': 5 }, 1.4, 'pop');
-      Tx('S 10.20.30.0/24 → ponte 1', 500, 620, 1.5, { tam: 30, peso: 900, mono: true, cor: RUIM }); Tx('continua lá, apontando', 500, 680, 1.6, { tam: 28, peso: 900, cor: BR }); Tx('para um caminho morto', 500, 730, 1.7, { tam: 28, peso: 900, cor: BR });
+      Tx('S 10.20.30.0/24 → link 1', 500, 620, 1.5, { tam: 30, peso: 900, mono: true, cor: RUIM }); Tx('continua lá, apontando', 500, 680, 1.6, { tam: 28, peso: 900, cor: BR }); Tx('para um caminho morto', 500, 730, 1.7, { tam: 28, peso: 900, cor: BR });
     } else if (tipo === 'rota_dinamica_desvio') {
       // #26 (o desvio prometido)
       Rr(60, 200, 240, 110, BR, 0.2); Tx('R1', 180, 268, 0.25, { tam: 32, peso: 900 });
@@ -2253,7 +2253,7 @@
       Pth('M820 310 C820 380 180 380 180 310', '#b06bff', 4, 0.9); Tx('aviso: caiu', 500, 395, 1.0, { tam: 26, peso: 900, cor: '#b06bff' });
       Pth('M180 310 C180 470 820 470 820 310', OK, 7, 1.4); Luz([[180, 330], [500, 450], [820, 330]], 1.5, OK, 12);
       add('rect', 0, { x: 100, y: 560, width: 800, height: 200, rx: 22, fill: 'rgba(61,255,154,.08)', stroke: OK, 'stroke-width': 5 }, 1.9, 'pop');
-      Tx('O 10.20.30.0/24 → ponte 2', 500, 640, 2.0, { tam: 30, peso: 900, mono: true, cor: OK }); Tx('recalcula sozinho', 500, 705, 2.1, { tam: 28, peso: 900, cor: BR });
+      Tx('O 10.20.30.0/24 → link 2', 500, 640, 2.0, { tam: 30, peso: 900, mono: true, cor: OK }); Tx('recalcula sozinho', 500, 705, 2.1, { tam: 28, peso: 900, cor: BR });
     } else if (tipo === 'rota_quando') {
       add('rect', 0, { x: 60, y: 170, width: 420, height: 520, rx: 22, fill: 'rgba(255,176,32,.06)', stroke: '#ffb020', 'stroke-width': 4 }, 0.3, 'pop');
       Tx('estática', 270, 240, 0.35, { tam: 36, peso: 900, cor: '#ffb020' }); Tx('rede pequena', 270, 330, 0.5, { tam: 26, peso: 900, cor: BR }); Tx('uma saída só', 270, 380, 0.6, { tam: 26, peso: 900, cor: BR }); Tx('roteador do cliente', 270, 470, 0.7, { tam: 24, peso: 900, cor: DIM }); Tx('0.0.0.0/0 → provedor', 270, 560, 0.8, { tam: 22, peso: 900, mono: true, cor: '#ffb020' });
@@ -2419,6 +2419,87 @@
         add('rect', 0, { x: 40, y: y - 56, width: 920, height: 112, rx: 16, fill: 'rgba(255,255,255,.04)', stroke: 'none' }, t, 'pop');
         add('rect', 0, { x: 40, y: y - 56, width: 12, height: 112, rx: 6, fill: cor, stroke: 'none' }, t, 'pop');
         Tx(a, 80, y + 14, t, { tam: 30, peso: 900, al: 'start', cor }); Tx(b, 360, y + 14, t + 0.1, { tam: 28, al: 'start', cor: '#e8ecf2' }); });
+    } else if (tipo === 'dns_mais_perto') {
+      // #16 (10/12): sem DNS fixado, vale o que o roteador entrega (o do provedor, perto); o público responde pela cópia mais próxima
+      Rr(60, 190, 220, 100, BR, 0.2); Tx('aparelho', 170, 250, 0.25, { tam: 28, peso: 900 });
+      Pth('M280 240 L400 240', DIM, 4, 0.4); Rr(400, 190, 200, 100, BR, 0.45); Tx('roteador', 500, 250, 0.5, { tam: 26, peso: 900 });
+      Tx('DNS pelo DHCP', 500, 330, 0.7, { tam: 22, peso: 900, cor: ACCc });
+      Pth('M600 240 L720 240', OK, 6, 0.9); Luz([[600, 240], [720, 240]], 1.0, OK, 10);
+      Rr(720, 180, 230, 120, OK, 1.0); Tx('provedor', 835, 235, 1.05, { tam: 26, peso: 900, cor: OK }); Tx('perto', 835, 275, 1.1, { tam: 22, peso: 900, cor: BR });
+      add('rect', 0, { x: 60, y: 420, width: 880, height: 300, rx: 22, fill: 'rgba(25,195,255,.05)', stroke: ACCc, 'stroke-width': 3 }, 1.5, 'pop');
+      Tx('DNS público: o mesmo endereço em vários lugares', 500, 475, 1.6, { tam: 24, peso: 900, cor: ACCc });
+      [[200, 600, OK, 'cópia perto', '5 ms'], [500, 600, DIM, 'cópia', '60 ms'], [800, 600, '#ffb020', 'cópia longe', '180 ms']].forEach(([x, y, c, n, ms], k) => { const t = 1.9 + k * 0.25;
+        add('rect', 0, { x: x - 120, y: y - 70, width: 240, height: 140, rx: 18, fill: 'rgba(255,255,255,.04)', stroke: c, 'stroke-width': k === 0 ? 5 : 3 }, t, 'pop');
+        Tx(n, x, y - 15, t + 0.05, { tam: 24, peso: 900, cor: c }); Tx(ms, x, y + 35, t + 0.1, { tam: 30, peso: 900, mono: true, cor: BR }); });
+      Tx('a rede leva você à mais próxima', 500, 790, 2.7, { tam: 28, peso: 900, cor: OK });
+    } else if (tipo === 'check_potencia') {
+      // #30 (1. potência): CTO e ONU medidas em 1490 nm; faixa ideal de −15 a −24 dBm
+      Rr(60, 190, 230, 110, BR, 0.2); Tx('CTO', 175, 245, 0.25, { tam: 32, peso: 900 }); Tx('−17 dBm', 175, 340, 0.5, { tam: 30, peso: 900, mono: true, cor: OK });
+      Pth('M290 245 Q500 300 710 245', ACCc, 6, 0.6); Tx('drop', 500, 250, 0.7, { tam: 22, peso: 900, cor: DIM });
+      Rr(710, 190, 230, 110, BR, 0.8); Tx('ONU', 825, 245, 0.85, { tam: 32, peso: 900 }); Tx('−19 dBm', 825, 340, 1.0, { tam: 30, peso: 900, mono: true, cor: OK });
+      Tx('em 1490 nm', 500, 430, 1.2, { tam: 28, peso: 900, cor: ACCc });
+      [[90, 330, RUIM, 'forte demais'], [330, 670, OK, 'ideal'], [670, 910, RUIM, 'fraco']].forEach(([a, b, c, n], k) => { add('rect', 0, { x: a, y: 520, width: b - a, height: 60, rx: 10, fill: c, 'fill-opacity': 0.25, stroke: c, 'stroke-width': 3 }, 1.4 + k * 0.15, 'pop'); Tx(n, (a + b) / 2, 620, 1.5 + k * 0.15, { tam: 22, peso: 900, cor: c }); });
+      Tx('−15', 330, 500, 1.9, { tam: 24, peso: 900, mono: true, cor: BR }); Tx('−24', 670, 500, 1.95, { tam: 24, peso: 900, mono: true, cor: BR });
+      [[431, '#3dff9a'], [500, '#3dff9a']].forEach(([x, c], k) => add('rect', 0, { x: x - 5, y: 505, width: 10, height: 90, rx: 4, fill: c, stroke: 'none' }, 2.1 + k * 0.15, 'pop'));
+      Tx('meça nas duas pontas', 500, 720, 2.4, { tam: 30, peso: 900, cor: OK });
+    } else if (tipo === 'check_conectores') {
+      // #30 (2. conectores): limpar antes; verde (APC) só com verde; nada de APC com UPC
+      Rr(60, 180, 880, 110, ACCc, 0.2); Tx('limpe antes de encaixar', 500, 245, 0.3, { tam: 32, peso: 900, cor: ACCc });
+      const con = (x, y, c, n, t) => { add('rect', 0, { x: x - 60, y: y - 40, width: 120, height: 80, rx: 12, fill: c, stroke: 'none' }, t, 'pop'); Tx(n, x, y + 10, t + 0.05, { tam: 24, peso: 900, cor: '#0b0f16' }); };
+      con(200, 420, '#2fd36b', 'APC', 0.6); Pth('M260 420 L340 420', BR, 6, 0.7); con(400, 420, '#2fd36b', 'APC', 0.8); Tx('✓', 520, 435, 1.0, { tam: 64, peso: 900, cor: OK });
+      con(200, 600, '#2fd36b', 'APC', 1.2); Pth('M260 600 L340 600', BR, 6, 1.3); con(400, 600, '#2f7ae0', 'UPC', 1.4); Tx('✕', 520, 615, 1.6, { tam: 64, peso: 900, cor: RUIM });
+      Tx('verde com verde', 760, 430, 1.1, { tam: 30, peso: 900, cor: OK }); Tx('nunca misturar', 760, 610, 1.7, { tam: 30, peso: 900, cor: RUIM });
+      Tx('conector sujo derruba a potência', 500, 750, 2.1, { tam: 28, peso: 900, cor: BR });
+    } else if (tipo === 'check_drop') {
+      // #30 (3. drop): bem preso, curva aberta, sem dobra na entrada da casa
+      Rr(60, 180, 420, 400, OK, 0.2); Tx('curva aberta', 270, 240, 0.3, { tam: 30, peso: 900, cor: OK });
+      Pth('M120 520 Q120 330 300 330 L420 330', OK, 8, 0.5); Tx('✓', 270, 470, 0.9, { tam: 64, peso: 900, cor: OK });
+      Rr(520, 180, 420, 400, RUIM, 1.0); Tx('curva fechada', 730, 240, 1.1, { tam: 30, peso: 900, cor: RUIM });
+      Pth('M580 520 L640 340 L880 330', RUIM, 8, 1.3); Tx('✕', 730, 470, 1.7, { tam: 64, peso: 900, cor: RUIM });
+      Tx('bem preso, sem dobra na entrada', 500, 660, 2.0, { tam: 30, peso: 900, cor: BR }); Tx('curva mal feita hoje = chamado amanhã', 500, 730, 2.2, { tam: 28, peso: 900, cor: '#ffb020' });
+    } else if (tipo === 'check_onu') {
+      // #30 (4. ONU): PON aceso fixo, LOS apagado
+      const led = (x, y, n, c, aceso, t) => { add('circle', 0, { cx: x, cy: y, r: 26, fill: aceso ? c : 'rgba(255,255,255,.06)', stroke: c, 'stroke-width': 4 }, t, 'pop'); Tx(n, x, y + 70, t + 0.05, { tam: 24, peso: 900, cor: BR }); };
+      Rr(80, 180, 840, 230, OK, 0.2); Tx('certo', 160, 230, 0.25, { tam: 24, peso: 900, cor: OK, al: 'start' });
+      led(260, 300, 'PWR', OK, true, 0.4); led(420, 300, 'PON', OK, true, 0.5); led(580, 300, 'LOS', RUIM, false, 0.6); led(740, 300, 'LAN', OK, true, 0.7);
+      Tx('fixo', 420, 260, 0.8, { tam: 20, peso: 900, cor: OK }); Tx('apagado', 580, 260, 0.85, { tam: 20, peso: 900, cor: DIM });
+      Rr(80, 460, 840, 230, RUIM, 1.2); Tx('errado', 160, 510, 1.25, { tam: 24, peso: 900, cor: RUIM, al: 'start' });
+      led(260, 580, 'PWR', OK, true, 1.4); led(420, 580, 'PON', '#ffb020', true, 1.5); led(580, 580, 'LOS', RUIM, true, 1.6); led(740, 580, 'LAN', OK, true, 1.7);
+      Tx('piscando', 420, 540, 1.8, { tam: 20, peso: 900, cor: '#ffb020' }); Tx('aceso', 580, 540, 1.85, { tam: 20, peso: 900, cor: RUIM });
+      Tx('diferente disso: não feche a visita', 500, 770, 2.2, { tam: 30, peso: 900, cor: '#ffb020' });
+    } else if (tipo === 'check_roteador') {
+      // #30 (5. roteador): PPPoE, VLAN, IP na WAN e IPv6 se o provedor entrega
+      [['PPPoE', 'conectado', OK], ['VLAN', 'a certa do provedor', OK], ['WAN', 'com IP', OK], ['IPv6', 'se o provedor entrega', ACCc]].forEach(([a, b, c], k) => { const y = 230 + k * 130, t = 0.3 + k * 0.4;
+        add('rect', 0, { x: 80, y: y - 50, width: 840, height: 100, rx: 16, fill: 'rgba(255,255,255,.04)', stroke: c, 'stroke-width': 3 }, t, 'pop');
+        Tx('✓', 130, y + 16, t + 0.1, { tam: 44, peso: 900, cor: c }); Tx(a, 190, y + 14, t + 0.1, { tam: 34, peso: 900, al: 'start', cor: c }); Tx(b, 430, y + 12, t + 0.15, { tam: 28, al: 'start', cor: BR }); });
+      Tx('confira na tela de status', 500, 770, 2.0, { tam: 28, peso: 900, cor: DIM });
+    } else if (tipo === 'check_wifi') {
+      // #30 (6. Wi-Fi): canal livre, duas faixas, sinal medido nos cômodos que o cliente usa
+      Rr(80, 180, 400, 150, OK, 0.2); Tx('2,4 GHz', 280, 240, 0.25, { tam: 32, peso: 900, cor: OK }); Tx('ligada', 280, 295, 0.3, { tam: 24, peso: 900, cor: BR });
+      Rr(520, 180, 400, 150, OK, 0.5); Tx('5 GHz', 720, 240, 0.55, { tam: 32, peso: 900, cor: OK }); Tx('ligada', 720, 295, 0.6, { tam: 24, peso: 900, cor: BR });
+      Tx('canal livre', 500, 400, 0.9, { tam: 30, peso: 900, cor: ACCc });
+      [['sala', '−45 dBm', OK], ['quarto', '−62 dBm', '#ffb020'], ['escritório', '−55 dBm', OK]].forEach(([n, v, c], k) => { const x = 200 + k * 300, t = 1.2 + k * 0.3;
+        add('rect', 0, { x: x - 130, y: 470, width: 260, height: 170, rx: 18, fill: 'rgba(255,255,255,.04)', stroke: c, 'stroke-width': 3 }, t, 'pop'); Tx(n, x, 530, t + 0.05, { tam: 28, peso: 900, cor: c }); Tx(v, x, 600, t + 0.1, { tam: 28, peso: 900, mono: true, cor: BR }); });
+      Tx('meça onde o cliente mais usa', 500, 740, 2.2, { tam: 28, peso: 900, cor: OK });
+    } else if (tipo === 'check_teste') {
+      // #30 (7. teste): primeiro no cabo, depois no Wi-Fi, com o cliente olhando
+      add('rect', 0, { x: 60, y: 180, width: 420, height: 360, rx: 24, fill: 'rgba(61,255,154,.06)', stroke: OK, 'stroke-width': 5 }, 0.3, 'pop');
+      Tx('1º no cabo', 270, 250, 0.35, { tam: 32, peso: 900, cor: OK }); Tx('470', 270, 400, 0.5, { tam: 90, peso: 900, mono: true, cor: OK }); Tx('Mbps', 270, 470, 0.55, { tam: 24, peso: 900, cor: DIM });
+      add('rect', 0, { x: 520, y: 180, width: 420, height: 360, rx: 24, fill: 'rgba(255,176,32,.06)', stroke: '#ffb020', 'stroke-width': 5 }, 0.9, 'pop');
+      Tx('2º no Wi-Fi', 730, 250, 0.95, { tam: 32, peso: 900, cor: '#ffb020' }); Tx('180', 730, 400, 1.1, { tam: 90, peso: 900, mono: true, cor: '#ffb020' }); Tx('Mbps', 730, 470, 1.15, { tam: 24, peso: 900, cor: DIM });
+      Tx('com o cliente olhando', 500, 640, 1.6, { tam: 32, peso: 900, cor: BR }); Tx('ele vê os dois números e entende', 500, 710, 1.8, { tam: 28, peso: 900, cor: OK });
+    } else if (tipo === 'check_registro') {
+      // #30 (8. registro): fotos da potência, dos LEDs e do teste, no sistema
+      [['potência', '−19 dBm', OK], ['LEDs', 'PON fixo', OK], ['teste', '470 / 180', ACCc]].forEach(([n, v, c], k) => { const x = 200 + k * 300, t = 0.3 + k * 0.35;
+        add('rect', 0, { x: x - 125, y: 190, width: 250, height: 250, rx: 18, fill: 'rgba(255,255,255,.05)', stroke: c, 'stroke-width': 4 }, t, 'pop');
+        Tx('foto', x, 260, t + 0.05, { tam: 22, peso: 900, cor: DIM }); Tx(n, x, 330, t + 0.1, { tam: 30, peso: 900, cor: c }); Tx(v, x, 390, t + 0.15, { tam: 24, peso: 900, mono: true, cor: BR }); });
+      Pth('M500 470 L500 540', DIM, 4, 1.5); Rr(260, 540, 480, 110, OK, 1.6); Tx('no sistema', 500, 610, 1.7, { tam: 34, peso: 900, cor: OK });
+      Tx('o colega sabe como você deixou', 500, 740, 2.0, { tam: 28, peso: 900, cor: BR });
+    } else if (tipo === 'check_resumo') {
+      const linhas = [['1', 'potência', '−15 a −24 dBm', OK], ['2', 'conectores', 'limpos, APC com APC', OK], ['3', 'drop', 'sem curva fechada', OK], ['4', 'ONU', 'PON fixo, LOS apagado', OK], ['5', 'roteador', 'PPPoE, VLAN, WAN', ACCc], ['6', 'Wi-Fi', 'duas faixas, cômodos', ACCc], ['7', 'teste', 'cabo e Wi-Fi', '#ffb020'], ['8', 'registro', 'fotos no sistema', '#ffb020']];
+      linhas.forEach(([n, a, b, cor], k) => { const y = 140 + k * 84, t = 0.3 + k * 0.22;
+        add('rect', 0, { x: 40, y: y - 36, width: 920, height: 72, rx: 14, fill: 'rgba(255,255,255,.04)', stroke: 'none' }, t, 'pop');
+        Tx('✓', 80, y + 12, t + 0.05, { tam: 34, peso: 900, cor }); Tx(n + '. ' + a, 120, y + 11, t + 0.05, { tam: 28, peso: 900, al: 'start', cor }); Tx(b, 470, y + 10, t + 0.1, { tam: 24, al: 'start', cor: '#e8ecf2' }); });
     }
     // abertura do painel e desenho das linhas
     c.tl.fromTo(painel, { scaleY: 0.02, autoAlpha: 0 }, { scaleY: 1, autoAlpha: 1, duration: 0.5, ease: 'power3.out' }, 0);
@@ -2811,7 +2892,10 @@
     await document.fonts.load('60px Anton'); await document.fonts.ready;
     buildBg(STAGE, ST.port);
     if (String(ST.scene3d || '').startsWith('video:') && !modulo3d()) {
-      await new Promise(ok => { const s = document.createElement('script'); s.src = 'videos/' + ST.scene3d.slice(6) + '.js'; s.onload = ok; s.onerror = ok; document.head.appendChild(s); });
+      // a biblioteca compartilhada (céu, ruas, casas, prédios, postes, CTO, bairro) vem antes da cena do vídeo (10/12)
+      const carrega = (nome) => new Promise(ok => { const s = document.createElement('script'); s.src = 'videos/' + nome + '.js'; s.onload = ok; s.onerror = ok; document.head.appendChild(s); });
+      if (!window.MUNDO) await carrega('mundo');
+      await carrega(ST.scene3d.slice(6));
     }
     if (ST.scene3d && modulo3d() && window.THREE) { STAGE.classList.add('mode3d'); await modulo3d().init(STAGE, ST); }
     if ((ST.segments || []).some(s => s.params && s.params._quadro)) STAGE.classList.add('mode-quadro');

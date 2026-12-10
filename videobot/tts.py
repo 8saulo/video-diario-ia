@@ -15,6 +15,7 @@ import asyncio
 import base64
 import difflib
 import json
+import os
 import re
 import time
 import urllib.error
@@ -25,6 +26,10 @@ from pathlib import Path
 from .util import chave, duracao, log, nota, run, tokens
 
 BASE = "https://generativelanguage.googleapis.com/v1beta"
+
+
+class SemCotaTTS(SystemExit):
+    """Fila da série (NARRACAO_SO_GEMINI=1): sem voz do Gemini hoje; nada de trocar para outra voz."""
 
 
 class PularModelo(Exception):
@@ -417,6 +422,10 @@ def narrar(roteiro: dict, cfg: dict, pasta: Path) -> dict:
                     break
                 except PularModelo as e:
                     nota(f"Narração: {m.split('/')[-1]} não serviu ({e}).")
+            if not usado and os.environ.get("NARRACAO_SO_GEMINI") == "1":
+                # 10/12: na fila da série a voz é sempre a aprovada (Charon); sem cota hoje, o episódio espera o dia seguinte
+                marca = Path("saida") / "_sem_cota_tts"; marca.parent.mkdir(parents=True, exist_ok=True); marca.write_text("1", encoding="utf-8")
+                raise SemCotaTTS("Narração: o Gemini TTS não gerou a voz (cota do dia); o episódio fica para a próxima rodada da fila.")
             if not usado:
                 nota("Narração: nenhum modelo Gemini TTS gerou o áudio completo; refiz tudo no edge-tts (sem misturar vozes).")
     if not usado:

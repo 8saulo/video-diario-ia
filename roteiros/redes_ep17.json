@@ -4,7 +4,8 @@
   "formato": "curto",
   "cena3d": "video:redes17",
   "render_cedo": true,
-  "aprovado": false,
+  "aprovado": true,
+  "fila": true,
   "serie": {
     "id": "redes",
     "nome": "Redes na Prática",
@@ -19,16 +20,18 @@
         {
           "id": "gancho",
           "template": "headline",
-          "emocao": "curioso, intrigante",
+          "emocao": "espantado e urgente; depois animado, prometendo",
           "params": {
             "peca": "terminal",
-            "eyebrow": "Está lento. Onde?",
-            "text": "Duas ferramentas respondem",
+            "eyebrow": "O cliente reclama de lentidão",
+            "text": "Lento?! E agora?",
             "highlight": [
-              "Duas"
+              "Lento",
+              "agora"
             ]
           },
-          "text": "A lentidão é na casa, no provedor ou lá fora? Ping e traceroute respondem em dois comandos."
+          "text": "Internet lenta?! E agora?! Fica até o final: dois comandos mostram se o problema é na casa, no provedor ou lá fora.",
+          "pausa_max": 0.18
         },
         {
           "id": "ping",
@@ -75,7 +78,21 @@
               "mapa"
             ]
           },
-          "text": "Já o traceroute mostra o caminho inteiro, roteador por roteador, do aparelho até o destino."
+          "text": "Já o traceroute mostra o caminho inteiro, roteador por roteador: da sua casa ao provedor, à operadora, ao ponto de troca de tráfego, até o servidor do site."
+        },
+        {
+          "id": "saltos",
+          "template": "headline",
+          "emocao": "interessado, explicativo",
+          "params": {
+            "peca": "rota",
+            "eyebrow": "Sem a cidade",
+            "text": "Cada roteador, um salto",
+            "highlight": [
+              "salto"
+            ]
+          },
+          "text": "Tirando a cidade, sobra o que importa: os roteadores em fila. Cada um é um salto."
         },
         {
           "id": "truque",
@@ -139,16 +156,16 @@
         {
           "id": "dica",
           "template": "headline",
-          "emocao": "firme, analítico",
+          "emocao": "firme, revelador",
           "params": {
             "peca": "terminal",
-            "eyebrow": "Dica de campo",
+            "eyebrow": "A resposta prometida",
             "text": "Teste por partes",
             "highlight": [
               "partes"
             ]
           },
-          "text": "Na visita, teste por partes: ping no roteador do cliente, depois no gateway do provedor, depois num site. Onde o tempo pular, é ali o problema."
+          "text": "A resposta prometida, na visita: teste por partes. Ping no roteador do cliente, depois no gateway do provedor, depois num site. Onde o tempo pular, é ali o problema."
         },
         {
           "id": "resumo",
@@ -199,7 +216,7 @@
   "publicacao": {
     "youtube": {
       "titulo": "Redes na Prática #17 | Ping e traceroute",
-      "abertura": "Ping e traceroute na prática: o eco do ping, o tempo de ida e volta em milissegundos, o TTL, como o traceroute usa o TTL para montar o caminho salto por salto, por que asterisco nem sempre é problema e como achar o salto onde o atraso realmente começa. Com o teste por partes que o técnico faz na visita.",
+      "abertura": "Internet lenta?! Ping e traceroute na prática: o eco do ping, o tempo de ida e volta em milissegundos, o TTL, como o traceroute usa o TTL para montar o caminho salto por salto, por que asterisco nem sempre é problema e como achar o salto onde o atraso realmente começa. Com o teste por partes que o técnico faz na visita.",
       "topicos": [
         "📡 Ping = eco",
         "⏱️ Tempo de ida e volta",
@@ -224,19 +241,34 @@
         "diagnóstico de rede",
         "redes",
         "técnico de redes",
-        "provedor de internet"
+        "provedor de internet",
+        "internet lenta",
+        "como usar tracert",
+        "ping alto",
+        "traceroute asterisco",
+        "teste de rede",
+        "salto traceroute",
+        "ping tempo limite"
       ],
       "comentario_fixado": "Você usa mais ping ou traceroute no dia a dia?"
     },
     "tiktok": {
-      "legenda": "Lentidão: na casa, no provedor ou lá fora? Ping e traceroute dizem. Comente! Salva e manda pro colega!",
+      "legenda": "Redes na Prática #17 | Internet lenta?! E agora? Dois comandos mostram se é na casa, no provedor ou lá fora. Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",
         "#telecom",
         "#tecnico"
       ],
-      "capa": "#17 Ping e traceroute"
+      "capa": "#17 Lento?! E agora?"
     }
+  },
+  "trilha": {
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1693123&format=mp32",
+    "titulo": "Ruslan Latypov - Corporate Music",
+    "autor": "Ruslan Latypov",
+    "licenca": "CC BY 3.0",
+    "pagina": "https://www.jamendo.com/track/1693123",
+    "fonte": "jamendo"
   }
 }
