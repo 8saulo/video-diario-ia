@@ -578,5 +578,20 @@
     "referencia": "",
     "youtube": "uwKsHC7RU88",
     "titulo": "Redes na Prática #12 | Cabo de rede: 100 ou 1 giga? #shorts"
+  },
+  {
+    "data": "2026-12-11",
+    "tema": "DHCP: as 4 mensagens (DORA), concessão (lease) e o IP 169.254 quando o DHCP não responde",
+    "tema_pesquisa": "",
+    "slug": "redes15_dhcp",
+    "paleta": "redes",
+    "formato": "curto",
+    "categoria": "",
+    "serie": "redes",
+    "episodio": 15,
+    "gancho": "Notebook sem IP?! E agora?! Fica até o final: as quatro mensagens do DHCP e o comando que pede outro IP.",
+    "referencia": "",
+    "youtube": "OcHJVjPoRPU",
+    "titulo": "Redes na Prática #15 | DHCP: como o IP chega #shorts"
   }
 ]
