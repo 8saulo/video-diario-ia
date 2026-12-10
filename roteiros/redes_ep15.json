@@ -4,7 +4,7 @@
   "formato": "curto",
   "cena3d": "video:redes15",
   "render_cedo": true,
-  "aprovado": false,
+  "aprovado": true,
   "serie": {
     "id": "redes",
     "nome": "Redes na Prática",
@@ -19,16 +19,18 @@
         {
           "id": "gancho",
           "template": "headline",
-          "emocao": "curioso, intrigante",
+          "emocao": "espantado e urgente; depois animado, prometendo",
           "params": {
             "peca": "pc",
-            "eyebrow": "Ligou o cabo e...",
-            "text": "De onde vem o IP?",
+            "eyebrow": "Wi-Fi conectado, internet não",
+            "text": "Sem IP?! E agora?",
             "highlight": [
-              "IP?"
+              "IP",
+              "agora"
             ]
           },
-          "text": "O aparelho ficou sem IP? Quem entrega o endereço é o DHCP, e dá para ver em que passo ele falhou."
+          "text": "Notebook sem IP?! E agora?! Fica até o final: as quatro mensagens do DHCP e o comando que pede outro IP.",
+          "pausa_max": 0.18
         },
         {
           "id": "o_que",
@@ -42,7 +44,7 @@
               "distribui"
             ]
           },
-          "text": "O DHCP é um servidor que distribui endereços. Na casa do cliente, ele normalmente roda no próprio roteador."
+          "text": "Quem entrega o endereço é o DHCP, um servidor que distribui IPs. Na casa do cliente, ele normalmente roda no próprio roteador."
         },
         {
           "id": "discover",
@@ -75,7 +77,7 @@
             "tipo": "dhcp_request",
             "title": "3. Request"
           },
-          "text": "Em seguida, o Request: o aparelho diz que aceita aquele endereço."
+          "text": "Em seguida, o Request: o aparelho avisa, de novo para todos, que aceita aquele endereço."
         },
         {
           "id": "ack",
@@ -141,16 +143,16 @@
         {
           "id": "dica",
           "template": "headline",
-          "emocao": "firme, analítico",
+          "emocao": "firme, revelador",
           "params": {
             "peca": "pc",
-            "eyebrow": "Dica de campo",
-            "text": "Renove o endereço",
+            "eyebrow": "O comando prometido",
+            "text": "ipconfig /renew",
             "highlight": [
-              "Renove"
+              "/renew"
             ]
           },
-          "text": "No Windows, ipconfig barra release solta o endereço, e ipconfig barra renew pede de novo. Se voltar cento e sessenta e nove, o problema está no caminho até o DHCP."
+          "text": "O comando prometido: no Windows, ipconfig barra release solta o endereço, e ipconfig barra renew pede de novo. Se voltar cento e sessenta e nove, o problema está no caminho até o DHCP."
         },
         {
           "id": "resumo",
@@ -201,7 +203,7 @@
   "publicacao": {
     "youtube": {
       "titulo": "Redes na Prática #15 | DHCP: como o IP chega",
-      "abertura": "Como o DHCP entrega IP, máscara, gateway e DNS: as 4 mensagens do DORA (Discover, Offer, Request, Acknowledge), a concessão com prazo e renovação, o IP 169.254 quando o DHCP não responde e as causas mais comuns, além do problema de dois servidores DHCP na mesma rede. Com o ipconfig /release e /renew.",
+      "abertura": "Notebook sem IP?! Como o DHCP entrega IP, máscara, gateway e DNS: as 4 mensagens do DORA (Discover, Offer, Request, Acknowledge), a concessão com prazo e renovação, o IP 169.254 quando o DHCP não responde e as causas mais comuns, além do problema de dois servidores DHCP na mesma rede. E o comando prometido: ipconfig /release e /renew.",
       "topicos": [
         "📢 Discover em broadcast",
         "🎁 Offer: IP, máscara, gateway, DNS",
@@ -226,19 +228,35 @@
         "ipconfig renew",
         "redes",
         "técnico de redes",
-        "provedor de internet"
+        "provedor de internet",
+        "dhcp não responde",
+        "ip 169.254",
+        "ipconfig release",
+        "dois roteadores na rede",
+        "servidor dhcp",
+        "concessão dhcp",
+        "dora dhcp",
+        "sem ip"
       ],
       "comentario_fixado": "Já pegou dois DHCP brigando na casa do cliente?"
     },
     "tiktok": {
-      "legenda": "Apareceu IP 169.254? O DHCP não respondeu. Comente! Salva e manda pro colega!",
+      "legenda": "Redes na Prática #15 | Notebook sem IP?! E agora? 169.254 é o DHCP que não respondeu. Salva e manda pro colega!",
       "hashtags": [
         "#redes",
         "#provedor",
         "#telecom",
         "#tecnico"
       ],
-      "capa": "#15 DHCP"
+      "capa": "#15 Sem IP?! E agora?"
     }
+  },
+  "trilha": {
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1693123&format=mp32",
+    "titulo": "Ruslan Latypov - Corporate Music",
+    "autor": "Ruslan Latypov",
+    "licenca": "CC BY 3.0",
+    "pagina": "https://www.jamendo.com/track/1693123",
+    "fonte": "jamendo"
   }
 }
