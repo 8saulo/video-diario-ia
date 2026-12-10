@@ -16,6 +16,14 @@ $marca = Join-Path $saida "_agendado_ultimo.txt"
 $hoje = (Get-Date).ToString("yyyy-MM-dd")
 function Log($m) { "[{0}] {1}" -f (Get-Date).ToString("yyyy-MM-dd HH:mm:ss"), $m | Out-File -Append -Encoding utf8 $log }
 
+# 10/12: a cada gatilho, baixa os episodios prontos da fila do GitHub (video, capa e legenda do Instagram) para
+# Videos\Redes na Pratica\#NN - titulo (o que ja esta la nao baixa de novo)
+try {
+    $env:PYTHONIOENCODING = "utf-8"
+    $baixados = & (Join-Path $raiz ".venv\Scripts\python.exe") -m videobot.baixar_fila 2>&1 | Out-String
+    if ($baixados.Trim()) { Log ("fila: " + $baixados.Trim()) }
+} catch { Log "fila: nao consegui baixar ($($_.Exception.Message))" }
+
 if ((Test-Path $marca) -and ((Get-Content $marca -Raw).Trim() -eq $hoje)) { exit 0 }
 
 # trava contra duas execucoes ao mesmo tempo (ex.: horario + logon)

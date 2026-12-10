@@ -96,3 +96,33 @@ def test_workflow_da_fila_um_de_cada_vez_sem_pc_e_agenda_no_dia():
     assert "max-parallel: 1" in wf and "python -m videobot.fila" in wf
     assert 'NARRACAO_SO_GEMINI: "1"' in wf and "--narracao gemini" in wf
     assert "YT_AGENDAR_DATA: ${{ matrix.item.data }}" in wf and "gh release upload \"$TAG\" youtube.txt" in wf
+
+
+def test_pc_baixa_video_capa_e_legenda_do_instagram_na_pasta_do_episodio(tmp_path):
+    """Pedido do usuário (10/12): vídeo, capa e legenda do Instagram na pasta do PC; sem Release ainda, nada é criado."""
+    from videobot import baixar_fila
+
+    def gh(cmd, cwd, capture_output, text):
+        tag, d = cmd[3], Path(cmd[5])
+        if "redes15_dhcp" not in tag:
+            return type("R", (), {"returncode": 1})()
+        (d / "redes15_dhcp_curto.mp4").write_bytes(b"v"); (d / "capa_1080x1920.jpg").write_bytes(b"c")
+        return type("R", (), {"returncode": 0})()
+
+    feitos = baixar_fila.baixar(tmp_path, gh)
+    assert len(feitos) == 1
+    pasta = tmp_path / "#15 - DHCP - como o IP chega"
+    assert (pasta / "redes15_dhcp.mp4").read_bytes() == b"v" and (pasta / "capa_redes15.jpg").exists()
+    leg = (pasta / "legenda_instagram.txt").read_text(encoding="utf-8")
+    assert leg.startswith("Redes na Prática #15 | ") and leg.count("#") <= 1 + 4
+    assert baixar_fila.baixar(tmp_path, gh) == []   # já está lá: não baixa de novo
+
+
+def test_nome_da_pasta_sem_caractere_proibido_no_windows():
+    from videobot.baixar_fila import nome_pasta
+    assert nome_pasta(19, "Wi-Fi 2,4 GHz ou 5 GHz?") == "#19 - Wi-Fi 2,4 GHz ou 5 GHz"
+    assert nome_pasta(21, "PPPoE: o login do cliente") == "#21 - PPPoE - o login do cliente"
+
+
+def test_rotina_do_pc_baixa_a_fila():
+    assert "videobot.baixar_fila" in (RAIZ / "rodar_diario.ps1").read_text(encoding="utf-8")
