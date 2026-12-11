@@ -37,6 +37,24 @@ jobs:
           echo "pendentes: $itens"
           echo "itens=$itens" >> "$GITHUB_OUTPUT"
 
+  capas:
+    # 11/12: aplica a capa nos vídeos que subiram sem ela (o canal só aceita capa com os recursos intermediários ativos)
+    needs: plano
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          pip install -q pyyaml requests
+          python -m videobot.capas_youtube
+
   episodio:
     needs: plano
     if: needs.plano.outputs.itens != '[]'

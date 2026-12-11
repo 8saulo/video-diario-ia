@@ -94,7 +94,12 @@ def metadados(pub_md: Path | None, ultimo: dict, cfg: dict, agora: dt.datetime |
         if quando:
             status["privacyStatus"] = "private"
             status["publishAt"] = quando.astimezone(dt.timezone.utc).isoformat().replace("+00:00", "Z")
-    return {"snippet": {"title": (ultimo.get("titulo") or "Vídeo")[:100], "description": desc[:4900], "tags": tags[:30],
+    # 11/12: o YouTube recusa "<" e ">" no título e na descrição (HTTP 400 "invalid video description"; o #18 tinha
+    # "< 50 ms"). Vão como os sinais de largura cheia, que aparecem iguais.
+    limpo = lambda t: str(t).replace("<", "＜").replace(">", "＞")
+    desc = limpo(desc)
+    tags = [limpo(t).replace("＜", "").replace("＞", "") for t in tags]
+    return {"snippet": {"title": limpo(ultimo.get("titulo") or "Vídeo")[:100], "description": desc[:4900], "tags": tags[:30],
                         "categoryId": str(ycfg.get("categoria_id", "28")), "defaultLanguage": "pt-BR", "defaultAudioLanguage": "pt-BR"},
             "status": status}
 
@@ -111,12 +116,13 @@ def escolher_thumb(thumbs: list, curto: bool = False) -> Path | None:
 
 
 def aplicar_thumb(vid: str, thumb: Path, token: str | None = None) -> bool:
-    """Envia a thumb personalizada (exige o canal verificado por telefone em youtube.com/verify)."""
+    """Envia a thumb personalizada. Exige os "Recursos intermediários" ATIVADOS no Studio (Configurações → Canal →
+    Qualificação para recursos → Verificar número de telefone); "Qualificado" não basta (403)."""
     rt = requests.post(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}",
                        headers={"Authorization": f"Bearer {token or _token()}", "Content-Type": "image/jpeg"},
                        data=thumb.read_bytes(), timeout=120)
     if rt.status_code != 200:
-        nota(f"YouTube: thumb não aplicada (HTTP {rt.status_code}: {rt.text[:160]}); verifique o canal em youtube.com/verify.")
+        nota(f"YouTube: thumb não aplicada (HTTP {rt.status_code}: {rt.text[:160]}); ative os recursos intermediários no Studio (verificar telefone do canal).")
         return False
     log(f"YouTube: thumb aplicada ({thumb.name})")
     return True
