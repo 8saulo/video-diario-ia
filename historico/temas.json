@@ -608,5 +608,20 @@
     "referencia": "",
     "youtube": "at0NFI41xxw",
     "titulo": "Redes na Prática #16 | Sem DNS #shorts"
+  },
+  {
+    "data": "2026-12-13",
+    "tema": "Ping e traceroute: o que medem, como ler tempo e TTL e onde o caminho trava",
+    "tema_pesquisa": "",
+    "slug": "redes17_ping_traceroute",
+    "paleta": "redes",
+    "formato": "curto",
+    "categoria": "",
+    "serie": "redes",
+    "episodio": 17,
+    "gancho": "Internet lenta?! E agora?! Fica até o final: dois comandos mostram se o problema é na casa, no provedor ou lá fora.",
+    "referencia": "",
+    "youtube": "HSuVPJJqAEQ",
+    "titulo": "Redes na Prática #17 | Ping e traceroute #shorts"
   }
 ]
