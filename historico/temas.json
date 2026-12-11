@@ -698,5 +698,20 @@
     "referencia": "",
     "youtube": "o3TznwWBIAo",
     "titulo": "Redes na Prática #23 | IPv6 sem medo #shorts"
+  },
+  {
+    "data": "2026-12-20",
+    "tema": "MTU: 1500 bytes, fragmentação e o teste com ping de tamanho fixo e bit DF",
+    "tema_pesquisa": "",
+    "slug": "redes24_mtu",
+    "paleta": "redes",
+    "formato": "curto",
+    "categoria": "",
+    "serie": "redes",
+    "episodio": 24,
+    "gancho": "Ping funciona e o site não abre?! E agora?! Fica até o final: o teste de ping que acha o tamanho certo.",
+    "referencia": "",
+    "youtube": "_EUAkuP7puQ",
+    "titulo": "Redes na Prática #24 | MTU: o pacote que não passa #shorts"
   }
 ]
