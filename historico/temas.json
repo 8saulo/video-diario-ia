@@ -653,5 +653,20 @@
     "referencia": "",
     "youtube": "vZ73DQvpSMM",
     "titulo": "Redes na Prática #20 | Canal de Wi-Fi congestionado #shorts"
+  },
+  {
+    "data": "2026-12-17",
+    "tema": "PPPoE: como o roteador do cliente autentica no provedor, usuário e senha e o MTU de 1492",
+    "tema_pesquisa": "",
+    "slug": "redes21_pppoe",
+    "paleta": "redes",
+    "formato": "curto",
+    "categoria": "",
+    "serie": "redes",
+    "episodio": 21,
+    "gancho": "Fibra boa e o roteador não conecta?! E agora?! Fica até o final: os três itens que resolvem quase todo PPPoE.",
+    "referencia": "",
+    "youtube": "kwkVtQ_uh6I",
+    "titulo": "Redes na Prática #21 | PPPoE: o login do cliente #shorts"
   }
 ]
