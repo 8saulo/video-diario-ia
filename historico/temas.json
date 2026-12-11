@@ -668,5 +668,20 @@
     "referencia": "",
     "youtube": "kwkVtQ_uh6I",
     "titulo": "Redes na Prática #21 | PPPoE: o login do cliente #shorts"
+  },
+  {
+    "data": "2026-12-18",
+    "tema": "NAT e CGNAT: IP público e privado, faixa 100.64.0.0/10 e por que o cliente não consegue abrir porta",
+    "tema_pesquisa": "",
+    "slug": "redes22_nat_cgnat",
+    "paleta": "redes",
+    "formato": "curto",
+    "categoria": "",
+    "serie": "redes",
+    "episodio": 22,
+    "gancho": "A câmera não abre fora de casa?! E agora?! Fica até o final: o teste de cinco segundos que acusa o CGNAT.",
+    "referencia": "",
+    "youtube": "kImpuVDqYQ4",
+    "titulo": "Redes na Prática #22 | NAT e CGNAT #shorts"
   }
 ]
