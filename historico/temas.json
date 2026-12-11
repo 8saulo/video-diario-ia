@@ -683,5 +683,20 @@
     "referencia": "",
     "youtube": "kImpuVDqYQ4",
     "titulo": "Redes na Prática #22 | NAT e CGNAT #shorts"
+  },
+  {
+    "data": "2026-12-19",
+    "tema": "IPv6: tamanho do endereço, prefixo /64 para a casa do cliente e por que o IPv4 acabou",
+    "tema_pesquisa": "",
+    "slug": "redes23_ipv6",
+    "paleta": "redes",
+    "formato": "curto",
+    "categoria": "",
+    "serie": "redes",
+    "episodio": 23,
+    "gancho": "Endereço gigante, cheio de letras, no roteador?! E agora?! Fica até o final: o truque que encurta qualquer IPv seis.",
+    "referencia": "",
+    "youtube": "o3TznwWBIAo",
+    "titulo": "Redes na Prática #23 | IPv6 sem medo #shorts"
   }
 ]
