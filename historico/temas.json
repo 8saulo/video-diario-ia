@@ -713,5 +713,20 @@
     "referencia": "",
     "youtube": "_EUAkuP7puQ",
     "titulo": "Redes na Prática #24 | MTU: o pacote que não passa #shorts"
+  },
+  {
+    "data": "2026-12-21",
+    "tema": "Loop de camada 2: tempestade de broadcast e como o Spanning Tree bloqueia a porta redundante",
+    "tema_pesquisa": "",
+    "slug": "redes25_loop_stp",
+    "paleta": "redes",
+    "formato": "curto",
+    "categoria": "",
+    "serie": "redes",
+    "episodio": 25,
+    "gancho": "Todos os LEDs piscando e a rede parou?! E agora?! Fica até o final: o jeito rápido de achar o cabo culpado.",
+    "referencia": "",
+    "youtube": "xckzKvBxtcE",
+    "titulo": "Redes na Prática #25 | Loop de rede e STP #shorts"
   }
 ]
