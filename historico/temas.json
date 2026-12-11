@@ -593,5 +593,20 @@
     "referencia": "",
     "youtube": "OcHJVjPoRPU",
     "titulo": "Redes na Prática #15 | DHCP: como o IP chega #shorts"
+  },
+  {
+    "data": "2026-12-12",
+    "tema": "DNS: como o nome vira IP e por que um DNS fora do ar parece queda de internet",
+    "tema_pesquisa": "",
+    "slug": "redes16_dns",
+    "paleta": "redes",
+    "formato": "curto",
+    "categoria": "",
+    "serie": "redes",
+    "episodio": 16,
+    "gancho": "A internet está funcionando mas nenhum site abre?! E agora?! Fica até o final: dois comandos acham o culpado.",
+    "referencia": "",
+    "youtube": "at0NFI41xxw",
+    "titulo": "Redes na Prática #16 | Sem DNS #shorts"
   }
 ]
