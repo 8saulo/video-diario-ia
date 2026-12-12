@@ -293,3 +293,23 @@ def test_youtube_reagendar_troca_so_o_publishat_de_video_privado():
     assert corpo["status"]["publishAt"] == "2026-12-12T14:00:00Z" and "uploadStatus" not in corpo["status"]
     http = HttpFalso([("GET", "/videos", Resp({"items": [{"status": {"privacyStatus": "public"}}]}))])
     assert youtube.reagendar("AAA", dt.datetime(2026, 12, 12, 11, 0, tzinfo=BRT), "t", http=http) == ""
+
+
+def test_retorno_do_login_ignora_favicon_e_pega_o_code(monkeypatch):
+    """11/12: o navegador pediu outra coisa antes do retorno do login e o script desistiu ("retorno inválido").
+    Agora requisições sem code/error são ignoradas e o code com o state certo é aceito."""
+    import threading
+    import time
+    import urllib.request
+    monkeypatch.setattr(conectar_social, "PORTA", 18765)
+    res = {}
+    t = threading.Thread(target=lambda: res.update(code=conectar_social._esperar_codigo("EST")))
+    t.start()
+    time.sleep(0.5)
+    for caminho in ("/favicon.ico", "/callback/?code=C1&state=EST"):
+        try:
+            urllib.request.urlopen(f"http://127.0.0.1:18765{caminho}", timeout=5).read()
+        except Exception:
+            pass
+    t.join(timeout=15)
+    assert res.get("code") == "C1"

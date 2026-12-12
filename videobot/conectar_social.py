@@ -11,7 +11,6 @@ import http.server
 import os
 import secrets
 import sys
-import threading
 import webbrowser
 from urllib.parse import parse_qs, urlencode, urlparse
 
@@ -72,12 +71,19 @@ def _esperar_codigo(estado: str) -> str:
 
     class H(http.server.BaseHTTPRequestHandler):
         def do_GET(self):
-            q = parse_qs(urlparse(self.path).query)
+            u = urlparse(self.path)
+            q = parse_qs(u.query)
             ok = q.get("state", [""])[0] == estado and "code" in q
             if ok:
                 achado["code"] = q["code"][0]
-            else:
-                achado["erro"] = q.get("error_description", q.get("error", ["retorno inválido"]))[0]
+            elif "error" in q:
+                achado["erro"] = f"{q['error'][0]}: {q.get('error_description', [''])[0]}"
+            elif "code" in q:
+                print("Retorno de um login antigo (state diferente); use o link desta janela.")
+            else:  # favicon, pré-carregamento etc.: não é o retorno do login
+                self.send_response(404)
+                self.end_headers()
+                return
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
@@ -88,9 +94,10 @@ def _esperar_codigo(estado: str) -> str:
             pass
 
     srv = http.server.HTTPServer(("127.0.0.1", PORTA), H)
-    t = threading.Thread(target=srv.handle_request)
-    t.start()
-    t.join(timeout=600)
+    srv.timeout = 5
+    fim = __import__("time").time() + 600
+    while "code" not in achado and "erro" not in achado and __import__("time").time() < fim:
+        srv.handle_request()
     srv.server_close()
     if "code" not in achado:
         sys.exit(f"TikTok: {achado.get('erro', 'tempo esgotado')}")
@@ -101,8 +108,12 @@ def conectar_tiktok() -> None:
     ck, cs = _pedir("TIKTOK_CLIENT_KEY"), _pedir("TIKTOK_CLIENT_SECRET")
     verif, desafio = pkce()
     estado = secrets.token_urlsafe(16)
+    url = url_autorizar(ck, estado, desafio)
     print("Abrindo o login do TikTok no navegador: entre com a conta do canal e autorize.")
-    webbrowser.open(url_autorizar(ck, estado, desafio))
+    print("Se abrir no navegador errado, copie este link para o Chrome:")
+    print(url)
+    print()
+    webbrowser.open(url)
     code = _esperar_codigo(estado)
     tok = tiktok.token(ck, cs, grant_type="authorization_code", code=code, redirect_uri=RETORNO,
                        code_verifier=verif)
