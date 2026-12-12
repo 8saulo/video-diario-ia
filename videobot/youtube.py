@@ -22,7 +22,8 @@ import requests
 from .util import RAIZ, chave, escrever_json, ler_json, log, nota
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
-ESCOPOS = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly",
+# 11/12: "youtube" permite mudar o horário de vídeos já agendados (videos.update); só upload não deixa
+ESCOPOS = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube", "https://www.googleapis.com/auth/youtube.readonly",
            "https://www.googleapis.com/auth/yt-analytics.readonly"]
 DESEMPENHO = RAIZ / "historico" / "desempenho.json"
 
@@ -113,6 +114,28 @@ def escolher_thumb(thumbs: list, curto: bool = False) -> Path | None:
     hor = sorted((f for f in fs if not f.name.startswith("capa_")), key=lambda f: ("1920" not in f.name, "1280" not in f.name))
     ordem = vert + hor if curto else hor + vert
     return ordem[0] if ordem else None
+
+
+def reagendar(vid: str, quando: dt.datetime, token: str, http=requests) -> str:
+    """Troca o publishAt de um vídeo agendado (privado). Devolve o horário antigo; vídeo já público não é mexido."""
+    h = {"Authorization": f"Bearer {token}"}
+    r = http.get("https://www.googleapis.com/youtube/v3/videos", params={"part": "status", "id": vid}, headers=h,
+                 timeout=30)
+    itens = r.json().get("items") or [] if r.status_code == 200 else []
+    if not itens:
+        raise RuntimeError(f"vídeo {vid} não encontrado (HTTP {r.status_code})")
+    st = itens[0]["status"]
+    antes = st.get("publishAt", "")
+    if st.get("privacyStatus") != "private" or not antes:
+        return antes
+    novo = {k: st[k] for k in ("privacyStatus", "selfDeclaredMadeForKids", "license", "embeddable",
+                                "publicStatsViewable", "containsSyntheticMedia") if k in st}
+    novo["publishAt"] = quando.astimezone(dt.timezone.utc).isoformat().replace("+00:00", "Z")
+    u = http.put("https://www.googleapis.com/youtube/v3/videos", params={"part": "status"}, headers=h, timeout=30,
+                 json={"id": vid, "status": novo})
+    if u.status_code != 200:
+        raise RuntimeError(f"YouTube recusou o novo horário de {vid} (HTTP {u.status_code}: {u.text[:160]})")
+    return antes
 
 
 def aplicar_thumb(vid: str, thumb: Path, token: str | None = None) -> bool:

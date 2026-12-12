@@ -305,7 +305,7 @@ serie:
   # a partir de "inicio" no horário "hora". A rotina diária não gera episódio cujo roteiro tem "fila": true.
   fila:
     inicio: "2026-12-11"
-    hora: "18:00"
+    hora: "11:00"                   # 11/12: tudo às 11h (YouTube, Instagram e TikTok); era 18h
     episodios: [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
   publico: "técnicos de telecom internos (NOC, suporte) e externos (instalação e manutenção em campo)"
   config:                           # vale só nos episódios

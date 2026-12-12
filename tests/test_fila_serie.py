@@ -17,12 +17,13 @@ CFG = yaml.safe_load((RAIZ / "config.yml").read_text(encoding="utf-8"))
 BRT = dt.timezone(dt.timedelta(hours=-3))
 
 
-def test_fila_agenda_um_episodio_por_dia_as_18h_com_a_tag_do_pipeline():
-    """Do #15 ao #30, um por dia a partir de 11/12, às 18h; a tag é a que o pipeline cria com VIDEO_DATA."""
+def test_fila_agenda_um_episodio_por_dia_as_11h_com_a_tag_do_pipeline():
+    """Do #15 ao #30, um por dia a partir de 11/12, às 11h (era 18h; o usuário pediu tudo às 11h em 11/12); a tag é a
+    que o pipeline cria com VIDEO_DATA (não depende da hora)."""
     itens = fila.agenda(CFG)
     assert [i["ep"] for i in itens] == list(range(15, 31))
     assert itens[0]["data"] == "2026-12-11" and itens[-1]["data"] == "2026-12-26"
-    assert all(i["hora"] == "18:00" for i in itens)
+    assert all(i["hora"] == "11:00" for i in itens)
     assert itens[0]["tag"] == "video-2026-12-11-redes15_dhcp-curto"
 
 

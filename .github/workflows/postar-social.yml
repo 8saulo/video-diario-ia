@@ -1,0 +1,51 @@
+name: Postar no Instagram e TikTok
+run-name: "Instagram e TikTok: episódio do dia"
+
+# 11/12: às 11h de Brasília (config.yml → serie.fila.hora_social) posta o episódio do dia da fila (config.yml → serie.fila) como Reel no Instagram e no
+# TikTok (caixa de entrada do app até a auditoria). Começa às 10:10 porque o cron do GitHub atrasa; o script espera
+# até 11:00. Fica fora do fila-serie.yml para não esperar a fila de renders (concurrency fila-serie).
+on:
+  workflow_dispatch:
+    inputs:
+      data:
+        description: "Dia do episódio (AAAA-MM-DD); vazio = hoje"
+        required: false
+      agora:
+        description: "Postar já, sem esperar o horário"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "10 13 * * *"    # 10:10 de Brasília
+
+permissions:
+  contents: write
+
+concurrency:
+  group: postar-social
+  cancel-in-progress: false
+
+jobs:
+  postar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Postar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POSTAR_DATA: ${{ inputs.data }}
+          POSTAR_AGORA: ${{ inputs.agora && '1' || '' }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_MODO: ${{ vars.TIKTOK_MODO || 'inbox' }}
+          TIKTOK_PRIVACIDADE: ${{ vars.TIKTOK_PRIVACIDADE || 'PUBLIC_TO_EVERYONE' }}
+          GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+        run: |
+          pip install -q pyyaml requests tzdata
+          python -m videobot.postar_social

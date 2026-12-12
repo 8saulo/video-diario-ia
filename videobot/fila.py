@@ -75,7 +75,42 @@ def crivo(n: int) -> list:
     return render.crivo_3d(render.montar_timeline(r, narracao_estimada(r), cfg))
 
 
+def reagendar_youtube(cfg: dict, link_do_release=None, reagendar=None, agora: dt.datetime | None = None) -> list[str]:
+    """11/12: horário da fila mudou (18h -> 11h): leva os vídeos já agendados no YouTube para o horário do config."""
+    from . import youtube
+    link_do_release = link_do_release or _youtube_do_release
+    agora = agora or dt.datetime.now(BRT)
+    tok = None
+    feitos = []
+    for it in agenda(cfg):
+        h, m = (it["hora"].split(":") + ["0"])[:2]
+        quando = dt.datetime.fromisoformat(it["data"]).replace(hour=int(h), minute=int(m), tzinfo=BRT)
+        link = link_do_release(it["tag"])
+        if quando <= agora or not link:
+            continue
+        vid = link.strip().rsplit("/", 1)[-1]
+        if reagendar is None:
+            tok = tok or youtube._token()
+            antes = youtube.reagendar(vid, quando, tok)
+        else:
+            antes = reagendar(vid, quando)
+        feitos.append(f"#{it['ep']} {vid}: {antes or '(já público)'} -> {quando.isoformat()}")
+    return feitos
+
+
+def _youtube_do_release(tag: str) -> str:
+    r = subprocess.run(["gh", "release", "download", tag, "-p", "youtube.txt", "-O", "-"], capture_output=True,
+                       text=True, cwd=RAIZ)
+    return r.stdout.strip() if r.returncode == 0 else ""
+
+
 def main() -> int:
+    if "--reagendar-youtube" in sys.argv:
+        import yaml
+        cfg = yaml.safe_load((RAIZ / "config.yml").read_text(encoding="utf-8"))
+        for f in reagendar_youtube(cfg):
+            print(f)
+        return 0
     if len(sys.argv) > 2 and sys.argv[1] == "--crivo":
         al = crivo(int(sys.argv[2]))
         for a in al:

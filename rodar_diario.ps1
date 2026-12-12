@@ -24,6 +24,13 @@ try {
     if ($baixados.Trim()) { Log ("fila: " + $baixados.Trim()) }
 } catch { Log "fila: nao consegui baixar ($($_.Exception.Message))" }
 
+# 11/12: renova os tokens do Instagram (60 dias) e do TikTok e grava nos Secrets do GitHub e no setx; o GitHub posta
+# as 18h com eles (postar-social.yml). Uma vez por dia basta; o log mostra so o resultado, nunca o token.
+try {
+    $renov = & (Join-Path $raiz ".venv\Scripts\python.exe") -m videobot.postar_social --renovar 2>&1 | Out-String
+    if ($renov.Trim()) { Log ("tokens: " + $renov.Trim()) }
+} catch { Log "tokens: nao consegui renovar ($($_.Exception.Message))" }
+
 if ((Test-Path $marca) -and ((Get-Content $marca -Raw).Trim() -eq $hoje)) { exit 0 }
 
 # trava contra duas execucoes ao mesmo tempo (ex.: horario + logon)
