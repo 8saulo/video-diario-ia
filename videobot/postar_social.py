@@ -39,6 +39,9 @@ def item_do_dia(cfg: dict, hoje: dt.date) -> dict | None:
     return None
 
 
+ESPERA_MAX = 170 * 60  # o job do GitHub tem 180 min
+
+
 def segundos_ate(it: dict, agora: dt.datetime) -> float:
     h, m = (it["hora"].split(":") + ["0"])[:2]
     alvo = dt.datetime.fromisoformat(it["data"]).replace(hour=int(h), minute=int(m), tzinfo=BRT)
@@ -64,6 +67,16 @@ def salvar_segredo(nome: str, valor: str, setx: bool = False) -> bool:
     return ok
 
 
+def guardar_refresh_tiktok(valor: str) -> None:
+    """O refresh token antigo deixa de valer: grava o novo já (setx no PC; o Secret é só cópia de reserva)."""
+    os.environ["TIKTOK_REFRESH_TOKEN"] = valor
+    if sys.platform == "win32":
+        subprocess.run(["setx", "TIKTOK_REFRESH_TOKEN", valor], capture_output=True)
+    else:
+        print("::warning::o TikTok trocou o refresh token fora do PC e o novo não foi guardado; rode o TikTok só no PC.")
+    salvar_segredo("TIKTOK_REFRESH_TOKEN", valor)
+
+
 def postar(cfg: dict, hoje: dt.date, esperar: bool = True, dormir=time.sleep) -> list[str]:
     """Devolve a lista de erros (vazia = tudo certo ou nada a fazer)."""
     it = item_do_dia(cfg, hoje)
@@ -77,7 +90,10 @@ def postar(cfg: dict, hoje: dt.date, esperar: bool = True, dormir=time.sleep) ->
     capa = next((n for n in sorted(nomes) if n.startswith("capa_") and n.endswith(".jpg")), None)
     if not mp4:
         return [f"#{it['ep']}: o Release não tem o vídeo"]
-    faltam = [p for p in ("instagram", "tiktok") if f"{p}.txt" not in nomes]
+    # 13/12: o TikTok troca o refresh token a cada uso e invalida o anterior; o GitHub não consegue regravar o Secret,
+    # então o TikTok roda só no PC (disparar_postagem.ps1, token no setx) e o workflow só faz o Instagram.
+    quais = [p.strip() for p in os.environ.get("POSTAR_PLATAFORMAS", "instagram,tiktok").split(",") if p.strip()]
+    faltam = [p for p in ("instagram", "tiktok") if p in quais and f"{p}.txt" not in nomes]
     for p in list(faltam):
         if not all(os.environ.get(n) for n in SEGREDOS[p]):
             print(f"::warning::{p}: sem os Secrets {', '.join(SEGREDOS[p])}; não posta.")
@@ -89,6 +105,11 @@ def postar(cfg: dict, hoje: dt.date, esperar: bool = True, dormir=time.sleep) ->
     texto = legenda(roteiro).strip()
     if esperar:
         s = segundos_ate(it, dt.datetime.now(BRT))
+        if s > ESPERA_MAX:
+            # 13/12: o cron das 10:10 rodou às 02:11 e o job estourou o limite de 3 h esperando; quem dispara no
+            # horário é a tarefa do PC (disparar_postagem.ps1, 10:30). Cedo demais: não posta e sai sem erro.
+            print(f"#{it['ep']}: faltam {s / 3600:.1f} h para {it['hora']}; cedo demais, fica para o disparo do PC.")
+            return []
         print(f"#{it['ep']}: esperando {s / 60:.0f} min até {it['hora']}.")
         dormir(s)
     erros = []
@@ -108,10 +129,8 @@ def postar(cfg: dict, hoje: dt.date, esperar: bool = True, dormir=time.sleep) ->
                 ck, cs = os.environ["TIKTOK_CLIENT_KEY"], os.environ["TIKTOK_CLIENT_SECRET"]
                 rt = os.environ["TIKTOK_REFRESH_TOKEN"]
                 novo = tiktok.renovar(ck, cs, rt)
-                if novo.get("refresh_token") and novo["refresh_token"] != rt and not salvar_segredo(
-                        "TIKTOK_REFRESH_TOKEN", novo["refresh_token"]):
-                    print("::warning::o TikTok trocou o refresh token e não deu para gravar (falta GH_SECRETS_TOKEN);"
-                          " a rotina do PC grava no próximo --renovar.")
+                if novo.get("refresh_token") and novo["refresh_token"] != rt:
+                    guardar_refresh_tiktok(novo["refresh_token"])
                 r = _gh("release", "download", it["tag"], "-D", tmp, "-p", mp4)
                 if r.returncode != 0:
                     raise tiktok.ErroTikTok("não baixou o vídeo do Release")
@@ -141,7 +160,7 @@ def _resumo(md: str) -> None:
 
 
 def renovar_tokens() -> list[str]:
-    """PC (rodar_diario.ps1): renova os tokens e grava nos Secrets e no setx. Nada de token no log."""
+    """PC (rodar_diario.ps1): renova o token do Instagram e grava no Secret e no setx. Nada de token no log."""
     erros = []
     if os.environ.get("IG_ACCESS_TOKEN"):
         try:
@@ -150,14 +169,8 @@ def renovar_tokens() -> list[str]:
                 erros.append("Instagram: não gravou o Secret")
         except instagram.ErroInstagram as e:
             erros.append(f"Instagram: {e}")
-    if os.environ.get("TIKTOK_REFRESH_TOKEN"):
-        try:
-            novo = tiktok.renovar(os.environ["TIKTOK_CLIENT_KEY"], os.environ["TIKTOK_CLIENT_SECRET"],
-                                  os.environ["TIKTOK_REFRESH_TOKEN"])
-            if novo.get("refresh_token") and not salvar_segredo("TIKTOK_REFRESH_TOKEN", novo["refresh_token"], setx=True):
-                erros.append("TikTok: não gravou o Secret")
-        except (KeyError, tiktok.ErroTikTok) as e:
-            erros.append(f"TikTok: {e}")
+    # 13/12: o TikTok não é renovado aqui: cada renovação troca o refresh token (vale 1 ano) e renovar em dois lugares
+    # invalidou o token; ele só é usado (e trocado) na postagem do PC.
     return erros
 
 

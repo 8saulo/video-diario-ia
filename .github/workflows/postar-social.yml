@@ -1,5 +1,5 @@
 name: Postar no Instagram e TikTok
-run-name: "Instagram e TikTok: episódio do dia"
+run-name: "Instagram: episódio do dia"
 
 # 11/12: às 11h de Brasília (config.yml → serie.fila.hora_social) posta o episódio do dia da fila (config.yml → serie.fila) como Reel no Instagram e no
 # TikTok (caixa de entrada do app até a auditoria). Começa às 10:10 porque o cron do GitHub atrasa; o script espera
@@ -40,11 +40,8 @@ jobs:
           POSTAR_AGORA: ${{ inputs.agora && '1' || '' }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
-          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
-          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
-          TIKTOK_MODO: ${{ vars.TIKTOK_MODO || 'inbox' }}
-          TIKTOK_PRIVACIDADE: ${{ vars.TIKTOK_PRIVACIDADE || 'PUBLIC_TO_EVERYONE' }}
+          # 13/12: só Instagram aqui; o TikTok troca o refresh token a cada uso e roda no PC (disparar_postagem.ps1)
+          POSTAR_PLATAFORMAS: instagram
           GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
         run: |
           pip install -q pyyaml requests tzdata

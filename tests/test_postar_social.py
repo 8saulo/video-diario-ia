@@ -8,6 +8,8 @@ import hashlib
 import json
 from pathlib import Path
 
+import os
+
 import pytest
 import yaml
 
@@ -224,11 +226,13 @@ def test_release_inexistente_e_erro(monkeypatch):
 
 
 def test_workflow_das_11h_tem_os_segredos_e_comeca_antes():
+    """13/12: o workflow posta só o Instagram; o TikTok saiu dele (o refresh token trocado no GitHub se perdia)."""
     wf = yaml.safe_load((RAIZ / ".github" / "workflows" / "postar-social.yml").read_text(encoding="utf-8"))
     assert wf[True]["schedule"][0]["cron"] == "10 13 * * *"  # 10:10 de Brasília
     env = wf["jobs"]["postar"]["steps"][-1]["env"]
-    for n in ("IG_ACCESS_TOKEN", "IG_USER_ID", "TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN"):
+    for n in ("IG_ACCESS_TOKEN", "IG_USER_ID"):
         assert env[n] == "${{ secrets.%s }}" % n
+    assert env["POSTAR_PLATAFORMAS"] == "instagram" and not any(n.startswith("TIKTOK_") for n in env)
     assert wf["concurrency"]["group"] != "fila-serie"
 
 
@@ -313,3 +317,49 @@ def test_retorno_do_login_ignora_favicon_e_pega_o_code(monkeypatch):
             pass
     t.join(timeout=15)
     assert res.get("code") == "C1"
+
+
+def test_disparo_cedo_demais_nao_espera_alem_do_limite_do_job(monkeypatch, capsys):
+    """13/12: o cron das 10:10 rodou às 02:11, esperou 9 h pelas 11h e o job foi cancelado no limite de 3 h sem postar.
+    Agora, se falta mais que ESPERA_MAX, sai sem erro e sem postar (o disparo das 10:30 do PC posta no horário)."""
+    marcados, _ = _ambiente(monkeypatch, ["redes15_dhcp.mp4", "capa_redes15.jpg"])
+    monkeypatch.setattr(postar_social, "segundos_ate", lambda it, agora: 9 * 3600)
+    monkeypatch.setattr(instagram, "publicar_reel", lambda *a, **k: pytest.fail("não podia postar"))
+    dormiu = []
+    assert postar_social.postar(CFG, dt.date(2026, 12, 11), dormir=dormiu.append) == []
+    assert dormiu == [] and marcados == [] and "cedo demais" in capsys.readouterr().out
+    assert postar_social.ESPERA_MAX < 180 * 60
+
+
+def test_tiktok_guarda_o_refresh_token_novo_no_pc_e_workflow_so_faz_o_instagram(monkeypatch):
+    """13/12: o GitHub renovou o TikTok, o token novo se perdeu e o antigo (PC e Secret) parou de valer
+    ("invalid_grant"). Agora o token trocado vai na hora para o setx do PC, e POSTAR_PLATAFORMAS separa onde
+    cada plataforma roda."""
+    marcados, gh = _ambiente(monkeypatch, ["v.mp4"])
+    setx = []
+    monkeypatch.setattr(postar_social.sys, "platform", "win32")
+    monkeypatch.setattr(postar_social.subprocess, "run", lambda cmd, **k: setx.append(cmd))
+    monkeypatch.setattr(tiktok, "renovar", lambda *a: {"access_token": "A", "refresh_token": "NOVO"})
+    monkeypatch.setattr(tiktok, "enviar", lambda *a, **k: {"status": "SEND_TO_USER_INBOX", "publish_id": "P", "post_id": ""})
+    monkeypatch.setattr(instagram, "publicar_reel", lambda *a, **k: pytest.fail("PC não posta o Instagram"))
+    monkeypatch.setenv("POSTAR_PLATAFORMAS", "tiktok")
+    assert postar_social.postar(CFG, dt.date(2026, 12, 11), esperar=False) == []
+    assert setx == [["setx", "TIKTOK_REFRESH_TOKEN", "NOVO"]] and os.environ["TIKTOK_REFRESH_TOKEN"] == "NOVO"
+    assert marcados == ["tiktok.txt"]
+    assert not any("NOVO" in str(a) for a in gh)  # o valor vai pela entrada padrão, nunca na linha de comando
+
+    marcados, _ = _ambiente(monkeypatch, ["v.mp4"])
+    monkeypatch.setenv("POSTAR_PLATAFORMAS", "instagram")
+    monkeypatch.setattr(instagram, "url_final", lambda u: u)
+    monkeypatch.setattr(instagram, "link", lambda t, m: "L")
+    monkeypatch.setattr(instagram, "publicar_reel", lambda *a, **k: "M")
+    monkeypatch.setattr(tiktok, "renovar", lambda *a: pytest.fail("workflow não mexe no TikTok"))
+    assert postar_social.postar(CFG, dt.date(2026, 12, 11), esperar=False) == [] and marcados == ["instagram.txt"]
+
+
+def test_renovacao_noturna_nao_mexe_no_token_do_tiktok(monkeypatch):
+    """13/12: renovar o TikTok de madrugada trocava o refresh token em paralelo com a postagem."""
+    monkeypatch.delenv("IG_ACCESS_TOKEN", raising=False)
+    monkeypatch.setenv("TIKTOK_REFRESH_TOKEN", "R")
+    monkeypatch.setattr(tiktok, "renovar", lambda *a: pytest.fail("não pode renovar o TikTok"))
+    assert postar_social.renovar_tokens() == []
