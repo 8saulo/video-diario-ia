@@ -183,72 +183,72 @@
   },
   "82QCokJjisU": {
     "video": "82QCokJjisU",
-    "views": 0,
-    "averageViewDuration": 0,
-    "averageViewPercentage": 0,
+    "views": 5,
+    "averageViewDuration": 16,
+    "averageViewPercentage": 13.200000000000001,
     "likes": 0,
     "subscribersGained": 0,
     "tema": "Conector APC x UPC: polimento, reflexão e por que não misturar",
     "titulo": "Redes na Prática #04 | Conector APC x UPC #shorts",
     "data": "2026-11-30",
     "gancho": "Você sabe qual a diferença do verde pro azul? Não? Fique até o final que eu te explico.",
-    "atualizado": "2026-12-07"
+    "atualizado": "2026-12-13"
   },
   "88cuZxhnBBk": {
     "video": "88cuZxhnBBk",
-    "views": 0,
-    "averageViewDuration": 0,
-    "averageViewPercentage": 0,
+    "views": 3,
+    "averageViewDuration": 5,
+    "averageViewPercentage": 4.01,
     "likes": 0,
     "subscribersGained": 0,
     "tema": "Curvatura na fibra óptica: macro e microcurvatura, raio mínimo e por que a perda é maior em 1550 nm",
     "titulo": "Redes na Prática #05 | Curvatura: o inimigo da fibra #shorts",
     "data": "2026-12-01",
     "gancho": "Fibra sem emenda nova, conector limpo, e o cliente com sinal baixo? Antes de trocar tudo, procure a curva.",
-    "atualizado": "2026-12-07"
+    "atualizado": "2026-12-13"
   },
   "9Z6-y1tMlZI": {
     "video": "9Z6-y1tMlZI",
-    "views": 1,
-    "averageViewDuration": 0,
-    "averageViewPercentage": 0,
+    "views": 6,
+    "averageViewDuration": 1,
+    "averageViewPercentage": 2.29,
     "likes": 0,
     "subscribersGained": 0,
     "tema": "Atenuação em Fibra Óptica",
     "titulo": "Redes na Prática #02 | Atenuação: onde o sinal se perde #shorts",
     "data": "2026-11-26",
     "gancho": "Onde o sinal óptico se perde no caminho?",
-    "atualizado": "2026-12-08"
+    "atualizado": "2026-12-13"
   },
   "AWlqnDfrlDw": {
     "video": "AWlqnDfrlDw",
-    "views": 3,
-    "averageViewDuration": 178,
-    "averageViewPercentage": 126.92000000000002,
+    "views": 13,
+    "averageViewDuration": 55,
+    "averageViewPercentage": 39.5,
     "likes": 0,
     "subscribersGained": 0,
     "tema": "OTDR: como funciona (pulso, retroespalhamento, tempo vira distância) e como ler os eventos do gráfico (perda da fibra, emenda, conector, curva, rompimento e fim da fibra)",
     "titulo": "Redes na Prática #07 | OTDR: lendo o gráfico #shorts",
     "data": "2026-12-03",
     "gancho": "A fibra rompeu, e são três quilômetros de cabo nos postes. Onde foi? Com o OTDR, você descobre sem caçar poste por poste",
-    "atualizado": "2026-12-08"
+    "atualizado": "2026-12-13"
   },
   "CL_jBbW308U": {
     "video": "CL_jBbW308U",
-    "views": 2,
-    "averageViewDuration": 40,
-    "averageViewPercentage": 27.97,
+    "views": 11,
+    "averageViewDuration": 29,
+    "averageViewPercentage": 20.75,
     "likes": 0,
     "subscribersGained": 0,
     "tema": "Como medir potência óptica com power meter: comprimento de onda certo, conector limpo e valores de RX na ONU",
     "titulo": "Redes na Prática #06 | Medindo com power meter #shorts",
     "data": "2026-12-02",
     "gancho": "Cliente reclamando de internet lenta? Antes de mexer no roteador, meça a luz. Bora usar o power meter do jeito certo.",
-    "atualizado": "2026-12-08"
+    "atualizado": "2026-12-13"
   },
   "lVItrA5zsp4": {
     "video": "lVItrA5zsp4",
-    "views": 3,
+    "views": 8,
     "averageViewDuration": 0,
     "averageViewPercentage": 0,
     "likes": 0,
@@ -257,33 +257,33 @@
     "titulo": "Redes na Prática #03 | Splitter: 1:8 #shorts",
     "data": "2026-11-28",
     "gancho": "Uma única fibra sai da OLT e chega a até cento e vinte e oito casas.",
-    "atualizado": "2026-12-08"
+    "atualizado": "2026-12-13"
   },
   "vTDaTiglo9M": {
     "video": "vTDaTiglo9M",
-    "views": 0,
-    "averageViewDuration": 0,
-    "averageViewPercentage": 0,
+    "views": 1,
+    "averageViewDuration": 4,
+    "averageViewPercentage": 6.18,
     "likes": 0,
     "subscribersGained": 0,
     "tema": "Alucinações na IA",
     "titulo": "Alucinações na IA: 94% duvidam e erros chocantes #shorts",
     "data": "2026-12-03",
     "gancho": "A IA alucina. Você notaria?",
-    "atualizado": "2026-12-08"
+    "atualizado": "2026-12-13"
   },
   "_cZu4Ki70a8": {
     "video": "_cZu4Ki70a8",
-    "views": 6,
-    "averageViewDuration": 8,
-    "averageViewPercentage": 9.28,
+    "views": 25,
+    "averageViewDuration": 17,
+    "averageViewPercentage": 19.53,
     "likes": 0,
     "subscribersGained": 0,
     "tema": "Potência óptica em dBm: significado, valores negativos e relação com mW",
     "titulo": "Redes na Prática #01 | Potência óptica: o que é dBm #shorts",
     "data": "2026-11-24",
     "gancho": "Qual a diferença entre zero e menos dez dBm?",
-    "atualizado": "2026-12-08"
+    "atualizado": "2026-12-13"
   },
   "VTtQjtsjaH4": {
     "video": "VTtQjtsjaH4",
@@ -296,19 +296,71 @@
     "titulo": "Wi-Fi fraco no quarto? Veja o sinal atravessando a casa #shorts",
     "data": "2026-11-23",
     "gancho": "Você já passou por isso? O Wi-Fi funciona perfeitamente na sala...",
-    "atualizado": "2026-12-08"
+    "atualizado": "2026-12-13"
   },
   "fnNV6eB7Hlw": {
     "video": "fnNV6eB7Hlw",
-    "views": 1,
-    "averageViewDuration": 107,
-    "averageViewPercentage": 81.99,
+    "views": 18,
+    "averageViewDuration": 80,
+    "averageViewPercentage": 61.42999999999999,
     "likes": 0,
     "subscribersGained": 0,
     "tema": "LEDs da ONU: PON piscando, PON aceso e LOS vermelho, o que cada estado indica e o primeiro teste",
     "titulo": "Redes na Prática #08 | ONU: LED PON e LOS #shorts",
     "data": "2026-12-04",
     "gancho": "Cliente sem internet e a ONU cheia de luzinha. Antes de trocar qualquer coisa, leia os LEDs: eles já dizem onde está o p",
-    "atualizado": "2026-12-08"
+    "atualizado": "2026-12-13"
+  },
+  "0zkSQv3FQes": {
+    "video": "0zkSQv3FQes",
+    "views": 7,
+    "averageViewDuration": 16,
+    "averageViewPercentage": 11.83,
+    "likes": 0,
+    "subscribersGained": 0,
+    "tema": "Emenda por fusão na prática: limpar o gel, tubete, decapar, limpar, clivar, fundir, perda estimada, forno e bandeja",
+    "titulo": "Redes na Prática #09 | Emenda por fusão na prática #shorts",
+    "data": "2026-12-05",
+    "gancho": "A fibra rompeu. Como emendar sem perder sinal? Com a máquina de fusão, a emenda perde quase nada. Vem ver o passo a pass",
+    "atualizado": "2026-12-13"
+  },
+  "EEXodNGMKzg": {
+    "video": "EEXodNGMKzg",
+    "views": 42,
+    "averageViewDuration": 46,
+    "averageViewPercentage": 32.71,
+    "likes": 0,
+    "subscribersGained": 1,
+    "tema": "OLT, porta PON, splitters e ONUs: a rede PON (GPON), 1490 nm no download e 1310 nm no upload",
+    "titulo": "Redes na Prática #10 | OLT e a rede PON #shorts",
+    "data": "2026-12-06",
+    "gancho": "Uma fibra e dezenas de casas. Como cabe todo mundo? A resposta é a rede PON que sai da OLT.",
+    "atualizado": "2026-12-13"
+  },
+  "LDPaVdZCwfM": {
+    "video": "LDPaVdZCwfM",
+    "views": 11,
+    "averageViewDuration": 63,
+    "averageViewPercentage": 47.43,
+    "likes": 0,
+    "subscribersGained": 0,
+    "tema": "VLAN: porta access e trunk, tag 802.1Q e para que o provedor usa VLAN por serviço",
+    "titulo": "Redes na Prática #11 | VLAN na prática #shorts",
+    "data": "2026-12-07",
+    "gancho": "Internet, TV e telefone na mesma fibra sem se misturar? É a VLAN: cada serviço anda na sua faixa.",
+    "atualizado": "2026-12-13"
+  },
+  "uwKsHC7RU88": {
+    "video": "uwKsHC7RU88",
+    "views": 15,
+    "averageViewDuration": 69,
+    "averageViewPercentage": 49.56,
+    "likes": 0,
+    "subscribersGained": 0,
+    "tema": "Cabo de rede que negocia 100 Mbps em vez de 1 Gbps: 4 pares, pares rompidos, categoria do cabo e crimpagem",
+    "titulo": "Redes na Prática #12 | Cabo de rede: 100 ou 1 giga? #shorts",
+    "data": "2026-12-08",
+    "gancho": "Plano de quinhentos mega e o cabo trava em noventa e quatro? O culpado quase sempre é o próprio cabo de rede.",
+    "atualizado": "2026-12-13"
   }
 }
