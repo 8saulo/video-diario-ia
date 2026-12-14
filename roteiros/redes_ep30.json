@@ -231,6 +231,9 @@
         "#ftth"
       ],
       "capa": "#30 Ligou de novo?! E agora?"
+    },
+    "instagram": {
+      "legenda": "Redes na Prática #30 | Saiu da visita e o cliente ligou de novo?! O checklist que evita a volta. 👇\n\n🔹 Potência na CTO e na ONU em 1490 nm: entre −15 e −24 dBm\n🔹 Conectores limpos, e verde só com verde: nada de APC com UPC\n🔹 Drop bem preso, sem curva fechada; ONU com PON aceso e LOS apagado\n🔹 Roteador (PPPoE, VLAN, IPv4 e IPv6) e Wi-Fi medido nos cômodos que o cliente usa\n⚠️ Teste no cabo e no Wi-Fi com o cliente olhando, e registre fotos da potência, dos LEDs e do teste.\n\nOito passos, e a visita não volta. Último episódio da série Redes na Prática: obrigado por acompanhar!\n\nO que mais você colocaria nesse checklist? Conta aqui 👇\nSalva pra consultar no campo e manda pro colega que está começando no provedor."
     }
   },
   "trilha": {

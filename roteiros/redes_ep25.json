@@ -246,6 +246,9 @@
         "#tecnico"
       ],
       "capa": "#25 Rede parou?! E agora?"
+    },
+    "instagram": {
+      "legenda": "Redes na Prática #25 | Todos os LEDs piscando e a rede parou?! Isso é loop. 👇\n\n🔹 Loop = caminho duplicado: cabo a mais entre switches ou saindo e voltando no mesmo\n🔹 O broadcast volta, é repetido e nunca para: o quadro não tem TTL\n🔹 Tempestade de broadcast: em segundos os enlaces lotam e nada mais passa\n🔹 O Spanning Tree (STP) elege a raiz e bloqueia a porta repetida, que fica de reserva\n⚠️ O culpado costuma ser um switch barato do cliente, sem STP. Desligue um cabo por vez até a rede voltar.\n\nNo switch do provedor: detecção de loop e BPDU guard nas portas de cliente.\n\nQual foi o loop mais difícil de achar que você já pegou? Conta aqui 👇\nSalva pra consultar no campo e manda pro colega que está começando no provedor."
     }
   },
   "trilha": {

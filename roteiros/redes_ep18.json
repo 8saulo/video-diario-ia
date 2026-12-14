@@ -244,6 +244,9 @@
         "#tecnico"
       ],
       "capa": "#18 Jogo travando?! E agora?"
+    },
+    "instagram": {
+      "legenda": "Redes na Prática #18 | Internet rápida e o jogo travando?! O teste de velocidade não mede o que trava o jogo. 👇\n\n🔹 Latência: tempo de ida e volta do pacote. Abaixo de 50 ms é excelente\n🔹 Jitter: a variação da latência. Acima de 30 ms a chamada picota\n🔹 Perda de pacotes: acima de 1% o jogo trava e a voz corta\n🔹 Wi-Fi é o suspeito número um: compare no cabo e no Wi-Fi\n⚠️ Pingue durante um download: se a latência explode com a rede ocupada, o problema é a fila no roteador.\n\nO que mais trava o jogo dos seus clientes? Conta aqui 👇\nSalva pra consultar no campo e manda pro colega que está começando no provedor."
     }
   },
   "trilha": {

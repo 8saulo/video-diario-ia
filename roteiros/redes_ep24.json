@@ -244,6 +244,9 @@
         "#tecnico"
       ],
       "capa": "#24 Site não abre?! E agora?"
+    },
+    "instagram": {
+      "legenda": "Redes na Prática #24 | Ping funciona e o site não abre?! Pode ser o MTU. 👇\n\n🔹 MTU é o maior pacote que passa no enlace: 1500 bytes na rede comum\n🔹 Pacote grande marcado com \"não fragmentar\" é descartado, e um aviso volta\n🔹 Aviso bloqueado no caminho = buraco negro: a página fica pendurada\n🔹 O teste: ping -f -l 1472 destino (1472 + 28 = 1500), descendo até passar\n⚠️ No PPPoE o maior que passa é 1464: + 28 = 1492, o MTU do PPPoE.\n\nAchou MTU menor? Ajuste a WAN do roteador para o valor real e sites e VPN voltam.\n\nJá resolveu site que não abria acertando o MTU? Conta aqui 👇\nSalva pra consultar no campo e manda pro colega que está começando no provedor."
     }
   },
   "trilha": {

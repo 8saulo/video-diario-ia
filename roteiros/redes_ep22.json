@@ -242,6 +242,9 @@
         "#tecnico"
       ],
       "capa": "#22 A câmera não abre?! E agora?"
+    },
+    "instagram": {
+      "legenda": "Redes na Prática #22 | A câmera não abre fora de casa?! O teste de 5 segundos que acusa o CGNAT. 👇\n\n🔹 IP privado (192.168 ou 10.x) só existe dentro de casa\n🔹 NAT: o roteador põe todos os aparelhos num IP público só\n🔹 Abrir porta = avisar o roteador para qual aparelho mandar o que vem de fora\n🔹 CGNAT: o IPv4 público acabou e vários clientes dividem o mesmo IP\n⚠️ WAN do roteador entre 100.64 e 100.127? É CGNAT, e abrir porta não adianta.\n\nSaídas: IP público do provedor, IPv6 ou acesso remoto que conecta de dentro para fora.\n\nQuantos clientes já te pediram para abrir porta com CGNAT? Conta aqui 👇\nSalva pra consultar no campo e manda pro colega que está começando no provedor."
     }
   },
   "trilha": {

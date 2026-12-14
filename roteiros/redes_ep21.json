@@ -247,6 +247,9 @@
         "#tecnico"
       ],
       "capa": "#21 Não conecta?! E agora?"
+    },
+    "instagram": {
+      "legenda": "Redes na Prática #21 | Fibra boa e o roteador não conecta?! Três itens resolvem quase todo PPPoE. 👇\n\n🔹 PPPoE é o login do cliente: usuário e senha no concentrador do provedor\n🔹 Descoberta → autenticação → IP. O log do roteador mostra onde parou\n🔹 Falha de autenticação = usuário, senha ou cadastro bloqueado\n🔹 Fica procurando e ninguém responde = VLAN errada ou ONU não liberada\n⚠️ MTU do PPPoE é 1492 (1500 − 8 de cabeçalho). Errado, o ping funciona e alguns sites não abrem.\n\nA ordem: usuário e senha, VLAN da internet e MTU.\n\nQual erro de PPPoE você mais pega? Conta aqui 👇\nSalva pra consultar no campo e manda pro colega que está começando no provedor."
     }
   },
   "trilha": {

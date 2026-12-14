@@ -138,3 +138,37 @@ def test_fila_roda_o_crivo_3d_antes_de_narrar_e_renderizar():
 def test_tela_da_tv_do_15_longe_da_moldura():
     js = (RAIZ / "engine" / "videos" / "redes15.js").read_text(encoding="utf-8")
     assert "0, 0, 0.0215, g);" not in js and "toneMapped: false }), 0, 0, 0.025, g);" in js
+
+
+@pytest.mark.parametrize("n", range(18, 31))
+def test_legenda_do_episodio_e_completa_como_ate_o_13(n):
+    """14/12: do #14 em diante a legenda saía com uma linha só (vinha de publicacao.tiktok). O usuário pediu de volta o
+    padrão do #12: gancho, pontos técnicos, ⚠️ dica de campo, pergunta e CTA de salvar e mandar ao colega."""
+    from videobot.baixar_fila import legenda
+    r = json.loads((RAIZ / "roteiros" / f"redes_ep{n:02d}.json").read_text(encoding="utf-8"))
+    leg = legenda(r)
+    assert leg.startswith(f"Redes na Prática #{n:02d} | ")
+    assert leg.count("🔹") >= 4 and "⚠️" in leg and "Conta aqui" in leg and "manda pro colega" in leg
+    assert len(leg) >= 450 and len(leg) <= 2200          # 2200: limite do Instagram e do TikTok
+    assert len([w for w in leg.split() if w.startswith("#") and w[1:2].isalpha()]) <= 4
+
+
+def test_legenda_curta_do_tiktok_fica_de_reserva():
+    from videobot.baixar_fila import legenda
+    r = {"serie": {"n": 7}, "publicacao": {"tiktok": {"legenda": "Curta.", "hashtags": ["#a"]}}}
+    assert legenda(r) == "Redes na Prática #07 | Curta.\n\n#a\n"
+    r["publicacao"]["instagram"] = {"legenda": "Redes na Prática #07 | Completa.\n🔹 x"}
+    assert legenda(r) == "Redes na Prática #07 | Completa.\n🔹 x\n\n#a\n"
+
+
+def test_pc_atualiza_a_legenda_quando_o_roteiro_muda(tmp_path):
+    """Pasta já baixada com a legenda antiga: reescreve só o legenda_instagram.txt, sem baixar o vídeo de novo."""
+    from videobot import baixar_fila
+    r = json.loads((RAIZ / "roteiros" / "redes_ep18.json").read_text(encoding="utf-8"))
+    pasta = tmp_path / baixar_fila.nome_pasta(18, r["serie"]["titulo"])
+    pasta.mkdir()
+    (pasta / f"redes18_{r['slug'].split('_', 1)[-1]}.mp4").write_bytes(b"v")
+    (pasta / "capa_redes18.jpg").write_bytes(b"c")
+    (pasta / "legenda_instagram.txt").write_text("antiga", encoding="utf-8")
+    baixar_fila.baixar(tmp_path, lambda *a, **k: type("R", (), {"returncode": 1})())
+    assert (pasta / "legenda_instagram.txt").read_text(encoding="utf-8") == baixar_fila.legenda(r)

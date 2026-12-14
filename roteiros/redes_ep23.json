@@ -245,6 +245,9 @@
         "#tecnico"
       ],
       "capa": "#23 Endereço gigante?! E agora?"
+    },
+    "instagram": {
+      "legenda": "Redes na Prática #23 | Endereço gigante, cheio de letras, no roteador?! É o IPv6, e ele não morde. 👇\n\n🔹 IPv4 tem 32 bits e acabou. IPv6 tem 128 bits: endereço que não acaba\n🔹 8 blocos em hexadecimal. Zeros à esquerda somem e blocos de zeros viram ::\n🔹 Na casa do cliente, a rede é /64: o provedor entrega o prefixo e o roteador distribui\n🔹 Sem NAT: cada aparelho tem endereço público, e o CGNAT deixa de atrapalhar\n⚠️ Público não quer dizer aberto: o firewall do roteador continua bloqueando o que vem de fora.\n\nNa visita: WAN com IPv6, LAN com prefixo e confirmação num site de teste de IPv6.\n\nOs clientes do seu provedor já recebem IPv6? Conta aqui 👇\nSalva pra consultar no campo e manda pro colega que está começando no provedor."
     }
   },
   "trilha": {

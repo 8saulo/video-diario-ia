@@ -245,6 +245,9 @@
         "#tecnico"
       ],
       "capa": "#20 Wi-Fi lento?! E agora?"
+    },
+    "instagram": {
+      "legenda": "Redes na Prática #20 | Sinal cheio e Wi-Fi lento?! Pode ser o canal. 👇\n\n🔹 No 2,4 GHz só os canais 1, 6 e 11 não se sobrepõem\n🔹 Vizinho no canal 3 atrapalha mais que vizinho no mesmo canal: sobreposto vira ruído, igual divide a vez\n🔹 Largura: 20 MHz no 2,4 GHz e 80 MHz no 5 GHz\n🔹 Alguns canais do 5 GHz são de radar (DFS): o roteador troca sozinho e a rede pisca\n⚠️ Lentidão sempre no mesmo horário, principalmente em prédio? Fixe o canal na mão.\n\nNa visita, o analisador de Wi-Fi no celular mostra o canal mais livre.\n\nEm que canal você deixa o Wi-Fi do cliente? Conta aqui 👇\nSalva pra consultar no campo e manda pro colega que está começando no provedor."
     }
   },
   "trilha": {

@@ -246,6 +246,9 @@
         "#tecnico"
       ],
       "capa": "#28 Invisível na internet?! E agora?"
+    },
+    "instagram": {
+      "legenda": "Redes na Prática #28 | Rede nova invisível na internet?! O teste que mostra se o mundo te vê. 👇\n\n🔹 A internet é feita de sistemas autônomos, cada um com seu ASN e blocos de IP\n🔹 Com o BGP, o provedor anuncia seus prefixos e o mundo aprende o caminho\n🔹 Trânsito de operadora e ponto de troca de tráfego; duas saídas dão redundância\n🔹 Menor bloco aceito: /24 no IPv4 e /48 no IPv6\n⚠️ Anúncio errado se espalha: filtre o que você anuncia e o que aceita dos vizinhos.\n\nO teste: um looking glass externo mostra se o seu prefixo é visto lá fora, e por qual caminho.\n\nSeu provedor já tem duas saídas com BGP? Conta aqui 👇\nSalva pra consultar no campo e manda pro colega que está começando no provedor."
     }
   },
   "trilha": {

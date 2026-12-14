@@ -248,6 +248,9 @@
         "#tecnico"
       ],
       "capa": "#26 Não desviou?! E agora?"
+    },
+    "instagram": {
+      "legenda": "Redes na Prática #26 | O link caiu e o tráfego não desviou?! Depende do tipo de rota. 👇\n\n🔹 A tabela de rotas decide, e a rota mais específica vence (/24 ganha de /16)\n🔹 Rota padrão 0.0.0.0/0: tudo o que não está na tabela vai por ela\n🔹 Estática: simples e previsível, mas não percebe falha\n🔹 Dinâmica (OSPF, BGP): os roteadores recalculam e desviam sozinhos\n⚠️ Estática na ponta, dinâmica no núcleo, onde os enlaces se protegem.\n\nPara ver a tabela: show ip route.\n\nNo seu provedor, o núcleo roda OSPF? Conta aqui 👇\nSalva pra consultar no campo e manda pro colega que está começando no provedor."
     }
   },
   "trilha": {

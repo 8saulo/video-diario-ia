@@ -28,9 +28,12 @@ def nome_pasta(n: int, titulo: str) -> str:
 
 
 def legenda(roteiro: dict) -> str:
-    tk = (roteiro.get("publicacao") or {}).get("tiktok") or {}
+    """14/12: a legenda completa (publicacao.instagram.legenda: gancho, pontos técnicos, ⚠️ dica de campo, pergunta e
+    CTA, como até o #13) vale para Instagram e TikTok; a linha curta de publicacao.tiktok só fica de reserva."""
+    pub = roteiro.get("publicacao") or {}
+    tk = pub.get("tiktok") or {}
     n = roteiro["serie"]["n"]
-    txt = str(tk.get("legenda") or "").strip()
+    txt = str((pub.get("instagram") or {}).get("legenda") or tk.get("legenda") or "").strip()
     pref = f"Redes na Prática #{n:02d} | "
     if not txt.startswith(pref):
         txt = pref + txt
@@ -47,7 +50,10 @@ def baixar(destino: Path = DESTINO, gh=subprocess.run) -> list[str]:
         pasta = destino / nome_pasta(it["ep"], r["serie"]["titulo"])
         video = pasta / f"redes{it['ep']:02d}_{r['slug'].split('_', 1)[-1]}.mp4"
         capa = pasta / f"capa_redes{it['ep']:02d}.jpg"
-        if video.exists() and capa.exists() and (pasta / "legenda_instagram.txt").exists():
+        if video.exists() and capa.exists():
+            arq = pasta / "legenda_instagram.txt"
+            if not arq.exists() or arq.read_text(encoding="utf-8") != legenda(r):
+                arq.write_text(legenda(r), encoding="utf-8")  # legenda do roteiro mudou: atualiza sem baixar de novo
             continue
         with tempfile.TemporaryDirectory() as tmp:
             res = gh(["gh", "release", "download", it["tag"], "-D", tmp, "-p", "*.mp4", "-p", "capa_*.jpg"],
