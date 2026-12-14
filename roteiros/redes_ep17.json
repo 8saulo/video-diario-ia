@@ -261,6 +261,9 @@
         "#tecnico"
       ],
       "capa": "#17 Lento?! E agora?"
+    },
+    "instagram": {
+      "legenda": "Redes na Prática #17 | Internet lenta?! Dois comandos mostram se é na casa, no provedor ou lá fora. 👇\n\n🔹 Ping manda um pacote e espera o eco: o número em ms é o tempo de ida e volta\n🔹 No cabo, dentro de casa, menos de 1 ms. Até o provedor, poucos ms\n🔹 Traceroute (tracert no Windows) mostra o caminho roteador por roteador, usando o TTL\n🔹 Asterisco no meio nem sempre é problema: muito roteador só não responde ao teste\n⚠️ O que vale é o padrão: o tempo sobe num salto e fica alto até o fim? O atraso começou ali.\n\nNa visita, teste por partes: ping no roteador do cliente, no gateway do provedor e num site. Onde o tempo pular, é ali.\n\nVocê usa mais ping ou traceroute no dia a dia? Conta aqui 👇\nSalva pra consultar no campo e manda pro colega que está começando no provedor."
     }
   },
   "trilha": {

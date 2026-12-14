@@ -140,7 +140,7 @@ def test_tela_da_tv_do_15_longe_da_moldura():
     assert "0, 0, 0.0215, g);" not in js and "toneMapped: false }), 0, 0, 0.025, g);" in js
 
 
-@pytest.mark.parametrize("n", range(18, 31))
+@pytest.mark.parametrize("n", range(17, 31))
 def test_legenda_do_episodio_e_completa_como_ate_o_13(n):
     """14/12: do #14 em diante a legenda saía com uma linha só (vinha de publicacao.tiktok). O usuário pediu de volta o
     padrão do #12: gancho, pontos técnicos, ⚠️ dica de campo, pergunta e CTA de salvar e mandar ao colega."""
